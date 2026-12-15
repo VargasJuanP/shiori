@@ -82,6 +82,10 @@ def main() -> int:
     parser.add_argument("--output", type=pathlib.Path, default=pathlib.Path("build/site"))
     parser.add_argument("--revision", default="2026.10.03")
     parser.add_argument("--original-only", action="store_true", help="build a local original-language preview")
+    parser.add_argument("--spanish", type=pathlib.Path, nargs="?", const=pathlib.Path("data/translations/es.json"),
+                        help="also build the Spanish edition (es/) from this reviewed translation cache")
+    parser.add_argument("--spanish-partial", action="store_true",
+                        help="preview: texts not translated yet keep their English instead of failing")
     args = parser.parse_args()
     catalog = pictures = None
     if args.snapshot:
@@ -91,8 +95,13 @@ def main() -> int:
     else:
         corpus, revision = read_json(args.corpus), args.revision
         translations = None if args.original_only else read_json(args.translations)
+    spanish = None
+    if args.spanish:
+        from bugd.spanish import load_cache
+        spanish = load_cache(args.spanish)
     result = build_site(corpus, args.output, translations=translations,
-                        illustrations=catalog, illustrations_dir=pictures)
+                        illustrations=catalog, illustrations_dir=pictures,
+                        spanish=spanish, spanish_partial=args.spanish_partial)
     # Both dictionaries carry the same pictures the websites show.
     media = {}
     if catalog is not None:

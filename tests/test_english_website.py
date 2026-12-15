@@ -120,6 +120,42 @@ def test_alias_links_open_all_explanations_without_an_extra_click(tmp_path):
     assert data['entries'][1]['contributions'][0]['meaning'] is None
 
 
+def test_library_lists_each_grammar_point_once_with_its_spellings(tmp_path):
+    data = corpus()
+    for form, source in (('〜ながら', 'folded'), ('乍ら', 'declared')):
+        alias = GrammarPoint(source, form, form, provenance={'aliasOf': 'ながら'})
+        data['entries'].append(entry_to_json(MergedEntry(form, contributions=[alias])))
+    result = build_site(data, tmp_path, translations=translations(data))
+    assert result['grammarForms'] == 3
+    assert result['grammarEntries'] == 1
+    for english in (False, True):
+        base = tmp_path / ('en' if english else '')
+        search = json.loads((base / 'search.json').read_text())
+        assert [r['expression'] for r in search] == ['ながら']
+        assert search[0]['forms'] == ['ながら', '乍ら', '〜ながら']
+        home = (base / 'index.html').read_text()
+        about = (base / 'about' / 'index.html').read_text()
+        assert '1 grammar entries' in home and '>1</strong><span>grammar entries' in about
+        # The introduction, figures and download live on the About page, below the library no more.
+        assert 'id="download"' in about and 'id="download"' not in home and 'class="hero' not in home
+        assert 'about/#download' in home and 'id="library"' not in about
+        # Installed dictionaries link to every spelling: those pages keep all
+        # explanations and point to the entry the library lists.
+        spelling = (tmp_path / grammar_path('乍ら', english=english) / 'index.html').read_text()
+        assert '<h1 lang="ja">乍ら</h1>' in spelling
+        assert all(f'例文{i}。' in spelling for i in range(9))
+        assert f'href="../../{"../" if english else ""}{grammar_path("ながら", english=english)}"' in spelling
+        assert f'rel="canonical" href="{grammar_url("ながら", english=english)}"' in spelling
+        main = (tmp_path / grammar_path('ながら', english=english) / 'index.html').read_text()
+        assert 'class="main-entry"' not in main
+        # Sources are chosen above the explanations, not listed in a sidebar.
+        assert 'class="source-picker"' in main and 'entry-sidebar' not in main
+        assert main.index('class="source-picker"') < main.index('class="source-section"')
+        assert 'data-pick="all"' in main and 'class="chip-solo"' in main and 'data-source=' in main
+    sitemap = (tmp_path / 'sitemap.xml').read_text()
+    assert grammar_url('ながら') in sitemap and grammar_url('乍ら') not in sitemap
+
+
 def test_combined_affirmative_and_negative_heading_is_not_filed_as_the_affirmative():
     combined = primary_key({'expression': '〜に 値する・〜に 値しない'})
     assert combined != primary_key({'expression': 'に値する'})
@@ -156,3 +192,23 @@ def test_a_source_register_marking_is_shown_on_card_and_page():
     entry = data['entries'][0]
     page = point_page(entry, data['sourceLabels'], entry, english=False)
     assert f'<span class="register">{register}</span>' in page
+
+
+def test_examples_the_explanation_already_contains_are_not_repeated():
+    from bugd.website import repeated_examples
+    point = {'explanation': '<p>例：<ruby>音楽<rt>おんがく</rt></ruby>を聞きながら勉強する。</p><p>What is the attribute form of について?</p>',
+             'examples': [{'japanese': '音楽を聞きながら勉強する。'}, {'japanese': 'What is the attribute form of について?'},
+                          {'japanese': '歩きながら話す。'}, {'japanese': 'まだまだ'}]}
+    assert repeated_examples(point) == {0, 1}
+
+
+def test_imabi_furigana_is_restored_only_from_the_same_lesson():
+    import bugd.website as website
+    website._IMABI_RUBY, website._IMABI_PATTERNS = {'7': {'圧制あっせい': '圧制<rt>あっせい</rt>', '日ひ': '日<rt>ひ</rt>'}}, {}
+    try:
+        assert website.restore_imabi_ruby('<p>自由と圧制あっせいについて</p>', 7) == \
+            '<p>自由と<ruby>圧制<rt>あっせい</rt></ruby>について</p>'
+        assert website.restore_imabi_ruby('<p>自由と圧制あっせいについて</p>', 8) == '<p>自由と圧制あっせいについて</p>'
+        assert website.restore_imabi_ruby('<a title="圧制あっせい">x</a>', 7) == '<a title="圧制あっせい">x</a>'
+    finally:
+        website._IMABI_RUBY, website._IMABI_PATTERNS = None, {}

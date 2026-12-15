@@ -2,7 +2,17 @@
 
 const root = document.body.dataset.root || "";
 const english = document.body.dataset.english === "true";
+const spanish = document.body.dataset.edition === "es";
+const edition = spanish ? "es/" : english ? "en/" : "";
 const search = document.querySelector("#grammar-search");
+
+// The Spanish edition's interface text; the other editions use the English keys.
+const SPANISH = {
+  "Also ": "También ", "source": "fuente", "sources": "fuentes", "Read explanations →": "Leer explicaciones →",
+  "grammar entry": "entrada gramatical", "grammar entries": "entradas gramaticales",
+  "Show furigana": "Mostrar furigana", "Hide furigana": "Ocultar furigana",
+};
+const t = text => (spanish && SPANISH[text]) || text;
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -25,16 +35,38 @@ function grammarCard(record) {
   const arrow = element("span", "card-arrow", "↗");
   arrow.setAttribute("aria-hidden", "true");
   top.append(arrow);
-  const title = element("h3", "", record.expression);
-  title.lang = "ja";
+  const title = element("h3", "", record.title || record.expression);
+  title.lang = record.title ? "es" : "ja";
   const reading = element("p", "card-reading", record.reading);
   reading.lang = "ja";
+  card.append(top, title, reading);
+  const others = (record.forms || []).slice(1);
+  if (others.length) {
+    const forms = element("p", "card-forms", t("Also "));
+    const list = element("span", "", others.join(" · "));
+    list.lang = "ja";
+    forms.append(list);
+    card.append(forms);
+  }
   const footer = element("div", "card-footer");
   const count = record.sources.length;
-  footer.append(element("span", "", `${count} ${count === 1 ? "source" : "sources"}`));
-  footer.append(element("span", "", "Read explanations →"));
-  card.append(top, title, reading, element("p", "card-meaning", record.summary), footer);
+  footer.append(element("span", "", `${count} ${t(count === 1 ? "source" : "sources")}`));
+  footer.append(element("span", "", t("Read explanations →")));
+  card.append(element("p", "card-meaning", record.summary), footer);
   return card;
+}
+
+// Best match first: a form or reading equal to the query, then one starting with it,
+// then one containing it, then entries found only through their meaning.
+// Ties keep the library order (most sources first), because the sort is stable.
+function rank(record, query) {
+  let best = 3;
+  for (const form of record.folded) {
+    if (form === query) return 0;
+    if (form.startsWith(query)) best = Math.min(best, 1);
+    else if (form.includes(query)) best = Math.min(best, 2);
+  }
+  return best;
 }
 
 if (search) {
@@ -63,13 +95,13 @@ if (search) {
       (!source.value || record.sources.includes(source.value)) && words.every(word => record.search.includes(word)));
     if (words.length) {
       const query = fold(search.value);
-      const rank = record => fold(record.expression) === query ? 0 : fold(record.expression).startsWith(query) ? 1 : 2;
-      matches.sort((a, b) => rank(a) - rank(b));
+      const ranks = new Map(matches.map(record => [record, rank(record, query)]));
+      matches.sort((a, b) => ranks.get(a) - ranks.get(b));
     }
     const fragment = document.createDocumentFragment();
     for (const record of matches.slice(0, shown)) fragment.append(grammarCard(record));
     grid.replaceChildren(fragment);
-    count.textContent = `${matches.length.toLocaleString()} grammar ${matches.length === 1 ? "entry" : "entries"}`;
+    count.textContent = `${matches.length.toLocaleString()} ${t(matches.length === 1 ? "grammar entry" : "grammar entries")}`;
     empty.hidden = matches.length > 0;
     more.hidden = shown >= matches.length;
     for (const button of buttons) {
@@ -87,10 +119,14 @@ if (search) {
   async function load() {
     error.hidden = true;
     try {
-      const response = await fetch(root + (english ? "en/" : "") + "search.json");
+      const response = await fetch(root + edition + "search.json");
       if (!response.ok) throw new Error("Search is unavailable");
       records = await response.json();
-      for (const record of records) record.search = fold(record.terms + " " + record.summary);
+      for (const record of records) {
+        record.search = fold(record.terms + " " + record.summary);
+        const readings = record.reading ? record.reading.split(" · ") : [];
+        record.folded = [...(record.forms || [record.expression]), ...readings].map(fold);
+      }
       render();
     } catch {
       error.hidden = false;
@@ -118,5 +154,73 @@ const furigana = document.querySelector("#furigana-toggle");
 if (furigana) furigana.addEventListener("click", () => {
   const hidden = document.body.classList.toggle("hide-furigana");
   furigana.setAttribute("aria-pressed", String(hidden));
-  furigana.textContent = hidden ? "Show furigana" : "Hide furigana";
+  furigana.textContent = t(hidden ? "Show furigana" : "Hide furigana");
 });
+
+// Source picker: choose which sources an entry shows. One click toggles a source, its ◎ button
+// (or a double click) shows only that one, and the group buttons show all, only the Japanese
+// sources or only the English/translated ones. Hidden sources are remembered on every entry.
+const picker = document.querySelector(".source-picker");
+if (picker) {
+  const KEY = "bees-hidden-sources";
+  const chips = [...picker.querySelectorAll(".source-chip")];
+  const onPage = chips.map(chip => chip.dataset.source);
+  const sections = new Map([...document.querySelectorAll(".source-section[data-source]")]
+    .map(section => [section.dataset.source, section]));
+  const status = picker.querySelector(".picker-status");
+  const count = picker.querySelector(".picker-count");
+  let hidden;
+  try { hidden = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch { hidden = new Set(); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...hidden])); } catch { /* private mode */ } };
+  let note = "";
+  function apply() {
+    const visible = onPage.filter(source => !hidden.has(source));
+    const fallback = visible.length === 0;
+    for (const chip of chips) {
+      const on = fallback || !hidden.has(chip.dataset.source);
+      const section = sections.get(chip.dataset.source);
+      if (section) section.hidden = !on;
+      chip.classList.toggle("off", !on);
+      chip.querySelector(".chip-toggle").setAttribute("aria-pressed", String(on));
+    }
+    for (const button of picker.querySelectorAll("[data-pick]")) {
+      const group = button.dataset.pick;
+      const wanted = onPage.filter(source => group === "all" || chips[onPage.indexOf(source)].dataset.lang === group);
+      const active = !fallback && onPage.every(source => wanted.includes(source) !== hidden.has(source));
+      button.setAttribute("aria-pressed", String(active));
+    }
+    const shown = fallback ? onPage.length : visible.length;
+    count.textContent = shown === onPage.length ? String(onPage.length) : shown + "/" + onPage.length;
+    picker.classList.toggle("filtered", shown < onPage.length);
+    status.textContent = note || (fallback ? picker.dataset.fallback : count.textContent);
+    if (note || fallback) {
+      picker.dataset.note = note || picker.dataset.fallback;
+      clearTimeout(apply.timer);
+      apply.timer = setTimeout(() => delete picker.dataset.note, 3500);
+    }
+    note = "";
+  }
+  function only(sources) {
+    for (const source of onPage) sources.includes(source) ? hidden.delete(source) : hidden.add(source);
+    save(); apply();
+  }
+  for (const chip of chips) {
+    const source = chip.dataset.source;
+    chip.querySelector(".chip-toggle").addEventListener("click", () => {
+      const visible = onPage.filter(s => !hidden.has(s));
+      if (!hidden.has(source) && visible.length === 1 && visible[0] === source) note = picker.dataset.last;
+      else if (visible.length === 0) only([source]);  // after the fallback, a click starts from this one
+      else hidden.has(source) ? hidden.delete(source) : hidden.add(source);
+      save(); apply();
+    });
+    chip.querySelector(".chip-toggle").addEventListener("dblclick", () => only([source]));
+    chip.querySelector(".chip-solo").addEventListener("click", () => only([source]));
+  }
+  for (const button of picker.querySelectorAll("[data-pick]")) {
+    button.addEventListener("click", () => {
+      const group = button.dataset.pick;
+      only(onPage.filter(source => group === "all" || chips[onPage.indexOf(source)].dataset.lang === group));
+    });
+  }
+  apply();
+}

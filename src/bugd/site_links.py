@@ -11,9 +11,14 @@ def grammar_slug(expression: str) -> str:
     return hashlib.sha256(expression.encode("utf-8")).hexdigest()[:20]
 
 
-def grammar_path(expression: str, *, english: bool = False) -> str:
-    return f"{'en/' if english else ''}grammar/{grammar_slug(expression)}/"
+def edition_prefix(*, english: bool = False, spanish: bool = False) -> str:
+    """The path below the base URL where an edition's pages live."""
+    return "es/" if spanish else "en/" if english else ""
 
 
-def grammar_url(expression: str, *, english: bool = False) -> str:
-    return f"{SITE_URL}/{grammar_path(expression, english=english)}"
+def grammar_path(expression: str, *, english: bool = False, spanish: bool = False) -> str:
+    return f"{edition_prefix(english=english, spanish=spanish)}grammar/{grammar_slug(expression)}/"
+
+
+def grammar_url(expression: str, *, english: bool = False, spanish: bool = False) -> str:
+    return f"{SITE_URL}/{grammar_path(expression, english=english, spanish=spanish)}"
