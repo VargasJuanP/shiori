@@ -82,7 +82,7 @@ publish-data:
 	$(PY) scripts/publish_snapshot.py $(if $(REVISION),--revision $(REVISION))
 
 site:
-	$(PY) scripts/build_site.py --snapshot website/data
+	$(PY) scripts/build_site.py --snapshot website/data --spanish
 
 release: site
 	mkdir -p dist

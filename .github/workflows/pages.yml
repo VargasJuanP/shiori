@@ -3,9 +3,9 @@ name: Build and deploy grammar library
 on:
   push:
     branches: [main]
-    paths: ["website/**", "src/**", "scripts/build_site.py", "scripts/publish_snapshot.py", "schemas/**", "pyproject.toml", ".github/workflows/pages.yml"]
+    paths: ["website/**", "src/**", "scripts/build_site.py", "scripts/publish_snapshot.py", "data/translations/es.json", "Makefile", "schemas/**", "pyproject.toml", ".github/workflows/pages.yml"]
   pull_request:
-    paths: ["website/**", "src/**", "scripts/build_site.py", "scripts/publish_snapshot.py", "schemas/**", "pyproject.toml", ".github/workflows/pages.yml"]
+    paths: ["website/**", "src/**", "scripts/build_site.py", "scripts/publish_snapshot.py", "data/translations/es.json", "Makefile", "schemas/**", "pyproject.toml", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
