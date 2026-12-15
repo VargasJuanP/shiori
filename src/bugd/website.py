@@ -268,6 +268,9 @@ def shell(title: str, body: str, *, root: str, path: str, english: bool, transla
     t = lambda text: tr(text, spanish)  # noqa: E731
     description = t(description)
     edition = ('Original sources' if english or spanish else 'English edition')
+    # The original edition has no "English edition" link (user's choice, 2026-12-15).
+    edition_link = (f'<a class="edition-link" href="{alternate}">{t(edition)} <span aria-hidden="true">↗</span></a>'
+                    if english or spanish else '')
     spanish_link = (f'<a class="edition-link" href="{spanish_page}" hreflang="es">Edición en español <span aria-hidden="true">↗</span></a>'
                     if spanish_page and not spanish else '')
     credit = (f'Traducciones al español de {translators}.' if spanish
@@ -283,7 +286,7 @@ def shell(title: str, body: str, *, root: str, path: str, english: bool, transla
 <body data-root="{root}" data-english="{'true' if english else 'false'}"{' data-edition="es"' if spanish else ''}><a class="skip" href="#main">{t('Skip to content')}</a>
 <header class="site-header"><div class="header-inner"><a class="brand" href="{home}">{BEE}<span>bee’s<span class="brand-sub">{t('grammar dictionary')}</span></span></a>
 <nav aria-label="{t('Main navigation')}"><a href="{home}#library">{t('The library')}</a><a class="sources-nav" href="{home if spanish else root}sources/">{t('Our sources')}</a>
-<a class="edition-link" href="{alternate}">{t(edition)} <span aria-hidden="true">↗</span></a>{spanish_link}
+{edition_link}{spanish_link}
 <a href="{home}about/">{t('About')}</a>
 <a class="download-nav" href="{home}about/#download">{t('Get the dictionary')} <span aria-hidden="true">↓</span></a></nav></div></header>
 <main id="main">{body}</main>
