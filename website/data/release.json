@@ -1,5 +1,5 @@
 {
-  "revision": "2026.11.30.2",
+  "revision": "2026.12.15",
   "sources": [
     "aiueo",
     "all_about_particles",
@@ -17,9 +17,10 @@
     "nihongo_no_mori",
     "nihongo_no_sensei",
     "ninjal_bunkei",
+    "quartet",
     "yokubi"
   ],
-  "entries": 8000,
+  "entries": 8020,
   "japaneseLookupRecords": {
     "aiueo": 761,
     "all_about_particles": 69,
@@ -37,6 +38,7 @@
     "nihongo_no_mori": 375,
     "nihongo_no_sensei": 733,
     "ninjal_bunkei": 800,
+    "quartet": 140,
     "yokubi": 132
   },
   "imabiLessons": 495,
@@ -61,23 +63,23 @@
   },
   "assets": {
     "bees-ultimate-grammar-dictionary.zip": {
-      "sha256": "ec91b09097fe5f8266541c3bddb7aa6229aedbd4a7ff1027bceeca332db16129",
-      "byteCount": 35545040
+      "sha256": "475a9dfaa0a80eb968da178edcf382be1d7bf395c4c254cd89c700628a55d50a",
+      "byteCount": 35651475
     },
     "bees-ultimate-grammar-dictionary-en.zip": {
-      "sha256": "b69bb1f2a54a95d44c362dfbfce115b3ad907eb79a19fc8a374c3c1950d1e4c9",
-      "byteCount": 36915080
+      "sha256": "84c47aa8e51ed5f9c8f80bceb7e528b180ea64e92fc2ea267e16da2fe8472a18",
+      "byteCount": 37056669
     },
     "index.json": {
-      "sha256": "3776f17b4f27db12d83d089b494d6f23f03ed48a1b40ebb3e9344b9c22282b3b",
-      "byteCount": 1327
+      "sha256": "53518f76b9b2d576681ae969e234d9639eb35b93a6223144f8835882460f8504",
+      "byteCount": 1359
     },
     "index.en.json": {
-      "sha256": "aeda792496b4138e2e10c048560877c5b3f74f726835b51fae8d7481c0d10351",
-      "byteCount": 1448
+      "sha256": "eb9ad78d4b375c78fb79070b1d043997587b00223e6ec0c2b8db4eb4a147e53d",
+      "byteCount": 1480
     },
     "SHA256SUMS": {
-      "sha256": "3d5d0263c4863b5616d62e36e8a7cdea7c467c2e884a2a6de03dbf5400e75d3c",
+      "sha256": "e12015e92125b76e9780fdc6629477d98c8d56f57b8a6d4b9727fd2cf75dc337",
       "byteCount": 209
     }
   }

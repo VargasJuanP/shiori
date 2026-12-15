@@ -1,5 +1,5 @@
 {
-  "revision": "2026.11.30.2",
+  "revision": "2026.12.15",
   "models": [
     "claude-haiku-5-5",
     "gpt-6-luna"
@@ -21,18 +21,19 @@
     "nihongo_no_mori",
     "nihongo_no_sensei",
     "ninjal_bunkei",
+    "quartet",
     "yokubi"
   ],
-  "entries": 8000,
-  "translations": 59627,
+  "entries": 8020,
+  "translations": 60347,
   "files": {
     "corpus.json.gz": {
-      "sha256": "32e054675f6730b54cc872096870f1c2597c1378d4f567480c466309e654310e",
-      "byteCount": 14314371
+      "sha256": "58728f3cd06dbfa48576c60d2ce5c59ae6a5b7fc441582e4fa04386c69b20f7c",
+      "byteCount": 14417987
     },
     "translations.en.json.gz": {
-      "sha256": "e9f7d50b770a4caf9cf5e05affbc042418e7db1b49d54725928f2dd9a188bf1e",
-      "byteCount": 5850236
+      "sha256": "216f9e4dfa3cd77b88eed3526d2b3a39f4cafabb3c863604068a8ee81f1348ef",
+      "byteCount": 5939260
     },
     "imabi-lookups.json": {
       "sha256": "160068f47ecebc3e384e5affee6cc8e97ffab300464f65a2d740e6a1c22b034a",

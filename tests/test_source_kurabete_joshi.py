@@ -40,7 +40,7 @@ def test_parse_corpus_fails_closed_on_wrong_counts():
 
 
 def test_kurabete_joshi_is_attach_only_and_publication_neutral():
-    assert ATTACH_ONLY_ORDER[-1] == "kurabete_joshi"
+    assert ATTACH_ONLY_ORDER.index("kurabete_joshi") == ATTACH_ONLY_ORDER.index("all_about_particles") + 1
     assert is_publication_neutral("kurabete_joshi")
 
 

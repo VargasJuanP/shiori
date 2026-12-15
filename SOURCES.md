@@ -275,6 +275,20 @@ back in its directory.
   particle headwords: かと, かなあ, かね, かねえ, にさえ, にしか, にすら, にのみ, にばかり, ねえ,
   のね, のも, へと, よりは, をも). No published headword, URL or redirect changed.
 
+### Quartet 文型・表現ノート (Quartet)
+- Books: 『Quartet: Intermediate Japanese Across the Four Language Skills』 1 and 2,
+  The Japan Times. Non-commercial learning use only.
+- Input: Markdown transcriptions of the grammar and expression notes (文型・表現ノート) of
+  lessons 1–6 (`quartet1.md`) and 7–12 (`quartet2.md`), supplied by the repository owner and
+  locked by digest in `data/sources/quartet/`.
+- 140 grammar points (numbered points, or each of their uses) with 730 examples: the model
+  dialogue keeps the book's English; the numbered examples are Japanese only and are translated
+  in the English edition. Review sections, exercises and reading strategies are not extracted.
+  English explanations.
+- Attach-only and publication-neutral, after Kurabete Joshi: 75 points join an existing point,
+  49 are separate senses on existing pages and 16 create new points. Reviewed library merges
+  list ことになった, たうえで, のようだ and たとしても with ことになる, 上で, ようだ and としても.
+
 ## Attribution
 - Preserve per-source label on every merged entry: a statement is never detached
   from the source that made it.

@@ -719,20 +719,22 @@ def test_corpus_counts_are_pinned(corpus: dict[str, object]) -> None:
     # 2026.11.30.1: 15 edewakaru posts that had collapsed into a post of the same
     # headword, because neither had any text, are separate senses again.
     # 2026.11.30.2: kurabete_joshi (くらべてわかる てにをは日本語助詞辞典) is
-    # attach-only and publication-neutral: 112 substantive entries.
-    assert report["corpus"]["rows"] == 12117
+    # attach-only and publication-neutral: 112 substantive entries. quartet (Quartet 1
+    # and 2) is attach-only and publication-neutral too: 140 grammar points.
+    assert report["corpus"]["rows"] == 12257
     assert report["corpus"]["declaredAliasRows"] == 1453
     assert report["corpus"]["duplicateRowsCollapsed"] == 209
-    assert report["corpus"]["substantiveRows"] == 10455
+    assert report["corpus"]["substantiveRows"] == 10595
     assert report["tierA"]["bijectiveBuckets"] == 1314
     assert report["tierA"]["refusedCollisionBuckets"] == 221
     assert report["tierB"]["accepted"] == 39
-    assert len(corpus["points"]) == 6246
+    assert len(corpus["points"]) == 6311
     by_source = report["attachOnly"]["bySource"]
     assert by_source["kurabete"]["counts"] == {"joined": 222, "new": 49, "separate": 92}
     assert by_source["nihongo_no_mori"]["counts"] == {"joined": 241, "new": 29, "separate": 105}
     assert by_source["all_about_particles"]["counts"] == {"joined": 27, "separate": 42}
     assert by_source["kurabete_joshi"]["counts"] == {"joined": 21, "new": 21, "separate": 70}
+    assert by_source["quartet"]["counts"] == {"joined": 75, "new": 16, "separate": 49}
 
 
 @pytestmark_corpus

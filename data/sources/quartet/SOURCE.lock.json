@@ -1,0 +1,15 @@
+{
+  "source": "quartet",
+  "acquiredAt": "2026-12-15T12:00:00Z",
+  "note": "Markdown transcriptions of the 文型・表現ノート (grammar and expression notes) of Quartet 1 (lessons 1-6) and Quartet 2 (lessons 7-12), The Japan Times: Japanese examples, English glosses and explanations. Provided by the repository owner. Non-commercial learning use only.",
+  "files": {
+    "quartet1.md": {
+      "sha256": "c1541b91e6cbf2b5f326704b7d805d4d0be6d94212f7cbd68823097e8672a3fd",
+      "byteCount": 154028
+    },
+    "quartet2.md": {
+      "sha256": "d9419f7f16df8ba06da525d045ce50877ff1c7e5fab706026fee2daaeca88390",
+      "byteCount": 147354
+    }
+  }
+}

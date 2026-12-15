@@ -222,3 +222,27 @@ def test_imabi_furigana_is_restored_only_from_the_same_lesson():
     finally:
         website._IMABI_RUBY, website._IMABI_PATTERNS = None, {}
 
+
+
+def test_merge_grammar_lists_one_entry_with_every_explanation_and_keeps_each_form():
+    from bugd.website import merge_grammar
+    point = lambda source, uid: {"source": source, "row_uid": uid}
+    groups = {"とたん": {"expression": "とたん", "variants": ["～とたん"], "contributions": [point("a", 1), point("b", 2)]},
+              "途端に": {"expression": "途端に", "variants": [], "contributions": [point("c", 3), point("a", 1)]},
+              "ながら": {"expression": "ながら", "variants": [], "contributions": [point("a", 4)]}}
+    main_of = merge_grammar(groups, {form: form for form in groups}, [["とたん", "途端に", "missing"]])
+    assert main_of == {"とたん": "とたん", "途端に": "とたん", "ながら": "ながら"}
+    assert [p["row_uid"] for p in groups["とたん"]["contributions"]] == [1, 2, 3]
+    assert groups["とたん"]["variants"] == ["～とたん", "途端に"]
+    assert [p["row_uid"] for p in groups["途端に"]["contributions"]] == [3, 1]
+
+
+def test_reviewed_grammar_merges_keep_different_grammar_apart():
+    import json
+    from bugd.website import GRAMMAR_MERGES
+    groups = json.loads(GRAMMAR_MERGES.read_text(encoding="utf-8"))["groups"]
+    together = lambda a, b: any(a in g and b in g for g in groups)
+    assert together("とたん", "た途端に") and together("あげく", "挙句") and together("ご", "ご～")
+    for a, b in [("そんな", "そんなに"), ("ばかり", "たばかり"), ("より", "寄り"), ("いく", "行く"),
+                 ("以前", "依然"), ("ことがある", "たことがある"), ("つもり", "たつもり")]:
+        assert not together(a, b), (a, b)

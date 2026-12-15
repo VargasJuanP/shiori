@@ -68,7 +68,8 @@ SPANISH_UI = {
         "Las {total} fuentes · oculta las que quieras y se recordará en todas las entradas",
     "Keep at least one source visible": "Deja al menos una fuente visible",
     "Every source here was hidden, so all are shown": "Habías ocultado todas las fuentes de esta entrada, así que se muestran todas",
-    "All": "Todas", "Sources": "Fuentes",
+    "All": "Todas", "Sources": "Fuentes", "Level": "Nivel",
+    "Filter explanations by JLPT level": "Filtrar las explicaciones por nivel del JLPT",
     "Your choice is remembered on every entry": "Tu elección se recuerda en todas las entradas", "Only in Japanese": "Solo en japonés", "Only translated": "Solo traducidas",
 }
 
@@ -214,6 +215,49 @@ def main_entries(groups: dict[str, dict]) -> dict[str, str]:
     return {expression: main(expression) for expression in groups}
 
 
+GRAMMAR_MERGES = pathlib.Path(__file__).with_name("grammar_merges.json")
+
+
+def merge_grammar(groups: dict[str, dict], main_of: dict[str, str],
+                  merges: list[list[str]] | None = None) -> dict[str, str]:
+    """Join library entries that are one grammar point (`とたん`, `途端に`, `たとたん`...).
+
+    `merges` (default: the reviewed list in grammar_merges.json) names forms that are
+    the same grammar. Of each group, the entry with the most sources (then the shortest
+    form) becomes the main one: its page gains every other form's explanations, and the
+    library lists it once with the other forms as spellings. Every form keeps its own
+    page at its published address. Returns the updated `main_of`; `groups` is updated.
+    """
+    if merges is None:
+        merges = json.loads(GRAMMAR_MERGES.read_text(encoding="utf-8"))["groups"]
+    main_of = dict(main_of)
+    for members in merges:
+        mains = list(dict.fromkeys(main_of[form] for form in members if form in groups))
+        if len(mains) < 2:
+            continue
+        main = min(mains, key=lambda form: (-len({p["source"] for p in groups[form]["contributions"]}),
+                                            len(form), form))
+        target = groups[main] = dict(groups[main])
+        contributions = list(target["contributions"])
+        seen = {(p["source"], p.get("row_uid") or json.dumps(p, sort_keys=True)) for p in contributions}
+        variants = list(target["variants"])
+        for other in mains:
+            if other == main:
+                continue
+            for point in groups[other]["contributions"]:
+                identity = (point["source"], point.get("row_uid") or json.dumps(point, sort_keys=True))
+                if identity not in seen:
+                    seen.add(identity)
+                    contributions.append(point)
+            variants.extend([other, *groups[other]["variants"]])
+            for form, current in main_of.items():
+                if current == other:
+                    main_of[form] = main
+        target["contributions"] = contributions
+        target["variants"] = [form for form in dict.fromkeys(variants) if form != main]
+    return main_of
+
+
 def _form_order(form: str) -> tuple:
     """Plain spellings before notation (`に限り` before `〜に限り`), then shorter first."""
     return (form.startswith(("〜", "~", "～")), len(form), form)
@@ -354,7 +398,7 @@ def homepage(records: list[dict], labels: dict, example_count: int, *, english: 
     title = "Grammar, in<br><em>plain English.</em>" if english else "Small particles.<br><em>Big possibilities.</em>"
     intro = ("Every source. Every explanation. Now in English, with the original Japanese close at hand."
              if english else "The Japanese grammar library you’ll keep coming back to. All your favourite explanations, together in one thoughtful place.")
-    notice = f'<p class="translation-note">English edition · Translated with {translators}. Original text included.</p>' if english else ''
+    notice = f'<p class="translation-note">Translated with {translators}. Original text included.</p>' if english else ''
     hero = f'''<section class="hero wrap"><div class="hero-copy"><div class="eyebrow"><span class="small-dot"></span> A FIELD GUIDE TO JAPANESE</div>
 <h2>{title}</h2><p class="hero-description">{intro}</p>{notice}<a class="primary" href="../#library">Find a grammar point <span aria-hidden="true">↗</span></a>
 <div class="hero-stats"><div><strong>{len(records):,}</strong><span>grammar entries</span></div><div><strong>{len(labels)}</strong><span>grammar sources</span></div><div><strong>{example_count:,}</strong><span>examples to explore</span></div></div></div>
@@ -765,7 +809,8 @@ def point_page(entry: dict, labels: dict, original: dict, *, english: bool, figu
             repeated = repeated_examples(original_point)
             examples = '' if has_ninjal else examples_html([example for number, example in enumerate(point.get("examples", []))
                                       if number not in repeated], spanish=spanish, translated=examples_translated)
-            sense = f'<div class="sense" data-source-row="{row_id}">{heading}<div class="sense-meta">{level}{translation_badge}</div>{figure}{explanation}{examples}{also}{original_disclosure}</div>'
+            level_attr = f' data-level="{escape(point["jlpt"])}"' if point.get("jlpt") else ''
+            sense = f'<div class="sense" data-source-row="{row_id}"{level_attr}>{heading}<div class="sense-meta">{level}{translation_badge}</div>{figure}{explanation}{examples}{also}{original_disclosure}</div>'
             senses.append(restore_imabi_ruby(sense, provenance_.get("pageId")) if source == "imabi" else sense)
         provenance = points[0].get("provenance", {})
         links = [provenance.get("url"), provenance.get("lessonUrl"), provenance.get("pageUrl"), *provenance.get("producerLinks", [])]
@@ -778,6 +823,15 @@ def point_page(entry: dict, labels: dict, original: dict, *, english: bool, figu
                      f'<button type="button" class="pick" data-pick="en" title="{t("Only translated" if spanish else "Only in English")}">'
                      f'{"ES" if spanish else "EN"}</button>' if len(languages) > 1 else '')
     badges = "".join(f'<span class="level {level.lower()}">{level}</span>' for level in record["levels"])
+    # Filter this entry's explanations by JLPT level: one, several or all. Only the
+    # levels some explanation here has are offered; with none, there is no filter.
+    entry_levels = [level for level in ("N5", "N4", "N3", "N2", "N1") if level in record["levels"]]
+    level_picker = (f'<div class="level-picker" role="group" aria-label="{t("Filter explanations by JLPT level")}">'
+                    f'<span class="picker-label">{t("Level")}</span>'
+                    f'<button type="button" class="level-pick" data-entry-level="" aria-pressed="true">{"Todos" if spanish else "All"}</button>'
+                    + "".join(f'<button type="button" class="level-pick level-chip {level.lower()}" data-entry-level="{level}" aria-pressed="false">{level}</button>'
+                              for level in entry_levels)
+                    + f'<span class="level-note" hidden></span></div>') if entry_levels else ''
     variants = ', '.join(entry['variants'])
     main_path = grammar_path(main, english=english, spanish=spanish) if main else None
     if main and spanish:
@@ -788,8 +842,7 @@ def point_page(entry: dict, labels: dict, original: dict, *, english: bool, figu
                      f'where the library lists this grammar point.</p>')
     else:
         main_note = ''
-    edition_badge = ('' if spanish
-                     else '<span class="translation-badge">English edition</span>' if english else '')
+    edition_badge = ''  # no edition badge in any edition (user's choice, 2026-12-15)
     body = f'''<div class="entry-wrap wrap"><a class="back-link" href="{home}#library">{t('← Back to the library')}</a><div class="entry-intro"><div class="eyebrow">{t('A CLOSER LOOK')}</div>
 <h1 lang="{'es' if record.get('title') else 'ja'}">{escape(record.get('title') or entry['expression'])}</h1>{main_note}{f'<p class="entry-reading" lang="ja">{escape(record["reading"])}</p>' if record['reading'] else ''}
 <p class="entry-meaning">{escape(record['summary'])}</p><div class="entry-meta">{badges}<span>{len(points_by_source)} {t('source perspective') if len(points_by_source) == 1 else t('source perspectives')}</span>{edition_badge}</div>
@@ -800,7 +853,7 @@ def point_page(entry: dict, labels: dict, original: dict, *, english: bool, figu
 <div class="picker-bar"><span class="picker-label" title="{t('Your choice is remembered on every entry')}">{t('Sources')} <span class="picker-count"></span></span>
 <button type="button" class="pick" data-pick="all">{t('All')}</button>{picker_groups}
 <button type="button" id="furigana-toggle" aria-pressed="false">{t('Hide furigana')}</button></div>
-<div class="picker-chips">{''.join(toc)}</div>
+<div class="picker-chips">{''.join(toc)}</div>{level_picker}
 <span class="picker-status sr-only" aria-live="polite"></span></div>
 <div class="entry-layout"><article class="entry-content">{''.join(sections)}</article></div></div>'''
     expression = entry['expression']
@@ -830,6 +883,7 @@ def build_site(corpus: dict, output: pathlib.Path, *, translations: dict | None 
         shutil.copyfile(illustrations_dir / item["website"]["file"], target)
     labels = corpus.get("sourceLabels", {})
     original = grouped_entries(corpus)
+    merge_grammar(original, main_entries(original))
     editions = [(False, False, corpus)]
     if translations is not None:
         editions.append((True, False, english_corpus(corpus, translations)))
@@ -844,7 +898,7 @@ def build_site(corpus: dict, output: pathlib.Path, *, translations: dict | None 
     entry_count = 0
     for english, in_spanish, edition in editions:
         groups = grouped_entries(edition)
-        main_of = main_entries(groups)
+        main_of = merge_grammar(groups, main_entries(groups))
         spellings = defaultdict(list)
         for expression, main in main_of.items():
             if main != expression:

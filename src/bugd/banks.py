@@ -96,6 +96,7 @@ _SOURCE_EXPLANATION_LANG: dict[str, str] = {
     "donna_toki": "en",
     "hjgp_en": "en",
     "imabi": "en",
+    "quartet": "en",
     "yokubi": "en",
     "bunpou": "ja",
     "edewakaru": "ja",

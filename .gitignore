@@ -32,6 +32,8 @@ SHA256SUMS
 # SOURCES.md): a local archive, a PyGlossary export, a one-off scrape, and
 # NINJAL's CC BY 4.0 database, whose repository is not reliably reachable.
 !/data/sources/all_about_particles/all_about_particles.zip
+!/data/sources/quartet/quartet1.md
+!/data/sources/quartet/quartet2.md
 !/data/sources/kurabete/kurabete.zip
 !/data/sources/kurabete_joshi/entries.jsonl
 !/data/sources/kurabete_joshi/class-examples.jsonl

@@ -11,6 +11,8 @@ const SPANISH = {
   "Also ": "También ", "source": "fuente", "sources": "fuentes", "Read explanations →": "Leer explicaciones →",
   "grammar entry": "entrada gramatical", "grammar entries": "entradas gramaticales",
   "Show furigana": "Mostrar furigana", "Hide furigana": "Ocultar furigana",
+  "explanations": "explicaciones",
+  "This source has no explanation at the chosen level": "Esta fuente no tiene explicaciones del nivel elegido",
 };
 const t = text => (spanish && SPANISH[text]) || text;
 
@@ -223,6 +225,51 @@ if (picker) {
     });
   }
   apply();
+}
+
+// Level filter inside an entry: "All", or one or several JLPT levels. Explanations of other
+// levels (and those with no level) are hidden, and so is a source left with nothing to show.
+// It is not remembered: every entry starts with all its explanations.
+const levelPicker = document.querySelector(".level-picker");
+if (levelPicker) {
+  const buttons = [...levelPicker.querySelectorAll("[data-entry-level]")];
+  const sectionsWithSenses = [...document.querySelectorAll(".source-section")]
+    .map(section => [section, [...section.querySelectorAll(":scope > .sense")]]);
+  const total = sectionsWithSenses.reduce((sum, [, senses]) => sum + senses.length, 0);
+  const levelNote = levelPicker.querySelector(".level-note");
+  const chosen = new Set();
+  function applyLevels() {
+    let shown = 0;
+    for (const [section, senses] of sectionsWithSenses) {
+      let any = false;
+      for (const sense of senses) {
+        const on = !chosen.size || chosen.has(sense.dataset.level);
+        sense.classList.toggle("level-off", !on);
+        if (on) { any = true; shown++; }
+      }
+      section.classList.toggle("level-off", !any);
+      const chip = document.querySelector(`.source-chip[data-source="${CSS.escape(section.dataset.source || "")}"]`);
+      if (chip) {
+        chip.classList.toggle("level-empty", !any);
+        chip.title = any ? "" : t("This source has no explanation at the chosen level");
+      }
+    }
+    for (const button of buttons) {
+      const level = button.dataset.entryLevel;
+      button.setAttribute("aria-pressed", String(level ? chosen.has(level) : chosen.size === 0));
+    }
+    levelNote.hidden = chosen.size === 0;
+    levelNote.textContent = `${shown}/${total} ${t("explanations")}`;
+  }
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const level = button.dataset.entryLevel;
+      if (!level) chosen.clear();
+      else chosen.has(level) ? chosen.delete(level) : chosen.add(level);
+      applyLevels();
+    });
+  }
+  applyLevels();
 }
 
 // "L" switches between the English and Spanish editions of the same page
