@@ -137,6 +137,17 @@ _TAG_STYLE: dict[str, dict[str, Any]] = {
 #: sufficient, and the two can no longer drift apart.
 _TAG_STYLE.update({tag: {"textDecorationLine": "line-through"} for tag in OMISSION_TAGS})
 
+#: Classes an extractor writes to give an example kept inside its prose the
+#: card's own example roles, with the language each declares. Only these classes
+#: mean anything; every other class and attribute is still dropped.
+ROLE_CLASSES: dict[str, tuple[str, str | None]] = {
+    "bugd-examples": ("examples", None),
+    "bugd-example": ("example", None),
+    "bugd-ja": ("ja", "ja"),
+    "bugd-en": ("en", "en"),
+    "bugd-hl": ("hl", None),
+}
+
 #: ...and every omission tag maps to a `span`, for the same reason.
 _TAG_MAP.update({tag: "span" for tag in OMISSION_TAGS})
 
@@ -184,7 +195,8 @@ _PARA_BREAK = re.compile(r"[ \t\u3000]*\n(?:[ \t\u3000]*\n)+[ \t\u3000]*")
 #: anchors on the START of the following line, so an enumerator used as an
 #: inline reference (`同時動作（N４）`, `例文（７）（８）`) keeps collapsing.
 _LIST_BREAK = re.compile(
-    r"[ \t\u3000]*\n[ \t\u3000]*(?=(?:[１-９][）)]|[①-⑳❶-❿]|\([1-9]\)|[1-9]\)))"
+    r"[ \t\u3000]*\n[ \t\u3000]*(?=(?:[１-９][）)]|[①-⑳❶-❿]|\([1-9]\)|[1-9]\)"
+    r"|(?:公式\s*[0-9０-９]*|Rule(?:\s+\d+)?|Formula(?:\s+\d+)?)[：:]))"
 )
 #: A single newline whose NEXT line opens a DIALOGUE TURN. These sources publish a
 #: two-speaker exchange with one hard break per turn and no blank line, so the
@@ -214,7 +226,7 @@ _SOFT_BREAK = re.compile(r"[ \t\u3000]*\n[ \t\u3000]*")
 #: an INLINE reference the producer soft-wrapped before (`同時動作\n（N４）のほかに`),
 #: not a block of its own. An ASCII parenthesised enumerator that really does open
 #: a list item is already handled by `_LIST_BREAK`.
-_MARKER_OPEN = re.compile(r"[【〈《→⇒⇔←＝=※＊・…｜|]")
+_MARKER_OPEN = re.compile(r"[【〈《→⇒⇔←↓↑＝=※＊・…｜|○×△]")
 #: The line PRECEDING a soft wrap closed a sentence or an annotation block, so the
 #: next line starts a new one and the break is semantic.
 _SENTENCE_END = re.compile(r"[。！？!?：:；;】〉》］\]）)」』]")
@@ -470,7 +482,7 @@ class _Converter(html.parser.HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self._root: list[Any] = []
-        self._stack: list[tuple[str, list[Any], dict[str, Any] | None]] = []
+        self._stack: list[tuple[str, list[Any], dict[str, Any] | None, tuple[str, str | None] | None]] = []
         self._drop_depth = 0
 
     # -- sinks -------------------------------------------------------------
@@ -498,14 +510,14 @@ class _Converter(html.parser.HTMLParser):
         style = _TAG_STYLE.get(tag)
         if mapped is None:
             # Unknown tag: keep its text, drop the element itself.
-            self._stack.append(("", self._sink, None))
+            self._stack.append(("", self._sink, None, None))
             return
         if mapped == "a":
             # Source anchors are popout/reference markers pointing at the
             # producer's own site; keep the visible text, drop the link.
-            self._stack.append(("", self._sink, None))
+            self._stack.append(("", self._sink, None, None))
             return
-        self._stack.append((mapped, [], style))
+        self._stack.append((mapped, [], style, ROLE_CLASSES.get(dict(attrs).get("class") or "")))
 
     def handle_startendtag(self, tag: str, attrs) -> None:
         if tag.lower() == "br" and not self._drop_depth:
@@ -518,7 +530,7 @@ class _Converter(html.parser.HTMLParser):
             return
         if not self._stack:
             return
-        name, children, style = self._stack.pop()
+        name, children, style, role = self._stack.pop()
         if not name:
             # Transparent element: its children were appended straight to the
             # parent sink, so there is nothing to wrap.
@@ -528,6 +540,10 @@ class _Converter(html.parser.HTMLParser):
             node["content"] = children[0] if len(children) == 1 else children
         if style:
             node["style"] = dict(style)
+        if role:
+            node["data"] = {role[0]: ""}
+            if role[1]:
+                node["lang"] = role[1]
         self._sink.append(node)
 
     def handle_data(self, data: str) -> None:

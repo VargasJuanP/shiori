@@ -34,6 +34,8 @@ result matches the committed snapshot.
 | 日本語NET | Committed: a one-off scrape of a changing website |
 | くらべてわかる | Committed: a local archive with no public download |
 | 日本語の森 | Committed: a reviewed transcription handoff with no public download |
+| All About Particles | Committed: a local archive with no public download |
+| くらべてわかる 助詞辞典 | Committed: a reviewed transcription with no public download |
 
 When a pinned download disappears, commit the locked file (it is already
 verified by digest) and drop its `url`, rather than letting the rebuild break.
@@ -113,8 +115,9 @@ back in its directory.
 - v2's 注 boxes (12 corrections, 17 notes on dated examples, in 29 entries) were
   added by its compiler, not by Makino & Tsutsui. They follow the authors' Notes
   under their own heading saying so, and are listed in `provenance.editorialNotes`.
-- The 14 figures are not packaged: each is a captioned placeholder in the Notes and
-  is named in `provenance.figures`.
+- The 14 figures are shown where they stood in the Notes on the website, and just
+  before the Notes on cards (PNG on the website, lossless WebP on white in the
+  dictionaries). They are listed in `provenance.illustrations`.
 - Six English-titled entries (Relative Clause ×2, Imperative, Rhetorical Question,
   Vmasu, Vmasu as a Noun) name no Japanese form; `popup-overrides.json` gives them
   reviewed Japanese topic labels (関係節/連体修飾節, 命令形, 反語, 連用中止法/連用形,
@@ -128,7 +131,11 @@ back in its directory.
 - A Handbook of Japanese Grammar Patterns — monolingual Japanese
 - 1,245 Yomitan structured-content entries with rich furigana, data-role-annotated semantic blocks
 - Direct Extractor (not CommunityBankExtractor) — walks the structured content JSON tree
-- Extraction: 1,245 points, 1,076 with meaning, 535 with examples, 533 with structure
+- An entry's 基本情報 preface is parsed like its senses: patterns, explanation, examples
+  and references. Up to v2026.11.28 each preface was flattened into one line of
+  `meaning`, labels included, in 663 records (and was the headline of 316 cards). They
+  are aligned on that published text (`alignedAs`), so re-reading them moved nothing.
+- Extraction: 1,245 points, 10,697 examples (8,355 before the prefaces were parsed)
 
 ### HJGP EN — 日本語文型辞典 英語版
 - Source: 日本語文型辞典 bilingual Yomitan banks (A Handbook of Japanese Grammar Patterns for Teachers and Learners)
@@ -137,8 +144,24 @@ back in its directory.
 - Extraction: 1,049 points, 932 with examples (all with English translations)
 
 ### NINJAL — 日本語文型データベース
-- Source: NINJAL (National Institute for Japanese Language and Linguistics), DOI 10.15084/0002000610
-- Grammar pattern database, Japanese
+- Source: NINJAL (National Institute for Japanese Language and Linguistics), version 2026.01.26,
+  DOI 10.15084/0002000610, editors Prashant Pardeshi and Yuriko Sunakawa (CC BY 4.0).
+- 800 sentence patterns, 958 senses, 1,988 connections and 9,552 examples, extracted directly
+  from the committed official XML (`data/sources/ninjal_bunkei/nihongo_bunkei_database20260126.zip`).
+- Since 2026.11.30.2, cards and website articles render the complete structured NINJAL layout
+  inspired by `W1ght/ninjal-bunkei-yomitan`: furigana (`<ruby>`) across headings, explanations,
+  metadata and examples; sense numbers, semantic categories (`SenceCategory`) and NINJAL
+  difficulty stars (`Level` 1–5, never coerced onto JLPT); all sense fields (`Style` / 文体,
+  `Usage`, `UsageNotes` / 使うときの注意, `CommonlyUsedWordsTogether` / よく一緒に使う言葉,
+  `Orthography` / 表記, `AlternativeForm` / 別の形, `SimilarExpressions` / 似ている表現,
+  `ContrastingExpression` / 対比表現); and per-connection (`接続型`) examples with
+  `SceneDescription` and `ExampleNote`. The two upstream `</s/>` typos and the malformed title
+  for `〜と言っても過言ではない` are repaired in the structured layout while preserving every
+  published flat field and keymap identity. The single entry-level `Category` placeholder
+  (`分類未定` on `〜といったら`) is recorded in provenance and omitted from display.
+- Monolingual Japanese; prose fields (`SenceCategory`, `Style`, `Usage`, `UsageNotes`,
+  `ConnectionType`, `SceneDescription`, `ExampleNote`) and all 9,552 examples are translated
+  in the English edition while keeping Japanese lexical cross-references and furigana intact.
 
 ### 日本語NET — JLPT文法解説まとめ
 - Source: scraped from nihongokyoshi-net.com (replaces aiko-tanaka/Grammar-Dictionaries `nihongo_kyoushi/` May 2022 data)
@@ -153,6 +176,14 @@ back in its directory.
 - Each post's illustration is shown on its website article (the original JPEG)
   and in its popup section (AVIF, quality 40). v6 repeats the v1.03 text; its
   自動詞・他動詞 posts are pictures without text and appear as picture-only entries
+- Since 2026.11.30.1, 253 posts the section parser lost text from are read again from
+  the producer's own line breaks (`parse_post`): 147 had no text at all, and 106 had
+  lost examples, sections or cautions. Extraction compares every re-read post with
+  its source line by line and fails if a line is still missing. The other 1,148
+  records are extracted exactly as before, and reviewed corrections still apply.
+- Re-read posts keep their published place (`alignedAs`). 15 that had collapsed into
+  another post of the same headword, because neither had any text, are separate
+  senses on the same pages again (だいたい has three).
 
 ### Donna Toki — どんなときどう使う 日本語表現文型辞典
 - Source: donna_v1.04 Yomitan banks
@@ -207,6 +238,42 @@ back in its directory.
   (`bugd.keymap.ATTACH_ONLY_ORDER`, `PUBLICATION_NEUTRAL_SOURCES`): it attaches
   after くらべてわかる, never moves an existing point, and may add lookup forms and
   redirect targets but never changes ones an earlier release published.
+
+### All About Particles (Naoko Chino)
+- Book: Naoko Chino, *All About Particles: A Handbook of Japanese Function Words*. English,
+  with a translation for every example.
+- Input: local Yomitan archive `All About Particles.zip`, revision `2026-01-09`, received
+  2026-11-30 and committed as `data/sources/all_about_particles/all_about_particles.zip`.
+- 69 numbered particles (the last 16 sentence-ending) with 279 senses and 634 examples,
+  under 87 forms. The archive's index row (`!parti`) is not an entry; it supplies each
+  particle's number and name, which head its section, because the book's notes refer to
+  other particles by number ("#17, I-5"). The index and those references agree that
+  だの is #45 and なり #46; the archive files them the other way round.
+- Each sense keeps its own examples and notes in the book's order inside `explanation`:
+  the notes refer to neighbouring examples, so the examples are not lifted into the
+  `examples` list. Cards fold each sense's examples; articles show them open.
+- Attach-only and publication-neutral, after 日本語の森. 27 particles join an existing
+  point and 42 are separate senses on existing pages. Reviewed popup aliases cover the
+  book's other forms; なぞ, なんぞ, ばかし, ばっかし, よりか and ねぇ are new headwords.
+
+### くらべてわかる てにをは日本語助詞辞典 (Kurabete Joshi)
+- Book: 佐伯玲子・影島充紀・井関幸・清島千春・氏原庸子,
+  『くらべてわかる てにをは日本語助詞辞典』, Jリサーチ出版 (2024). Non-commercial learning use only.
+- Input: a reviewed transcription of the book's 230 content pages (71 numbered TOC sections
+  across 7 particle/affix groups plus 6 `授業用例文集` classroom-example collections), locked by
+  digest in `data/sources/kurabete_joshi/` (`entries.jsonl` and `class-examples.jsonl`). The
+  EPUB page images are not committed.
+- 112 substantive entries (62 particles in Groups 1–5, 48 compound particles in Group 6 — the
+  3 printed cross-reference-only stubs `67-1 〜ても`, `67-2 〜でも`, `67-4 〜のも` are skipped —
+  and 2 affix pairs in Group 7) with 330 functions (`機能`), 496 rules (`公式`, with `○`/`×`
+  judged pairs), 899 basic examples and 973 classroom examples (`授業用例文集`). Group 6 entries
+  retain their `成分` breakdowns; `[接続]` formulas preserve struck-out characters as `<s>…</s>`.
+  Japanese; translated in the English edition (with `○`/`×` judged Japanese sentences retained
+  beside their English translations).
+- Attach-only and publication-neutral, after All About Particles: 21 entries join an existing
+  point, 70 are separate senses on existing pages, and 21 create new points (adding 15 compound-
+  particle headwords: かと, かなあ, かね, かねえ, にさえ, にしか, にすら, にのみ, にばかり, ねえ,
+  のね, のも, へと, よりは, をも). No published headword, URL or redirect changed.
 
 ## Attribution
 - Preserve per-source label on every merged entry: a statement is never detached
