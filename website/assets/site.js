@@ -9,7 +9,8 @@ const search = document.querySelector("#grammar-search");
 // The Spanish edition's interface text; the other editions use the English keys.
 const SPANISH = {
   "Also ": "También ", "source": "fuente", "sources": "fuentes", "Read explanations →": "Leer explicaciones →",
-  "grammar entry": "entrada gramatical", "grammar entries": "entradas gramaticales",
+  "grammar entry": "entrada", "grammar entries": "entradas",
+  "grammar point": "gramática", "grammar points": "gramáticas",
   "Show furigana": "Mostrar furigana", "Hide furigana": "Ocultar furigana",
 };
 const t = text => (spanish && SPANISH[text]) || text;
@@ -101,7 +102,10 @@ if (search) {
     const fragment = document.createDocumentFragment();
     for (const record of matches.slice(0, shown)) fragment.append(grammarCard(record));
     grid.replaceChildren(fragment);
-    count.textContent = `${matches.length.toLocaleString()} ${t(matches.length === 1 ? "grammar entry" : "grammar entries")}`;
+    // Cards that are spellings of one grammar share a group, so both totals are shown.
+    const grammars = new Set(matches.map(record => record.group ?? record.expression)).size;
+    const entries = `${matches.length.toLocaleString()} ${t(matches.length === 1 ? "grammar entry" : "grammar entries")}`;
+    count.textContent = `${entries} · ${grammars.toLocaleString()} ${t(grammars === 1 ? "grammar point" : "grammar points")}`;
     empty.hidden = matches.length > 0;
     more.hidden = shown >= matches.length;
     for (const button of buttons) {
@@ -224,3 +228,28 @@ if (picker) {
   }
   apply();
 }
+
+// "L" switches between the English and Spanish editions of the same page
+// (from the original edition it opens the Spanish one). Every grammar page,
+// the library and the About page exist in both; the sources page lives at the
+// original edition's address in English.
+function otherEdition() {
+  const root = new URL(document.body.dataset.root || "./", location.href);
+  if (!location.href.startsWith(root.href)) return null;
+  const rest = location.pathname.slice(root.pathname.length);
+  let target;
+  if (rest.startsWith("es/")) target = "en/" + rest.slice(3);
+  else if (rest.startsWith("en/")) target = "es/" + rest.slice(3);
+  else target = "es/" + rest;
+  if (target === "en/sources/") target = "sources/";
+  return new URL(target + location.search + location.hash, root).href;
+}
+const editionKeyHint = spanish ? "Atajo: tecla L (español ⇄ inglés)" : "Shortcut: L (English ⇄ Spanish)";
+for (const link of document.querySelectorAll(".edition-link")) link.title = editionKeyHint;
+document.addEventListener("keydown", event => {
+  if (event.key.toLowerCase() !== "l" || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+  const active = document.activeElement;
+  if (active && (["INPUT", "TEXTAREA", "SELECT"].includes(active.tagName) || active.isContentEditable)) return;
+  const target = otherEdition();
+  if (target) { event.preventDefault(); location.href = target; }
+});

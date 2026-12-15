@@ -135,7 +135,7 @@ def test_library_lists_each_grammar_point_once_with_its_spellings(tmp_path):
         assert search[0]['forms'] == ['ながら', '乍ら', '〜ながら']
         home = (base / 'index.html').read_text()
         about = (base / 'about' / 'index.html').read_text()
-        assert '1 grammar entries' in home and '>1</strong><span>grammar entries' in about
+        assert '1 grammar entries · 1 grammar points' in home and '>1</strong><span>grammar points' in about
         # The introduction, figures and download live on the About page, below the library no more.
         assert 'id="download"' in about and 'id="download"' not in home and 'class="hero' not in home
         assert 'about/#download' in home and 'id="library"' not in about
@@ -221,3 +221,14 @@ def test_imabi_furigana_is_restored_only_from_the_same_lesson():
         assert website.restore_imabi_ruby('<a title="圧制あっせい">x</a>', 7) == '<a title="圧制あっせい">x</a>'
     finally:
         website._IMABI_RUBY, website._IMABI_PATTERNS = None, {}
+
+
+def test_grammar_groups_join_notation_and_kana_spellings_but_not_ambiguous_kanji():
+    from bugd.website import grammar_groups
+    records = [{"expression": e, "reading": r} for e, r in [
+        ("あげく", ""), ("挙句", "あげく"), ("ご", ""), ("ご～", ""), ("そのため", ""), ("そのため(に)", ""),
+        ("方", "かた · ほう"), ("かた", ""), ("ほう", ""), ("について", ""), ("についての", "")]]
+    assert grammar_groups(records) == 8
+    group = {r["expression"]: r["group"] for r in records}
+    assert group["挙句"] == group["あげく"] and group["ご～"] == group["ご"] and group["そのため(に)"] == group["そのため"]
+    assert len({group["方"], group["かた"], group["ほう"]}) == 3 and group["について"] != group["についての"]

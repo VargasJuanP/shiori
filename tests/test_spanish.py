@@ -111,7 +111,7 @@ def test_spanish_edition_pages_search_and_links(tmp_path):
     search = json.loads((tmp_path / 'es' / 'search.json').read_text(encoding='utf-8'))
     assert search[0]['path'] == grammar_path('ながら', spanish=True)
     home = (tmp_path / 'es' / 'index.html').read_text(encoding='utf-8')
-    assert '1 entradas gramaticales' in home and 'Leer explicaciones' in home
+    assert '1 entradas · 1 gramáticas' in home and 'Leer explicaciones' in home
     assert (tmp_path / 'es' / 'sources' / 'index.html').is_file()
     assert 'es/sources/' in (tmp_path / 'sitemap.xml').read_text()
 
