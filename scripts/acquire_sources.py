@@ -37,7 +37,7 @@ import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "data" / "sources"
-USER_AGENT = "bees-ultimate-grammar-dictionary/acquire (+https://github.com/bee-san/bees-ultimate-grammar-dictionary)"
+USER_AGENT = "bees-ultimate-grammar-dictionary/acquire (+local build)"
 TIMEOUT = 120
 ATTEMPTS = 5
 DRIVE = re.compile(r"^https://drive\.google\.com/file/d/([\w-]+)")

@@ -61,23 +61,23 @@
   },
   "assets": {
     "bees-ultimate-grammar-dictionary.zip": {
-      "sha256": "36f85e094a3086da8229d6260f1f9ca67e1c81f906df3482b81fad93019ae959",
-      "byteCount": 35535797
+      "sha256": "ec91b09097fe5f8266541c3bddb7aa6229aedbd4a7ff1027bceeca332db16129",
+      "byteCount": 35545040
     },
     "bees-ultimate-grammar-dictionary-en.zip": {
-      "sha256": "f059d1992856025dff239c02bc58ef141f3c6eb2d3001ddb34b8070b037f8b14",
-      "byteCount": 36905844
+      "sha256": "b69bb1f2a54a95d44c362dfbfce115b3ad907eb79a19fc8a374c3c1950d1e4c9",
+      "byteCount": 36915080
     },
     "index.json": {
-      "sha256": "d5855832f8157c51dc5e2324548123d5dc5c9e7e31c128bcacb9d6154c67b31d",
-      "byteCount": 1320
+      "sha256": "3776f17b4f27db12d83d089b494d6f23f03ed48a1b40ebb3e9344b9c22282b3b",
+      "byteCount": 1327
     },
     "index.en.json": {
-      "sha256": "9c28882c6d1aeaf2a430e32a9362dd96e80e67673d3053781cdffd16fc8bad6e",
-      "byteCount": 1441
+      "sha256": "aeda792496b4138e2e10c048560877c5b3f74f726835b51fae8d7481c0d10351",
+      "byteCount": 1448
     },
     "SHA256SUMS": {
-      "sha256": "340b67b7096e3adf3d007380f2a6e3929eaaa9ef97004908243edd7b64232a6b",
+      "sha256": "3d5d0263c4863b5616d62e36e8a7cdea7c467c2e884a2a6de03dbf5400e75d3c",
       "byteCount": 209
     }
   }

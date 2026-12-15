@@ -9,8 +9,7 @@ const search = document.querySelector("#grammar-search");
 // The Spanish edition's interface text; the other editions use the English keys.
 const SPANISH = {
   "Also ": "También ", "source": "fuente", "sources": "fuentes", "Read explanations →": "Leer explicaciones →",
-  "grammar entry": "entrada", "grammar entries": "entradas",
-  "grammar point": "gramática", "grammar points": "gramáticas",
+  "grammar entry": "entrada gramatical", "grammar entries": "entradas gramaticales",
   "Show furigana": "Mostrar furigana", "Hide furigana": "Ocultar furigana",
 };
 const t = text => (spanish && SPANISH[text]) || text;
@@ -102,10 +101,7 @@ if (search) {
     const fragment = document.createDocumentFragment();
     for (const record of matches.slice(0, shown)) fragment.append(grammarCard(record));
     grid.replaceChildren(fragment);
-    // Cards that are spellings of one grammar share a group, so both totals are shown.
-    const grammars = new Set(matches.map(record => record.group ?? record.expression)).size;
-    const entries = `${matches.length.toLocaleString()} ${t(matches.length === 1 ? "grammar entry" : "grammar entries")}`;
-    count.textContent = `${entries} · ${grammars.toLocaleString()} ${t(grammars === 1 ? "grammar point" : "grammar points")}`;
+    count.textContent = `${matches.length.toLocaleString()} ${t(matches.length === 1 ? "grammar entry" : "grammar entries")}`;
     empty.hidden = matches.length > 0;
     more.hidden = shown >= matches.length;
     for (const button of buttons) {

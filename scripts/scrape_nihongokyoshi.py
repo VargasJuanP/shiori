@@ -42,7 +42,7 @@ LEVEL_TAGS = {
 
 USER_AGENT = (
     "bees-ultimate-grammar-dictionary/scraper "
-    "(+https://github.com/bee-san/bees-ultimate-grammar-dictionary; "
+    "(+local build; "
     "educational grammar dictionary project)"
 )
 TIMEOUT = 30

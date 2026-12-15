@@ -25,7 +25,7 @@ from .richtext import html_to_content
 from .site_links import SITE_URL, edition_prefix, grammar_path, grammar_slug
 from .spanish import credit as spanish_credit
 
-REPO_URL = "https://github.com/bee-san/bees-ultimate-grammar-dictionary"
+REPO_URL = "https://github.com/VargasJuanP/bees-diccionario-gramatica-es"
 
 #: The Spanish edition's interface. Keys are the English interface text, so the
 #: original and English editions render exactly as before.
@@ -44,7 +44,7 @@ SPANISH_UI = {
     "Edición en español": "Edición en español", "Get the dictionary": "Obtén el diccionario",
     "made for the curious": "hecho para curiosos",
     "A little more understanding, one grammar point at a time.": "Un poco más de comprensión, un punto gramatical a la vez.",
-    "Made by Bee · GitHub ↗": "Hecho por Bee · GitHub ↗",
+    "GitHub ↗": "GitHub ↗",
     "Explanations belong to their credited sources.": "Las explicaciones pertenecen a las fuentes citadas.",
     "Also": "También", "source": "fuente", "sources": "fuentes", "Read explanations": "Leer explicaciones",
     "In context": "En contexto", "examples": "ejemplos",
@@ -256,45 +256,6 @@ def search_record(entry: dict, *, english: bool = False, spellings: list[str] = 
             "path": grammar_path(entry["expression"], english=english, spanish=spanish)}
 
 
-_KANJI = re.compile(r"[\u4e00-\u9fff]")
-
-
-def _bare_form(form: str) -> str:
-    """A lookup form without notation: no 〜 and no optional parts in brackets."""
-    return re.sub(r"[（(][^)）]*[)）]", "", re.sub(r"[〜~～]", "", form)).strip()
-
-
-def grammar_groups(records: list[dict]) -> int:
-    """Number the grammar each library card belongs to (`record["group"]`) and return how many there are.
-
-    Cards stay separate, but two cards are one grammar when their forms differ only
-    in notation (`ご` / `ご～`, `そのため` / `そのため(に)`) or when one is the kana
-    spelling of the other: a kanji form with a single reading that is itself a card
-    (`挙句` -> `あげく`, `事にする` -> `ことにする`). Forms with several readings
-    (`方`: かた / ほう) are never joined, so different grammar is not merged.
-    """
-    parent = list(range(len(records)))
-    def find(i: int) -> int:
-        while parent[i] != i:
-            parent[i] = parent[parent[i]]
-            i = parent[i]
-        return i
-    bare = {}
-    for index, record in enumerate(records):
-        bare.setdefault(_bare_form(record["expression"]) or record["expression"], index)
-    for index, record in enumerate(records):
-        expression = record["expression"]
-        parent[find(index)] = find(bare[_bare_form(expression) or expression])
-        readings = [r.strip() for r in record.get("reading", "").split(" · ") if r.strip()]
-        if (_KANJI.search(expression) and len(readings) == 1 and readings[0] != expression
-                and not _KANJI.search(readings[0]) and readings[0] in bare):
-            parent[find(index)] = find(bare[readings[0]])
-    roots = {}
-    for index, record in enumerate(records):
-        record["group"] = roots.setdefault(find(index), len(roots))
-    return len(roots)
-
-
 BEE = '<svg class="bee" viewBox="0 0 40 40" aria-hidden="true"><path d="M17 14c-9-14-17 0-6 6M23 14c9-14 17 0 6 6" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="20" cy="24" rx="10" ry="11" fill="currentColor"/><path d="M12 20h16M11 26h18" stroke="var(--paper)" stroke-width="3"/><path d="M16 13l-3-5m11 5 3-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
 
 
@@ -330,7 +291,7 @@ def shell(title: str, body: str, *, root: str, path: str, english: bool, transla
 <a class="download-nav" href="{home}about/#download">{t('Get the dictionary')} <span aria-hidden="true">↓</span></a></nav></div></header>
 <main id="main">{body}</main>
 <footer class="site-footer"><div class="footer-inner"><a class="brand" href="{home}">{BEE}<span>bee’s<span class="brand-sub">{t('made for the curious')}</span></span></a>
-<p>{t('A little more understanding, one grammar point at a time.')}</p><a href="{REPO_URL}">{t('Made by Bee · GitHub ↗')}</a></div>
+<p>{t('A little more understanding, one grammar point at a time.')}</p><a href="{REPO_URL}">{t('GitHub ↗')}</a></div>
 <div class="footer-credit">{t('Explanations belong to their credited sources.')} {credit}</div></footer></body></html>'''
 
 
@@ -345,7 +306,7 @@ def card(record: dict, *, root: str = "", spanish: bool = False) -> str:
 
 
 def spanish_homepage(records: list[dict], labels: dict, example_count: int, *, translators: str,
-                     about: bool = False, grammars: int | None = None) -> str:
+                     about: bool = False) -> str:
     """The Spanish edition's home: the same library, search and filters, in Spanish.
 
     With `about`, the page below the library instead: introduction, figures and download."""
@@ -353,12 +314,11 @@ def spanish_homepage(records: list[dict], labels: dict, example_count: int, *, t
     options = "".join(f'<option value="{escape(name)}">{escape(label)}</option>' for name, label in sorted(labels.items(), key=lambda x: x[1]))
     initial = "".join(card(record, root=root, spanish=True) for record in records[:36])
     count = f"{len(records):,}"
-    grammars = len({r.get("group", r["expression"]) for r in records}) if grammars is None else grammars
     hero = f'''<section class="hero wrap"><div class="hero-copy"><div class="eyebrow"><span class="small-dot"></span> UNA GUÍA DE CAMPO DEL JAPONÉS</div>
 <h2>Gramática,<br><em>en español.</em></h2><p class="hero-description">Todas las fuentes. Todas las explicaciones. Ahora en español, con el japonés original siempre a mano.</p>
 <p class="translation-note">Edición en español · Traducida con {escape(translators)}. Las explicaciones escritas en japonés se mantienen en japonés.</p>
 <a class="primary" href="../#library">Busca un punto gramatical <span aria-hidden="true">↗</span></a>
-<div class="hero-stats"><div><strong>{grammars:,}</strong><span>gramáticas</span></div><div><strong>{len(labels)}</strong><span>fuentes de gramática</span></div><div><strong>{example_count:,}</strong><span>ejemplos para explorar</span></div></div></div>
+<div class="hero-stats"><div><strong>{count}</strong><span>entradas gramaticales</span></div><div><strong>{len(labels)}</strong><span>fuentes de gramática</span></div><div><strong>{example_count:,}</strong><span>ejemplos para explorar</span></div></div></div>
 <div class="hero-art" aria-hidden="true"><div class="art-grid"></div><span class="art-note">una pequeña partícula, todo un nuevo significado</span>
 <div class="paper-back"><span lang="ja">日本語の、<br>なるほど。</span></div><div class="paper-front"><div class="paper-meta"><span>NOTAS DE GRAMÁTICA</span><span class="level n4">N4</span></div>
 <div class="paper-word" lang="ja">ながら<span>nagara</span></div><div class="paper-line"></div><p>mientras; al mismo tiempo</p>
@@ -370,15 +330,14 @@ def spanish_homepage(records: list[dict], labels: dict, example_count: int, *, t
 <div class="filters"><div class="level-filters" role="group" aria-label="Filtrar por nivel del JLPT"><button type="button" class="active" data-level="" aria-pressed="true">Todos los niveles</button>
 {''.join(f'<button type="button" data-level="{level}" aria-pressed="false">{level}</button>' for level in ('N5','N4','N3','N2','N1'))}</div>
 <label class="source-filter">Fuente <select id="source-filter"><option value="">Todas las fuentes</option>{options}</select></label></div>
-<div class="results-heading"><p id="result-count" role="status" aria-live="polite">{count} entradas · {grammars:,} gramáticas</p><span>Algo nuevo que entender.</span></div>
+<div class="results-heading"><p id="result-count" role="status" aria-live="polite">{count} entradas gramaticales</p><span>Algo nuevo que entender.</span></div>
 <div class="grammar-grid" id="grammar-results">{initial}</div><div id="search-empty" class="empty-state" hidden><span>✳</span><h3>No se encontraron puntos gramaticales</h3><p>Prueba con una forma más corta, un significado en español o un filtro distinto.</p><button type="button" id="clear-filters">Borrar búsqueda y filtros</button></div>
 <p id="search-error" class="search-error" role="alert" hidden>No se pudo cargar la búsqueda. <button type="button" id="retry-search">Intentar de nuevo</button></p>
 <button class="load-more" type="button" id="load-more" hidden>Explorar más gramática <span aria-hidden="true">↓</span></button><noscript><p>Activa JavaScript para buscar y filtrar toda la biblioteca.</p></noscript></section>'''
     about_body = f'''<div class="library-band"><span>UNA BÚSQUEDA. TODAS LAS EXPLICACIONES.</span><span lang="ja">文法がわかると、日本語がもっと楽しくなる。</span><span class="band-flower">✳</span></div>
 {hero}
 <section class="download wrap" id="download"><div><div class="eyebrow">LLEVA LA BIBLIOTECA CONTIGO</div><h2>Un poco de gramática,<br><em>dondequiera que leas.</em></h2><p>Importa Bee’s en Yomitan para tener explicaciones rápidas mientras lees. El diccionario está disponible en su edición original y en inglés; cada entrada enlaza a esta biblioteca para ver todo el detalle.</p></div>
-<div class="download-options"><a class="primary" href="{root}downloads/bees-ultimate-grammar-dictionary.zip">Descargar el diccionario original <span aria-hidden="true">↓</span></a>
-<a class="text-link" href="{root}downloads/bees-ultimate-grammar-dictionary-en.zip">O descarga la edición en inglés →</a><p>Ajustes de Yomitan → Diccionarios → Importar</p></div></section>'''
+<div class="download-options"><a class="primary" href="{root}downloads/bees-ultimate-grammar-dictionary.zip">Descargar el diccionario original <span aria-hidden="true">↓</span></a><p>Ajustes de Yomitan → Diccionarios → Importar</p></div></section>'''
     if about:
         return shell("Acerca de la biblioteca", about_body, root=root, translators=translators, path="es/about/",
                      english=False, spanish=True, alternate=root + "about/")
@@ -387,9 +346,8 @@ def spanish_homepage(records: list[dict], labels: dict, example_count: int, *, t
 
 
 def homepage(records: list[dict], labels: dict, example_count: int, *, english: bool, translators: str = "",
-             spanish_page: str | None = None, about: bool = False, grammars: int | None = None) -> str:
+             spanish_page: str | None = None, about: bool = False) -> str:
     """The library home. With `about`, the page below the library instead: introduction, figures and download."""
-    grammars = len({r.get("group", r["expression"]) for r in records}) if grammars is None else grammars
     root = ("../" if english else "") + ("../" if about else "")
     options = "".join(f'<option value="{escape(name)}">{escape(label)}</option>' for name, label in sorted(labels.items(), key=lambda x: x[1]))
     initial = "".join(card(record, root=root) for record in records[:36])
@@ -399,7 +357,7 @@ def homepage(records: list[dict], labels: dict, example_count: int, *, english: 
     notice = f'<p class="translation-note">English edition · Translated with {translators}. Original text included.</p>' if english else ''
     hero = f'''<section class="hero wrap"><div class="hero-copy"><div class="eyebrow"><span class="small-dot"></span> A FIELD GUIDE TO JAPANESE</div>
 <h2>{title}</h2><p class="hero-description">{intro}</p>{notice}<a class="primary" href="../#library">Find a grammar point <span aria-hidden="true">↗</span></a>
-<div class="hero-stats"><div><strong>{grammars:,}</strong><span>grammar points</span></div><div><strong>{len(labels)}</strong><span>grammar sources</span></div><div><strong>{example_count:,}</strong><span>examples to explore</span></div></div></div>
+<div class="hero-stats"><div><strong>{len(records):,}</strong><span>grammar entries</span></div><div><strong>{len(labels)}</strong><span>grammar sources</span></div><div><strong>{example_count:,}</strong><span>examples to explore</span></div></div></div>
 <div class="hero-art" aria-hidden="true"><div class="art-grid"></div><span class="art-note">a little particle, a whole new meaning</span>
 <div class="paper-back"><span lang="ja">日本語の、<br>なるほど。</span></div><div class="paper-front"><div class="paper-meta"><span>GRAMMAR FIELD NOTES</span><span class="level n4">N4</span></div>
 <div class="paper-word" lang="ja">ながら<span>nagara</span></div><div class="paper-line"></div><p>while; at the same time</p>
@@ -411,15 +369,14 @@ def homepage(records: list[dict], labels: dict, example_count: int, *, english: 
 <div class="filters"><div class="level-filters" role="group" aria-label="Filter by JLPT level"><button type="button" class="active" data-level="" aria-pressed="true">All levels</button>
 {''.join(f'<button type="button" data-level="{level}" aria-pressed="false">{level}</button>' for level in ('N5','N4','N3','N2','N1'))}</div>
 <label class="source-filter">Source <select id="source-filter"><option value="">All sources</option>{options}</select></label></div>
-<div class="results-heading"><p id="result-count" role="status" aria-live="polite">{len(records):,} grammar entries · {grammars:,} grammar points</p><span>Something new to understand.</span></div>
+<div class="results-heading"><p id="result-count" role="status" aria-live="polite">{len(records):,} grammar entries</p><span>Something new to understand.</span></div>
 <div class="grammar-grid" id="grammar-results">{initial}</div><div id="search-empty" class="empty-state" hidden><span>✳</span><h3>No grammar points found</h3><p>Try a shorter form, an English meaning, or a different filter.</p><button type="button" id="clear-filters">Clear search &amp; filters</button></div>
 <p id="search-error" class="search-error" role="alert" hidden>Search could not load. <button type="button" id="retry-search">Try again</button></p>
 <button class="load-more" type="button" id="load-more" hidden>Explore more grammar <span aria-hidden="true">↓</span></button><noscript><p>Enable JavaScript to search and filter the complete library.</p></noscript></section>'''
     about_body = f'''<div class="library-band"><span>ONE LOOKUP. ALL THE EXPLANATIONS.</span><span lang="ja">文法がわかると、日本語がもっと楽しくなる。</span><span class="band-flower">✳</span></div>
 {hero}
 <section class="download wrap" id="download"><div><div class="eyebrow">TAKE THE LIBRARY WITH YOU</div><h2>A little grammar,<br><em>wherever you read.</em></h2><p>Import Bee’s into Yomitan for quick explanations as you read. Every entry links back here for the full picture.</p></div>
-<div class="download-options"><a class="primary" href="{root}downloads/bees-ultimate-grammar-dictionary{'-en' if english else ''}.zip">Download {'English ' if english else ''}dictionary <span aria-hidden="true">↓</span></a>
-<a class="text-link" href="{root}downloads/bees-ultimate-grammar-dictionary{'-en' if not english else ''}.zip">Or get the {'English' if not english else 'original'} edition →</a><p>Yomitan settings → Dictionaries → Import</p></div></section>'''
+<div class="download-options"><a class="primary" href="{root}downloads/bees-ultimate-grammar-dictionary{'-en' if english else ''}.zip">Download {'English ' if english else ''}dictionary <span aria-hidden="true">↓</span></a><p>Yomitan settings → Dictionaries → Import</p></div></section>'''
     if about:
         return shell("About the library", about_body, root=root, translators=translators,
                      path="en/about/" if english else "about/", english=english,
@@ -896,7 +853,6 @@ def build_site(corpus: dict, output: pathlib.Path, *, translations: dict | None 
                    for expression, entry in groups.items() if main_of[expression] == expression]
         records.sort(key=lambda r: (-len(r['sources']), r['expression']))
         entry_count = len(records)
-        grammar_count = grammar_groups(records)
         prefix = edition_prefix(english=english, spanish=in_spanish)
         base = output / prefix
         base.mkdir(parents=True, exist_ok=True)
@@ -905,17 +861,17 @@ def build_site(corpus: dict, output: pathlib.Path, *, translations: dict | None 
                             for entry in edition["entries"] for p in entry["contributions"])
         if in_spanish:
             translators = "Claude (Sonnet 5.5, Haiku 5.5 y Opus 5.5)"
-            (base / "index.html").write_text(spanish_homepage(records, labels, example_count, translators=translators, grammars=grammar_count))
+            (base / "index.html").write_text(spanish_homepage(records, labels, example_count, translators=translators))
             (base / "about").mkdir(exist_ok=True)
-            (base / "about" / "index.html").write_text(spanish_homepage(records, labels, example_count, grammars=grammar_count,
+            (base / "about" / "index.html").write_text(spanish_homepage(records, labels, example_count,
                                                                         translators=translators, about=True))
         else:
             translators = credit(edition.get("translationModels", ())) if english else ""
-            (base / "index.html").write_text(homepage(records, labels, example_count, english=english, grammars=grammar_count,
+            (base / "index.html").write_text(homepage(records, labels, example_count, english=english,
                                                       translators=translators,
                                                       spanish_page=("../" if english else "") + "es/" if has_spanish else None))
             (base / "about").mkdir(exist_ok=True)
-            (base / "about" / "index.html").write_text(homepage(records, labels, example_count, english=english, grammars=grammar_count,
+            (base / "about" / "index.html").write_text(homepage(records, labels, example_count, english=english,
                                                                 translators=translators, about=True,
                                                                 spanish_page="es/" if has_spanish else None))
         pages += [prefix, prefix + "about/"]

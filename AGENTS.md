@@ -9,12 +9,13 @@ algorithm when updating content, styling, generators or hosting.
 
 The permanent base URL is:
 
-`https://bee-san.github.io/bees-ultimate-grammar-dictionary`
+`https://vargasjuanp.github.io/bees-diccionario-gramatica-es`
 
 | Edition | Article path below the base URL |
 | --- | --- |
 | Original | `/grammar/<slug>/` |
 | English | `/en/grammar/<slug>/` |
+| Spanish | `/es/grammar/<slug>/` |
 
 `src/bugd/site_links.py` is the shared authority for dictionary and website URLs.
 The slug is the first 20 lowercase hexadecimal characters of SHA-256 over the
@@ -32,7 +33,7 @@ Preserve both language routes and include all source explanations on their pages
 
 Keep published dictionary download and update-index URLs working too. In
 particular, retain the original edition's update index at
-`https://raw.githubusercontent.com/bee-san/bees-ultimate-grammar-dictionary/main/dist/index.json`
+`https://raw.githubusercontent.com/VargasJuanP/bees-diccionario-gramatica-es/main/dist/index.json`
 and the English update index at `/downloads/index.en.json` below the site base.
 
 ## Verify publications

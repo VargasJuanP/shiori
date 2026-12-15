@@ -1,19 +1,22 @@
-# Bee's Ultimate Grammar Dictionary
+# Bee's Ultimate Grammar Dictionary — edición en español
 
-[![Discord](https://img.shields.io/discord/754001738184392704?logo=discord&label=Discord)](https://discord.skerritt.blog)
+17 Grammar Dictionaries in one, with a Spanish edition of the grammar library.
 
-17 Grammar Dictionaries in one
+**Credits:** this project is based on
+[Bee's Ultimate Grammar Dictionary](https://github.com/bee-san/bees-ultimate-grammar-dictionary)
+by bee-san (MIT License, see [LICENSE](LICENSE)). The Spanish edition, its translations and the
+website changes are added in this repository.
 <img width="849" height="361" alt="image" src="https://github.com/user-attachments/assets/06c86e75-4dd3-4a0d-8862-b3007b0c61ae" />
 
 
 ## Install
 
-1. Download the [dictionary ZIP](https://bee-san.github.io/bees-ultimate-grammar-dictionary/downloads/bees-ultimate-grammar-dictionary.zip)
+1. Download the [dictionary ZIP](https://vargasjuanp.github.io/bees-diccionario-gramatica-es/downloads/bees-ultimate-grammar-dictionary.zip)
 2. In Yomitan settings, go to Dictionaries → Import
 3. Select the downloaded ZIP
 
-You can also [browse the grammar library](https://bee-san.github.io/bees-ultimate-grammar-dictionary/)
-or use the [English website](https://bee-san.github.io/bees-ultimate-grammar-dictionary/en/).
+You can also [browse the grammar library](https://vargasjuanp.github.io/bees-diccionario-gramatica-es/)
+use the [English website](https://vargasjuanp.github.io/bees-diccionario-gramatica-es/en/) or the [Spanish website](https://vargasjuanp.github.io/bees-diccionario-gramatica-es/es/).
 Every dictionary entry links to its page, with all contributing explanations and
 examples. Search by grammar, reading or meaning, and filter by JLPT level or source.
 絵でわかる日本語's illustrations and DoJG's diagrams are shown on the website and in
@@ -24,7 +27,7 @@ Grammar notation such as `Nらしい` is indexed under its Japanese text (`ら�
 with kana aliases and conjugation support for known endings. Reference articles
 use Japanese topic names. See [lookup coverage and examples](docs/lookup-coverage.md).
 
-The [English Yomitan edition](https://bee-san.github.io/bees-ultimate-grammar-dictionary/downloads/bees-ultimate-grammar-dictionary-en.zip)
+The [English Yomitan edition](https://vargasjuanp.github.io/bees-diccionario-gramatica-es/downloads/bees-ultimate-grammar-dictionary-en.zip)
 is separately installable. Monolingual explanations and untranslated examples are
 translated by a language model and labelled as translations, each credited to the
 model that made it: **Claude Haiku 5.5** for new text, **GPT-6 Luna** for text translated
