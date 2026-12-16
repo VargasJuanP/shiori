@@ -1,0 +1,15 @@
+{
+  "source": "minna_chukyu",
+  "acquiredAt": "2026-12-15T20:00:00Z",
+  "note": "Markdown transcription of the 文法解説 (grammar notes) of 『みんなの日本語 中級 I・II 翻訳・文法解説 英語版』 (lessons 1-24, スリーエーネットワーク): English explanations, formations and Japanese examples with English translations. Provided by the repository owner. Non-commercial learning use only.",
+  "files": {
+    "chukyu1.md": {
+      "sha256": "e3a0bb9f49aea4accda3e7eed8be07907de6b527fa170a31a2f7e5c4f2b9cb7a",
+      "byteCount": 104028
+    },
+    "chukyu2.md": {
+      "sha256": "c7b06fcf38df4dcc8541858b3dfa45cebdfd0fbde822d63334eeb94ffb588540",
+      "byteCount": 120560
+    }
+  }
+}

@@ -289,6 +289,47 @@ back in its directory.
   49 are separate senses on existing pages and 16 create new points. Reviewed library merges
   list ことになった, たうえで, のようだ and たとしても with ことになる, 上で, ようだ and としても.
 
+### とびら 文法ノート (Tobira)
+- Book: 『とびら：Gateway to Advanced Japanese — Learning through Content and Multimedia』,
+  くろしお出版. Non-commercial learning use only.
+- Input: a Markdown transcription of the grammar notes (文法ノート) of lessons 1–15, supplied
+  by the repository owner and locked by digest in `data/sources/tobira/` (`tobira.md`).
+- 247 grammar points (246 numbered points and 言語ノート14 助詞の省略) with 1,020 examples:
+  English explanations and equivalents, formations, the lesson's reading quotes (本文) and
+  Japanese-only examples, translated in the English edition.
+- Attach-only and publication-neutral, after Quartet: 149 points join an existing point, 50
+  are separate senses on existing pages and 48 create new points. Reviewed library merges
+  list forms such as ことない, を中心とする and そう言えば with ことはない, を中心に and
+  そういえば.
+
+### みんなの日本語 中級 文法解説 (Minna Chukyu)
+- Books: 『みんなの日本語 中級 I・II 翻訳・文法解説 英語版』, スリーエーネットワーク.
+  Non-commercial learning use only.
+- Input: Markdown transcriptions of the grammar notes of lessons 1–12 (`chukyu1.md`) and
+  13–24 (`chukyu2.md`), supplied by the repository owner and locked by digest in
+  `data/sources/minna_chukyu/`.
+- 226 grammar points with 733 examples: English explanations, formations and examples with the
+  book's English translations; the 25 examples without one are translated in the English
+  edition. In 中級 II a point's form is the words the book prints in bold.
+- Attach-only and publication-neutral, after Tobira: 101 points join an existing point, 82
+  are separate senses on existing pages and 43 create new points.
+
+### みんなの日本語 初級 文法解説 (Minna Shokyu)
+- Books: 『みんなの日本語 初級 I・II 翻訳・文法解説 スペイン語版』, スリーエーネットワーク.
+  Non-commercial learning use only.
+- Input: Markdown transcriptions of the Notas gramaticales of lessons 1–25 (`shokyu1.md`) and
+  26–50 (`shokyu2.md`), supplied by the repository owner and locked by digest in
+  `data/sources/minna_shokyu/`.
+- 242 grammar points with 666 examples: Spanish explanations, formations and examples with the
+  book's Spanish translations. The Spanish edition shows them as printed; the English edition
+  translates the explanations from Spanish and the examples from Japanese. Points that are not
+  grammar (numbers, demonstrative tables, word lists, set phrases such as そうですか) are not
+  extracted.
+- Attach-only and publication-neutral, after Minna Chukyu: 77 points join an existing point,
+  100 are separate senses on existing pages and 65 create new points.
+- Reviewed library merges for both books list forms such as じゃなくて, ってことだ, わけである
+  and でしょうか with ではなくて, ということだ, わけだ and でしょう.
+
 ## Attribution
 - Preserve per-source label on every merged entry: a statement is never detached
   from the source that made it.

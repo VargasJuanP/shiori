@@ -97,6 +97,9 @@ _SOURCE_EXPLANATION_LANG: dict[str, str] = {
     "hjgp_en": "en",
     "imabi": "en",
     "quartet": "en",
+    "tobira": "en",
+    "minna_chukyu": "en",
+    "minna_shokyu": "es",
     "yokubi": "en",
     "bunpou": "ja",
     "edewakaru": "ja",
@@ -1859,7 +1862,7 @@ def _source_blocks(entry: MergedEntry, headline: str = "") -> list[dict]:
         translators = translation_models(point.provenance for point in points)
         if translators:
             body.append({"tag": "div", "data": {"translation": ""}, "lang": "en",
-                         "content": f"English translation · {credit(translators)}. Original text on the linked page."})
+                         "content": "English translation. Original text on the linked page."})
         # The level heads the disclosure: it qualifies everything this source goes
         # on to say, and it must be reachable even when the source ships nothing
         # else (the 7 conflicts above).

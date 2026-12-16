@@ -807,22 +807,25 @@ def test_the_real_corpus_merges_into_the_expected_shape(corpus):
     # edewakaru: 15 collapsed posts are senses again (2026.11.30.1).
     # kurabete_joshi: 112 particle/affix entries, attach-only (2026.11.30.2).
     # quartet: 140 grammar points of Quartet 1 and 2, attach-only.
+    # tobira: 247 grammar points of とびら, attach-only.
+    # minna_chukyu / minna_shokyu: みんなの日本語 中級 (226) and 初級 (242), attach-only.
     from collections import Counter
     assert dict(Counter(source for source, _ in rows)) == {
         "aiueo": 761, "all_about_particles": 69, "bunpou": 534, "bunpro": 964, "dojg": 751,
         "donna_toki": 1082, "edewakaru": 1401, "hjgp": 1245,
         "hjgp_en": 1049, "imabi": 495, "kurabete": 363, "kurabete_joshi": 112,
         "nihongo_net": 505, "nihongo_no_mori": 375, "nihongo_no_sensei": 1479,
-        "ninjal_bunkei": 800, "quartet": 140, "yokubi": 132,
+        "ninjal_bunkei": 800, "quartet": 140, "tobira": 247, "yokubi": 132,
+        "minna_chukyu": 226, "minna_shokyu": 242,
     }
-    assert stats["corpus"]["sourceRows"] == 12257
-    assert stats["unified"]["pointEntries"] == 3816
-    assert stats["unified"]["redirectEntries"] == 2860
-    assert stats["unified"]["entries"] == 6676
-    assert stats["unified"]["senses"] == 6311
-    assert stats["unified"]["multiSenseEntries"] == 314
-    assert stats["unified"]["multiSourceEntries"] == 1606
-    assert len(stats["corpus"]["sources"]) == 18
+    assert stats["corpus"]["sourceRows"] == 12972
+    assert stats["unified"]["pointEntries"] == 3960
+    assert stats["unified"]["redirectEntries"] == 2878
+    assert stats["unified"]["entries"] == 6838
+    assert stats["unified"]["senses"] == 6699
+    assert stats["unified"]["multiSenseEntries"] == 331
+    assert stats["unified"]["multiSourceEntries"] == 1697
+    assert len(stats["corpus"]["sources"]) == 21
 
 
 @requires_corpus
@@ -959,7 +962,7 @@ def test_the_redirect_basis_breakdown_is_pinned(corpus):
     """Keep declared/folded/reading precedence pinned on the full corpus."""
     _, _, stats = corpus
     # nihongo_no_mori's and kurabete_joshi's redirects fold into the entry holding the row.
-    assert stats["redirects"]["byBasis"] == {"declared": 855, "folded": 1998, "reading": 7}
+    assert stats["redirects"]["byBasis"] == {"declared": 857, "folded": 2014, "reading": 7}
     assert sum(stats["redirects"]["byBasis"].values()) == stats["unified"]["redirectEntries"]
     assert stats["redirects"]["unresolvedCount"] == 2
 

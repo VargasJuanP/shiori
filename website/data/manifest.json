@@ -1,5 +1,5 @@
 {
-  "revision": "2026.12.15",
+  "revision": "2026.12.15.1",
   "models": [
     "claude-haiku-5-5",
     "gpt-6-luna"
@@ -17,23 +17,26 @@
     "imabi",
     "kurabete",
     "kurabete_joshi",
+    "minna_chukyu",
+    "minna_shokyu",
     "nihongo_net",
     "nihongo_no_mori",
     "nihongo_no_sensei",
     "ninjal_bunkei",
     "quartet",
+    "tobira",
     "yokubi"
   ],
-  "entries": 8020,
-  "translations": 60347,
+  "entries": 8164,
+  "translations": 62681,
   "files": {
     "corpus.json.gz": {
-      "sha256": "58728f3cd06dbfa48576c60d2ce5c59ae6a5b7fc441582e4fa04386c69b20f7c",
-      "byteCount": 14417987
+      "sha256": "8ab5c35d33d306afee11e5fa26294b03e6658ed1e22abbd0bf3fa0fe9636e3b5",
+      "byteCount": 14795213
     },
     "translations.en.json.gz": {
-      "sha256": "216f9e4dfa3cd77b88eed3526d2b3a39f4cafabb3c863604068a8ee81f1348ef",
-      "byteCount": 5939260
+      "sha256": "e3b0713a4bb58d301c743cfa0c216f3629b68a3db12886682aef21a8c82b5cd7",
+      "byteCount": 6235635
     },
     "imabi-lookups.json": {
       "sha256": "160068f47ecebc3e384e5affee6cc8e97ffab300464f65a2d740e6a1c22b034a",

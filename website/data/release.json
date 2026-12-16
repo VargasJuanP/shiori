@@ -1,5 +1,5 @@
 {
-  "revision": "2026.12.15",
+  "revision": "2026.12.15.1",
   "sources": [
     "aiueo",
     "all_about_particles",
@@ -13,14 +13,17 @@
     "imabi",
     "kurabete",
     "kurabete_joshi",
+    "minna_chukyu",
+    "minna_shokyu",
     "nihongo_net",
     "nihongo_no_mori",
     "nihongo_no_sensei",
     "ninjal_bunkei",
     "quartet",
+    "tobira",
     "yokubi"
   ],
-  "entries": 8020,
+  "entries": 8164,
   "japaneseLookupRecords": {
     "aiueo": 761,
     "all_about_particles": 69,
@@ -34,11 +37,14 @@
     "imabi": 495,
     "kurabete": 363,
     "kurabete_joshi": 112,
+    "minna_chukyu": 226,
+    "minna_shokyu": 242,
     "nihongo_net": 505,
     "nihongo_no_mori": 375,
     "nihongo_no_sensei": 733,
     "ninjal_bunkei": 800,
     "quartet": 140,
+    "tobira": 247,
     "yokubi": 132
   },
   "imabiLessons": 495,
@@ -63,23 +69,23 @@
   },
   "assets": {
     "bees-ultimate-grammar-dictionary.zip": {
-      "sha256": "475a9dfaa0a80eb968da178edcf382be1d7bf395c4c254cd89c700628a55d50a",
-      "byteCount": 35651475
+      "sha256": "8a350661ef373907d827b1113d2aafe68e0268437f78610fcea353213a87878c",
+      "byteCount": 36038709
     },
     "bees-ultimate-grammar-dictionary-en.zip": {
-      "sha256": "84c47aa8e51ed5f9c8f80bceb7e528b180ea64e92fc2ea267e16da2fe8472a18",
-      "byteCount": 37056669
+      "sha256": "b47cec806e4aa92ff9743b295d78d5ff705fcdd6c5b94c671855b6e2a39d1d19",
+      "byteCount": 37427270
     },
     "index.json": {
-      "sha256": "53518f76b9b2d576681ae969e234d9639eb35b93a6223144f8835882460f8504",
-      "byteCount": 1359
-    },
-    "index.en.json": {
-      "sha256": "eb9ad78d4b375c78fb79070b1d043997587b00223e6ec0c2b8db4eb4a147e53d",
+      "sha256": "172379440023dcf2c08e3751416f719aed388f962f68aefffc2a95c84f563def",
       "byteCount": 1480
     },
+    "index.en.json": {
+      "sha256": "63f70fd0dcf79491f814d8684bf3eda5508c0f3b0d098db0e7a86086eeadebc1",
+      "byteCount": 1514
+    },
     "SHA256SUMS": {
-      "sha256": "e12015e92125b76e9780fdc6629477d98c8d56f57b8a6d4b9727fd2cf75dc337",
+      "sha256": "27b4799c75980924048bc9326147cf6ae6647325e31081c35390ba7b0d7a5259",
       "byteCount": 209
     }
   }

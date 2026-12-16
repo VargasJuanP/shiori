@@ -29,7 +29,7 @@ import pathlib
 import re
 from collections.abc import Iterator
 
-from .english import FIELDS, MONOLINGUAL_SOURCES, same_markup
+from .english import FIELDS, MONOLINGUAL_SOURCES, SPANISH_SOURCES, same_markup
 
 #: The model that translates, the model that screens every translation, and the
 #: model that reviews the translations the screen flags (plus long texts and an
@@ -153,8 +153,10 @@ def point_requests(point: dict) -> Iterator[tuple[str, str, str, str]]:
 
     Definitions are translated on their own. An example's English translation is
     translated with its Japanese sentence as context, which keeps the Spanish
-    faithful to both.
+    faithful to both. A source written in Spanish is shown as it is.
     """
+    if point["source"] in SPANISH_SOURCES:
+        return
     for field in FIELDS:
         text = point.get(field)
         if has_english(text, point["source"]):

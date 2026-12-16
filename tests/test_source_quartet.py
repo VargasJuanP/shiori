@@ -44,7 +44,7 @@ This time I really want to pass.
 
 
 def test_quartet_is_attach_only_and_publication_neutral():
-    assert ATTACH_ONLY_ORDER[-1] == "quartet"
+    assert ATTACH_ONLY_ORDER.index("quartet") == ATTACH_ONLY_ORDER.index("kurabete_joshi") + 1
     assert is_publication_neutral("quartet")
 
 

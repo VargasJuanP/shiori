@@ -1,0 +1,15 @@
+{
+  "source": "minna_shokyu",
+  "acquiredAt": "2026-12-15T20:00:00Z",
+  "note": "Markdown transcription of the Notas gramaticales of 『みんなの日本語 初級 I・II 翻訳・文法解説 スペイン語版』 (lessons 1-50, スリーエーネットワーク): Spanish explanations and Japanese examples with Spanish translations. Provided by the repository owner. Non-commercial learning use only.",
+  "files": {
+    "shokyu1.md": {
+      "sha256": "4ade5313e14b55bca5267cb6137cac715ddbae9620bd6214fbef7f23d887e8be",
+      "byteCount": 103356
+    },
+    "shokyu2.md": {
+      "sha256": "2e43570ca5bbaeffe64b9e05948cb034b3f0d2a9ab30b21e4436feab769b6a07",
+      "byteCount": 101706
+    }
+  }
+}

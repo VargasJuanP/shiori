@@ -34,6 +34,11 @@ SHA256SUMS
 !/data/sources/all_about_particles/all_about_particles.zip
 !/data/sources/quartet/quartet1.md
 !/data/sources/quartet/quartet2.md
+!/data/sources/tobira/tobira.md
+!/data/sources/minna_chukyu/chukyu1.md
+!/data/sources/minna_chukyu/chukyu2.md
+!/data/sources/minna_shokyu/shokyu1.md
+!/data/sources/minna_shokyu/shokyu2.md
 !/data/sources/kurabete/kurabete.zip
 !/data/sources/kurabete_joshi/entries.jsonl
 !/data/sources/kurabete_joshi/class-examples.jsonl

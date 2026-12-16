@@ -317,8 +317,9 @@ def shell(title: str, body: str, *, root: str, path: str, english: bool, transla
                     if english or spanish else '')
     spanish_link = (f'<a class="edition-link" href="{spanish_page}" hreflang="es">Edición en español <span aria-hidden="true">↗</span></a>'
                     if spanish_page and not spanish else '')
-    credit = (f'Traducciones al español de {translators}.' if spanish
-              else f'English translations by {translators}; originals included for reference.' if english
+    # No model names on the site: the translation credits live in the README (user's choice).
+    credit = ('Traducción al español; el japonés original siempre a mano.' if spanish
+              else 'English translations; originals included for reference.' if english
               else 'Original source text, brought together with care.')
     return f'''<!doctype html>
 <html lang="{'es' if spanish else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -360,7 +361,7 @@ def spanish_homepage(records: list[dict], labels: dict, example_count: int, *, t
     count = f"{len(records):,}"
     hero = f'''<section class="hero wrap"><div class="hero-copy"><div class="eyebrow"><span class="small-dot"></span> UNA GUÍA DE CAMPO DEL JAPONÉS</div>
 <h2>Gramática,<br><em>en español.</em></h2><p class="hero-description">Todas las fuentes. Todas las explicaciones. Ahora en español, con el japonés original siempre a mano.</p>
-<p class="translation-note">Edición en español · Traducida con {escape(translators)}. Las explicaciones escritas en japonés se mantienen en japonés.</p>
+<p class="translation-note">Edición en español. Las explicaciones escritas en japonés se mantienen en japonés.</p>
 <a class="primary" href="../#library">Busca un punto gramatical <span aria-hidden="true">↗</span></a>
 <div class="hero-stats"><div><strong>{count}</strong><span>entradas gramaticales</span></div><div><strong>{len(labels)}</strong><span>fuentes de gramática</span></div><div><strong>{example_count:,}</strong><span>ejemplos para explorar</span></div></div></div>
 <div class="hero-art" aria-hidden="true"><div class="art-grid"></div><span class="art-note">una pequeña partícula, todo un nuevo significado</span>
@@ -398,7 +399,7 @@ def homepage(records: list[dict], labels: dict, example_count: int, *, english: 
     title = "Grammar, in<br><em>plain English.</em>" if english else "Small particles.<br><em>Big possibilities.</em>"
     intro = ("Every source. Every explanation. Now in English, with the original Japanese close at hand."
              if english else "The Japanese grammar library you’ll keep coming back to. All your favourite explanations, together in one thoughtful place.")
-    notice = f'<p class="translation-note">Translated with {translators}. Original text included.</p>' if english else ''
+    notice = '<p class="translation-note">English translations. Original text included.</p>' if english else ''
     hero = f'''<section class="hero wrap"><div class="hero-copy"><div class="eyebrow"><span class="small-dot"></span> A FIELD GUIDE TO JAPANESE</div>
 <h2>{title}</h2><p class="hero-description">{intro}</p>{notice}<a class="primary" href="../#library">Find a grammar point <span aria-hidden="true">↗</span></a>
 <div class="hero-stats"><div><strong>{len(records):,}</strong><span>grammar entries</span></div><div><strong>{len(labels)}</strong><span>grammar sources</span></div><div><strong>{example_count:,}</strong><span>examples to explore</span></div></div></div>
@@ -760,12 +761,8 @@ def point_page(entry: dict, labels: dict, original: dict, *, english: bool, figu
         for index, (point, folded) in enumerate(groups, 1):
             provenance_ = point.get("provenance", {})
             translation = provenance_.get("spanishTranslation") if spanish else provenance_.get("englishTranslation")
-            if translation and spanish:
-                translation_badge = ''  # the Spanish edition shows no per-section model credit (user's choice)
-            elif translation:
-                translation_badge = f'<span class="translation-badge">English translation · {escape(credit(translation["models"]))}</span>'
-            else:
-                translation_badge = ''
+            # No per-section model credit in either edition (user's choice).
+            translation_badge = '<span class="translation-badge">English translation</span>' if translation and not spanish else ''
             level = f'<span class="level {point["jlpt"].lower()}">{point["jlpt"]}</span>' if point.get("jlpt") else ''
             register = provenance_.get("register")
             if isinstance(register, str) and register.strip():

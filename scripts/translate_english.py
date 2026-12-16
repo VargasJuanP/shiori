@@ -36,6 +36,9 @@ formula; keep each one where it is (ナA<s>だ</s> → な stays ナA<s>だ</s> 
 In construction formulas, translate grammatical labels such as 疑問詞 (question
 word), 辞書形 (dictionary form), 普通形 (plain form) and any parenthetical usage
 notes into English; retain the actual Japanese endings and grammar forms.
+Some definition records are written in Spanish (a textbook's Spanish edition)
+instead of Japanese: translate their Spanish prose and Spanish labels (S for
+sustantivo is a noun, N; forma-て is the te-form) into English in the same way.
 For kind=sentence: return the sentence's complete English translation, retaining
 its tone and meaning. Copy each opaque id exactly. Return one result per record,
 in the JSON schema given, using id and english. Do not use tools or read files.

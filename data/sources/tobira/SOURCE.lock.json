@@ -1,0 +1,11 @@
+{
+  "source": "tobira",
+  "acquiredAt": "2026-12-15T18:00:00Z",
+  "note": "Markdown transcription of the 文法ノート (grammar notes) of 『とびら：Gateway to Advanced Japanese』 (lessons 1-15, くろしお出版): textbook quotes, English explanations, English equivalents, formations and Japanese examples. Provided by the repository owner. Non-commercial learning use only.",
+  "files": {
+    "tobira.md": {
+      "sha256": "a1be3e965b25ed69dd9802fe842b7ad67c305b5cd7fac38660e73b53c57c9c5d",
+      "byteCount": 272059
+    }
+  }
+}

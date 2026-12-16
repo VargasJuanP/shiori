@@ -31,6 +31,10 @@ MODEL_NAMES = {"gpt-6-luna": "GPT-6 Luna", "claude-haiku-5-5": "Claude Haiku 5.5
 PROMPT_VERSION = 1
 MONOLINGUAL_SOURCES = {"bunpou", "edewakaru", "hjgp", "kurabete", "kurabete_joshi", "nihongo_net", "nihongo_no_mori", "nihongo_no_sensei", "ninjal_bunkei"}
 FIELDS = ("meaning", "structure", "nuance", "explanation", "notes")
+#: Sources written in Spanish (a textbook's Spanish edition). The English edition
+#: translates all their prose, and each example from its Japanese sentence; the
+#: Spanish edition shows them as they are.
+SPANISH_SOURCES = frozenset({"minna_shokyu"})
 _CJK = re.compile(r"[\u3040-\u30ff\u3400-\u9fff]")
 _LATIN_WORDS = re.compile(r"[A-Za-z]{3,}")
 
@@ -212,6 +216,15 @@ def _ninjal_entry_fields(point: dict) -> Iterator[tuple[str, str, str, dict, str
 
 
 def point_requests(point: dict) -> Iterator[tuple[str, str, str]]:
+    if point["source"] in SPANISH_SOURCES:
+        for field in FIELDS:
+            text = point.get(field)
+            if isinstance(text, str) and _LATIN_WORDS.search(text):
+                yield field, "definition", text
+        for index, example in enumerate(point.get("examples", [])):
+            if not example.get("ai_generated"):
+                yield f"example:{index}", "sentence", example["japanese"]
+        return
     mono = point["source"] in MONOLINGUAL_SOURCES
     for field in FIELDS:
         text = point.get(field)
@@ -315,9 +328,8 @@ def build_english_dictionary(corpus: dict, cache: dict, output, *, revision: str
                         download_url=f"{SITE_URL}/downloads/{filename}")
     index["title"] += " (English)"
     index["url"] = f"{SITE_URL}/en/"
-    translators = credit(translated["translationModels"])
-    index["description"] = f"English edition with {translators} translations of monolingual explanations and examples. Original wording is available on each linked grammar page."
-    index["attribution"] = index.get("attribution", "") + f" English translations: {translators}."
+    # No model names in the dictionary: the translation credits live in the README (user's choice).
+    index["description"] = "English edition with translations of monolingual explanations and examples. Original wording is available on each linked grammar page."
     banks = build_banks(entries)
     for bank in banks.values():
         for row in bank:

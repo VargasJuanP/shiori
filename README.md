@@ -29,9 +29,14 @@ use Japanese topic names. See [lookup coverage and examples](docs/lookup-coverag
 
 The [English Yomitan edition](https://vargasjuanp.github.io/bees-diccionario-gramatica-es/downloads/bees-ultimate-grammar-dictionary-en.zip)
 is separately installable. Monolingual explanations and untranslated examples are
-translated by a language model and labelled as translations, each credited to the
-model that made it: **Claude Haiku 5.5** for new text, **GPT-6 Luna** for text translated
-before Luna was retired. Source-authored English is retained. The English website includes the original source text for reference.
+translated by a language model and labelled as translations: **Claude Haiku 5.5** for new
+text, **GPT-6 Luna** for text translated before Luna was retired. Source-authored English is
+retained. The English website includes the original source text for reference.
+
+The Spanish edition is translated from the English by **Claude Sonnet 5.5**, screened by
+**Claude Haiku 5.5** and reviewed by **Claude Sonnet 5.5**, with a few corrections by
+**Claude Opus 5.5**. Sources written in Spanish (みんなの日本語 初級) are shown as printed.
+The site and the dictionaries do not name the models; these credits are kept here.
 
 ## What's included
 

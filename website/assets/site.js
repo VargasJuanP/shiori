@@ -287,12 +287,51 @@ function otherEdition() {
   if (target === "en/sources/") target = "sources/";
   return new URL(target + location.search + location.hash, root).href;
 }
+// Switching editions keeps the reader's place. Translations differ in length, so
+// the place is the explanation at the top of the screen (same data-source-row in
+// every edition) and how far into it the reader is; pages without explanations
+// keep the same proportion of the page.
+const PLACE_KEY = "edition-place";
+function rememberPlace(target) {
+  const place = {path: new URL(target, location.href).pathname, ratio: scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)};
+  for (const sense of document.querySelectorAll(".sense[data-source-row]")) {
+    const box = sense.getBoundingClientRect();
+    if (box.bottom <= 0 || !box.height) continue;
+    place.row = sense.dataset.sourceRow;
+    place.into = Math.max(0, -box.top) / box.height;  // how far the screen top is into it
+    place.gap = Math.max(0, box.top);                  // or how far below the screen top it starts
+    break;
+  }
+  try { sessionStorage.setItem(PLACE_KEY, JSON.stringify(place)); } catch (error) { /* private mode */ }
+}
+function restorePlace() {
+  let place;
+  try { place = JSON.parse(sessionStorage.getItem(PLACE_KEY) || "null"); sessionStorage.removeItem(PLACE_KEY); } catch (error) { return; }
+  if (!place || place.path !== location.pathname || location.hash) return;
+  // Once the page (images, fonts) is laid out, and again on the next frame in case it moved.
+  const go = () => { scrollToPlace(place); requestAnimationFrame(() => scrollToPlace(place)); };
+  if (document.readyState === "complete") go(); else addEventListener("load", go, {once: true});
+}
+function scrollToPlace(place) {
+  const sense = place.row && [...document.querySelectorAll(".sense[data-source-row]")].find(s => s.dataset.sourceRow === place.row);
+  if (sense) {
+    const box = sense.getBoundingClientRect();
+    scrollTo({top: scrollY + box.top + place.into * box.height - place.gap, behavior: "instant"});
+  } else {
+    scrollTo({top: place.ratio * (document.documentElement.scrollHeight - innerHeight), behavior: "instant"});
+  }
+}
+restorePlace();
+
 const editionKeyHint = spanish ? "Atajo: tecla L (español ⇄ inglés)" : "Shortcut: L (English ⇄ Spanish)";
-for (const link of document.querySelectorAll(".edition-link")) link.title = editionKeyHint;
+for (const link of document.querySelectorAll(".edition-link")) {
+  link.title = editionKeyHint;
+  link.addEventListener("click", () => rememberPlace(link.href));
+}
 document.addEventListener("keydown", event => {
   if (event.key.toLowerCase() !== "l" || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
   const active = document.activeElement;
   if (active && (["INPUT", "TEXTAREA", "SELECT"].includes(active.tagName) || active.isContentEditable)) return;
   const target = otherEdition();
-  if (target) { event.preventDefault(); location.href = target; }
+  if (target) { event.preventDefault(); rememberPlace(target); location.href = target; }
 });
