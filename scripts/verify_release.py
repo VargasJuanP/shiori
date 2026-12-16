@@ -159,8 +159,12 @@ def verify(snapshot: pathlib.Path, output: pathlib.Path, *, write_lock: bool = F
     lock_path = snapshot / "release.json"
     if write_lock:
         lock_path.write_text(json.dumps(result, indent=2) + "\n")
-    elif json.loads(lock_path.read_text()) != result:
-        raise ValueError("Release bytes differ from website/data/release.json")
+    elif (locked := json.loads(lock_path.read_text())) != result:
+        def changes(old, new, path=""):
+            if isinstance(old, dict) and isinstance(new, dict):
+                return [c for key in sorted(set(old) | set(new)) for c in changes(old.get(key), new.get(key), f"{path}/{key}")]
+            return [] if old == new else [f"{path}: locked {json.dumps(old)[:200]}, built {json.dumps(new)[:200]}"]
+        raise ValueError("Release bytes differ from website/data/release.json:\n  " + "\n  ".join(changes(locked, result)))
     return {"revision": revision, "sources": len(required), "imabiPages": listing["count"],
             "imabiLessons": len(imabi_ids), "imabiLookupLessons": len(lookups),
             "imabiLookupTerms": len(lookup_terms), "preservedHeadwords": len(old_expressions),
