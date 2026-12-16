@@ -126,7 +126,7 @@ def main() -> int:
         shutil.copy2(result["englishDictionary"]["zipPath"], downloads)
         shutil.copy2(dictionary_dir / "index.en.json", downloads)
     sums = ''.join(f'{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}\n' for path in sorted(downloads.glob('*.zip')))
-    (downloads / 'SHA256SUMS').write_text(sums)
+    (downloads / 'SHA256SUMS').write_text(sums, newline='\n')
     print(json.dumps(result, indent=2))
     return 0
 
