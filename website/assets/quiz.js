@@ -1611,7 +1611,7 @@ if (practicePage) {
     if (render.same === key) scrollTo(0, scroll);
     render.same = key;
   }
-  addEventListener("hashchange", () => { render.same = null; render(); scrollTo(0, 0); });
+  addEventListener("hashchange", () => { if (location.hash.startsWith("#exam=")) { openSharedLink(); return; } render.same = null; render(); scrollTo(0, 0); });
   document.addEventListener("bees:data-changed", () => { if (!runnerOpen && !document.querySelector(".modal-shade")) render(); });
 
   // An exam left half-way, on every tab.
@@ -2003,7 +2003,7 @@ if (practicePage) {
 
   function importButton() {
     const label = element("label", "notes-action", L("Import", "Importar"));
-    label.title = L("A bank or questions exported from Shiori, or a full copy", "Un banco o preguntas exportados desde Shiori, o una copia completa");
+    label.title = L("A bank, questions or an exam exported from Shiori, or a full copy", "Un banco, preguntas o un examen exportados desde Shiori, o una copia completa");
     const input = element("input");
     input.type = "file";
     input.accept = "application/json,.json";
@@ -2014,7 +2014,7 @@ if (practicePage) {
       input.value = "";
       if (!file) return;
       try { await importQuestions(JSON.parse(await file.text())); }
-      catch { toast(L("This file is not a Shiori bank, question list or copy.", "Este archivo no es un banco, una lista de preguntas ni una copia de Shiori."), [], 5000); }
+      catch { toast(L("This file is not a Shiori bank, question list, exam or copy.", "Este archivo no es un banco, una lista de preguntas, un examen ni una copia de Shiori."), [], 5000); }
     });
     return label;
   }
@@ -2071,18 +2071,9 @@ if (practicePage) {
     }
     saveFile(`${base}-anki-${today()}.txt`, "text/plain", lines.join("\n"));
   }
-  async function importQuestions(data) {
-    if (data && data.app === "shiori") {
-      const counts = await Backup.restore(data);
-      Exams.load();
-      toast(L(`Copy imported: ${counts.questions[0]} new questions, ${counts.questions[1]} updated; ${counts.banks[0]} new banks.`,
-              `Copia importada: ${counts.questions[0]} preguntas nuevas, ${counts.questions[1]} actualizadas; ${counts.banks[0]} bancos nuevos.`), [], 5000);
-      render();
-      return;
-    }
-    const list = Array.isArray(data && data.questions) ? data.questions : data && typeof data.questions === "object" ? Object.values(data.questions) : null;
-    if (!list) throw new Error("format");
-    for (const [id, url] of Object.entries(data.images || {})) {
+  // Adds questions from elsewhere: new ones are added, ones you have are replaced only by a newer version.
+  async function mergeQuestions(list, images) {
+    for (const [id, url] of Object.entries(images || {})) {
       if (/^[\w-]+$/.test(id) && String(url).startsWith("data:image/")) { try { await Images.fromDataUrl(id, url); } catch { /* ignore */ } }
     }
     let added = 0, updated = 0;
@@ -2097,11 +2088,33 @@ if (practicePage) {
       ids.push(q.id);
     }
     Questions.save();
+    await MovedKeys.run();
+    return {added, updated, ids};
+  }
+  // A bank name nobody uses yet: "Name", else "Name (2)", "Name (3)"…
+  function freeBankName(wanted) {
+    const names = new Set(Banks.all().map(b => b.name));
+    const base = String(wanted).slice(0, 80);
+    let name = base;
+    for (let n = 2; names.has(name); n++) name = `${base.slice(0, 74)} (${n})`;
+    return name;
+  }
+  async function importQuestions(data) {
+    if (data && data.app === "shiori") {
+      const counts = await Backup.restore(data);
+      Exams.load();
+      toast(L(`Copy imported: ${counts.questions[0]} new questions, ${counts.questions[1]} updated; ${counts.banks[0]} new banks.`,
+              `Copia importada: ${counts.questions[0]} preguntas nuevas, ${counts.questions[1]} actualizadas; ${counts.banks[0]} bancos nuevos.`), [], 5000);
+      render();
+      return;
+    }
+    if (data && data.app === "shiori-exam") { sharedExamPreview(data); return; }
+    const list = Array.isArray(data && data.questions) ? data.questions : data && typeof data.questions === "object" ? Object.values(data.questions) : null;
+    if (!list) throw new Error("format");
+    const {added, updated, ids} = await mergeQuestions(list, data.images);
     let where = "";
     if (data.bank && ids.length) {
-      const names = new Set(Banks.all().map(b => b.name));
-      let name = String(data.bank.name || L("Imported bank", "Banco importado")).slice(0, 80);
-      for (let n = 2; names.has(name); n++) name = `${String(data.bank.name).slice(0, 74)} (${n})`;
+      const name = freeBankName(data.bank.name || L("Imported bank", "Banco importado"));
       const bank = Banks.create(name, String(data.bank.description || ""), BANK_COLORS.includes(data.bank.color) ? data.bank.color : "");
       const order = Array.isArray(data.bank.items) ? data.bank.items.filter(id => ids.includes(id)) : ids;
       Banks.add(bank.id, [...order, ...ids.filter(id => !order.includes(id))]);
@@ -2242,12 +2255,148 @@ if (practicePage) {
       edit.addEventListener("click", () => { examDraft = Object.assign(defaultExam(), JSON.parse(JSON.stringify(c)), {template: exam.id}); Store.set("bees-exam-draft", examDraft, true); render(); scrollTo({top: 0, behavior: "smooth"}); });
       const remove = btn("quiz-secondary danger", "🗑", L("Delete template", "Eliminar plantilla"), true);
       remove.addEventListener("click", () => { if (confirm(L("Delete this template? Its results stay in History.", "¿Eliminar esta plantilla? Sus resultados siguen en el historial."))) { delete Exams.data.exams[exam.id]; Exams.save(); render(); } });
-      actions.append(go, edit, remove);
+      const share = btn("quiz-secondary", "🔗", L("Share this exam", "Compartir este examen"), true);
+      share.disabled = !examPool(c).length;
+      share.addEventListener("click", () => shareExam(exam));
+      actions.append(go, edit, share, remove);
       card.append(actions);
       list.append(card);
     }
     if (!templates.length) list.append(element("p", "notes-none", L("Save an exam as a template to take it again later.", "Guarda un examen como plantilla para repetirlo más tarde.")));
-    view.append(section(L("Your exams", "Tus exámenes"), list));
+    const tools = element("div", "p-history-tools");
+    tools.append(element("span", "qe-help", L("Shared with you? Open the link, or import the file.", "¿Te han compartido un examen? Abre el enlace o importa el archivo.")),
+                 element("span", "qe-spacer"), importButton());
+    view.append(section(L("Your exams", "Tus exámenes"), tools, list));
+  }
+
+  // Sharing an exam: the questions it draws from travel with it, in a link or in a file. The link
+  // carries them compressed after the "#", which the browser never sends to the server. Opening it
+  // shows what it is; adding it creates a bank with its questions and a template in Exams.
+  const SHARE_PREFIX = "exam=";
+  const LINK_WARN = 8000, LINK_MAX = 400000;
+  async function packText(text) {
+    const stream = new Blob([text]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+    const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+    let binary = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  async function unpackText(code) {
+    const binary = atob(code.replace(/-/g, "+").replace(/_/g, "/"));
+    const stream = new Blob([Uint8Array.from(binary, c => c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return new Response(stream).text();
+  }
+  function examPackage(exam) {
+    const full = Object.assign(defaultExam(), exam.config);
+    const {banks, name, ...config} = full;  // the banks are yours; the questions go instead
+    const questions = examPool(full).map(({stats, tags, ...q}) => q);
+    return {app: "shiori-exam", v: 1, name: exam.name, config, questions};
+  }
+  async function shareExam(exam) {
+    const pack = examPackage(exam);
+    if (!pack.questions.length) { toast(L("This exam has no questions to share.", "Este examen no tiene preguntas que compartir."), [], 3000); return; }
+    const text = JSON.stringify(pack);
+    const ownImages = [...new Set(Images.refs(text.replace(/\\"/g, '"')).map(r => r.ref).filter(ref => ref.startsWith("img:")))];
+    let link = "";
+    try { link = `${location.origin}${location.pathname}#${SHARE_PREFIX}${await packText(text)}`; } catch { /* an old browser: the file still works */ }
+    const box = element("div", "share-exam");
+    box.append(element("p", "", L(`The exam carries its ${questionCount(pack.questions.length)}, from which each attempt draws. Whoever opens it sees what it contains and can add it as their own bank and exam; nothing of theirs is replaced.`,
+                                  `El examen lleva consigo sus ${questionCount(pack.questions.length)}, de las que sale cada intento. Quien lo abra ve lo que contiene y puede añadirlo como banco y examen propios; no se reemplaza nada suyo.`)));
+    if (link && link.length <= LINK_MAX) {
+      const field = element("input", "qe-input share-link");
+      field.readOnly = true;
+      field.value = link;
+      field.addEventListener("focus", () => field.select());
+      const row = element("div", "share-row");
+      const copy = btn("quiz-primary", "⧉ " + L("Copy link", "Copiar enlace"));
+      copy.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(link); toast("✓ " + L("Link copied", "Enlace copiado"), [], 2000); }
+        catch { field.focus(); field.select(); toast(L("Copy it with Ctrl+C.", "Cópialo con Ctrl+C."), [], 3000); }
+      });
+      row.append(field, copy);
+      if (navigator.share) {
+        const send = btn("quiz-secondary", "↗ " + L("Send…", "Enviar…"));
+        send.addEventListener("click", () => navigator.share({title: exam.name, url: link}).catch(() => {}));
+        row.append(send);
+      }
+      box.append(element("h3", "", L("Link", "Enlace")), row);
+      if (link.length > LINK_WARN) {
+        box.append(element("p", "qe-help", L(`A long link (${link.length.toLocaleString("en")} characters): some messaging apps cut links this long. If it arrives incomplete, send the file instead.`,
+                                             `Enlace largo (${link.length.toLocaleString("es")} caracteres): algunas aplicaciones de mensajería cortan enlaces así de largos. Si llega incompleto, envía el archivo.`)));
+      }
+    } else {
+      box.append(element("p", "qe-help", L("This exam is too large for a link; send the file.", "Este examen es demasiado grande para un enlace; envía el archivo.")));
+    }
+    if (ownImages.length) {
+      box.append(element("p", "qe-help", L("Pictures you added yourself only travel in the file, not in the link.", "Las imágenes que añadiste tú solo viajan en el archivo, no en el enlace.")));
+    }
+    const file = btn("quiz-secondary", "⤓ " + L("Download as a file", "Descargar como archivo"));
+    file.addEventListener("click", async () => {
+      const images = {};
+      for (const ref of ownImages) { try { const data = await Images.dataUrl(ref); if (data) images[ref.slice(4)] = data; } catch { /* ignore */ } }
+      saveFile(`shiori-exam-${fileName(exam.name)}.json`, "application/json", JSON.stringify(Object.assign({}, pack, {images}), null, 1));
+    });
+    box.append(element("h3", "", L("File", "Archivo")), file,
+               element("p", "qe-help", L("It is opened with Import, in Practice → Exams.", "Se abre con Importar, en Práctica → Exámenes.")));
+    modal(L("Share", "Compartir") + ": " + exam.name, box);
+  }
+  // What a shared exam contains, before adding it.
+  function sharedExamPreview(pack) {
+    const questions = (Array.isArray(pack && pack.questions) ? pack.questions : []).filter(q => q && typeof q === "object" && TYPES[q.type]);
+    if (!questions.length) throw new Error("format");
+    const raw = pack.config && typeof pack.config === "object" ? pack.config : {};
+    const number = (value, low, high, fallback) => Number.isFinite(+value) ? Math.min(high, Math.max(low, Math.round(+value))) : fallback;
+    const strings = value => Array.isArray(value) ? value.filter(v => typeof v === "string").slice(0, 20) : [];
+    const name = String(pack.name || L("Shared exam", "Examen compartido")).trim().slice(0, 80) || L("Shared exam", "Examen compartido");
+    const config = Object.assign(defaultExam(), {
+      name, banks: [], levels: strings(raw.levels), types: strings(raw.types).filter(type => TYPES[type]),
+      count: number(raw.count, 1, 500, 20), minutes: number(raw.minutes, 0, 600, 15), passing: number(raw.passing, 0, 100, 70),
+      mode: raw.mode === "practice" ? "practice" : "exam", shuffle: raw.shuffle !== false,
+    });
+    const box = element("div", "share-exam");
+    const parts = [`${Math.min(config.count, questions.length)} ${L("questions per attempt", "preguntas por intento")}`,
+                   config.mode === "exam" ? (config.minutes ? `⏱ ${config.minutes} min` : L("no time limit", "sin límite de tiempo")) : L("practice", "práctica"),
+                   config.mode === "exam" && config.passing ? `${L("pass mark", "aprobado con")} ${config.passing} %` : "", config.levels.join(" ")].filter(Boolean);
+    box.append(element("p", "exam-meta", parts.join(" · ")));
+    box.append(element("p", "", L(`Adding it creates the bank “${freeBankName(name)}” with its ${questionCount(questions.length)} and the exam in Exams. Nothing of yours is replaced.`,
+                                  `Al añadirlo se crea el banco «${freeBankName(name)}» con sus ${questionCount(questions.length)} y el examen en Exámenes. No se reemplaza nada tuyo.`)));
+    const list = element("ol", "share-preview");
+    for (const q of questions.slice(0, 5)) list.append(element("li", "", promptText(q)));
+    if (questions.length > 5) list.append(element("li", "share-more", L(`… and ${questions.length - 5} more`, `… y ${questions.length - 5} más`)));
+    box.append(list);
+    const foot = element("div", "qe-foot");
+    const start = btn("quiz-primary", "▶ " + L("Add and start", "Añadir y empezar"));
+    const keep = btn("quiz-secondary", "☆ " + L("Add to my exams", "Añadir a mis exámenes"));
+    const cancel = btn("notes-link", L("Cancel", "Cancelar"));
+    foot.append(start, keep, element("span", "qe-spacer"), cancel);
+    box.append(foot);
+    const close = modal(L("Shared exam", "Examen compartido") + ": " + name, box, {wide: true});
+    cancel.addEventListener("click", close);
+    const add = async () => {
+      // Shared questions keep their own ids, so adding the same exam twice does not duplicate them.
+      const {ids} = await mergeQuestions(questions, pack.images && typeof pack.images === "object" ? pack.images : {});
+      const bank = Banks.create(freeBankName(name), L("Shared exam", "Examen compartido"), "");
+      Banks.add(bank.id, ids);
+      const id = newId();
+      Exams.data.exams[id] = {id, created: Date.now(), name, config: Object.assign({}, config, {banks: [bank.id]})};
+      Exams.save();
+      close();
+      if (location.hash !== "#exams") location.hash = "exams"; else render();
+      toast("✓ " + L(`Added: the bank “${bank.name}” and the exam “${name}”.`, `Añadido: el banco «${bank.name}» y el examen «${name}».`), [], 4000);
+      return Exams.data.exams[id];
+    };
+    start.addEventListener("click", async () => { const exam = await add(); startExam(Object.assign(defaultExam(), exam.config), exam.id); });
+    keep.addEventListener("click", () => add());
+  }
+  async function openSharedLink() {
+    if (!location.hash.startsWith("#" + SHARE_PREFIX)) return false;
+    const code = location.hash.slice(1 + SHARE_PREFIX.length);
+    // The address goes back to Exams, so reloading or going back does not open it again.
+    history.replaceState(null, "", location.pathname + location.search + "#exams");
+    render();
+    try { sharedExamPreview(JSON.parse(await unpackText(code))); }
+    catch { toast(L("This exam link is incomplete or damaged.", "Este enlace de examen está incompleto o dañado."), [], 6000); }
+    return true;
   }
 
   // History: the exams you handed in, to look back at.
@@ -2318,5 +2467,5 @@ if (practicePage) {
     }
     const closeDetail = modal(s.title, box, {wide: true});
   }
-  render();
+  if (location.hash.startsWith("#" + SHARE_PREFIX)) openSharedLink(); else render();
 }

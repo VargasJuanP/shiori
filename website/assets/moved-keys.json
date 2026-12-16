@@ -1,0 +1,191 @@
+{
+ "v": 1,
+ "about": "Library entries that became spellings of another entry (2026-12-16). site.js moves what a browser kept under the old key to the new one.",
+ "keys": {
+  "c43ae139025564b647cb": {
+   "key": "3aa6f3040273db9e705e",
+   "expression": "あまり",
+   "was": "あまりにも"
+  },
+  "84ae365b91e1755c750b": {
+   "key": "4507f8a17941278d5861",
+   "expression": "いかんにかかわらず",
+   "was": "いかんを問わず"
+  },
+  "e7248e3befbc4309fe18": {
+   "key": "88b94d86c1d1f170e887",
+   "expression": "きれる",
+   "was": "きれない"
+  },
+  "7a72eb7e3d652048654e": {
+   "key": "ee3596665516fe3baa8e",
+   "expression": "ことにする",
+   "was": "こととする"
+  },
+  "265be8d51fa762b63b39": {
+   "key": "4084d574e629308ca44d",
+   "expression": "そうにしている",
+   "was": "そうにする"
+  },
+  "1f459e27c23d045e701d": {
+   "key": "e537d649e812bb291bfd",
+   "expression": "てしようがない",
+   "was": "て しかた（が）ない・〜て しようが ない・〜て しょうが ない"
+  },
+  "8c7881cba752e3fb9c21": {
+   "key": "b8129f7c0844f4d7db0e",
+   "expression": "てはかなわない",
+   "was": "ては敵わない"
+  },
+  "d7a63151b7004b5bbeb6": {
+   "key": "1f83f2b18df2e788f5d7",
+   "expression": "てもしようがない",
+   "was": "ても しかた（が）ない・〜ても しようが ない・〜ても しょうが ない"
+  },
+  "cf243c5690a1043efb49": {
+   "key": "903b56fe8eed609d3b7c",
+   "expression": "できれば",
+   "was": "できれば・できたら"
+  },
+  "0b0b1f1bfad6ac043651": {
+   "key": "4097b9c8b2689114c1d4",
+   "expression": "でできる",
+   "was": "でできる・からできる"
+  },
+  "710cc0efe84caf12a35e": {
+   "key": "ebc05e63199ec0cc6179",
+   "expression": "と同じで",
+   "was": "と同じで・と違って"
+  },
+  "396b11a5a50ace535a49": {
+   "key": "1487e5c8f11bb6538ac0",
+   "expression": "に比べて",
+   "was": "と比べて"
+  },
+  "bec7f6cf5f1eaedaedd4": {
+   "key": "74e81139ebd44e11ad61",
+   "expression": "ながら",
+   "was": "ながらにして"
+  },
+  "6aeeb3ea32e2b4f2db41": {
+   "key": "def34b1b66a5212fd240",
+   "expression": "にかかると",
+   "was": "に かかると・〜に かかったら・〜に かかれば・〜に かかっては"
+  },
+  "1f9357efdedbdb110883": {
+   "key": "f6075beee16c1cdb4179",
+   "expression": "に準じ",
+   "was": "に 準じる・〜に 準じ・〜に 準じて"
+  },
+  "dbc8e78db5aefcbbe9e7": {
+   "key": "def34b1b66a5212fd240",
+   "expression": "にかかると",
+   "was": "にかかったら"
+  },
+  "d5e2a56fdbb943697650": {
+   "key": "5d8618e957430a38425b",
+   "expression": "について",
+   "was": "についての"
+  },
+  "eb2df4ec7fd2a8175a71": {
+   "key": "c5b0ac70a9d873c8116c",
+   "expression": "によると",
+   "was": "によったら"
+  },
+  "47ea524be3eb54ac3065": {
+   "key": "8e13a81e9500fe0701ab",
+   "expression": "にくわえて",
+   "was": "に加えて"
+  },
+  "6236f4cfae4a7694a777": {
+   "key": "a9eeeb23a6a3381cbb7c",
+   "expression": "に合わせて",
+   "was": "に合わせて・に合った"
+  },
+  "190aa5b1a18276db78e8": {
+   "key": "7272da6c82e771687ec3",
+   "expression": "におうじて",
+   "was": "に応じて"
+  },
+  "80a7ccf53c6835258fa2": {
+   "key": "cc649004659d525d4a59",
+   "expression": "に行きます",
+   "was": "に行きます / 来ます / 帰ります"
+  },
+  "b00338ee03d08cb79066": {
+   "key": "39294236aee4ed653964",
+   "expression": "に負うところが大きい",
+   "was": "に負うところが多い"
+  },
+  "780036675fdd2e65e286": {
+   "key": "50ac9e29c011a5c23c15",
+   "expression": "のみならず",
+   "was": "のみか"
+  },
+  "de6233895bd34e1c6ed9": {
+   "key": "a7ea4cfd6d6df6279c0d",
+   "expression": "までもなく",
+   "was": "までも なく・〜までも ない"
+  },
+  "0a9be9751f316b8ac325": {
+   "key": "b2be5fbfcfce664fe8d9",
+   "expression": "をもとに",
+   "was": "もとにして"
+  },
+  "4cbe8413025086fecbb3": {
+   "key": "ac78e85cf877279ef116",
+   "expression": "ものか",
+   "was": "ものですか"
+  },
+  "903903e3b3747b8a0b6a": {
+   "key": "ac78e85cf877279ef116",
+   "expression": "ものか",
+   "was": "もんか"
+  },
+  "785a6c2b92676ea44340": {
+   "key": "ac78e85cf877279ef116",
+   "expression": "ものか",
+   "was": "もんですか"
+  },
+  "5ae5e21d33a74eeaac57": {
+   "key": "bd701ea4c58887b4ac0b",
+   "expression": "やいなや",
+   "was": "や否や"
+  },
+  "8d0e041b21520fb6dc9c": {
+   "key": "5395dcc2b872ede30257",
+   "expression": "ようで",
+   "was": "ようでいて"
+  },
+  "769e3ece44c4db2ef0ff": {
+   "key": "4a605ba2d10f5b347e21",
+   "expression": "ようだったら",
+   "was": "ようなら"
+  },
+  "bfa49c0c35c7e58aafda": {
+   "key": "7507f815321628318a3c",
+   "expression": "んだけど",
+   "was": "んだけど・んですが"
+  },
+  "fb4ec2340dfac59758cd": {
+   "key": "5e4be5b0bf96527ea355",
+   "expression": "ぬく",
+   "was": "抜く"
+  },
+  "d625e9e99db1df7455f6": {
+   "key": "e4da11c49f5a0f109b7e",
+   "expression": "を押して",
+   "was": "押し切って"
+  },
+  "e457d7b892359c076ade": {
+   "key": "1846fd9066621fb56422",
+   "expression": "損なう",
+   "was": "損じる"
+  },
+  "f751bed20659715f064a": {
+   "key": "5e2d26a6ae3de3d3a527",
+   "expression": "つづける",
+   "was": "続ける"
+  }
+ }
+}

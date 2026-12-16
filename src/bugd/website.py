@@ -178,6 +178,7 @@ def grouped_entries(corpus: dict) -> dict[str, dict]:
         points = group["contributions"]
         expanded, variants, identities, targets = [], list(group["variants"]), set(), []
         has_alias = False
+        from_targets, own = set(), set()
         for point in points:
             target = point.get("provenance", {}).get("aliasOf")
             if target and target in groups and target not in seen | {expression}:
@@ -186,17 +187,31 @@ def grouped_entries(corpus: dict) -> dict[str, dict]:
                 variants.extend([target, *resolved["variants"]])
                 targets.append(target)
                 has_alias = True
+                from_targets |= {_identity(c) for c in candidates}
             else:
                 candidates = [point]
+                if not point.get("provenance", {}).get("aliasOf"):
+                    own.add(_identity(point))
             for candidate in candidates:
-                identity = (candidate["source"], candidate.get("row_uid") or json.dumps(candidate, sort_keys=True))
+                identity = _identity(candidate)
                 if identity not in identities:
                     expanded.append(candidate)
                     identities.add(identity)
-        alias = has_alias and all(p.get("provenance", {}).get("aliasOf") for p in points)
-        return dict(group, alias=alias, aliasOf=targets if alias else [],
+        # A form that points at another and has nothing the other lacks (ながらにして: a
+        # redirect plus an IMABI lesson ながら already shows) is a spelling of it, too:
+        # one grammar point, one set of marks, notes, questions and edits.
+        alias = has_alias and own <= from_targets
+        return dict(group, alias=alias, aliasOf=targets if alias else [], absorbed=bool(alias and own),
                     contributions=expanded, variants=list(dict.fromkeys(variants)))
     return {expression: resolve(expression, frozenset()) for expression in groups}
+
+
+_NOTATION = re.compile(r"[\s・/／〜～~（）()]")
+
+
+def _identity(point: dict) -> tuple:
+    """One source explanation, however many entries list it."""
+    return (point["source"], point.get("row_uid") or json.dumps(point, sort_keys=True))
 
 
 def main_entries(groups: dict[str, dict]) -> dict[str, str]:
@@ -206,19 +221,39 @@ def main_entries(groups: dict[str, dict]) -> dict[str, str]:
     `にかぎり`) is a spelling of that entry, not an entry of its own. Its page
     stays at its published address, but the library lists it once, under the
     form whose explanations it shows. Chains are followed to the first form
-    with explanations of its own; a form that never reaches one is its own entry.
+    with explanations of its own. Forms that point at each other (`姿` and `(の)姿`)
+    are one entry, listed under the plainest of them.
     """
     def main(expression: str) -> str:
-        seen = {expression}
+        path = [expression]
         current = expression
         while groups[current].get("alias"):
-            target = next((t for t in groups[current]["aliasOf"] if t in groups and t not in seen), None)
+            target = next((t for t in groups[current]["aliasOf"] if t in groups), None)
             if target is None:
-                return expression
-            seen.add(target)
+                return current
+            if target in path:
+                return min(path[path.index(target):], key=_form_order)
+            path.append(target)
             current = target
         return current
-    return {expression: main(expression) for expression in groups}
+    main_of = {expression: main(expression) for expression in groups}
+    # A form absorbed that way shows exactly what its main form shows. When the main
+    # form is written as notation (`て しかた（が）ない・〜て しようが ない`) and an absorbed
+    # one is a plain spelling (`てしようがない`), the library lists them under the latter.
+    absorbed = defaultdict(list)
+    for expression, current in main_of.items():
+        if groups[expression].get("absorbed") and current != expression:
+            absorbed[current].append(expression)
+    for current, forms in absorbed.items():
+        plain = [form for form in forms if not _NOTATION.search(form)]
+        if not _NOTATION.search(current) or not plain:
+            continue
+        plainest = min(plain, key=_form_order)
+        if plainest != current:
+            for expression, form in main_of.items():
+                if form == current:
+                    main_of[expression] = plainest
+    return main_of
 
 
 GRAMMAR_MERGES = pathlib.Path(__file__).with_name("grammar_merges.json")
@@ -909,7 +944,7 @@ def help_page(*, root: str, english: bool, spanish: bool, spanish_page: bool) ->
 <p class="help-note">Los atajos no actúan mientras escribes en un campo o en una nota.</p>
 <h2>Con el ratón</h2><ul class="help-keys">{key("Doble clic", "En una fuente de una gramática: mostrar solo esa fuente")}{key("Doble clic", "En un nivel (N5…N1) de una gramática: mostrar solo ese nivel")}{key("Ver todo", "Mostrar de nuevo todos los niveles y todas las fuentes")}</ul>
 <h2>Modo estudio</h2><ul class="help-list"><li>En el <strong>Resumen</strong> marcas la gramática como <em>Estudiada</em> o <em>Repasar luego</em>, y escribes tu resumen; debajo tienes tus notas por fuente, cada una con ↥ para ir a ella, ⧉ para copiarla y Editar.</li><li>Cada fuente tiene su nota y su marca de <em>Fuente estudiada</em>. El candado 🔓/🔒 bloquea una nota para que no se edite por accidente.</li><li><strong>Mostrar</strong> elige qué fuentes ves en las pestañas: las que están en pantalla, las que dejan los filtros, o según tu estudio.</li><li><strong>⤢</strong> abre el modo estudio a pantalla completa, con la fuente a un lado y tu nota al otro.</li></ul>
-<h2>Preguntas, bancos y exámenes</h2><ul class="help-list"><li>En una gramática, <strong>? Preguntas</strong> (Q) abre el modo preguntas: crea preguntas de opción múltiple, verdadero o falso, completar huecos, respuesta corta, ordenar, relacionar o tarjetas. Junto a cada ejemplo aparece <strong>＋?</strong> para crear una pregunta con él, y al seleccionar texto de una fuente puedes crear una pregunta con la selección.</li><li>Los <strong>bancos</strong> son tuyos: en <a href="{root}es/practice/">Práctica</a> los creas con nombre, descripción y color, metes las preguntas que quieras (una pregunta puede estar en varios bancos) y las ordenas. Un banco se practica en orden o barajado, y se exporta en JSON (para compartir o importar), CSV o texto para Anki.</li><li>Los <strong>exámenes</strong> toman preguntas de uno o varios bancos, con reloj y nota para aprobar; puedes guardarlos como plantilla. Los exámenes entregados quedan en el <strong>Historial</strong>, con tus respuestas, para consultarlos. Las prácticas no se guardan.</li></ul>
+<h2>Preguntas, bancos y exámenes</h2><ul class="help-list"><li>En una gramática, <strong>? Preguntas</strong> (Q) abre el modo preguntas: crea preguntas de opción múltiple, verdadero o falso, completar huecos, respuesta corta, ordenar, relacionar o tarjetas. Junto a cada ejemplo aparece <strong>＋?</strong> para crear una pregunta con él, y al seleccionar texto de una fuente puedes crear una pregunta con la selección.</li><li>Los <strong>bancos</strong> son tuyos: en <a href="{root}es/practice/">Práctica</a> los creas con nombre, descripción y color, metes las preguntas que quieras (una pregunta puede estar en varios bancos) y las ordenas. Un banco se practica en orden o barajado, y se exporta en JSON (para compartir o importar), CSV o texto para Anki.</li><li>Los <strong>exámenes</strong> toman preguntas de uno o varios bancos, con reloj y nota para aprobar; puedes guardarlos como plantilla y compartirlos (🔗) con un enlace o un archivo que lleva sus preguntas; quien lo abre puede añadirlo como banco y examen propios. Los exámenes entregados quedan en el <strong>Historial</strong>, con tus respuestas, para consultarlos. Las prácticas no se guardan.</li></ul>
 <h2>Modo edición</h2><ul class="help-list"><li><strong>✐ Editar</strong> (M) te deja rehacer las fuentes de una gramática a tu manera: cada explicación se abre en un editor con título, nivel, registro, bloques de texto (negrita, listas, furigana, enlaces), ejemplos con su traducción e imágenes.</li><li>Puedes añadir explicaciones tuyas, quitar o reordenar las existentes y crear <strong>fuentes propias</strong>. Todo se guarda solo en este navegador y en esta edición.</li><li>Una explicación editada lleva una marca azul y un botón para ver el original; en el modo edición puedes restaurarla, recuperar las quitadas o deshacer todos los cambios de la página.</li></ul>
 <h2>Tus datos</h2><ul class="help-list"><li>Notas, preguntas, bancos, exámenes y ediciones se guardan en este navegador. <a href="{root}es/notes/">Mis notas</a> exporta una copia completa (con imágenes) y la importa en otro dispositivo; la página te lo recuerda si hace tiempo que no la haces.</li><li>Si el almacenamiento del navegador se llena, verás un aviso en lugar de perder lo escrito. Las imágenes que ya no usa ninguna nota ni pregunta se borran solas una semana después.</li><li>Sin una elección tuya, el modo claro u oscuro sigue al de tu sistema.</li></ul>
 <h2>Ediciones</h2><p class="help-editions">{editions}</p>
@@ -923,7 +958,7 @@ def help_page(*, root: str, english: bool, spanish: bool, spanish_page: bool) ->
 <p class="help-note">Shortcuts do nothing while you type in a field or a note.</p>
 <h2>Mouse</h2><ul class="help-keys">{key("Double-click", "On a source in a grammar point: show only that source")}{key("Double-click", "On a level (N5…N1) in a grammar point: show only that level")}{key("Show all", "Show every level and every source again")}</ul>
 <h2>Study mode</h2><ul class="help-list"><li>In the <strong>Summary</strong> you mark the grammar point <em>Studied</em> or <em>Review later</em>, and write your summary; below it are your source notes, each with ↥ to go to it, ⧉ to copy it and Edit.</li><li>Each source has its own note and a <em>Source studied</em> mark. The padlock 🔓/🔒 locks a note so it is not edited by accident.</li><li><strong>Show</strong> picks the sources listed in the tabs: those on screen, those the filters leave, or by your study.</li><li><strong>⤢</strong> opens study mode full screen, with the source on one side and your note on the other.</li></ul>
-<h2>Questions, banks and exams</h2><ul class="help-list"><li>On a grammar point, <strong>? Questions</strong> (Q) opens questions mode: multiple choice, true or false, fill in the blanks, short answer, put in order, match pairs and flashcards. Each example gets a <strong>＋?</strong> button to make a question from it, and selected source text can become a question too.</li><li><strong>Banks</strong> are yours: on <a href="{root}{edition_prefix(english=english, spanish=spanish)}practice/">Practice</a> you create them with a name, a description and a colour, put in the questions you want (a question can be in several banks) and order them. A bank is practised in order or shuffled, and exports as JSON (to share or import), CSV or text for Anki.</li><li><strong>Exams</strong> draw questions from one or several banks, with a clock and a pass mark; you can keep them as templates. Exams you hand in stay in the <strong>History</strong>, with your answers, to look back at. Practices are not saved.</li></ul>
+<h2>Questions, banks and exams</h2><ul class="help-list"><li>On a grammar point, <strong>? Questions</strong> (Q) opens questions mode: multiple choice, true or false, fill in the blanks, short answer, put in order, match pairs and flashcards. Each example gets a <strong>＋?</strong> button to make a question from it, and selected source text can become a question too.</li><li><strong>Banks</strong> are yours: on <a href="{root}{edition_prefix(english=english, spanish=spanish)}practice/">Practice</a> you create them with a name, a description and a colour, put in the questions you want (a question can be in several banks) and order them. A bank is practised in order or shuffled, and exports as JSON (to share or import), CSV or text for Anki.</li><li><strong>Exams</strong> draw questions from one or several banks, with a clock and a pass mark; you can keep them as templates and share them (🔗) as a link or a file that carries their questions; whoever opens it can add it as their own bank and exam. Exams you hand in stay in the <strong>History</strong>, with your answers, to look back at. Practices are not saved.</li></ul>
 <h2>Edit mode</h2><ul class="help-list"><li><strong>✐ Edit</strong> (M) lets you rework a grammar point's sources your way: each explanation opens in an editor with its title, level, register, text blocks (bold, lists, furigana, links), examples with their translation, and pictures.</li><li>You can add explanations of your own, remove or reorder the existing ones and create <strong>sources of your own</strong>. Everything stays in this browser and this edition.</li><li>An edited explanation has a blue mark and a button to see the original; in edit mode you can restore it, bring back removed ones or undo every change on the page.</li></ul>
 <h2>Your data</h2><ul class="help-list"><li>Notes, questions, banks, exams and edits are kept in this browser. <a href="{root}{edition_prefix(english=english, spanish=spanish)}notes/">My notes</a> exports a full copy (pictures included) and imports it on another device; the site reminds you when your last copy is old.</li><li>If the browser's storage fills up you get a warning instead of losing what you wrote. Pictures no note or question uses any more are deleted a week later.</li><li>Until you choose, light or dark mode follows your system.</li></ul>
 <h2>Editions</h2><p class="help-editions">{editions}</p>

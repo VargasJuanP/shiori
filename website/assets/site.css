@@ -713,3 +713,10 @@ html.dark .se-block,html.dark .se-input{background:#18191b}
 .notes-card-delete{background:transparent;border:0;color:var(--muted);font-size:13px;border-radius:4px;width:26px;height:26px;padding:0;opacity:.6}
 .notes-card-delete:hover{opacity:1;color:var(--bad)}
 .q-tool:disabled{opacity:.3;cursor:default}
+/* Sharing an exam */
+.share-exam h3{font-size:.95rem;margin:16px 0 6px}
+.share-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.share-link{flex:1 1 220px;min-width:0;font-family:ui-monospace,monospace;font-size:.8rem}
+.share-preview{margin:8px 0 14px;padding-left:1.4em;color:var(--muted)}
+.share-preview li{margin:2px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.share-more{list-style:none;font-style:italic}

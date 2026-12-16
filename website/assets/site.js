@@ -451,6 +451,88 @@ addEventListener("storage", event => {
   if (store) { store.load(); document.dispatchEvent(new Event("bees:data-changed")); }
 });
 
+// Some forms became spellings of another entry (ながらにして of ながら): one grammar point,
+// one set of marks, notes, questions and edits. What was kept under the old entry moves to
+// the new one, once per browser, and again after importing an older copy.
+const MOVED_VERSION = 1;
+const MovedKeys = {
+  map: null,
+  async load() {
+    if (!this.map) {
+      const response = await fetch(`${root}assets/moved-keys.json?v=${MOVED_VERSION}`);
+      if (!response.ok) throw new Error("moved-keys");
+      this.map = (await response.json()).keys || {};
+    }
+    return this.map;
+  },
+  hasData() {
+    return Object.keys(Study.data.grammars).length || Object.keys(Questions.data.questions).length ||
+      Object.keys(Edits.data.pages).length || Results.data.sessions.length;
+  },
+  // Joins two texts without repeating one that is the same.
+  join(a, b) { a = (a || "").trim(); b = (b || "").trim(); return a && b && a !== b ? `${a}\n\n${b}` : a || b; },
+  apply(map) {
+    let moved = 0;
+    for (const [old, to] of Object.entries(map)) {
+      const item = Study.data.grammars[old];
+      if (item) {
+        const into = Study.data.grammars[to.key];
+        if (!into) Study.data.grammars[to.key] = Object.assign(item, {expression: to.expression});
+        else {
+          into.studied ||= item.studied;
+          into.later ||= item.later;
+          into.summary = this.join(into.summary, item.summary);
+          into.sources ||= {};
+          for (const [name, source] of Object.entries(item.sources || {})) {
+            const mine = into.sources[name];
+            if (!mine) { into.sources[name] = source; continue; }
+            mine.studied ||= source.studied;
+            mine.note = this.join(mine.note, source.note);
+          }
+          into.updated = Math.max(into.updated || 0, item.updated || 0);
+        }
+        delete Study.data.grammars[old];
+        moved++;
+      }
+      for (const edition of ["orig", "en", "es"]) {
+        const page = Edits.data.pages[`${edition}:${old}`];
+        if (!page) continue;
+        const into = Edits.data.pages[`${edition}:${to.key}`];
+        if (!into) Edits.data.pages[`${edition}:${to.key}`] = Object.assign(page, {expression: to.expression});
+        else for (const part of ["rows", "added", "removed", "order", "sources"]) {
+          into[part] ||= {};
+          for (const [id, value] of Object.entries(page[part] || {})) if (!(id in into[part])) into[part][id] = value;
+        }
+        delete Edits.data.pages[`${edition}:${old}`];
+        moved++;
+      }
+    }
+    for (const q of Questions.all()) {
+      const to = map[q.grammar];
+      if (to) { q.grammar = to.key; q.expression = to.expression; moved++; }
+    }
+    for (const session of Results.data.sessions) {
+      for (const item of session.items || []) {
+        const to = map[item.grammar];
+        if (to) { item.grammar = to.key; item.expression = to.expression; moved++; }
+      }
+    }
+    if (moved) { Study.save(); Questions.save(); Edits.save(); Results.save(); }
+    return moved;
+  },
+  async run() {
+    try { return this.apply(await this.load()); } catch { return 0; }
+  },
+};
+if ((Store.get("bees-keys-moved") || 0) < MOVED_VERSION) {
+  if (!MovedKeys.hasData()) Store.set("bees-keys-moved", MOVED_VERSION, true);
+  else MovedKeys.load().then(map => {
+    const moved = MovedKeys.apply(map);
+    Store.set("bees-keys-moved", MOVED_VERSION, true);
+    if (moved) location.reload();  // the page was drawn with the old entries
+  }).catch(() => { /* offline: tried again next time */ });
+}
+
 // Only harmless markup is kept from an edited explanation (or from an imported copy).
 const CLEAN_TAGS = new Set(["P", "BR", "DIV", "SPAN", "RUBY", "RT", "RP", "STRONG", "B", "EM", "I", "U", "S", "STRIKE", "DEL", "MARK",
   "SUB", "SUP", "SMALL", "UL", "OL", "LI", "TABLE", "THEAD", "TBODY", "TFOOT", "TR", "TD", "TH", "H3", "H4", "H5", "DETAILS",
@@ -639,6 +721,7 @@ const Backup = {
       Store.set("bees-exams", exams);
     }
     Study.save(); Questions.save(); Banks.save(); Results.save(); Edits.save();
+    await MovedKeys.run();
     return counts;
   },
 };
