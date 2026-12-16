@@ -69,12 +69,12 @@
   },
   "assets": {
     "bees-ultimate-grammar-dictionary.zip": {
-      "sha256": "c55a71279012d8677cdc1cf45eb3cd69d62b5857f84a3b4eb07e74c00b1cbfc8",
-      "byteCount": 36151874
+      "sha256": "58af5bbd54d2feb0a6ffeff56a3c3b4c94467e881e12879a9932389694707b86",
+      "byteCount": 36037167
     },
     "bees-ultimate-grammar-dictionary-en.zip": {
-      "sha256": "61a238bd8b4e02e7361a31ebfa5dc8d63de9f535a0b164fe26aa93a4715f880a",
-      "byteCount": 37530002
+      "sha256": "14f70f8e1406abfac1c5dd101e361ab8bb89db14f4ebd8eae191afa7e8463b78",
+      "byteCount": 37425433
     },
     "index.json": {
       "sha256": "6294466ace92fffce1877c28f698a0607e82966f83755d20eb907b7305ca1324",
@@ -85,7 +85,7 @@
       "byteCount": 1495
     },
     "SHA256SUMS": {
-      "sha256": "f9dd6b097c6a822ceec08e0e202f8f2a1d43cda30ff3ec13d82d9e722f941a3a",
+      "sha256": "39a78b84821b02c70e73e19c7fa75c5e2d0ec30d1e4148f380f105637c79bc7a",
       "byteCount": 211
     }
   }

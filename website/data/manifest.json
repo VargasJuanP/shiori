@@ -31,12 +31,12 @@
   "translations": 62681,
   "files": {
     "corpus.json.gz": {
-      "sha256": "0236168215aee27839898f1d0decf3daff263446470f60c619ae453f3c2561b0",
-      "byteCount": 14737614
+      "sha256": "fcd50f881e7751f09f6ed1abf09bdea1550d314b1c5b0881175b7a8f5496e42e",
+      "byteCount": 14793153
     },
     "translations.en.json.gz": {
-      "sha256": "acb1ed1564d4356ccc89d6a7911f47a3565dad3db17a0ed44af8a6c63ca7512a",
-      "byteCount": 6255277
+      "sha256": "377555ffb012000fa53a8ee82210cfd2cad54574906724bd7cecc8bf4b910ab2",
+      "byteCount": 6235635
     },
     "imabi-lookups.json": {
       "sha256": "160068f47ecebc3e384e5affee6cc8e97ffab300464f65a2d740e6a1c22b034a",
