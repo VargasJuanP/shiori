@@ -1,0 +1,2322 @@
+"use strict";
+// Questions, banks and exams: the grammar page's questions mode (Q), the question runner
+// (practice and exams) and the Practice page. Everything is kept in this browser. Builds on
+// site.js, loaded first (element, t, Study, Questions, Banks, Results, Images, Store, toast,
+// saveFile, renderMarkdown, fold, typing, when, slugOf, ...).
+
+const L = (en, es) => (spanish ? es : en);
+const TYPES = {
+  choice: {icon: "◉", name: L("Multiple choice", "Opción múltiple"), help: L("One or several correct options.", "Una o varias opciones correctas.")},
+  truefalse: {icon: "◐", name: L("True or false", "Verdadero o falso"), help: L("A statement to judge.", "Una afirmación para juzgar.")},
+  cloze: {icon: "▭", name: L("Fill in the blanks", "Completar huecos"), help: L("A sentence with gaps to type or pick.", "Una frase con huecos para escribir o elegir.")},
+  short: {icon: "⌨", name: L("Short answer", "Respuesta corta"), help: L("A typed answer, checked against those you accept.", "Una respuesta escrita, comparada con las que aceptes.")},
+  order: {icon: "⇅", name: L("Put in order", "Ordenar"), help: L("Rebuild a sentence from its pieces.", "Reconstruir una frase con sus fragmentos.")},
+  match: {icon: "⇄", name: L("Match pairs", "Relacionar"), help: L("Join each item with its partner.", "Unir cada elemento con su pareja.")},
+  card: {icon: "▣", name: L("Flashcard", "Tarjeta"), help: L("Front and back; you judge your own answer.", "Anverso y reverso; tú evalúas tu respuesta.")},
+};
+const LEVELS = ["N5", "N4", "N3", "N2", "N1"];
+const grammarUrl = key => `${root}${edition}grammar/${key}/`;
+
+// --- small helpers ---------------------------------------------------------------------
+function btn(className, text, title, iconOnly = false) {
+  const node = element("button", className, text);
+  node.type = "button";
+  if (title) node.title = title;
+  if (title && iconOnly) node.setAttribute("aria-label", title);
+  return node;
+}
+function shuffle(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+// Answers are compared without caring about width, case, spaces or a final full stop.
+const norm = text => String(text ?? "").normalize("NFKC").replace(/\s+/g, " ").trim().replace(/[。.!！?？、,]+$/u, "").toLowerCase();
+const plain = text => String(text || "").replace(/!\[[^\]]*\]\([^)]*\)/g, "🖼").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+  .replace(/[#>*`_]/g, "").replace(/\s+/g, " ").trim();
+const splitList = text => String(text || "").split(/[,，、\n]/).map(s => s.trim()).filter(Boolean);
+const CLOZE = /[[［]([^\]］]+)[\]］]/g;
+function parseCloze(text) {
+  const parts = [];
+  let last = 0, n = 0;
+  text = String(text || "");
+  for (const m of text.matchAll(CLOZE)) {
+    if (m.index > last) parts.push({text: text.slice(last, m.index)});
+    parts.push({blank: n++, answers: m[1].split(/[|｜]/).map(s => s.trim()).filter(Boolean)});
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) parts.push({text: text.slice(last)});
+  return parts;
+}
+const joinChunks = chunks => chunks.join(/[a-z]/i.test(chunks.join("")) ? " " : "");
+// Japanese text of a node, without furigana.
+function japaneseText(node) {
+  const copy = node.cloneNode(true);
+  for (const extra of copy.querySelectorAll("rt, rp, button")) extra.remove();
+  return copy.textContent.replace(/\s+/g, " ").trim();
+}
+// The spellings of the grammar, ready to find in a sentence (no 〜, no N/V notation).
+function grammarForms() {
+  const page = document.querySelector(".entry-wrap[data-study-key]");
+  if (!page) return [];
+  const forms = [page.dataset.studyExpression];
+  const variants = document.querySelector(".variants span[lang=ja]");
+  if (variants) forms.push(...variants.textContent.split(/[,、]\s*/));
+  return [...new Set(forms.map(f => String(f).replace(/[〜～~…・\s]/g, "").replace(/[A-Za-z+＋()（）/]/g, "")).filter(f => f.length))]
+    .sort((a, b) => b.length - a.length);
+}
+// A rough split of a Japanese sentence into pieces to put in order: after a particle that
+// follows kanji or katakana, and after commas; the grammar form stays one piece.
+function chunk(sentence, form) {
+  const text = String(sentence).replace(/\s+/g, "");
+  const pieces = text.split(/(?<=[\p{Script=Han}\p{Script=Katakana}ー](?:から|まで|より|は|が|を|に|で|へ|と|も))|(?<=[、，,])/u).filter(Boolean);
+  if (!form) return pieces;
+  const out = [];
+  for (const piece of pieces) {
+    const at = piece.indexOf(form);
+    if (at < 0 || piece === form) { out.push(piece); continue; }
+    if (at > 0) out.push(piece.slice(0, at));
+    out.push(piece.slice(at, at + form.length));
+    if (at + form.length < piece.length) out.push(piece.slice(at + form.length));
+  }
+  return out;
+}
+function duration(ms) {
+  const s = Math.max(0, Math.round(ms / 1000));
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+  return h ? `${h}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}` : `${m}:${String(sec).padStart(2, "0")}`;
+}
+const pct = (a, b) => (b ? Math.round(100 * a / b) : 0);
+// Paste or drop pictures into a text box, as in the notes.
+function acceptImages(area) {
+  const insert = async files => {
+    let text = "";
+    for (const file of files) {
+      try { text += `\n![${t("image")}](${await Images.add(file)})\n`; }
+      catch { toast(t("Could not save the picture: this browser's storage is full."), [], 8000); }
+    }
+    if (!text) return;
+    const at = area.selectionStart ?? area.value.length;
+    area.setRangeText(text, at, area.selectionEnd ?? at, "end");
+    area.dispatchEvent(new Event("input"));
+  };
+  const images = list => [...(list || [])].filter(file => file.type.startsWith("image/"));
+  area.addEventListener("paste", event => {
+    const files = images(event.clipboardData && event.clipboardData.files);
+    if (files.length) { event.preventDefault(); insert(files); }
+  });
+  area.addEventListener("dragover", event => { if ([...event.dataTransfer.types].includes("Files")) event.preventDefault(); });
+  area.addEventListener("drop", event => {
+    const files = images(event.dataTransfer.files);
+    if (files.length) { event.preventDefault(); insert(files); }
+  });
+}
+// A dialog over the page; Escape or the × closes it.
+function modal(title, content, {wide = false, onClose} = {}) {
+  const shade = element("div", "modal-shade");
+  const box = element("div", "modal" + (wide ? " wide" : ""));
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-modal", "true");
+  box.setAttribute("aria-label", title);
+  const head = element("div", "modal-head");
+  head.append(element("h2", "", title));
+  const x = btn("modal-close", "×", t("Close"), true);
+  head.append(x);
+  const body = element("div", "modal-body");
+  body.append(content);
+  box.append(head, body);
+  shade.append(box);
+  const before = document.activeElement;
+  const close = () => {
+    shade.remove();
+    removeEventListener("keydown", onKey, true);
+    document.body.classList.remove("modal-open");
+    if (before && before.focus) before.focus();
+    onClose && onClose();
+  };
+  const onKey = event => {
+    if (!shade.isConnected || document.querySelector(".runner")) return;
+    if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); close(); return; }
+    if (!typing()) event.stopPropagation();  // the site's shortcuts stay quiet while a dialog is open
+  };
+  x.addEventListener("click", close);
+  shade.addEventListener("mousedown", event => { if (event.target === shade) close(); });
+  addEventListener("keydown", onKey, true);
+  document.body.append(shade);
+  document.body.classList.add("modal-open");
+  setTimeout(() => (box.querySelector("input, textarea, select, button:not(.modal-close)") || x).focus(), 0);
+  return close;
+}
+
+// The library's records (expression, reading, levels, summary), for names and pickers.
+let recordsPromise = null;
+function loadRecords() {
+  recordsPromise ||= fetch(root + edition + "search.json")
+    .then(response => { if (!response.ok) throw new Error("search"); return response.json(); })
+    .then(list => {
+      const map = new Map();
+      for (const record of list) { record.key = slugOf(record.path); map.set(record.key, record); }
+      return {list, map};
+    })
+    .catch(error => { recordsPromise = null; throw error; });
+  return recordsPromise;
+}
+
+// --- grading -----------------------------------------------------------------------------
+function grade(q, a) {
+  switch (q.type) {
+    case "choice": {
+      const want = q.options.map((o, i) => (o.correct ? i : -1)).filter(i => i >= 0);
+      const got = [...(a || [])].sort((x, y) => x - y);
+      const ok = want.length === got.length && want.every((i, k) => i === got[k]);
+      return {correct: ok, score: ok ? 1 : 0};
+    }
+    case "truefalse": return {correct: a === q.answer, score: a === q.answer ? 1 : 0};
+    case "cloze": {
+      const blanks = parseCloze(q.text).filter(p => p.blank !== undefined);
+      const right = blanks.filter(b => b.answers.some(x => norm(x) === norm((a || [])[b.blank]))).length;
+      return {correct: !!blanks.length && right === blanks.length, score: blanks.length ? right / blanks.length : 0};
+    }
+    case "short": {
+      const ok = (q.answers || []).some(x => norm(x) === norm(a)) && norm(a) !== "";
+      return {correct: ok, score: ok ? 1 : 0};
+    }
+    case "order": {
+      const seq = (a || []).map(i => q.chunks[i]);
+      const right = q.chunks.filter((c, i) => norm(seq[i]) === norm(c)).length;
+      return {correct: right === q.chunks.length, score: q.chunks.length ? right / q.chunks.length : 0};
+    }
+    case "match": {
+      const right = q.pairs.filter((p, i) => a && a[i] >= 0 && norm((q.pairs[a[i]] || {}).right) === norm(p.right)).length;
+      return {correct: right === q.pairs.length, score: q.pairs.length ? right / q.pairs.length : 0};
+    }
+    case "card": return {correct: a === true, score: a === true ? 1 : 0};
+    default: return {correct: false, score: 0};
+  }
+}
+function isAnswered(item) {
+  const {q, answer: a} = item;
+  switch (q.type) {
+    case "choice": return !!(a && a.length);
+    case "truefalse": return typeof a === "boolean";
+    case "cloze": return !!(a && a.some(x => String(x).trim()));
+    case "short": return !!String(a || "").trim();
+    case "order": return !!(a && a.length);
+    case "match": return !!(a && a.some(x => x >= 0));
+    case "card": return typeof a === "boolean";
+    default: return false;
+  }
+}
+function expectedText(q) {
+  switch (q.type) {
+    case "choice": return q.options.filter(o => o.correct).map(o => plain(o.text)).join(" · ");
+    case "truefalse": return q.answer ? L("True", "Verdadero") : L("False", "Falso");
+    case "cloze": return parseCloze(q.text).map(p => (p.blank === undefined ? p.text : `[${p.answers[0]}]`)).join("");
+    case "short": return (q.answers || []).join(" / ");
+    case "order": return joinChunks(q.chunks);
+    case "match": return q.pairs.map(p => `${p.left} → ${p.right}`).join("; ");
+    case "card": return plain(q.back);
+    default: return "";
+  }
+}
+function answerText(q, a) {
+  if (a === undefined || a === null) return "—";
+  switch (q.type) {
+    case "choice": return a.map(i => plain((q.options[i] || {}).text)).join(" · ") || "—";
+    case "truefalse": case "card": return a ? (q.type === "card" ? L("I knew it", "Lo sabía") : L("True", "Verdadero")) : (q.type === "card" ? L("I did not know", "No lo sabía") : L("False", "Falso"));
+    case "cloze": { let k = 0; return parseCloze(q.text).map(p => (p.blank === undefined ? p.text : `[${a[k++] || "…"}]`)).join(""); }
+    case "short": return String(a) || "—";
+    case "order": return joinChunks(a.map(i => q.chunks[i])) || "—";
+    case "match": return q.pairs.map((p, i) => `${p.left} → ${a[i] >= 0 ? (q.pairs[a[i]] || {}).right : "…"}`).join("; ");
+    default: return "—";
+  }
+}
+const promptText = q => plain(q.prompt) || (q.type === "cloze" ? plain(q.text).replace(CLOZE, "＿＿") : "") ||
+  (q.type === "order" ? q.chunks.join(" / ") : "") || (q.type === "match" ? q.pairs.map(p => p.left).join(" · ") : "") || "—";
+
+// --- a question on screen ------------------------------------------------------------------
+// `item` holds the answer and the shuffled order of its options, so both survive a redraw.
+function questionView(item, {locked = false, onChange = () => {}} = {}) {
+  const q = item.q;
+  const box = element("div", "qv qv-type-" + q.type);
+  box.focusFirst = () => {};
+  if (q.type !== "card" && (q.prompt || "").trim()) {
+    const prompt = renderMarkdown(q.prompt);
+    prompt.classList.add("qv-prompt");
+    box.append(prompt);
+  }
+  const markPressed = (nodes, test) => nodes.forEach((node, k) => node.setAttribute("aria-pressed", String(test(k))));
+  if (q.type === "choice") {
+    const multi = q.options.filter(o => o.correct).length > 1;
+    box.append(element("p", "qv-hint", multi ? L("Choose every correct option.", "Elige todas las opciones correctas.") : L("Choose one option.", "Elige una opción.")));
+    item.order ||= q.shuffle === false ? q.options.map((_, i) => i) : shuffle(q.options.map((_, i) => i));
+    const list = element("div", "qv-options");
+    const nodes = item.order.map((index, k) => {
+      const option = q.options[index] || {text: ""};
+      const node = btn("qv-option");
+      node.append(element("span", "qv-key", String(k + 1)), renderMarkdown(option.text));
+      const chosen = (item.answer || []).includes(index);
+      if (locked) {
+        node.disabled = true;
+        if (option.correct) node.classList.add("is-right");
+        else if (chosen) node.classList.add("is-wrong");
+      }
+      node.addEventListener("click", () => {
+        if (locked) return;
+        const now = new Set(item.answer || []);
+        if (multi) now.has(index) ? now.delete(index) : now.add(index); else { now.clear(); now.add(index); }
+        item.answer = [...now];
+        markPressed(nodes, j => item.answer.includes(item.order[j]));
+        onChange();
+      });
+      list.append(node);
+      return node;
+    });
+    markPressed(nodes, j => (item.answer || []).includes(item.order[j]));
+    box.append(list);
+    box.pick = k => nodes[k] && nodes[k].click();
+  } else if (q.type === "truefalse") {
+    const row = element("div", "qv-options qv-tf");
+    const nodes = [[true, L("True", "Verdadero")], [false, L("False", "Falso")]].map(([value, label], k) => {
+      const node = btn("qv-option");
+      node.append(element("span", "qv-key", String(k + 1)), element("span", "", label));
+      if (locked) {
+        node.disabled = true;
+        if (value === q.answer) node.classList.add("is-right");
+        else if (item.answer === value) node.classList.add("is-wrong");
+      }
+      node.addEventListener("click", () => {
+        if (locked) return;
+        item.answer = value;
+        markPressed(nodes, j => (j === 0) === value);
+        onChange();
+      });
+      row.append(node);
+      return node;
+    });
+    markPressed(nodes, j => item.answer === (j === 0));
+    box.append(row);
+    box.pick = k => nodes[k] && nodes[k].click();
+  } else if (q.type === "cloze") {
+    const parts = parseCloze(q.text);
+    const blanks = parts.filter(p => p.blank !== undefined);
+    item.answer ||= blanks.map(() => "");
+    const line = element("div", "qv-cloze");
+    line.lang = "ja";
+    const inputs = [];
+    let lastInput = null;
+    for (const part of parts) {
+      if (part.blank === undefined) { line.append(document.createTextNode(part.text)); continue; }
+      const input = element("input", "qv-blank");
+      input.type = "text";
+      input.autocomplete = "off";
+      input.spellcheck = false;
+      input.value = item.answer[part.blank] || "";
+      input.style.width = `${Math.min(14, Math.max(3, ...part.answers.map(x => x.length)) + 1.5)}em`;
+      input.setAttribute("aria-label", L(`Blank ${part.blank + 1}`, `Hueco ${part.blank + 1}`));
+      input.addEventListener("input", () => { item.answer[part.blank] = input.value; onChange(); });
+      input.addEventListener("focus", () => { lastInput = input; });
+      line.append(input);
+      if (locked) {
+        input.disabled = true;
+        const ok = part.answers.some(x => norm(x) === norm(input.value));
+        input.classList.add(ok ? "is-right" : "is-wrong");
+        if (!ok) line.append(element("span", "qv-fix", part.answers.join(" / ")));
+      } else inputs.push(input);
+    }
+    box.append(line);
+    if (q.bank && !locked) {
+      item.pool ||= shuffle([...blanks.map(b => b.answers[0]), ...splitList(q.distractors)]);
+      const chips = element("div", "qv-pool");
+      chips.lang = "ja";
+      for (const word of item.pool) {
+        const chip = btn("qv-chip", word);
+        chip.addEventListener("click", () => {
+          const target = (lastInput && !lastInput.value && lastInput) || inputs.find(i => !i.value) || lastInput || inputs[0];
+          if (!target) return;
+          target.value = word;
+          target.dispatchEvent(new Event("input"));
+          (inputs.find(i => !i.value) || target).focus();
+        });
+        chips.append(chip);
+      }
+      box.append(element("p", "qv-hint", L("Pick a word for the selected blank, or type it.", "Elige una palabra para el hueco seleccionado, o escríbela.")), chips);
+    }
+    box.focusFirst = () => inputs[0] && inputs[0].focus();
+  } else if (q.type === "short") {
+    const input = element("input", "qv-short");
+    input.type = "text";
+    input.autocomplete = "off";
+    input.placeholder = L("Your answer", "Tu respuesta");
+    input.value = item.answer || "";
+    input.addEventListener("input", () => { item.answer = input.value; onChange(); });
+    box.append(input);
+    if (locked) {
+      input.disabled = true;
+      const ok = grade(q, item.answer).correct;
+      input.classList.add(ok ? "is-right" : "is-wrong");
+      if (!ok || q.answers.length > 1) box.append(element("p", "qv-fix-line", `${L("Accepted", "Se acepta")}: ${q.answers.join(" / ")}`));
+    }
+    box.focusFirst = () => input.focus();
+  } else if (q.type === "order") {
+    if (!item.pool) {
+      const indices = q.chunks.map((_, i) => i);
+      let pool = shuffle(indices);
+      for (let k = 0; k < 6 && indices.length > 1 && pool.every((v, i) => v === i); k++) pool = shuffle(indices);
+      item.pool = pool;
+    }
+    item.answer ||= [];
+    const built = element("div", "qv-built");
+    const pool = element("div", "qv-pool");
+    built.lang = pool.lang = "ja";
+    const draw = () => {
+      built.replaceChildren();
+      pool.replaceChildren();
+      item.answer.forEach((index, at) => {
+        const chip = btn("qv-chip placed", q.chunks[index]);
+        if (locked) {
+          chip.disabled = true;
+          chip.classList.add(norm(q.chunks[index]) === norm(q.chunks[at]) ? "is-right" : "is-wrong");
+        } else chip.addEventListener("click", () => { item.answer.splice(at, 1); draw(); onChange(); });
+        built.append(chip);
+      });
+      if (!item.answer.length) built.append(element("span", "qv-placeholder", L("Tap the pieces in order…", "Toca los fragmentos en orden…")));
+      if (locked) return;
+      for (const index of item.pool) {
+        if (item.answer.includes(index)) continue;
+        const chip = btn("qv-chip", q.chunks[index]);
+        chip.addEventListener("click", () => { item.answer.push(index); draw(); onChange(); });
+        pool.append(chip);
+      }
+    };
+    draw();
+    box.append(built, pool);
+    if (locked && !grade(q, item.answer).correct) box.append(element("p", "qv-fix-line", `${L("Correct order", "Orden correcto")}: ${joinChunks(q.chunks)}`));
+  } else if (q.type === "match") {
+    item.rights ||= shuffle(q.pairs.map((_, i) => i));
+    item.answer ||= q.pairs.map(() => -1);
+    const table = element("div", "qv-match");
+    q.pairs.forEach((pair, i) => {
+      const row = element("div", "qv-match-row");
+      const left = element("span", "qv-left", pair.left);
+      const select = element("select", "qv-right");
+      select.setAttribute("aria-label", pair.left);
+      const none = element("option", "", "—");
+      none.value = "-1";
+      select.append(none);
+      for (const index of item.rights) {
+        const option = element("option", "", (q.pairs[index] || {}).right);
+        option.value = String(index);
+        select.append(option);
+      }
+      select.value = String(item.answer[i]);
+      select.addEventListener("change", () => { item.answer[i] = Number(select.value); onChange(); });
+      row.append(left, element("span", "qv-arrow", "→"), select);
+      if (locked) {
+        select.disabled = true;
+        const ok = item.answer[i] >= 0 && norm((q.pairs[item.answer[i]] || {}).right) === norm(pair.right);
+        row.classList.add(ok ? "is-right" : "is-wrong");
+        if (!ok) row.append(element("span", "qv-fix", pair.right));
+      }
+      table.append(row);
+    });
+    box.append(table);
+    box.focusFirst = () => { const first = table.querySelector("select"); if (first) first.focus(); };
+  } else if (q.type === "card") {
+    const front = renderMarkdown(q.prompt);
+    front.classList.add("qv-front");
+    box.append(front);
+    if (item.revealed || locked) {
+      const back = renderMarkdown(q.back);
+      back.classList.add("qv-back");
+      box.append(back);
+    } else box.append(element("p", "qv-hint", L("Think of the answer, then show it (Space).", "Piensa la respuesta y luego muéstrala (Espacio).")));
+  }
+  return box;
+}
+// After answering: right or wrong, the expected answer and the explanation.
+function feedbackView(item) {
+  const q = item.q;
+  const result = item.result || grade(q, item.answer);
+  const box = element("div", "qv-feedback " + (result.correct ? "right" : "wrong"));
+  const partial = !result.correct && result.score > 0 ? ` (${Math.round(result.score * 100)} %)` : "";
+  box.append(element("p", "qv-verdict", result.correct ? "✓ " + L("Correct", "Correcto") : "✗ " + L("Not quite", "No del todo") + partial));
+  if (!result.correct && ["choice", "truefalse"].includes(q.type)) box.append(element("p", "qv-fix-line", `${L("Answer", "Respuesta")}: ${expectedText(q)}`));
+  if ((q.explanation || "").trim()) box.append(renderMarkdown(q.explanation));
+  if (item.retry === false && !result.correct) box.append(element("p", "qv-hint", L("It will come back at the end.", "Volverá al final.")));
+  return box;
+}
+
+// --- the runner: practice and exams --------------------------------------------------------------
+const PROGRESS_KEY = "bees-exam-progress";
+let runnerOpen = false;
+function startRunner(options) {
+  if (runnerOpen) return;
+  // kind: "practice", "exam" (its result is kept to look back at) or "preview" (a question being written).
+  const o = Object.assign({title: L("Practice", "Práctica"), mode: "practice", limit: 0, kind: "practice",
+                           passing: 0, shuffle: false, resume: null, template: null, banks: []}, options);
+  const exam = o.mode === "exam";
+  let items;
+  if (o.resume) {
+    items = o.resume.items.map(saved => ({...saved, q: Questions.get(saved.id)})).filter(item => item.q);
+  } else {
+    items = (o.shuffle ? shuffle(o.questions) : o.questions).map(q => ({id: q.id, q, answer: undefined, result: null, checked: false, flagged: false}));
+  }
+  if (!items.length) { toast(L("There are no questions here yet.", "Aún no hay preguntas aquí."), [], 3500); return; }
+  runnerOpen = true;
+  const started = o.resume ? o.resume.started : Date.now();
+  const deadline = o.resume ? o.resume.deadline : o.limit ? started + o.limit * 1000 : 0;
+  let index = o.resume ? Math.min(o.resume.index, items.length - 1) : 0;
+  let finished = false;
+  const before = document.activeElement;
+
+  const shade = element("div", "runner");
+  shade.setAttribute("role", "dialog");
+  shade.setAttribute("aria-modal", "true");
+  shade.setAttribute("aria-label", o.title);
+  const top = element("div", "runner-top");
+  const title = element("h2", "runner-title", o.title);
+  const progress = element("div", "runner-progress");
+  const bar = element("span", "runner-bar");
+  const fill = element("span", "runner-fill");
+  bar.append(fill);
+  const count = element("span", "runner-count");
+  progress.append(bar, count);
+  const timer = element("span", "runner-timer");
+  const flag = btn("runner-flag", "⚑", L("Flag to review before handing in (F)", "Marcar para revisar antes de entregar (F)"), true);
+  const close = btn("runner-close", "×", L("Leave (Esc)", "Salir (Esc)"), true);
+  top.append(title, progress, timer);
+  if (exam) top.append(flag);
+  top.append(close);
+  const main = element("div", "runner-main");
+  const card = element("div", "runner-card");
+  main.append(card);
+  const palette = element("div", "runner-palette");
+  const bottom = element("div", "runner-bottom");
+  shade.append(top, main, bottom);
+  if (exam) shade.insertBefore(palette, bottom);
+  document.body.append(shade);
+  document.body.classList.add("runner-open");
+
+  const firstItems = () => items.filter(item => !item.retry);
+  const current = () => items[index];
+  const save = () => {
+    if (!exam || finished || o.kind === "preview") return;
+    Store.set(PROGRESS_KEY, {title: o.title, started, deadline, index, limit: o.limit, passing: o.passing,
+                             template: o.template, kind: o.kind, banks: o.banks,
+                             items: items.map(({q, ...rest}) => rest)}, true);
+  };
+
+  function meta(item) {
+    const row = element("div", "runner-meta");
+    const q = item.q;
+    const type = TYPES[q.type];
+    row.append(element("span", "runner-type", type ? `${type.icon} ${type.name}` : q.type));
+    if (q.grammar) {
+      const link = element("a", "runner-grammar", q.expression || "");
+      link.lang = "ja";
+      link.href = grammarUrl(q.grammar);
+      link.target = "_blank";
+      link.title = L("Open the grammar in a new tab", "Abrir la gramática en otra pestaña");
+      row.append(link);
+    }
+    if (q.sourceLabel) row.append(element("span", "runner-source", q.sourceLabel));
+    if (item.retry) row.append(element("span", "runner-retry", "↻ " + L("again", "otra vez")));
+    return row;
+  }
+  let view = null;
+  function draw() {
+    const item = current();
+    const locked = !exam && item.checked;
+    card.replaceChildren(meta(item));
+    view = questionView(item, {locked, onChange: buttons});
+    card.append(view);
+    if (locked && item.q.type !== "card") card.append(feedbackView(item));
+    else if (locked && item.q.type === "card" && (item.q.explanation || "").trim()) card.append(renderMarkdown(item.q.explanation));
+    const total = firstItems().length, extra = items.length - total;
+    const at = Math.min(index + 1, items.length);
+    count.textContent = `${at}/${items.length}` + (extra ? ` (${extra} ↻)` : "");
+    flag.setAttribute("aria-pressed", String(!!item.flagged));
+    buttons();
+    main.scrollTop = 0;
+    if (!locked) setTimeout(() => (view.focusFirst() || null), 0);
+  }
+  function drawPalette() {
+    palette.replaceChildren();
+    items.forEach((item, k) => {
+      const node = btn("palette-dot", String(k + 1), L(`Question ${k + 1}`, `Pregunta ${k + 1}`));
+      node.classList.toggle("answered", isAnswered(item));
+      node.classList.toggle("flagged", !!item.flagged);
+      node.setAttribute("aria-current", String(k === index));
+      node.addEventListener("click", () => { index = k; save(); draw(); });
+      palette.append(node);
+    });
+  }
+  // The buttons under the question depend on its type and on whether it was checked.
+  function buttons() {
+    const item = current();
+    const q = item.q;
+    // The progress bar and the palette follow every answer.
+    fill.style.width = `${pct(items.filter(i => (exam ? isAnswered(i) : i.checked)).length, items.length)}%`;
+    if (exam) { drawPalette(); save(); }
+    bottom.replaceChildren();
+    const left = element("div", "runner-actions-left");
+    const right = element("div", "runner-actions");
+    bottom.append(left, right);
+    const add = (where, className, text, action, title) => { const node = btn(className, text, title); node.addEventListener("click", action); where.append(node); return node; };
+    if (exam) {
+      add(left, "runner-secondary", "← " + L("Previous", "Anterior"), () => go(-1)).disabled = index === 0;
+      if (q.type === "card" && !item.revealed) add(right, "runner-primary", L("Show the answer", "Mostrar la respuesta"), reveal, "Espacio / Space");
+      else if (q.type === "card") {
+        add(right, "runner-secondary" + (item.answer === false ? " chosen" : ""), "✗ " + L("I did not know", "No lo sabía") + " (1)", () => cardAnswer(false));
+        add(right, "runner-secondary" + (item.answer === true ? " chosen" : ""), "✓ " + L("I knew it", "Lo sabía") + " (2)", () => cardAnswer(true));
+      }
+      if (index < items.length - 1) add(right, "runner-primary", L("Next", "Siguiente") + " →", () => go(1));
+      add(right, index === items.length - 1 ? "runner-primary" : "runner-secondary", L("Hand in", "Entregar"), submit);
+      return;
+    }
+    if (q.type === "card" && !item.checked) {
+      if (!item.revealed) add(right, "runner-primary", L("Show the answer", "Mostrar la respuesta"), reveal, "Espacio / Space");
+      else {
+        add(right, "runner-secondary wrong", "✗ " + L("I did not know", "No lo sabía") + " (1)", () => selfGrade(false));
+        add(right, "runner-secondary right", "✓ " + L("I knew it", "Lo sabía") + " (2)", () => selfGrade(true));
+      }
+      return;
+    }
+    if (!item.checked) {
+      add(left, "runner-secondary", L("I don't know", "No lo sé"), () => { check(true); });
+      add(right, "runner-primary", L("Check", "Comprobar"), () => check(false), "Enter").disabled = !isAnswered(item);
+    } else {
+      add(right, "runner-primary", index < items.length - 1 ? L("Next", "Siguiente") + " →" : L("See results", "Ver resultados"), () => go(1, true), "Enter");
+    }
+  }
+  function reveal() { current().revealed = true; save(); draw(); }
+  // In an exam a flashcard's self-assessment is its answer; the last question waits for "Hand in".
+  function cardAnswer(knew) {
+    current().answer = knew;
+    save();
+    if (index < items.length - 1) go(1); else draw();
+  }
+  function check(giveUp) {
+    const item = current();
+    if (item.checked) return;
+    if (giveUp) item.answer = item.answer ?? undefined;
+    item.result = giveUp && !isAnswered(item) ? {correct: false, score: 0} : grade(item.q, item.answer);
+    item.checked = true;
+    // A wrong answer comes back once at the end of a practice.
+    if (!item.result.correct && !item.retry && o.kind !== "preview") {
+      item.retry = false;
+      items.push({id: item.id, q: item.q, answer: undefined, result: null, checked: false, retry: true});
+    }
+    draw();
+  }
+  function selfGrade(knew) {
+    const item = current();
+    item.answer = knew;
+    item.result = grade(item.q, knew);
+    item.checked = true;
+    if (!knew && !item.retry && o.kind !== "preview") items.push({id: item.id, q: item.q, answer: undefined, result: null, checked: false, retry: true});
+    go(1, true);
+  }
+  function go(delta, finishAtEnd = false) {
+    const next = index + delta;
+    if (next >= items.length) { if (finishAtEnd || !exam) finish(false); return; }
+    if (next < 0) return;
+    index = next;
+    save();
+    draw();
+  }
+  function submit() {
+    const missing = items.filter(item => !isAnswered(item)).length;
+    const flagged = items.filter(item => item.flagged).length;
+    const lines = [L("Hand in the exam?", "¿Entregar el examen?")];
+    if (missing) lines.push(L(`${missing} unanswered.`, `${missing} sin responder.`));
+    if (flagged) lines.push(L(`${flagged} flagged to review.`, `${flagged} marcadas para revisar.`));
+    if ((missing || flagged) && !confirm(lines.join("\n"))) return;
+    finish(false);
+  }
+  function finish(timeUp) {
+    if (finished) return;
+    finished = true;
+    clearInterval(tick);
+    Store.remove(PROGRESS_KEY);
+    const done = exam ? firstItems() : firstItems().filter(item => item.checked);
+    if (exam) for (const item of done) item.result = grade(item.q, item.answer);
+    if (!done.length) { closeNow(); return; }
+    const points = done.reduce((sum, item) => sum + item.result.score, 0);
+    const session = {
+      id: newId(), kind: o.kind, mode: o.mode, title: o.title, started, finished: Date.now(), duration: Date.now() - started,
+      limit: o.limit, passing: o.passing, template: o.template, banks: o.banks, timeUp: !!timeUp,
+      total: done.length, correct: done.filter(item => item.result.correct).length, score: pct(points, done.length),
+      items: done.map(item => ({q: item.q.id, grammar: item.q.grammar, expression: item.q.expression, type: item.q.type,
+                                levels: item.q.levels || [], prompt: promptText(item.q).slice(0, 160),
+                                correct: !!item.result.correct, score: Math.round(item.result.score * 100) / 100,
+                                answer: answerText(item.q, item.answer).slice(0, 300), expected: expectedText(item.q).slice(0, 300)})),
+    };
+    // Only exams are kept, to look back at them; a practice is not saved.
+    if (o.kind === "exam") Results.add(session);
+    showResults(session, done, timeUp);
+    document.dispatchEvent(new Event("bees:data-changed"));
+  }
+  function showResults(session, done, timeUp) {
+    top.replaceChildren(title, close);
+    palette.remove();
+    bottom.replaceChildren();
+    const box = element("div", "runner-results");
+    if (timeUp) box.append(element("p", "results-timeup", "⏱ " + L("Time is up: the exam was handed in.", "Se acabó el tiempo: el examen se entregó.")));
+    const ring = element("div", "score-ring");
+    ring.style.setProperty("--score", session.score);
+    ring.append(element("strong", "", `${session.score} %`));
+    const passed = session.passing ? session.score >= session.passing : null;
+    const summary = element("div", "results-summary");
+    summary.append(ring);
+    const text = element("div", "results-text");
+    text.append(element("p", "results-line", L(`${session.correct} of ${session.total} correct`, `${session.correct} de ${session.total} correctas`)));
+    text.append(element("p", "results-sub", `⏱ ${duration(session.duration)}` + (session.limit ? ` / ${duration(session.limit * 1000)}` : "")));
+    if (o.kind === "exam") text.append(element("p", "results-sub", L("Saved in Practice → History.", "Guardado en Práctica → Historial.")));
+    if (passed !== null) text.append(element("p", "results-pass " + (passed ? "pass" : "fail"),
+      passed ? L(`Passed (≥ ${session.passing} %)`, `Aprobado (≥ ${session.passing} %)`) : L(`Not passed (needs ${session.passing} %)`, `No aprobado (hace falta ${session.passing} %)`)));
+    summary.append(text);
+    box.append(summary);
+    const wrong = done.filter(item => !item.result.correct);
+    const actions = element("div", "results-actions");
+    if (wrong.length) {
+      const again = btn("runner-primary", `↻ ${L("Practise the ones I missed", "Practicar las falladas")} (${wrong.length})`);
+      again.addEventListener("click", () => { closeNow(); startRunner({title: L("The ones I missed", "Las falladas"), questions: wrong.map(i => i.q), kind: o.kind === "preview" ? "preview" : "practice"}); });
+      actions.append(again);
+    }
+    if (o.kind !== "preview") {
+      const repeat = btn("runner-secondary", "↻ " + L("Repeat all", "Repetir todo"));
+      repeat.addEventListener("click", () => { closeNow(); startRunner({...o, resume: null, questions: done.map(i => i.q), shuffle: true}); });
+      actions.append(repeat);
+    }
+    const done_ = btn("runner-secondary", L("Close", "Cerrar"));
+    done_.addEventListener("click", closeNow);
+    actions.append(done_);
+    box.append(actions);
+    const list = element("ol", "results-list");
+    for (const item of done) {
+      const row = element("li", item.result.correct ? "right" : "wrong");
+      const head = element("details", "");
+      const summaryLine = element("summary", "");
+      summaryLine.append(element("span", "results-mark", item.result.correct ? "✓" : "✗"), element("span", "results-prompt", promptText(item.q)));
+      head.append(summaryLine);
+      const detail = element("div", "results-detail");
+      detail.append(questionView({...item, revealed: true}, {locked: true}), feedbackView(item));
+      head.append(detail);
+      row.append(head);
+      list.append(row);
+    }
+    box.append(list);
+    card.replaceChildren(box);
+    main.scrollTop = 0;
+    setTimeout(() => (actions.querySelector("button") || close).focus(), 0);
+  }
+  function closeNow() {
+    clearInterval(tick);
+    shade.remove();
+    removeEventListener("keydown", onKey, true);
+    document.body.classList.remove("runner-open");
+    runnerOpen = false;
+    if (before && before.focus) before.focus();
+    o.onClose && o.onClose();
+    document.dispatchEvent(new Event("bees:data-changed"));
+  }
+  function requestClose() {
+    if (finished || o.kind === "preview") return closeNow();
+    if (exam) {
+      if (!confirm(L("Leave the exam? Your answers are kept and the clock keeps running; continue it from Practice.",
+                     "¿Salir del examen? Tus respuestas se guardan y el reloj sigue corriendo; puedes continuarlo desde Práctica."))) return;
+      save();
+      return closeNow();
+    }
+    if (!firstItems().some(item => item.checked)) return closeNow();
+    if (!confirm(L("End this practice and see how it went?", "¿Terminar esta práctica y ver cómo te fue?"))) return;
+    finish(false);
+  }
+  close.addEventListener("click", requestClose);
+  flag.addEventListener("click", () => { current().flagged = !current().flagged; save(); draw(); });
+  // The timer: an exam's time left (handed in at zero), or the time spent.
+  const tick = setInterval(update, 1000);
+  function update() {
+    if (finished) return;
+    if (deadline) {
+      const left = deadline - Date.now();
+      timer.textContent = "⏱ " + duration(left);
+      timer.classList.toggle("low", left < 60e3);
+      if (left <= 0) finish(true);
+    } else timer.textContent = "⏱ " + duration(Date.now() - started);
+  }
+  // Keys: Enter checks or goes on, 1–9 choose, Space shows a card, ←/→ and F in exams, Esc leaves.
+  const onKey = event => {
+    if (!shade.isConnected) return;
+    if (document.querySelector(".image-viewer")) return;
+    event.stopPropagation();
+    if (event.key === "Escape") { event.preventDefault(); requestClose(); return; }
+    if (finished) return;
+    const active = document.activeElement;
+    const inField = active && ["INPUT", "TEXTAREA", "SELECT"].includes(active.tagName);
+    const item = current();
+    if (event.key === "Enter" && !event.isComposing && event.keyCode !== 229) {
+      if (active && active.closest(".runner-bottom, .runner-top, .runner-palette")) return;  // a focused button clicks itself
+      event.preventDefault();
+      if (exam) { if (item.q.type === "card" && !item.revealed) reveal(); else if (index < items.length - 1) go(1); else submit(); return; }
+      if (item.q.type === "card" && !item.revealed) return reveal();
+      if (item.q.type === "card") return;
+      if (!item.checked) { if (isAnswered(item)) check(false); } else go(1, true);
+      return;
+    }
+    if (inField || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === " " && item.q.type === "card" && !item.revealed) { event.preventDefault(); reveal(); return; }
+    if (/^[1-9]$/.test(event.key)) {
+      const k = Number(event.key) - 1;
+      if (item.q.type === "card" && item.revealed && !item.checked && k < 2) {
+        if (exam) return cardAnswer(k === 1);
+        return selfGrade(k === 1);
+      }
+      if (view && view.pick && !(item.checked && !exam)) view.pick(k);
+      return;
+    }
+    if (exam && event.key === "ArrowRight") { event.preventDefault(); go(1); }
+    if (exam && event.key === "ArrowLeft") { event.preventDefault(); go(-1); }
+    if (exam && event.key.toLowerCase() === "f") { item.flagged = !item.flagged; save(); draw(); }
+  };
+  addEventListener("keydown", onKey, true);
+  save();
+  draw();
+  update();  // a resumed exam whose time is up is handed in at once
+}
+
+// --- the question editor -----------------------------------------------------------------------
+const blankQuestion = () => ({
+  type: Store.get("bees-practice-prefs", {}).lastType || "choice", prompt: "", explanation: "", source: "",
+  options: [{text: "", correct: true}, {text: "", correct: false}, {text: "", correct: false}], shuffle: true,
+  answer: true, text: "", bank: false, distractors: "", answers: [""], chunks: [], pairs: [{left: "", right: ""}, {left: "", right: ""}, {left: "", right: ""}], back: "",
+});
+const COMMON = ["id", "type", "grammar", "expression", "levels", "source", "sourceLabel", "prompt", "explanation", "created", "updated"];
+const OWN = {choice: ["options", "shuffle"], truefalse: ["answer"], cloze: ["text", "bank", "distractors"], short: ["answers"],
+             order: ["chunks"], match: ["pairs"], card: ["back"]};
+function cleanQuestion(draft) {
+  const q = {};
+  for (const field of [...COMMON, ...OWN[draft.type]]) if (draft[field] !== undefined) q[field] = draft[field];
+  if (q.options) q.options = q.options.filter(o => o.text.trim());
+  if (q.answers) q.answers = q.answers.map(a => a.trim()).filter(Boolean);
+  if (q.chunks) q.chunks = q.chunks.map(c => c.trim()).filter(Boolean);
+  if (q.pairs) q.pairs = q.pairs.filter(p => p.left.trim() && p.right.trim()).map(p => ({left: p.left.trim(), right: p.right.trim()}));
+  return q;
+}
+function problems(q) {
+  const out = [];
+  const need = text => out.push(text);
+  switch (q.type) {
+    case "choice":
+      if (!plain(q.prompt)) need(L("Write the question.", "Escribe la pregunta."));
+      if ((q.options || []).length < 2) need(L("Add at least two options.", "Añade al menos dos opciones."));
+      if (!(q.options || []).some(o => o.correct)) need(L("Mark at least one option as correct.", "Marca al menos una opción como correcta."));
+      break;
+    case "truefalse": if (!plain(q.prompt)) need(L("Write the statement.", "Escribe la afirmación.")); break;
+    case "cloze": if (!parseCloze(q.text).some(p => p.blank !== undefined)) need(L("Put at least one answer between [brackets].", "Pon al menos una respuesta entre [corchetes].")); break;
+    case "short":
+      if (!plain(q.prompt)) need(L("Write the question.", "Escribe la pregunta."));
+      if (!(q.answers || []).length) need(L("Write at least one accepted answer.", "Escribe al menos una respuesta aceptada."));
+      break;
+    case "order": if ((q.chunks || []).length < 2) need(L("Split the sentence into at least two pieces with /.", "Divide la frase en al menos dos fragmentos con /.")); break;
+    case "match": if ((q.pairs || []).length < 2) need(L("Fill in at least two pairs.", "Completa al menos dos parejas.")); break;
+    case "card":
+      if (!plain(q.prompt)) need(L("Write the front.", "Escribe el anverso."));
+      if (!plain(q.back)) need(L("Write the back.", "Escribe el reverso."));
+      break;
+  }
+  return out;
+}
+// A coloured dot and name for a bank.
+function bankChip(bank, className = "bank-chip") {
+  const chip = element("span", className);
+  chip.style.setProperty("--bank", bank.color || "#888");
+  chip.append(element("span", "bank-dot"), element("span", "", bank.name || L("Untitled bank", "Banco sin nombre")));
+  return chip;
+}
+// The banks a question is in, as toggles, and a way to make a new bank on the spot.
+function bankPicker(chosen, onChange = () => {}) {
+  const box = element("div", "bank-picker");
+  const draw = () => {
+    box.replaceChildren();
+    for (const bank of Banks.all()) {
+      const node = btn("bank-toggle", "");
+      node.style.setProperty("--bank", bank.color);
+      node.append(element("span", "bank-dot"), element("span", "", bank.name || L("Untitled bank", "Banco sin nombre")));
+      node.setAttribute("aria-pressed", String(chosen.has(bank.id)));
+      node.addEventListener("click", () => { chosen.has(bank.id) ? chosen.delete(bank.id) : chosen.add(bank.id); onChange(); draw(); });
+      box.append(node);
+    }
+    const add = btn("bank-toggle bank-new", "＋ " + L("New bank", "Nuevo banco"));
+    add.addEventListener("click", () => {
+      const input = element("input", "qe-input bank-new-name");
+      input.placeholder = L("Name of the new bank", "Nombre del nuevo banco");
+      const ok = btn("qe-secondary", L("Create", "Crear"));
+      const make = () => {
+        const name = input.value.trim();
+        if (!name) { draw(); return; }
+        chosen.add(Banks.create(name).id);
+        onChange();
+        draw();
+      };
+      ok.addEventListener("click", make);
+      input.addEventListener("keydown", event => {
+        if (event.key === "Enter" && !event.isComposing) { event.preventDefault(); event.stopPropagation(); make(); }
+        if (event.key === "Escape") { event.stopPropagation(); draw(); }
+      });
+      add.replaceWith(input, ok);
+      input.focus();
+    });
+    box.append(add);
+  };
+  draw();
+  return box;
+}
+
+// `grammar` is {key, expression, levels} (null: pick one, on the Practice page). `sources` are
+// the grammar page's sources; `banks` the banks a new question goes into.
+// `onDone(question|null, again)` is called on save or cancel.
+function questionEditor(container, {question = null, grammar = null, sources = [], prefill = null, banks = null, onDone}) {
+  const draft = Object.assign(blankQuestion(), question ? JSON.parse(JSON.stringify(question)) : {}, prefill || {});
+  if (question && question.type === "order") draft.chunks = [...question.chunks];
+  let chosen = grammar || (question && question.grammar !== undefined ? {key: question.grammar, expression: question.expression, levels: question.levels || []} : null);
+  const inBanks = new Set(question && question.id ? Banks.of(question.id).map(b => b.id) : (banks || []).filter(id => Banks.get(id)));
+  const snapshot = () => JSON.stringify([cleanQuestion(draft), [...inBanks].sort()]);
+  const initial = snapshot();
+  const form = element("form", "qe");
+  form.noValidate = true;
+  const field = (label, control, help) => {
+    const box = element("div", "qe-field");
+    const name = element("label", "qe-label", label);
+    if (control.id === "") control.id = "qe-" + Math.random().toString(36).slice(2, 8);
+    name.htmlFor = control.id;
+    box.append(name, control);
+    if (help) box.append(element("p", "qe-help", help));
+    return box;
+  };
+  const area = (value, rows, lang, onInput, images = false) => {
+    const node = element("textarea", "qe-text");
+    node.rows = rows;
+    node.value = value || "";
+    if (lang) node.lang = lang;
+    node.addEventListener("input", () => onInput(node.value));
+    if (images) acceptImages(node);
+    return node;
+  };
+  const input = (value, onInput, placeholder = "") => {
+    const node = element("input", "qe-input");
+    node.type = "text";
+    node.value = value || "";
+    node.placeholder = placeholder;
+    node.addEventListener("input", () => onInput(node.value));
+    return node;
+  };
+  // Type
+  const types = element("div", "qe-types");
+  types.setAttribute("role", "radiogroup");
+  types.setAttribute("aria-label", L("Question type", "Tipo de pregunta"));
+  const typeButtons = Object.entries(TYPES).map(([type, info]) => {
+    const node = btn("qe-type", "", info.help);
+    node.setAttribute("role", "radio");
+    node.append(element("span", "qe-type-icon", info.icon), element("span", "", info.name));
+    node.addEventListener("click", () => { draft.type = type; drawType(); });
+    node.dataset.type = type;
+    types.append(node);
+    return node;
+  });
+  form.append(types);
+  // Grammar (on the Practice page) and source
+  if (!grammar) {
+    const box = element("div", "qe-field");
+    box.append(element("span", "qe-label", L("Grammar", "Gramática")));
+    const picked = element("div", "qe-grammar");
+    const search = element("input", "qe-input");
+    search.type = "search";
+    search.placeholder = L("Search a grammar (optional)…", "Busca una gramática (opcional)…");
+    const list = element("div", "qe-suggest");
+    const drawPicked = () => {
+      picked.replaceChildren();
+      if (chosen && chosen.key) {
+        const chip = element("span", "qe-chip");
+        const word = element("span", "", chosen.expression);
+        word.lang = "ja";
+        const x = btn("qe-chip-x", "×", L("Remove", "Quitar"), true);
+        x.addEventListener("click", () => { chosen = null; drawPicked(); });
+        chip.append(word, x);
+        picked.append(chip);
+        search.hidden = true;
+      } else {
+        picked.append(element("span", "qe-help", L("No grammar: a general question.", "Sin gramática: una pregunta general.")));
+        search.hidden = false;
+      }
+    };
+    search.addEventListener("input", async () => {
+      list.replaceChildren();
+      const words = fold(search.value).split(" ").filter(Boolean);
+      if (!words.length) return;
+      let records;
+      try { records = (await loadRecords()).list; } catch { return; }
+      for (const record of records.filter(r => words.every(w => fold(`${r.terms} ${r.title || ""}`).includes(w))).slice(0, 8)) {
+        const option = btn("qe-suggest-item", "");
+        const word = element("strong", "", record.expression);
+        word.lang = "ja";
+        option.append(word, element("span", "", " " + (record.title || record.summary || "").slice(0, 60)));
+        option.addEventListener("click", () => {
+          chosen = {key: record.key, expression: record.expression, levels: record.levels};
+          search.value = "";
+          list.replaceChildren();
+          drawPicked();
+        });
+        list.append(option);
+      }
+    });
+    box.append(picked, search, list);
+    form.append(box);
+    drawPicked();
+  }
+  const sourceSelect = element("select", "qe-input");
+  const general = element("option", "", L("General (the whole grammar)", "General (toda la gramática)"));
+  general.value = "";
+  sourceSelect.append(general);
+  const knownSources = [...sources];
+  if (draft.source && !knownSources.some(s => s.name === draft.source)) knownSources.push({name: draft.source, label: draft.sourceLabel || draft.source});
+  for (const s of knownSources) {
+    const option = element("option", "", s.label);
+    option.value = s.name;
+    sourceSelect.append(option);
+  }
+  sourceSelect.value = draft.source || "";
+  if (knownSources.length) form.append(field(L("Source", "Fuente"), sourceSelect));
+  // Prompt
+  const promptLabel = element("label", "qe-label");
+  const prompt = area(draft.prompt, 3, "", value => { draft.prompt = value; }, true);
+  prompt.id = "qe-prompt";
+  promptLabel.htmlFor = prompt.id;
+  const promptBox = element("div", "qe-field");
+  promptBox.append(promptLabel, prompt);
+  form.append(promptBox);
+  const specific = element("div", "qe-specific");
+  form.append(specific);
+  // Explanation and banks
+  const explanation = area(draft.explanation, 2, "", value => { draft.explanation = value; }, true);
+  form.append(field(L("Explanation (shown after answering, optional)", "Explicación (se muestra al corregir, opcional)"), explanation));
+  const bankBox = element("div", "qe-field");
+  bankBox.append(element("span", "qe-label", L("Banks", "Bancos")), bankPicker(inBanks),
+                 element("p", "qe-help", L("Optional. A question can be in several banks, or in none.", "Opcional. Una pregunta puede estar en varios bancos, o en ninguno.")));
+  form.append(bankBox);
+  const errors = element("ul", "qe-errors");
+  errors.setAttribute("aria-live", "polite");
+  form.append(errors);
+  const foot = element("div", "qe-foot");
+  const tryIt = btn("qe-secondary", "▶ " + L("Try it", "Probar"), L("Answer it as in a practice (nothing is recorded)", "Respóndela como en una práctica (no se registra nada)"));
+  const cancel = btn("qe-secondary", L("Cancel", "Cancelar"));
+  const again = btn("qe-secondary", L("Save and add another", "Guardar y crear otra"));
+  const save = element("button", "qe-primary", L("Save", "Guardar"));
+  save.type = "submit";
+  save.title = "Ctrl+Enter";
+  foot.append(tryIt, element("span", "qe-spacer"), cancel, again, save);
+  form.append(foot);
+  container.replaceChildren(form);
+
+  function drawType() {
+    for (const node of typeButtons) node.setAttribute("aria-checked", String(node.dataset.type === draft.type));
+    const labels = {choice: L("Question", "Pregunta"), truefalse: L("Statement", "Afirmación"), cloze: L("Instruction or hint (optional)", "Instrucción o pista (opcional)"),
+                    short: L("Question", "Pregunta"), order: L("Instruction or translation (optional)", "Instrucción o traducción (opcional)"),
+                    match: L("Instruction (optional)", "Instrucción (opcional)"), card: L("Front", "Anverso")};
+    promptLabel.textContent = labels[draft.type] + " · Markdown";
+    specific.replaceChildren();
+    const type = draft.type;
+    if (type === "choice") {
+      const list = element("div", "qe-options");
+      const drawOptions = () => {
+        list.replaceChildren();
+        draft.options.forEach((option, i) => {
+          const row = element("div", "qe-option");
+          const right = element("input");
+          right.type = "checkbox";
+          right.checked = !!option.correct;
+          right.title = L("Correct", "Correcta");
+          right.setAttribute("aria-label", L(`Option ${i + 1} is correct`, `La opción ${i + 1} es correcta`));
+          right.addEventListener("change", () => { option.correct = right.checked; });
+          const text = input(option.text, value => { option.text = value; }, L(`Option ${i + 1}`, `Opción ${i + 1}`));
+          const remove = btn("qe-icon", "×", L("Remove option", "Quitar opción"), true);
+          remove.disabled = draft.options.length <= 2;
+          remove.addEventListener("click", () => { draft.options.splice(i, 1); drawOptions(); });
+          row.append(right, text, remove);
+          list.append(row);
+        });
+      };
+      drawOptions();
+      const add = btn("qe-add", "＋ " + L("Add option", "Añadir opción"));
+      add.addEventListener("click", () => { if (draft.options.length < 8) { draft.options.push({text: "", correct: false}); drawOptions(); list.lastChild.querySelector("input[type=text]").focus(); } });
+      const mix = element("label", "qe-check");
+      const box = element("input");
+      box.type = "checkbox";
+      box.checked = draft.shuffle !== false;
+      box.addEventListener("change", () => { draft.shuffle = box.checked; });
+      mix.append(box, element("span", "", L("Shuffle the options", "Barajar las opciones")));
+      specific.append(element("span", "qe-label", L("Options: tick the correct one(s)", "Opciones: marca la(s) correcta(s)")), list, add, mix);
+    } else if (type === "truefalse") {
+      const row = element("div", "qe-tf");
+      const draw = () => row.querySelectorAll("button").forEach(node => node.setAttribute("aria-pressed", String((node.dataset.value === "1") === draft.answer)));
+      for (const [value, label] of [[true, L("True", "Verdadero")], [false, L("False", "Falso")]]) {
+        const node = btn("qe-toggle", label);
+        node.dataset.value = value ? "1" : "0";
+        node.addEventListener("click", () => { draft.answer = value; draw(); });
+        row.append(node);
+      }
+      draw();
+      specific.append(element("span", "qe-label", L("The statement is…", "La afirmación es…")), row);
+    } else if (type === "cloze") {
+      const preview = element("p", "qe-preview");
+      preview.lang = "ja";
+      const drawPreview = () => {
+        preview.replaceChildren();
+        for (const part of parseCloze(draft.text)) {
+          if (part.blank === undefined) preview.append(document.createTextNode(part.text));
+          else preview.append(element("span", "qe-blank", part.answers.join(" | ")));
+        }
+      };
+      const text = area(draft.text, 3, "ja", value => { draft.text = value; drawPreview(); });
+      const box = field(L("Text with blanks", "Texto con huecos"), text,
+        L("Put what must be filled in between [brackets]; other valid answers with |, as in 雨が降った[とたん|途端]、…",
+          "Pon entre [corchetes] lo que hay que completar; otras respuestas válidas con |, como en 雨が降った[とたん|途端]、…"));
+      const forms = grammarForms();
+      const tools = element("div", "qe-tools");
+      if (forms.length) {
+        const hide = btn("qe-add", "[ ] " + L("Blank out the grammar", "Ocultar la gramática"));
+        hide.addEventListener("click", () => {
+          const form_ = forms.find(f => draft.text.includes(f) && !draft.text.includes(`[${f}`));
+          if (!form_) { toast(L("The grammar's spelling is not in the text: put the brackets by hand.", "La forma de la gramática no aparece en el texto: pon los corchetes a mano."), [], 4000); return; }
+          draft.text = draft.text.replace(form_, `[${form_}]`);
+          text.value = draft.text;
+          drawPreview();
+        });
+        tools.append(hide);
+      }
+      const bankRow = element("label", "qe-check");
+      const bank = element("input");
+      bank.type = "checkbox";
+      bank.checked = !!draft.bank;
+      bankRow.append(bank, element("span", "", L("Show a word bank to choose from", "Mostrar un banco de palabras para elegir")));
+      const distract = input(draft.distractors, value => { draft.distractors = value; }, L("Extra wrong words, separated by commas", "Palabras incorrectas extra, separadas por comas"));
+      distract.lang = "ja";
+      distract.hidden = !draft.bank;
+      bank.addEventListener("change", () => { draft.bank = bank.checked; distract.hidden = !bank.checked; });
+      specific.append(box, tools, element("span", "qe-label", L("Preview", "Vista previa")), preview, bankRow, distract);
+      drawPreview();
+    } else if (type === "short") {
+      const answers = area((draft.answers || []).join("\n"), 3, "", value => { draft.answers = value.split("\n"); });
+      specific.append(field(L("Accepted answers (one per line)", "Respuestas aceptadas (una por línea)"), answers,
+        L("Any of them counts; width, case, spaces and a final full stop do not matter.", "Vale cualquiera; no importan el ancho, las mayúsculas, los espacios ni el punto final.")));
+    } else if (type === "order") {
+      const preview = element("div", "qe-chips");
+      preview.lang = "ja";
+      const drawChips = () => { preview.replaceChildren(...draft.chunks.filter(c => c.trim()).map(c => element("span", "qv-chip", c.trim()))); };
+      const text = area(draft.chunks.join(" / "), 2, "ja", value => { draft.chunks = value.split(/[/／]/); drawChips(); });
+      const split = btn("qe-add", "✂ " + L("Split automatically", "Dividir automáticamente"), L("A first split, to check and fix by hand", "Una primera división, para revisar y corregir a mano"));
+      split.addEventListener("click", () => {
+        const forms = grammarForms();
+        const sentence = draft.chunks.join("");
+        draft.chunks = chunk(sentence, forms.find(f => sentence.includes(f)));
+        text.value = draft.chunks.join(" / ");
+        drawChips();
+      });
+      specific.append(field(L("Pieces in the right order, separated by /", "Fragmentos en el orden correcto, separados por /"), text,
+        L("They are shuffled for the answer.", "Se barajan al responder.")), split, preview);
+      drawChips();
+    } else if (type === "match") {
+      const list = element("div", "qe-pairs");
+      const drawPairs = () => {
+        list.replaceChildren();
+        draft.pairs.forEach((pair, i) => {
+          const row = element("div", "qe-pair");
+          const left = input(pair.left, value => { pair.left = value; }, L(`Item ${i + 1}`, `Elemento ${i + 1}`));
+          const right = input(pair.right, value => { pair.right = value; }, L("Its partner", "Su pareja"));
+          const remove = btn("qe-icon", "×", L("Remove pair", "Quitar pareja"), true);
+          remove.disabled = draft.pairs.length <= 2;
+          remove.addEventListener("click", () => { draft.pairs.splice(i, 1); drawPairs(); });
+          row.append(left, element("span", "qv-arrow", "→"), right, remove);
+          list.append(row);
+        });
+      };
+      drawPairs();
+      const add = btn("qe-add", "＋ " + L("Add pair", "Añadir pareja"));
+      add.addEventListener("click", () => { if (draft.pairs.length < 10) { draft.pairs.push({left: "", right: ""}); drawPairs(); list.lastChild.querySelector("input").focus(); } });
+      specific.append(element("span", "qe-label", L("Pairs", "Parejas")), list, add);
+    } else if (type === "card") {
+      const back = area(draft.back, 4, "", value => { draft.back = value; }, true);
+      specific.append(field(L("Back · Markdown", "Reverso · Markdown"), back));
+    }
+  }
+  drawType();
+
+  const build = () => {
+    const q = cleanQuestion(draft);
+    q.grammar = chosen ? chosen.key || "" : "";
+    q.expression = chosen ? chosen.expression || "" : "";
+    q.levels = chosen ? chosen.levels || [] : [];
+    q.source = sourceSelect.value;
+    q.sourceLabel = q.source ? (knownSources.find(s => s.name === q.source) || {}).label || q.source : "";
+    return q;
+  };
+  const store = keepGoing => {
+    const q = build();
+    const found = problems(q);
+    errors.replaceChildren(...found.map(text => element("li", "", text)));
+    if (found.length) return;
+    if (question && question.id) { q.id = question.id; q.created = question.created; }
+    Questions.put(q);
+    Banks.set(q.id, [...inBanks]);
+    const prefs = Store.get("bees-practice-prefs", {}) || {};
+    prefs.lastType = q.type;
+    Store.set("bees-practice-prefs", prefs, true);
+    onDone(q, keepGoing);
+  };
+  form.addEventListener("submit", event => { event.preventDefault(); store(false); });
+  again.addEventListener("click", () => store(true));
+  cancel.addEventListener("click", () => { if (!isDirty() || confirm(L("Discard the changes?", "¿Descartar los cambios?"))) onDone(null, false); });
+  tryIt.addEventListener("click", () => {
+    const q = build();
+    const found = problems(q);
+    errors.replaceChildren(...found.map(text => element("li", "", text)));
+    if (found.length) return;
+    startRunner({title: L("Preview", "Vista previa"), questions: [{...q, id: "preview"}], kind: "preview"});
+  });
+  form.addEventListener("keydown", event => { if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) { event.preventDefault(); store(false); } });
+  const isDirty = () => snapshot() !== initial;
+  setTimeout(() => prompt.focus({preventScroll: true}), 0);
+  return {isDirty};
+}
+
+// A small list of questions (the grammar page's panel).
+// `bank`: shown inside that bank (its chip is left out; ↑↓ and "take out of the bank" appear).
+function questionRow(q, {onEdit, onChanged, compact = false, bank = null}) {
+  const row = element("div", "q-row");
+  const type = TYPES[q.type] || {icon: "?", name: q.type};
+  const icon = element("span", "q-type", type.icon);
+  icon.title = type.name;
+  const body = element("div", "q-main");
+  body.append(element("p", "q-prompt", promptText(q)));
+  const info = element("p", "q-info");
+  if (!compact && q.expression) { const word = element("a", "q-grammar", q.expression); word.lang = "ja"; word.href = grammarUrl(q.grammar); info.append(word); }
+  if (q.sourceLabel) info.append(element("span", "", q.sourceLabel));
+  for (const b of Banks.of(q.id)) if (!bank || b.id !== bank.id) info.append(bankChip(b, "bank-chip small"));
+  body.append(info);
+  const tools = element("div", "q-tools");
+  const play = btn("q-tool", "▶", L("Try it", "Probar"), true);
+  play.addEventListener("click", () => startRunner({title: L("One question", "Una pregunta"), questions: [q], kind: "practice"}));
+  const edit = btn("q-tool", "✎", L("Edit", "Editar"), true);
+  edit.addEventListener("click", () => onEdit(q));
+  const copy = btn("q-tool", "⧉", L("Duplicate", "Duplicar"), true);
+  copy.addEventListener("click", () => {
+    const twin = JSON.parse(JSON.stringify(q));
+    delete twin.id; delete twin.created;
+    Questions.put(twin);
+    for (const b of Banks.of(q.id)) {
+      // The copy goes right after the original in each of its banks.
+      Banks.add(b.id, twin.id);
+      const items = Banks.get(b.id).items;
+      items.splice(items.indexOf(twin.id), 1);
+      items.splice(items.indexOf(q.id) + 1, 0, twin.id);
+    }
+    Banks.save();
+    onChanged();
+  });
+  const remove = btn("q-tool danger", "🗑", L("Delete", "Eliminar"), true);
+  remove.addEventListener("click", () => {
+    const where = Banks.of(q.id).length;
+    if (!confirm(L("Delete this question?", "¿Eliminar esta pregunta?") + (where ? " " + L(`It leaves its ${where} bank(s) too.`, `También sale de sus ${where} banco(s).`) : "") +
+                 "\n" + promptText(q).slice(0, 80))) return;
+    Questions.remove(q.id);
+    onChanged();
+  });
+  tools.append(play, edit, copy);
+  if (bank) {
+    const at = bank.items.indexOf(q.id);
+    const up = btn("q-tool", "↑", L("Move up", "Subir"), true);
+    up.disabled = at <= 0;
+    up.addEventListener("click", () => { Banks.move(bank.id, q.id, -1); onChanged(); });
+    const down = btn("q-tool", "↓", L("Move down", "Bajar"), true);
+    down.disabled = at >= bank.items.length - 1;
+    down.addEventListener("click", () => { Banks.move(bank.id, q.id, 1); onChanged(); });
+    const out = btn("q-tool", "⊖", L("Take out of this bank (the question is kept)", "Sacar de este banco (la pregunta se conserva)"), true);
+    out.addEventListener("click", () => { Banks.take(bank.id, q.id); onChanged(); });
+    tools.prepend(up, down);
+    tools.append(out);
+  }
+  tools.append(remove);
+  row.append(icon, body, tools);
+  return row;
+}
+
+// --- a grammar page: questions mode (Q) ---------------------------------------------------------
+const quizPage = document.querySelector(".entry-wrap[data-study-key]");
+if (quizPage) {
+  const key = quizPage.dataset.studyKey;
+  const expression = quizPage.dataset.studyExpression;
+  const levels = [...document.querySelectorAll(".entry-meta .level")].map(node => node.textContent.trim());
+  const grammar = {key, expression, levels};
+  const sections = [...document.querySelectorAll(".source-section[data-source]")].map(section => ({
+    section, name: section.dataset.source,
+    label: (section.querySelector(".source-heading h2") || {}).textContent || section.dataset.source,
+  }));
+  const sources = sections.map(({name, label}) => ({name, label}));
+  const sourceOf = node => { const section = node.closest(".source-section[data-source]"); return section ? section.dataset.source : ""; };
+
+  // The button beside "Study mode".
+  const opener = btn("study-toggle quiz-toggle", "? " + L("Questions", "Preguntas"), L("Questions mode: create questions and practise this grammar — Shortcut: Q", "Modo preguntas: crea preguntas y practica esta gramática — Atajo: tecla Q"));
+  const placeBar = () => { const bar = document.querySelector(".study-bar"); if (bar) bar.append(opener); else (document.querySelector(".entry-meta") || quizPage).after(opener); };
+  placeBar();
+
+  const panel = element("aside", "notes-panel quiz-panel");
+  panel.hidden = true;
+  panel.setAttribute("aria-label", L("Questions", "Preguntas"));
+  const head = element("div", "notes-head");
+  const title = element("div", "notes-title");
+  const word = element("span", "", expression);
+  word.lang = "ja";
+  title.append(element("span", "notes-kicker", L("Questions mode", "Modo preguntas")), word);
+  const tools = element("div", "notes-head-tools");
+  const practiseIcon = btn("notes-icon", "▶", L("Practise this grammar", "Practicar esta gramática"), true);
+  const close = btn("notes-close", "×", L("Close questions mode (Q)", "Cerrar el modo preguntas (Q)"), true);
+  tools.append(practiseIcon, close);
+  head.append(title, tools);
+  const body = element("div", "quiz-body");
+  panel.append(head, body);
+  document.body.append(panel);
+  let editor = null;
+  let filter = "";
+  try { filter = sessionStorage.getItem("bees-quiz-filter") || ""; } catch { /* ignore */ }
+
+  const mine = () => Questions.of(key).filter(q => !filter || (filter === "general" ? !q.source : q.source === filter));
+  const practise = () => startRunner({title: L(`Practice · ${expression}`, `Práctica · ${expression}`), questions: mine(), kind: "practice"});
+  practiseIcon.addEventListener("click", practise);
+
+  function drawList() {
+    editor = null;
+    body.replaceChildren();
+    const all = Questions.of(key);
+    const stats = element("p", "quiz-stats");
+    const inBanks = new Set(all.flatMap(q => Banks.of(q.id).map(b => b.id))).size;
+    stats.textContent = all.length
+      ? L(`${all.length} question${all.length === 1 ? "" : "s"}`, `${all.length} pregunta${all.length === 1 ? "" : "s"}`) +
+        (inBanks ? " · " + L(`in ${inBanks} bank${inBanks === 1 ? "" : "s"}`, `en ${inBanks} banco${inBanks === 1 ? "" : "s"}`) : "")
+      : L("No questions on this grammar yet.", "Aún no hay preguntas sobre esta gramática.");
+    const actions = element("div", "quiz-actions");
+    const create = btn("quiz-primary", "＋ " + L("New question", "Nueva pregunta"));
+    create.addEventListener("click", () => openEditor(null, filter && filter !== "general" ? {source: filter} : null));
+    const go = btn("quiz-secondary", "▶ " + L("Practise", "Practicar") + (mine().length ? ` (${mine().length})` : ""));
+    go.disabled = !mine().length;
+    go.addEventListener("click", practise);
+    actions.append(create, go);
+    const filterRow = element("label", "quiz-filter");
+    filterRow.append(element("span", "", L("Source", "Fuente")));
+    const select = element("select");
+    const options = [["", L("All", "Todas")], ["general", L("General", "General")], ...sources.map(s => [s.name, s.label])];
+    for (const [value, label] of options) {
+      const n = value === "" ? all.length : all.filter(q => (value === "general" ? !q.source : q.source === value)).length;
+      if (value && !n) continue;
+      const option = element("option", "", `${label} (${n})`);
+      option.value = value;
+      select.append(option);
+    }
+    select.value = [...select.options].some(o => o.value === filter) ? filter : "";
+    filter = select.value;
+    select.addEventListener("change", () => { filter = select.value; try { sessionStorage.setItem("bees-quiz-filter", filter); } catch { /* ignore */ } drawList(); });
+    filterRow.append(select);
+    const list = element("div", "quiz-list");
+    for (const q of mine()) list.append(questionRow(q, {compact: true, onEdit: q2 => openEditor(q2), onChanged: refresh}));
+    const tip = element("div", "quiz-tip");
+    tip.append(element("strong", "", L("Tips", "Consejos")));
+    const tipList = element("ul", "");
+    for (const text of [
+      L("Each example in the page now has a ＋? button: it makes a fill-in-the-blank, an ordering exercise or a flashcard from it.",
+        "Cada ejemplo de la página tiene ahora un botón ＋?: crea con él un ejercicio de completar, de ordenar o una tarjeta."),
+      L("Select any text of a source to make a question with it.", "Selecciona cualquier texto de una fuente para crear una pregunta con él."),
+      L("Put questions into your own banks (in the editor); on the Practice page you organise them and build exams.", "Mete las preguntas en tus propios bancos (en el editor); en Práctica los organizas y preparas exámenes."),
+    ]) tipList.append(element("li", "", text));
+    tip.append(tipList);
+    const more = element("a", "quiz-more", L("Open Practice →", "Ir a Práctica →"));
+    more.href = `${root}${edition}practice/`;
+    tip.append(more);
+    body.append(stats, actions);
+    if (all.length) body.append(filterRow);
+    body.append(list, tip);
+    opener.classList.toggle("has-questions", all.length > 0);
+    opener.textContent = "? " + L("Questions", "Preguntas") + (all.length ? ` (${all.length})` : "");
+    badges();
+  }
+  function openEditor(question, prefill, banks = null) {
+    if (panel.hidden) openPanel();
+    body.replaceChildren();
+    const top = element("div", "quiz-editor-head");
+    const back = btn("notes-link", "← " + L("Questions", "Preguntas"));
+    top.append(back, element("strong", "", question ? L("Edit question", "Editar pregunta") : L("New question", "Nueva pregunta")));
+    const holder = element("div", "");
+    body.append(top, holder);
+    editor = questionEditor(holder, {question, grammar, sources, prefill, banks, onDone: (q, again) => {
+      if (q) toast("✓ " + L("Question saved", "Pregunta guardada"), [], 2000);
+      if (again) openEditor(null, {type: q.type, source: q.source}, Banks.of(q.id).map(b => b.id));
+      else drawList();
+    }});
+    back.addEventListener("click", () => { if (!editor.isDirty() || confirm(L("Discard the changes?", "¿Descartar los cambios?"))) drawList(); });
+    body.scrollTop = 0;
+  }
+  // A count of questions in every source heading, while the mode is open.
+  function badges() {
+    const all = Questions.of(key);
+    for (const s of sections) {
+      let badge = s.section.querySelector(".quiz-badge");
+      if (!badge) {
+        badge = btn("quiz-badge", "", L("This source's questions", "Preguntas de esta fuente"));
+        badge.addEventListener("click", () => { filter = s.name; if (panel.hidden) openPanel(); drawList(); });
+        s.section.querySelector(".source-heading").append(badge);
+      }
+      const n = all.filter(q => q.source === s.name).length;
+      badge.textContent = `? ${n}`;
+      badge.classList.toggle("empty", !n);
+    }
+  }
+  // Examples: ＋? makes a question from them.
+  function exampleButtons() {
+    for (const li of document.querySelectorAll(".entry-content .examples li, .entry-content .inline-examples li")) {
+      if (li.querySelector(".example-ask")) continue;
+      const ja = li.querySelector(".example-japanese");
+      if (!ja) continue;
+      const ask = btn("example-ask", "＋?", L("Make a question from this example", "Crear una pregunta con este ejemplo"));
+      ask.addEventListener("click", event => { event.stopPropagation(); exampleMenu(ask, li); });
+      li.append(ask);
+    }
+  }
+  function exampleMenu(anchor, li) {
+    document.querySelector(".ask-menu")?.remove();
+    const sentence = japaneseText(li.querySelector(".example-japanese"));
+    const english = li.querySelector(".example-english");
+    const translation = english ? english.textContent.trim() : "";
+    const source = sourceOf(li);
+    const form = grammarForms().find(f => sentence.includes(f));
+    const menu = element("div", "ask-menu");
+    menu.setAttribute("role", "menu");
+    const choices = [
+      ["cloze", "▭ " + TYPES.cloze.name, () => ({type: "cloze", text: form ? sentence.replace(form, `[${form}]`) : sentence, prompt: translation, source})],
+      ["order", "⇅ " + TYPES.order.name, () => ({type: "order", chunks: chunk(sentence, form), prompt: translation, source})],
+      ["card", "▣ " + L("Flashcard (translate)", "Tarjeta (traducir)"), () => ({type: "card", prompt: sentence, back: translation || "", source})],
+    ];
+    for (const [, label, make] of choices) {
+      const item = btn("ask-item", label);
+      item.setAttribute("role", "menuitem");
+      item.addEventListener("click", () => {
+        menu.remove();
+        openEditor(null, make());
+        if (!form) setTimeout(() => toast(L("The grammar's spelling was not found in this example: adjust the question by hand.", "No se encontró la forma de la gramática en este ejemplo: ajusta la pregunta a mano."), [], 5000), 300);
+      });
+      menu.append(item);
+    }
+    document.body.append(menu);
+    const box = anchor.getBoundingClientRect();
+    menu.style.top = `${scrollY + box.bottom + 4}px`;
+    menu.style.left = `${Math.max(8, Math.min(innerWidth - menu.offsetWidth - 8, scrollX + box.right - menu.offsetWidth))}px`;
+    menu.querySelector("button").focus();
+    const away = event => { if (!menu.contains(event.target)) { menu.remove(); removeEventListener("mousedown", away, true); } };
+    addEventListener("mousedown", away, true);
+    menu.addEventListener("keydown", event => { if (event.key === "Escape") { event.stopPropagation(); menu.remove(); anchor.focus(); } });
+  }
+  // Select text in a source: a button makes a question with it.
+  const selectionButton = btn("selection-ask", "＋? " + L("Question", "Pregunta"));
+  selectionButton.hidden = true;
+  document.body.append(selectionButton);
+  let selectionText = "", selectionSource = "";
+  document.addEventListener("selectionchange", () => {
+    if (panel.hidden || document.body.classList.contains("edit-mode")) { selectionButton.hidden = true; return; }
+    const selection = getSelection();
+    if (!selection.rangeCount || selection.isCollapsed) { selectionButton.hidden = true; return; }
+    const range = selection.getRangeAt(0);
+    const host = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
+    if (!host || !host.closest(".entry-content")) { selectionButton.hidden = true; return; }
+    const holder = element("div");
+    holder.append(range.cloneContents());
+    selectionText = japaneseText(holder).slice(0, 600);
+    if (!selectionText) { selectionButton.hidden = true; return; }
+    selectionSource = sourceOf(host);
+    const box = range.getBoundingClientRect();
+    selectionButton.hidden = false;
+    selectionButton.style.top = `${scrollY + box.bottom + 6}px`;
+    selectionButton.style.left = `${Math.max(8, scrollX + box.left)}px`;
+  });
+  selectionButton.addEventListener("mousedown", event => event.preventDefault());
+  selectionButton.addEventListener("click", () => {
+    selectionButton.hidden = true;
+    openEditor(null, {type: "cloze", text: selectionText, source: selectionSource});
+    toast(L("Put the part to hide between [brackets], or choose another type.", "Pon entre [corchetes] la parte que quieras ocultar, o elige otro tipo."), [], 5000);
+  });
+
+  function openPanel() {
+    document.dispatchEvent(new CustomEvent("bees:panel", {detail: "quiz"}));
+    panel.hidden = false;
+    document.body.classList.add("quiz-open");
+    opener.setAttribute("aria-pressed", "true");
+    Store.set("bees-quiz-open", "1", true);
+    exampleButtons();
+    drawList();
+  }
+  function closePanel(force = false) {
+    if (!force && editor && editor.isDirty() && !confirm(L("Discard the question you are writing?", "¿Descartar la pregunta que estás escribiendo?"))) return false;
+    panel.hidden = true;
+    editor = null;
+    document.body.classList.remove("quiz-open");
+    opener.setAttribute("aria-pressed", "false");
+    selectionButton.hidden = true;
+    Store.remove("bees-quiz-open");
+    return true;
+  }
+  function refresh() { if (!panel.hidden && !editor) drawList(); else { badges(); } }
+  opener.addEventListener("click", () => (panel.hidden ? openPanel() : closePanel()));
+  close.addEventListener("click", () => closePanel());
+  document.addEventListener("bees:panel", event => { if (event.detail !== "quiz" && !panel.hidden) closePanel(true); });
+  document.addEventListener("bees:data-changed", refresh);
+  // Edit mode rewrites explanations: their examples get their ＋? buttons again.
+  document.addEventListener("bees:content-changed", () => { if (!panel.hidden) exampleButtons(); });
+  document.addEventListener("keydown", event => {
+    if (runnerOpen || document.querySelector(".modal-shade")) return;
+    if (event.key === "Escape" && !panel.hidden && !document.querySelector(".ask-menu")) { closePanel(); return; }
+    if (event.key.toLowerCase() !== "q" || event.ctrlKey || event.metaKey || event.altKey || event.repeat || typing()) return;
+    event.preventDefault();
+    panel.hidden ? openPanel() : closePanel();
+  });
+  opener.setAttribute("aria-pressed", "false");
+  badges();
+  if (Store.get("bees-quiz-open")) openPanel();
+}
+
+// --- the Practice page --------------------------------------------------------------------------
+const EXAMS_KEY = "bees-exams";
+const Exams = {
+  data: {v: 1, exams: {}},
+  load() { const data = Store.get(EXAMS_KEY); this.data = data && data.exams ? data : {v: 1, exams: {}}; },
+  save() { return Store.set(EXAMS_KEY, this.data); },
+};
+Exams.load();
+const defaultExam = () => ({name: "", banks: [], levels: [], types: [], count: 20, minutes: 15, mode: "exam", shuffle: true, passing: 70});
+// The questions an exam draws from: those of the chosen banks (all of them when none is chosen).
+function examPool(config) {
+  const banks = (config.banks || []).map(id => Banks.get(id)).filter(Boolean);
+  const seen = new Set();
+  const base = banks.length ? banks.flatMap(bank => Banks.questions(bank)).filter(q => !seen.has(q.id) && seen.add(q.id)) : Questions.all();
+  return base.filter(q => {
+    if ((config.levels || []).length && !(q.levels || []).some(level => config.levels.includes(level))) return false;
+    if ((config.types || []).length && !config.types.includes(q.type)) return false;
+    return true;
+  });
+}
+function startExam(config, template = null) {
+  const pool = examPool(config);
+  const chosen = (config.shuffle ? shuffle(pool) : pool).slice(0, Math.max(1, config.count));
+  const banks = (config.banks || []).map(id => Banks.get(id)).filter(Boolean).map(b => b.name);
+  startRunner({title: config.name || L("Exam", "Examen"), questions: chosen, mode: config.mode, limit: config.mode === "exam" ? config.minutes * 60 : 0,
+               kind: config.mode === "exam" ? "exam" : "practice", passing: config.mode === "exam" ? config.passing : 0, template, banks});
+  if (template && Exams.data.exams[template]) { Exams.data.exams[template].last = Date.now(); Exams.save(); }
+}
+const plural = (n, en, es) => L(`${n} ${en}${n === 1 ? "" : "s"}`, `${n} ${es}${n === 1 ? "" : "s"}`);
+const questionCount = n => plural(n, "question", "pregunta");
+const searchText = q => fold(JSON.stringify([q.prompt, q.text, q.options, q.answers, q.chunks, q.pairs, q.back, q.explanation, q.expression, q.sourceLabel]));
+
+// A bank's name, description and colour.
+function bankForm(bank, onSave) {
+  const box = element("form", "bank-form");
+  box.noValidate = true;
+  const name = element("input", "qe-input");
+  name.value = bank ? bank.name : "";
+  name.placeholder = L("e.g. Particles, N3 conditionals, mistakes to fix…", "p. ej. Partículas, Condicionales N3, Errores que corregir…");
+  name.maxLength = 80;
+  const description = element("textarea", "qe-text");
+  description.rows = 2;
+  description.value = bank ? bank.description || "" : "";
+  description.placeholder = L("What is in it, what it is for (optional)", "Qué contiene, para qué es (opcional)");
+  let color = bank ? bank.color : BANK_COLORS[Banks.all().length % BANK_COLORS.length];
+  const colors = element("div", "bank-colors");
+  colors.setAttribute("role", "radiogroup");
+  colors.setAttribute("aria-label", L("Colour", "Color"));
+  for (const value of BANK_COLORS) {
+    const swatch = btn("bank-swatch", "", value, true);
+    swatch.style.setProperty("--bank", value);
+    swatch.setAttribute("role", "radio");
+    swatch.setAttribute("aria-checked", String(value === color));
+    swatch.addEventListener("click", () => { color = value; colors.querySelectorAll("button").forEach(node => node.setAttribute("aria-checked", String(node === swatch))); });
+    colors.append(swatch);
+  }
+  const label = (text, control) => { const row = element("label", "qe-field"); row.append(element("span", "qe-label", text), control); return row; };
+  const colorRow = element("div", "qe-field");
+  colorRow.append(element("span", "qe-label", L("Colour", "Color")), colors);
+  const error = element("p", "qe-errors");
+  const foot = element("div", "qe-foot");
+  const save = element("button", "qe-primary", bank ? L("Save", "Guardar") : L("Create bank", "Crear banco"));
+  save.type = "submit";
+  foot.append(element("span", "qe-spacer"), save);
+  box.append(label(L("Name", "Nombre"), name), label(L("Description", "Descripción"), description), colorRow, error, foot);
+  box.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!name.value.trim()) { error.textContent = L("Give the bank a name.", "Ponle un nombre al banco."); name.focus(); return; }
+    onSave({name: name.value.trim(), description: description.value.trim(), color});
+  });
+  return box;
+}
+
+const practicePage = document.querySelector("#practice");
+if (practicePage) {
+  const TABS = [["banks", L("Banks", "Bancos")], ["questions", L("All questions", "Todas las preguntas")], ["exams", L("Exams", "Exámenes")], ["history", L("History", "Historial")]];
+  const banner = element("div", "p-banner-holder");
+  const nav = element("div", "practice-tabs");
+  nav.setAttribute("role", "tablist");
+  const view = element("div", "practice-view");
+  practicePage.append(banner, nav, view);
+  const tabButtons = TABS.map(([id, label]) => {
+    const node = btn("practice-tab", label);
+    node.setAttribute("role", "tab");
+    node.dataset.tab = id;
+    node.addEventListener("click", () => { location.hash = id; });
+    nav.append(node);
+    return node;
+  });
+  nav.addEventListener("keydown", event => {
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    const at = tabButtons.indexOf(document.activeElement);
+    if (at < 0) return;
+    const next = tabButtons[(at + (event.key === "ArrowRight" ? 1 : -1) + tabButtons.length) % tabButtons.length];
+    next.focus();
+    next.click();
+  });
+  // #banks, #bank/<id>, #questions, #exams, #history
+  const route = () => {
+    const hash = decodeURIComponent(location.hash.slice(1));
+    if (hash.startsWith("bank/")) return Banks.get(hash.slice(5)) ? {tab: "banks", bank: hash.slice(5)} : {tab: "banks"};
+    return {tab: TABS.some(([id]) => id === hash) ? hash : "banks"};
+  };
+  const section = (title, ...children) => { const box = element("section", "p-section"); if (title) box.append(element("h2", "", title)); box.append(...children); return box; };
+
+  function render() {
+    const {tab, bank} = route();
+    for (const node of tabButtons) {
+      node.setAttribute("aria-selected", String(node.dataset.tab === tab));
+      node.tabIndex = node.dataset.tab === tab ? 0 : -1;
+    }
+    const key = location.hash;
+    const scroll = scrollY;
+    drawBanner();
+    view.replaceChildren();
+    if (bank) drawBank(Banks.get(bank));
+    else ({banks: drawBanks, questions: drawQuestions, exams: drawExams, history: drawHistory})[tab]();
+    if (render.same === key) scrollTo(0, scroll);
+    render.same = key;
+  }
+  addEventListener("hashchange", () => { render.same = null; render(); scrollTo(0, 0); });
+  document.addEventListener("bees:data-changed", () => { if (!runnerOpen && !document.querySelector(".modal-shade")) render(); });
+
+  // An exam left half-way, on every tab.
+  function drawBanner() {
+    banner.replaceChildren();
+    const progress = Store.get(PROGRESS_KEY);
+    if (!progress || !progress.items) return;
+    const box = element("div", "p-banner");
+    const left = progress.deadline ? progress.deadline - Date.now() : 0;
+    box.append(element("span", "", `⏱ ${L("Exam in progress", "Examen en curso")}: ${progress.title}` +
+      (progress.deadline ? ` · ${left > 0 ? duration(left) + " " + L("left", "restantes") : L("time is up", "sin tiempo")}` : "")));
+    const resume = btn("quiz-primary", L("Continue", "Continuar"));
+    resume.addEventListener("click", () => startRunner({title: progress.title, mode: "exam", resume: progress, limit: progress.limit, passing: progress.passing,
+                                                        template: progress.template, banks: progress.banks || [], kind: "exam"}));
+    const drop = btn("quiz-secondary", L("Discard", "Descartar"));
+    drop.addEventListener("click", () => { if (confirm(L("Discard the exam in progress?", "¿Descartar el examen en curso?"))) { Store.remove(PROGRESS_KEY); render(); } });
+    box.append(resume, drop);
+    banner.append(box);
+  }
+
+  function editBank(bank) {
+    let closeModal = null;
+    const form = bankForm(bank, values => {
+      if (bank) { Object.assign(bank, values); Banks.touch(bank); Banks.save(); closeModal(); render(); return; }
+      const made = Banks.create(values.name, values.description, values.color);
+      closeModal();
+      location.hash = "bank/" + made.id;
+    });
+    closeModal = modal(bank ? L("Edit bank", "Editar banco") : L("New bank", "Nuevo banco"), form);
+  }
+
+  // Banks: your own collections of questions, in your order.
+  function drawBanks() {
+    const banks = Banks.all();
+    const all = Questions.all();
+    const banked = new Set(banks.flatMap(b => b.items));
+    const loose = all.filter(q => !banked.has(q.id)).length;
+    const bar = element("div", "p-toolbar");
+    const create = btn("quiz-primary", "＋ " + L("New bank", "Nuevo banco"));
+    create.addEventListener("click", () => editBank(null));
+    const question = btn("quiz-secondary", "＋ " + L("New question", "Nueva pregunta"));
+    question.addEventListener("click", () => editInModal(null));
+    bar.append(create, question, element("span", "qe-spacer"), importButton());
+    view.append(bar);
+    const grid = element("div", "bank-grid");
+    banks.forEach((bank, at) => {
+      const card = element("article", "bank-card");
+      card.style.setProperty("--bank", bank.color);
+      const open = element("a", "bank-card-open");
+      open.href = "#bank/" + encodeURIComponent(bank.id);
+      open.append(element("h3", "", bank.name || L("Untitled bank", "Banco sin nombre")));
+      if (bank.description) open.append(element("p", "bank-card-text", bank.description));
+      const n = Banks.questions(bank).length;
+      open.append(element("p", "bank-card-meta", questionCount(n) + (bank.updated ? ` · ${when(bank.updated)}` : "")));
+      const tools = element("div", "bank-card-tools");
+      const play = btn("quiz-secondary", "▶ " + L("Practise", "Practicar"));
+      play.disabled = !n;
+      play.addEventListener("click", () => startRunner({title: bank.name, questions: Banks.questions(bank), shuffle: true, kind: "practice"}));
+      const before = btn("q-tool", "←", L("Move earlier", "Mover antes"), true);
+      before.disabled = at === 0;
+      before.addEventListener("click", () => { Banks.shift(bank.id, -1); render(); });
+      const after = btn("q-tool", "→", L("Move later", "Mover después"), true);
+      after.disabled = at === banks.length - 1;
+      after.addEventListener("click", () => { Banks.shift(bank.id, 1); render(); });
+      const edit = btn("q-tool", "✎", L("Rename, describe, recolour", "Renombrar, describir, cambiar color"), true);
+      edit.addEventListener("click", () => editBank(bank));
+      tools.append(play, element("span", "qe-spacer"), before, after, edit);
+      card.append(open, tools);
+      grid.append(card);
+    });
+    const special = (group, title, text, n) => {
+      const card = element("a", "bank-card bank-card-special");
+      card.href = "#questions";
+      card.addEventListener("click", () => { listState.group = group; listState.selected.clear(); });
+      card.append(element("h3", "", title), element("p", "bank-card-text", text), element("p", "bank-card-meta", questionCount(n)));
+      return card;
+    };
+    if (all.length) {
+      grid.append(special("all", L("All questions", "Todas las preguntas"), L("Every question you wrote, in or out of a bank.", "Todas las preguntas que escribiste, estén o no en un banco."), all.length));
+      if (loose) grid.append(special("loose", L("Not in any bank", "Sin banco"), L("Questions you have not put in a bank yet.", "Preguntas que aún no metiste en ningún banco."), loose));
+    }
+    view.append(grid);
+    if (!banks.length) {
+      const steps = element("ol", "p-steps");
+      for (const text of [
+        L("Create a bank and give it a name: a topic, a level, a textbook lesson, your mistakes… whatever suits you.", "Crea un banco y ponle nombre: un tema, un nivel, una lección del libro, tus errores… lo que te sirva."),
+        L("Write questions here, or in a grammar point: press Q there; the ＋? beside each example makes one in a click.", "Escribe preguntas aquí, o en una gramática: pulsa Q allí; el ＋? junto a cada ejemplo crea una con un clic."),
+        L("Choose their banks in the editor, or add existing questions from a bank's page; order them as you like.", "Elige sus bancos en el editor, o añade preguntas existentes desde la página de un banco; ordénalas como quieras."),
+        L("Practise a bank, or build a timed exam from one or several banks.", "Practica un banco o prepara un examen con tiempo a partir de uno o varios bancos."),
+      ]) steps.append(element("li", "", text));
+      view.append(section(L("How banks work", "Cómo funcionan los bancos"), steps));
+    }
+  }
+
+  // One bank: its questions in your order.
+  const bankState = {id: null, q: "", type: "", selected: new Set()};
+  function drawBank(bank) {
+    if (bankState.id !== bank.id) Object.assign(bankState, {id: bank.id, q: "", type: "", selected: new Set()});
+    const questions = Banks.questions(bank);
+    const head = element("div", "bank-head");
+    head.style.setProperty("--bank", bank.color);
+    const back = element("a", "notes-link", "← " + L("Banks", "Bancos"));
+    back.href = "#banks";
+    const title = element("h2", "bank-title");
+    title.append(element("span", "bank-dot"), document.createTextNode(bank.name || L("Untitled bank", "Banco sin nombre")));
+    head.append(back, title);
+    if (bank.description) head.append(element("p", "bank-description", bank.description));
+    head.append(element("p", "bank-card-meta", questionCount(questions.length) + ` · ${L("created", "creado")} ${new Date(bank.created).toLocaleDateString(spanish ? "es" : "en")}`));
+    const actions = element("div", "bank-actions");
+    const action = (className, text, title, run, disabled = false) => { const node = btn(className, text, title); node.disabled = disabled; node.addEventListener("click", run); actions.append(node); return node; };
+    action("quiz-primary", "▶ " + L("Practise in order", "Practicar en orden"), "", () => startRunner({title: bank.name, questions, kind: "practice"}), !questions.length);
+    action("quiz-secondary", "🔀 " + L("Shuffled", "Barajadas"), L("Practise in random order", "Practicar en orden aleatorio"),
+           () => startRunner({title: bank.name, questions, shuffle: true, kind: "practice"}), !questions.length);
+    action("quiz-secondary", "⏱ " + L("Exam", "Examen"), L("Build an exam from this bank", "Preparar un examen con este banco"), () => {
+      examDraft = Object.assign(defaultExam(), {name: bank.name, banks: [bank.id], count: Math.min(20, questions.length) || 20});
+      Store.set("bees-exam-draft", examDraft, true);
+      location.hash = "exams";
+    }, !questions.length);
+    action("quiz-secondary", "✎", L("Rename, describe, recolour", "Renombrar, describir, cambiar color"), () => editBank(bank));
+    action("quiz-secondary", "⧉", L("Duplicate the bank (same questions, not copies)", "Duplicar el banco (las mismas preguntas, no copias)"), () => {
+      const twin = Banks.create(`${bank.name} (${L("copy", "copia")})`, bank.description, bank.color);
+      Banks.add(twin.id, bank.items);
+      location.hash = "bank/" + twin.id;
+    });
+    actions.append(exportMenu(() => scope(), bank));
+    action("quiz-secondary danger", "🗑", L("Delete the bank", "Eliminar el banco"), () => deleteBank(bank));
+    head.append(actions);
+    view.append(head);
+
+    const bar = element("div", "p-toolbar");
+    const create = btn("quiz-primary", "＋ " + L("New question", "Nueva pregunta"));
+    create.addEventListener("click", () => editInModal(null, [bank.id]));
+    const addOld = btn("quiz-secondary", "＋ " + L("Add existing questions", "Añadir preguntas existentes"));
+    addOld.disabled = Questions.all().length === questions.length;
+    addOld.addEventListener("click", () => pickQuestions(bank));
+    const search = searchBox(bankState, L("Search in this bank…", "Buscar en este banco…"));
+    const type = typeSelect(bankState);
+    bar.append(create, addOld, element("span", "qe-spacer"), search, type);
+    view.append(bar);
+    const words = fold(bankState.q).split(" ").filter(Boolean);
+    const filtered = Boolean(words.length || bankState.type);
+    const list = questions.filter(q => (!bankState.type || q.type === bankState.type) && words.every(w => searchText(q).includes(w)));
+    const scope = () => (bankState.selected.size ? list.filter(q => bankState.selected.has(q.id)) : list);
+    view.append(listView(list, bankState, {bank, filtered,
+      empty: questions.length ? L("No question matches.", "Ninguna pregunta coincide.")
+        : L("This bank is empty. Write a new question or add some you already have.", "Este banco está vacío. Escribe una pregunta nueva o añade alguna que ya tengas.")}));
+  }
+  function deleteBank(bank) {
+    const n = bank.items.length;
+    if (!confirm(L(`Delete the bank “${bank.name}”? Its ${n} question(s) are kept (in All questions and any other bank).`,
+                   `¿Eliminar el banco «${bank.name}»? Sus ${n} pregunta(s) se conservan (en Todas las preguntas y en sus otros bancos).`))) return;
+    const alone = Banks.questions(bank).filter(q => Banks.of(q.id).length === 1);
+    delete Banks.data.banks[bank.id];
+    Banks.save();
+    if (alone.length && confirm(L(`${alone.length} of them were only in this bank. Delete those questions too?`,
+                                  `${alone.length} de ellas solo estaban en este banco. ¿Eliminar también esas preguntas?`))) Questions.remove(alone.map(q => q.id));
+    location.hash = "banks";
+  }
+
+  // Every question, with a few filters.
+  const listState = {group: "all", q: "", type: "", sort: "recent", selected: new Set()};
+  function drawQuestions() {
+    const all = Questions.all();
+    const banked = new Set(Banks.all().flatMap(b => b.items));
+    const groups = [["all", L("All", "Todas"), () => true], ["loose", L("Not in any bank", "Sin banco"), q => !banked.has(q.id)],
+                    ["general", L("Without grammar", "Sin gramática"), q => !q.grammar],
+                    ...LEVELS.map(level => ["level:" + level, level, q => (q.levels || []).includes(level)])];
+    if (!groups.some(([id]) => id === listState.group)) listState.group = "all";
+    const bar = element("div", "p-toolbar");
+    const create = btn("quiz-primary", "＋ " + L("New question", "Nueva pregunta"));
+    create.addEventListener("click", () => editInModal(null));
+    const group = element("select", "bank-select");
+    group.setAttribute("aria-label", L("Show", "Mostrar"));
+    for (const [id, label, test] of groups) {
+      const n = all.filter(test).length;
+      if (id.startsWith("level:") && !n) continue;
+      group.append(Object.assign(element("option", "", `${label} (${n})`), {value: id}));
+    }
+    group.value = listState.group;
+    group.addEventListener("change", () => { listState.group = group.value; listState.selected.clear(); render(); });
+    const sort = element("select", "bank-select");
+    sort.setAttribute("aria-label", L("Order", "Orden"));
+    for (const [value, label] of [["recent", L("Newest first", "Más recientes")], ["old", L("Oldest first", "Más antiguas")], ["grammar", L("By grammar", "Por gramática")]]) {
+      sort.append(Object.assign(element("option", "", label), {value}));
+    }
+    sort.value = listState.sort;
+    sort.addEventListener("change", () => { listState.sort = sort.value; render(); });
+    bar.append(create, group, searchBox(listState, L("Search questions, answers, grammar…", "Buscar en preguntas, respuestas, gramática…")), typeSelect(listState), sort,
+               element("span", "qe-spacer"), importButton());
+    view.append(bar);
+    const test = (groups.find(([id]) => id === listState.group) || groups[0])[2];
+    const words = fold(listState.q).split(" ").filter(Boolean);
+    const list = all.filter(q => test(q) && (!listState.type || q.type === listState.type) && words.every(w => searchText(q).includes(w)));
+    const sorts = {
+      recent: (a, b) => (b.created || 0) - (a.created || 0),
+      old: (a, b) => (a.created || 0) - (b.created || 0),
+      grammar: (a, b) => (a.expression || "￿").localeCompare(b.expression || "￿", "ja") || (a.created || 0) - (b.created || 0),
+    };
+    list.sort(sorts[listState.sort]);
+    view.append(listView(list, listState, {
+      empty: all.length ? L("No question matches.", "Ninguna pregunta coincide.")
+        : L("No questions yet. Write one here, or open a grammar point and press Q to write them next to its explanations.",
+            "Aún no hay preguntas. Escribe una aquí, o abre una gramática y pulsa Q para escribirlas junto a sus explicaciones.")}));
+  }
+
+  function searchBox(state, placeholder) {
+    const search = element("input", "notes-search");
+    search.type = "search";
+    search.placeholder = placeholder;
+    search.value = state.q;
+    let timer = 0;
+    search.addEventListener("input", () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        state.q = search.value;
+        render();
+        const again = view.querySelector(".p-toolbar input[type=search]");
+        if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); }
+      }, 200);
+    });
+    return search;
+  }
+  function typeSelect(state) {
+    const select = element("select", "bank-select");
+    select.setAttribute("aria-label", L("Type", "Tipo"));
+    select.append(Object.assign(element("option", "", L("All types", "Todos los tipos")), {value: ""}));
+    for (const [type, info] of Object.entries(TYPES)) select.append(Object.assign(element("option", "", `${info.icon} ${info.name}`), {value: type}));
+    select.value = state.type;
+    select.addEventListener("change", () => { state.type = select.value; render(); });
+    return select;
+  }
+  function bankSelect(label, exclude, run) {
+    const select = element("select", "bank-select");
+    select.setAttribute("aria-label", label);
+    select.append(Object.assign(element("option", "", label), {value: ""}));
+    for (const bank of Banks.all()) if (bank.id !== exclude) select.append(Object.assign(element("option", "", bank.name), {value: bank.id}));
+    select.append(Object.assign(element("option", "", "＋ " + L("New bank…", "Nuevo banco…")), {value: "new"}));
+    select.addEventListener("change", () => {
+      let id = select.value;
+      select.value = "";
+      if (!id) return;
+      if (id === "new") {
+        const name = prompt(L("Name of the new bank", "Nombre del nuevo banco"));
+        if (!name || !name.trim()) return;
+        id = Banks.create(name.trim()).id;
+      }
+      run(Banks.get(id));
+    });
+    return select;
+  }
+
+  // A list of questions with a selection, shared by a bank and All questions.
+  function listView(list, state, {bank = null, filtered = false, empty}) {
+    const box = element("div", "bank-main");
+    for (const id of [...state.selected]) if (!list.some(q => q.id === id)) state.selected.delete(id);
+    const picked = () => list.filter(q => state.selected.has(q.id));
+    const scope = () => (state.selected.size ? picked() : list);
+    const bulk = element("div", "bank-bulk");
+    const pickAll = element("input");
+    pickAll.type = "checkbox";
+    pickAll.checked = list.length > 0 && list.every(q => state.selected.has(q.id));
+    pickAll.disabled = !list.length;
+    pickAll.setAttribute("aria-label", L("Select all shown", "Seleccionar todas las mostradas"));
+    pickAll.addEventListener("change", () => { for (const q of list) pickAll.checked ? state.selected.add(q.id) : state.selected.delete(q.id); render(); });
+    bulk.append(pickAll, element("span", "bank-count", state.selected.size ? L(`${state.selected.size} selected`, `${state.selected.size} seleccionadas`) : questionCount(list.length)));
+    if (!bank) {
+      const play = btn("quiz-secondary", "▶ " + L("Practise", "Practicar"));
+      play.disabled = !list.length;
+      play.addEventListener("click", () => startRunner({title: L("Practice", "Práctica"), questions: scope(), shuffle: true, kind: "practice"}));
+      bulk.append(play, exportMenu(scope));
+    }
+    if (state.selected.size) {
+      if (bank) {
+        const play = btn("quiz-secondary", "▶ " + L("Practise these", "Practicar estas"));
+        play.addEventListener("click", () => startRunner({title: bank.name, questions: picked(), kind: "practice"}));
+        bulk.append(play);
+      }
+      const ids = () => picked().map(q => q.id);
+      bulk.append(bankSelect(bank ? L("Copy to bank…", "Copiar a banco…") : L("Add to bank…", "Añadir a banco…"), bank && bank.id, target => {
+        Banks.add(target.id, ids());
+        toast("✓ " + L(`Added to “${target.name}”`, `Añadidas a «${target.name}»`), [], 2500);
+        state.selected.clear();
+        render();
+      }));
+      if (bank) {
+        bulk.append(bankSelect(L("Move to bank…", "Mover a banco…"), bank.id, target => {
+          Banks.add(target.id, ids());
+          Banks.take(bank.id, ids());
+          toast("✓ " + L(`Moved to “${target.name}”`, `Movidas a «${target.name}»`), [], 2500);
+          state.selected.clear();
+          render();
+        }));
+        const out = btn("quiz-secondary", "⊖ " + L("Take out of the bank", "Sacar del banco"));
+        out.addEventListener("click", () => { Banks.take(bank.id, ids()); state.selected.clear(); render(); });
+        bulk.append(out);
+      }
+      const remove = btn("quiz-secondary danger", "🗑 " + L("Delete", "Eliminar"));
+      remove.addEventListener("click", () => {
+        if (!confirm(L(`Delete ${state.selected.size} questions everywhere (from every bank)? This cannot be undone.`,
+                       `¿Eliminar ${state.selected.size} preguntas de todas partes (de todos los bancos)? No se puede deshacer.`))) return;
+        Questions.remove(ids());
+        state.selected.clear();
+        render();
+      });
+      const clear = btn("notes-link", L("Clear selection", "Quitar selección"));
+      clear.addEventListener("click", () => { state.selected.clear(); render(); });
+      bulk.append(remove, clear);
+    }
+    box.append(bulk);
+    if (bank && filtered && list.length) box.append(element("p", "qe-help", L("↑↓ move a question in the whole bank, not only among those shown.", "↑↓ mueven la pregunta en todo el banco, no solo entre las mostradas.")));
+    const rows = element("div", "bank-list");
+    const shown = state.shown || 60;
+    for (const q of list.slice(0, shown)) {
+      const holder = element("div", "bank-row" + (state.selected.has(q.id) ? " selected" : ""));
+      const pick = element("input");
+      pick.type = "checkbox";
+      pick.checked = state.selected.has(q.id);
+      pick.setAttribute("aria-label", L("Select", "Seleccionar"));
+      pick.addEventListener("change", () => { pick.checked ? state.selected.add(q.id) : state.selected.delete(q.id); render(); });
+      if (bank) holder.append(element("span", "bank-pos", String(bank.items.indexOf(q.id) + 1)));
+      holder.append(pick, questionRow(q, {onEdit: question => editInModal(question), onChanged: render, bank}));
+      rows.append(holder);
+    }
+    if (!list.length) rows.append(element("p", "notes-none bank-empty", empty));
+    box.append(rows);
+    if (list.length > shown) {
+      const more = btn("load-more", L("Show more", "Mostrar más"));
+      more.addEventListener("click", () => { state.shown = shown + 60; render(); });
+      box.append(more);
+    }
+    return box;
+  }
+
+  // Add questions you already have to a bank.
+  function pickQuestions(bank) {
+    const box = element("div", "pick");
+    const chosen = new Set();
+    const search = element("input", "notes-search");
+    search.type = "search";
+    search.placeholder = L("Search…", "Buscar…");
+    const only = element("label", "qe-check");
+    const onlyLoose = element("input");
+    onlyLoose.type = "checkbox";
+    only.append(onlyLoose, element("span", "", L("Only those not in any bank", "Solo las que no están en ningún banco")));
+    const list = element("div", "pick-list");
+    const foot = element("div", "qe-foot");
+    const add = btn("qe-primary", "");
+    foot.append(element("span", "qe-spacer"), add);
+    box.append(search, only, list, foot);
+    const banked = new Set(Banks.all().flatMap(b => b.items));
+    const candidates = Questions.all().filter(q => !bank.items.includes(q.id)).sort((a, b) => (b.created || 0) - (a.created || 0));
+    const draw = () => {
+      list.replaceChildren();
+      const words = fold(search.value).split(" ").filter(Boolean);
+      const shown = candidates.filter(q => (!onlyLoose.checked || !banked.has(q.id)) && words.every(w => searchText(q).includes(w)));
+      for (const q of shown.slice(0, 200)) {
+        const row = element("label", "pick-row");
+        const check = element("input");
+        check.type = "checkbox";
+        check.checked = chosen.has(q.id);
+        check.addEventListener("change", () => { check.checked ? chosen.add(q.id) : chosen.delete(q.id); count(); });
+        const text = element("span", "pick-text");
+        text.append(element("span", "q-type", (TYPES[q.type] || {}).icon || "?"), element("span", "", " " + promptText(q)));
+        if (q.expression) text.append(Object.assign(element("small", "", " · " + q.expression), {lang: "ja"}));
+        row.append(check, text);
+        list.append(row);
+      }
+      if (!shown.length) list.append(element("p", "notes-none", candidates.length ? L("No question matches.", "Ninguna pregunta coincide.") : L("Every question is already in this bank.", "Todas las preguntas ya están en este banco.")));
+    };
+    const count = () => { add.textContent = L(`Add ${chosen.size}`, `Añadir ${chosen.size}`); add.disabled = !chosen.size; };
+    search.addEventListener("input", draw);
+    onlyLoose.addEventListener("change", draw);
+    draw();
+    count();
+    const closeModal = modal(L(`Add questions to “${bank.name}”`, `Añadir preguntas a «${bank.name}»`), box, {wide: true});
+    add.addEventListener("click", () => { Banks.add(bank.id, [...chosen]); closeModal(); render(); });
+  }
+
+  function editInModal(question, banks = null) {
+    const holder = element("div", "");
+    const closeModal = modal(question ? L("Edit question", "Editar pregunta") : L("New question", "Nueva pregunta"), holder, {wide: true});
+    questionEditor(holder, {question, grammar: null, banks, onDone: (q, again) => {
+      closeModal();
+      render();
+      if (q) toast("✓ " + L("Question saved", "Pregunta guardada"), [], 2000);
+      if (again) editInModal(null, Banks.of(q.id).map(b => b.id));
+    }});
+  }
+
+  function importButton() {
+    const label = element("label", "notes-action", L("Import", "Importar"));
+    label.title = L("A bank or questions exported from Shiori, or a full copy", "Un banco o preguntas exportados desde Shiori, o una copia completa");
+    const input = element("input");
+    input.type = "file";
+    input.accept = "application/json,.json";
+    input.hidden = true;
+    label.append(input);
+    input.addEventListener("change", async () => {
+      const file = input.files[0];
+      input.value = "";
+      if (!file) return;
+      try { await importQuestions(JSON.parse(await file.text())); }
+      catch { toast(L("This file is not a Shiori bank, question list or copy.", "Este archivo no es un banco, una lista de preguntas ni una copia de Shiori."), [], 5000); }
+    });
+    return label;
+  }
+  function exportMenu(list, bank = null) {
+    const menu = element("details", "bank-export");
+    menu.append(element("summary", "quiz-secondary", "⤓ " + L("Export", "Exportar") + " ▾"));
+    const items = element("div", "bank-export-menu");
+    for (const [format, label] of [["json", L("JSON (to share or import)", "JSON (para compartir o importar)")],
+                                   ["csv", L("CSV (spreadsheet)", "CSV (hoja de cálculo)")], ["anki", L("Anki (text, tab-separated)", "Anki (texto separado por tabulaciones)")]]) {
+      const node = btn("ask-item", label);
+      node.addEventListener("click", () => { menu.open = false; exportQuestions(list(), format, bank); });
+      items.append(node);
+    }
+    menu.append(items);
+    return menu;
+  }
+  const fileName = text => String(text || "").replace(/[\\/:*?"<>|\s]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "questions";
+  async function exportQuestions(list, format, bank = null) {
+    if (!list.length) return toast(L("Nothing to export.", "No hay nada que exportar."), [], 2500);
+    const base = bank ? `shiori-${fileName(bank.name)}` : "shiori-questions";
+    if (format === "json") {
+      const images = {};
+      const text = JSON.stringify(list).replace(/\\"/g, '"');
+      for (const {ref} of Images.refs(text)) {
+        if (!ref.startsWith("img:") || images[ref.slice(4)]) continue;
+        try { const data = await Images.dataUrl(ref); if (data) images[ref.slice(4)] = data; } catch { /* ignore */ }
+      }
+      const data = {app: "shiori-questions", v: 2, questions: list, images};
+      if (bank) data.bank = {name: bank.name, description: bank.description || "", color: bank.color, items: list.map(q => q.id)};
+      saveFile(`${base}-${today()}.json`, "application/json", JSON.stringify(data, null, 1));
+      return;
+    }
+    const cell = value => `"${String(value ?? "").replace(/"/g, '""')}"`;
+    if (format === "csv") {
+      const lines = [["id", "type", "grammar", "source", "banks", "prompt", "answer", "explanation"].join(",")];
+      for (const q of list) {
+        lines.push([q.id, q.type, q.expression, q.sourceLabel, Banks.of(q.id).map(b => b.name).join("; "), q.type === "cloze" ? q.text : q.prompt,
+                    expectedText(q), q.explanation].map(cell).join(","));
+      }
+      saveFile(`${base}-${today()}.csv`, "text/csv", "﻿" + lines.join("\r\n"));
+      return;
+    }
+    const field = text => String(text || "").replace(/\t/g, " ").replace(/\r?\n/g, "<br>");
+    const lines = ["#separator:tab", "#html:true", "#tags column:3"];
+    for (const q of list) {
+      let front = q.type === "cloze" ? q.text.replace(CLOZE, "＿＿") : q.prompt || "";
+      if (q.type === "cloze" && q.prompt) front = `${q.text.replace(CLOZE, "＿＿")}<br><small>${q.prompt}</small>`;
+      if (q.type === "choice") front += "<br>" + q.options.map((o, i) => `${i + 1}. ${o.text}`).join("<br>");
+      if (q.type === "order") front += "<br>" + shuffle(q.chunks).join(" / ");
+      if (q.type === "match") front += "<br>" + q.pairs.map(p => p.left).join("<br>");
+      const back = (q.type === "card" ? q.back : expectedText(q)) + (q.explanation ? `<br><br>${q.explanation}` : "");
+      const tags = [...Banks.of(q.id).map(b => b.name), q.expression ? `shiori::${q.expression}` : "shiori"].map(tag => tag.replace(/\s+/g, "_")).join(" ");
+      lines.push([field(front), field(back), tags].join("\t"));
+    }
+    saveFile(`${base}-anki-${today()}.txt`, "text/plain", lines.join("\n"));
+  }
+  async function importQuestions(data) {
+    if (data && data.app === "shiori") {
+      const counts = await Backup.restore(data);
+      Exams.load();
+      toast(L(`Copy imported: ${counts.questions[0]} new questions, ${counts.questions[1]} updated; ${counts.banks[0]} new banks.`,
+              `Copia importada: ${counts.questions[0]} preguntas nuevas, ${counts.questions[1]} actualizadas; ${counts.banks[0]} bancos nuevos.`), [], 5000);
+      render();
+      return;
+    }
+    const list = Array.isArray(data && data.questions) ? data.questions : data && typeof data.questions === "object" ? Object.values(data.questions) : null;
+    if (!list) throw new Error("format");
+    for (const [id, url] of Object.entries(data.images || {})) {
+      if (/^[\w-]+$/.test(id) && String(url).startsWith("data:image/")) { try { await Images.fromDataUrl(id, url); } catch { /* ignore */ } }
+    }
+    let added = 0, updated = 0;
+    const ids = [];
+    for (const q of list) {
+      if (!q || typeof q !== "object" || !TYPES[q.type]) continue;
+      delete q.stats;
+      delete q.tags;
+      const mine = q.id && Questions.get(q.id);
+      if (!mine) { q.id ||= newId(); Questions.data.questions[q.id] = q; added++; }
+      else if ((q.updated || 0) > (mine.updated || 0)) { Questions.data.questions[q.id] = q; updated++; }
+      ids.push(q.id);
+    }
+    Questions.save();
+    let where = "";
+    if (data.bank && ids.length) {
+      const names = new Set(Banks.all().map(b => b.name));
+      let name = String(data.bank.name || L("Imported bank", "Banco importado")).slice(0, 80);
+      for (let n = 2; names.has(name); n++) name = `${String(data.bank.name).slice(0, 74)} (${n})`;
+      const bank = Banks.create(name, String(data.bank.description || ""), BANK_COLORS.includes(data.bank.color) ? data.bank.color : "");
+      const order = Array.isArray(data.bank.items) ? data.bank.items.filter(id => ids.includes(id)) : ids;
+      Banks.add(bank.id, [...order, ...ids.filter(id => !order.includes(id))]);
+      where = L(` into the new bank “${name}”`, ` en el nuevo banco «${name}»`);
+      location.hash = "bank/" + bank.id;
+    }
+    toast(L(`Imported${where}: ${added} new, ${updated} updated.`, `Importadas${where}: ${added} nuevas, ${updated} actualizadas.`), [], 5000);
+    render();
+  }
+
+  // Exams: chosen banks, a number of questions, a clock; kept as templates to take again.
+  let examDraft = Object.assign(defaultExam(), Store.get("bees-exam-draft", {}) || {});
+  function drawExams() {
+    const draft = examDraft;
+    draft.banks = (draft.banks || []).filter(id => Banks.get(id));
+    const saveDraft = () => Store.set("bees-exam-draft", draft, true);
+    const form = element("form", "exam-form");
+    form.noValidate = true;
+    const row = (label, ...controls) => { const box = element("div", "exam-row"); box.append(element("span", "qe-label", label), ...controls); return box; };
+    const chips = (values, chosen, label, style) => {
+      const box = element("div", "exam-chips");
+      for (const value of values) {
+        const node = btn("exam-chip", label(value));
+        if (style) style(node, value);
+        node.setAttribute("aria-pressed", String(chosen.includes(value)));
+        node.addEventListener("click", () => {
+          const at = chosen.indexOf(value);
+          at < 0 ? chosen.push(value) : chosen.splice(at, 1);
+          saveDraft();
+          render();
+        });
+        box.append(node);
+      }
+      return box;
+    };
+    const name = element("input", "qe-input");
+    name.value = draft.name;
+    name.placeholder = L("e.g. N3 mock exam", "p. ej. Simulacro N3");
+    name.addEventListener("input", () => { draft.name = name.value; saveDraft(); });
+    form.append(row(L("Name", "Nombre"), name));
+    const banks = Banks.all();
+    const bankChips = banks.length
+      ? chips(banks.map(b => b.id), draft.banks, id => `${Banks.get(id).name} (${Banks.get(id).items.length})`, (node, id) => { node.classList.add("bank-tinted"); node.style.setProperty("--bank", Banks.get(id).color); })
+      : element("span", "qe-help", L("No banks yet: the exam uses all your questions.", "Aún no hay bancos: el examen usa todas tus preguntas."));
+    form.append(row(L("Banks", "Bancos"), bankChips, element("span", "qe-help", draft.banks.length ? "" : L("None chosen: all your questions.", "Ninguno elegido: todas tus preguntas."))));
+    form.append(row(L("Levels", "Niveles"), chips(LEVELS, draft.levels, v => v)));
+    form.append(row(L("Types", "Tipos"), chips(Object.keys(TYPES), draft.types, type => `${TYPES[type].icon} ${TYPES[type].name}`)));
+    const available = examPool(draft).length;
+    const count = element("input", "qe-input exam-number");
+    count.type = "number";
+    count.min = "1";
+    count.max = "500";
+    count.value = String(draft.count);
+    const note = () => L(`${available} available · the exam takes ${Math.min(available, draft.count)}`, `${available} disponibles · el examen toma ${Math.min(available, draft.count)}`);
+    const availableText = element("span", "qe-help", note());
+    count.addEventListener("input", () => { draft.count = Math.max(1, Number(count.value) || 1); saveDraft(); availableText.textContent = note(); });
+    form.append(row(L("How many", "Cuántas"), count, availableText));
+    const modes = element("div", "exam-chips");
+    for (const [value, label] of [["exam", L("Exam: corrected at the end, with a clock; the result is kept", "Examen: corrección al final, con reloj; el resultado se guarda")],
+                                  ["practice", L("Practice: corrected after each question; nothing is kept", "Práctica: corrección en cada pregunta; no se guarda nada")]]) {
+      const node = btn("exam-chip", label);
+      node.setAttribute("aria-pressed", String(draft.mode === value));
+      node.addEventListener("click", () => { draft.mode = value; saveDraft(); render(); });
+      modes.append(node);
+    }
+    form.append(row(L("Mode", "Modo"), modes));
+    const select = (value, options, onChange) => {
+      const node = element("select", "qe-input");
+      for (const [v, label] of options) node.append(Object.assign(element("option", "", label), {value: v}));
+      node.value = value;
+      node.addEventListener("change", () => { onChange(node.value); saveDraft(); });
+      return node;
+    };
+    if (draft.mode === "exam") {
+      form.append(row(L("Time", "Tiempo"), select(String(draft.minutes), [["0", L("No limit", "Sin límite")], ...[5, 10, 15, 20, 30, 45, 60, 90, 120].map(m => [String(m), `${m} min`])],
+        v => { draft.minutes = Number(v); })));
+      const passing = element("input", "qe-input exam-number");
+      passing.type = "number";
+      passing.min = "0";
+      passing.max = "100";
+      passing.value = String(draft.passing);
+      passing.addEventListener("input", () => { draft.passing = Math.max(0, Math.min(100, Number(passing.value) || 0)); saveDraft(); });
+      form.append(row(L("Pass mark", "Nota para aprobar"), passing, element("span", "qe-help", L("% (0: none)", "% (0: ninguna)"))));
+    }
+    const shuffleBox = element("label", "qe-check");
+    const shuffleInput = element("input");
+    shuffleInput.type = "checkbox";
+    shuffleInput.checked = !!draft.shuffle;
+    shuffleInput.addEventListener("change", () => { draft.shuffle = shuffleInput.checked; saveDraft(); });
+    shuffleBox.append(shuffleInput, element("span", "", L("Shuffle the questions (otherwise, in the banks' order)", "Barajar las preguntas (si no, en el orden de los bancos)")));
+    form.append(row("", shuffleBox));
+    const foot = element("div", "qe-foot");
+    const start = element("button", "quiz-primary", "▶ " + L("Start", "Empezar"));
+    start.type = "submit";
+    start.disabled = !available;
+    const keep = btn("quiz-secondary", "☆ " + L("Save as a template", "Guardar como plantilla"));
+    const reset = btn("notes-link", L("Reset the form", "Restablecer el formulario"));
+    reset.addEventListener("click", () => { examDraft = defaultExam(); Store.set("bees-exam-draft", examDraft, true); render(); });
+    keep.addEventListener("click", () => {
+      // A loaded template is updated, unless it was given a new name (then it is a new one).
+      const old = draft.template && Exams.data.exams[draft.template];
+      const id = old && (!draft.name || draft.name === old.name) ? draft.template : newId();
+      const {template, ...config} = draft;
+      Exams.data.exams[id] = Object.assign(Exams.data.exams[id] || {created: Date.now()}, {id, config: JSON.parse(JSON.stringify(config)), name: config.name || L("Exam", "Examen")});
+      draft.template = id;
+      Exams.save();
+      saveDraft();
+      toast("✓ " + L("Template saved", "Plantilla guardada"), [], 2000);
+      render();
+    });
+    foot.append(start, keep, element("span", "qe-spacer"), reset);
+    form.append(foot);
+    form.addEventListener("submit", event => { event.preventDefault(); if (available) startExam(draft, draft.template || null); });
+    view.append(section(draft.template && Exams.data.exams[draft.template] ? L("Edit the exam", "Editar el examen") : L("Build an exam", "Crear un examen"), form));
+    // Templates.
+    const templates = Object.values(Exams.data.exams).sort((a, b) => (b.last || b.created || 0) - (a.last || a.created || 0));
+    const list = element("div", "exam-list");
+    for (const exam of templates) {
+      const c = Object.assign(defaultExam(), exam.config);
+      const card = element("div", "exam-card");
+      card.append(element("h3", "", exam.name));
+      const bankNames = (c.banks || []).map(id => Banks.get(id)).filter(Boolean).map(b => b.name);
+      const parts = [bankNames.join(", ") || L("all questions", "todas las preguntas"), c.levels.join(" "), `${c.count} ${L("questions", "preguntas")}`,
+                     c.mode === "exam" ? (c.minutes ? `${c.minutes} min` : L("no limit", "sin límite")) : L("practice", "práctica")].filter(Boolean);
+      card.append(element("p", "exam-meta", parts.join(" · ")));
+      const taken = Results.data.sessions.filter(s => s.template === exam.id);
+      if (taken.length) {
+        const last = element("a", "exam-meta exam-last", L(`Last taken ${when(taken[0].finished)}: ${taken[0].score} % · ${taken.length} in History`,
+                                                           `Último ${when(taken[0].finished)}: ${taken[0].score} % · ${taken.length} en el historial`));
+        last.href = "#history";
+        card.append(last);
+      }
+      const actions = element("div", "exam-actions");
+      const go = btn("quiz-primary", "▶ " + L("Start", "Empezar"));
+      go.disabled = !examPool(c).length;
+      go.addEventListener("click", () => startExam(c, exam.id));
+      const edit = btn("quiz-secondary", "✎", L("Load into the form", "Cargar en el formulario"), true);
+      edit.addEventListener("click", () => { examDraft = Object.assign(defaultExam(), JSON.parse(JSON.stringify(c)), {template: exam.id}); Store.set("bees-exam-draft", examDraft, true); render(); scrollTo({top: 0, behavior: "smooth"}); });
+      const remove = btn("quiz-secondary danger", "🗑", L("Delete template", "Eliminar plantilla"), true);
+      remove.addEventListener("click", () => { if (confirm(L("Delete this template? Its results stay in History.", "¿Eliminar esta plantilla? Sus resultados siguen en el historial."))) { delete Exams.data.exams[exam.id]; Exams.save(); render(); } });
+      actions.append(go, edit, remove);
+      card.append(actions);
+      list.append(card);
+    }
+    if (!templates.length) list.append(element("p", "notes-none", L("Save an exam as a template to take it again later.", "Guarda un examen como plantilla para repetirlo más tarde.")));
+    view.append(section(L("Your exams", "Tus exámenes"), list));
+  }
+
+  // History: the exams you handed in, to look back at.
+  function drawHistory() {
+    const sessions = Results.data.sessions.filter(s => s.kind === "exam");
+    if (!sessions.length) {
+      view.append(element("p", "notes-none", L("Exams you hand in are kept here, with your answers, so you can look back at them. Practices are not saved.",
+                                               "Aquí se guardan los exámenes que entregas, con tus respuestas, para que puedas consultarlos. Las prácticas no se guardan.")));
+      return;
+    }
+    const table = element("div", "p-history");
+    for (const s of sessions) {
+      const line = element("div", "p-history-row");
+      const open = btn("p-history-open", "");
+      const title = element("strong", "", s.title);
+      open.append(title, element("span", "", new Date(s.finished).toLocaleString(spanish ? "es" : "en", {dateStyle: "medium", timeStyle: "short"})),
+                  element("span", "", `${s.correct}/${s.total}`),
+                  element("span", "p-score" + (s.passing ? (s.score >= s.passing ? " pass" : " fail") : ""), `${s.score} %`),
+                  element("span", "", "⏱ " + duration(s.duration)));
+      if ((s.banks || []).length) open.append(element("span", "p-history-banks", s.banks.join(", ")));
+      open.addEventListener("click", () => sessionDetail(s));
+      const remove = btn("q-tool danger", "🗑", L("Delete this result", "Eliminar este resultado"), true);
+      remove.addEventListener("click", () => {
+        if (!confirm(L("Delete this result?", "¿Eliminar este resultado?"))) return;
+        Results.data.sessions = Results.data.sessions.filter(x => x.id !== s.id);
+        Results.save();
+        render();
+      });
+      line.append(open, remove);
+      table.append(line);
+    }
+    const tools = element("div", "p-history-tools");
+    tools.append(element("span", "qe-help", plural(sessions.length, "exam", "examen")), element("span", "qe-spacer"));
+    const clear = btn("quiz-secondary danger", L("Clear history", "Borrar historial"));
+    clear.addEventListener("click", () => {
+      if (!confirm(L("Delete every saved exam result? Your questions, banks and templates stay. This cannot be undone.",
+                     "¿Borrar todos los resultados de exámenes? Tus preguntas, bancos y plantillas se conservan. No se puede deshacer."))) return;
+      Results.data.sessions = [];
+      Results.save();
+      render();
+    });
+    tools.append(clear);
+    view.append(section("", tools, table));
+  }
+  function sessionDetail(s) {
+    const box = element("div", "session-detail");
+    box.append(element("p", "results-sub", `${new Date(s.finished).toLocaleString(spanish ? "es" : "en")} · ${s.correct}/${s.total} · ${s.score} % · ⏱ ${duration(s.duration)}` +
+      (s.limit ? ` / ${duration(s.limit * 1000)}` : "") + (s.passing ? ` · ${s.score >= s.passing ? L("passed", "aprobado") : L("not passed", "no aprobado")} (${s.passing} %)` : "") +
+      (s.timeUp ? " · " + L("time ran out", "se acabó el tiempo") : "")));
+    if ((s.banks || []).length) box.append(element("p", "results-sub", `${L("Banks", "Bancos")}: ${s.banks.join(", ")}`));
+    const list = element("ol", "results-list");
+    for (const item of s.items || []) {
+      const row = element("li", item.correct ? "right" : "wrong");
+      const top = element("div", "session-line");
+      top.append(element("span", "results-mark", item.correct ? "✓" : "✗"), element("span", "results-prompt", item.prompt || item.expression));
+      row.append(top);
+      row.append(element("p", "session-answer", `${L("Your answer", "Tu respuesta")}: ${item.answer}`));
+      if (!item.correct && item.expected) row.append(element("p", "session-expected", `${L("Expected", "Esperada")}: ${item.expected}`));
+      if (item.expression && item.grammar) { const link = element("a", "q-grammar", item.expression); link.lang = "ja"; link.href = grammarUrl(item.grammar); row.append(link); }
+      list.append(row);
+    }
+    box.append(list);
+    const wrong = (s.items || []).filter(i => !i.correct).map(i => Questions.get(i.q)).filter(Boolean);
+    if (wrong.length) {
+      const again = btn("quiz-primary", `↻ ${L("Practise the ones I missed", "Practicar las falladas")} (${wrong.length})`);
+      again.addEventListener("click", () => { closeDetail(); startRunner({title: L("The ones I missed", "Las falladas"), questions: wrong, kind: "practice"}); });
+      box.append(again);
+    }
+    const closeDetail = modal(s.title, box, {wide: true});
+  }
+  render();
+}

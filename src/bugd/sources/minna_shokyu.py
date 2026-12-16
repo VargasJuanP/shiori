@@ -26,7 +26,7 @@ from .registry import register_extractor
 
 FILES = ("shokyu1.md", "shokyu2.md")
 BOOKS = {"shokyu1.md": "初級 I", "shokyu2.md": "初級 II"}
-SOURCE_LABEL = "みんなの日本語 初級 Notas gramaticales"
+SOURCE_LABEL = "みんなの日本語 初級"
 
 _LESSON = re.compile(r"#{1,2} Lección (\d+)\s*$")
 _BOLD_POINT = re.compile(r"\*\*(\d+)\.\s*(.+?)\*\*\s*(.*?)\s*$")

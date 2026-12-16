@@ -151,7 +151,7 @@ def test_library_lists_each_grammar_point_once_with_its_spellings(tmp_path):
         # Sources are chosen above the explanations, not listed in a sidebar.
         assert 'class="source-picker"' in main and 'entry-sidebar' not in main
         assert main.index('class="source-picker"') < main.index('class="source-section"')
-        assert 'data-pick="all"' in main and 'class="chip-solo"' in main and 'data-source=' in main
+        assert 'data-pick=' not in main and 'class="chip-solo"' not in main and 'class="chip-toggle"' in main and 'data-source=' in main
     sitemap = (tmp_path / 'sitemap.xml').read_text()
     assert grammar_url('ながら') in sitemap and grammar_url('乍ら') not in sitemap
 

@@ -42,8 +42,7 @@ SPANISH_UI = {
     "Main navigation": "Navegación principal", "The library": "La biblioteca", "Our sources": "Nuestras fuentes",
     "Original sources": "Fuentes originales", "English edition": "Edición en inglés",
     "Edición en español": "Edición en español", "Get the dictionary": "Obtén el diccionario",
-    "made for the curious": "hecho para curiosos",
-    "A little more understanding, one grammar point at a time.": "Un poco más de comprensión, un punto gramatical a la vez.",
+    "Japanese grammar": "gramática japonesa",
     "GitHub ↗": "GitHub ↗",
     "Explanations belong to their credited sources.": "Las explicaciones pertenecen a las fuentes citadas.",
     "Also": "También", "source": "fuente", "sources": "fuentes", "Read explanations": "Leer explicaciones",
@@ -58,8 +57,15 @@ SPANISH_UI = {
     "Read this source entry ↗": "Ver esta entrada en la fuente ↗", "Visit source ↗": "Visitar la fuente ↗",
     "This source lists the form without an explanation.": "Esta fuente registra la forma sin explicación.",
     "Read the original source text": "Leer el texto original de la fuente",
-    "About": "Acerca de",
-    "Show or hide this source": "Mostrar u ocultar esta fuente", "Show only": "Mostrar solo",
+    "About": "Acerca de", "My notes": "Mis notas", "Practice": "Práctica",
+    "Your question banks, timed exams and their history. Everything stays in this browser.":
+        "Tus bancos de preguntas, exámenes con tiempo y su historial. Todo se guarda en este navegador.",
+    "Enable JavaScript to practise.": "Activa JavaScript para practicar.", "Help": "Ayuda", "Dark mode": "Modo oscuro", "Shortcuts and settings": "Atajos y ajustes", "YOUR STUDY": "TU ESTUDIO",
+    "Your notes and study marks stay in this browser. Export them to keep a copy or to move them to another device.":
+        "Tus notas y marcas de estudio se guardan en este navegador. Expórtalas para tener una copia o para llevarlas a otro dispositivo.",
+    "Enable JavaScript to see your notes.": "Activa JavaScript para ver tus notas.",
+    "Show or hide this source": "Mostrar u ocultar esta fuente",
+    "Show or hide this source (double-click: only this one)": "Mostrar u ocultar esta fuente (doble clic: solo esta)", "Show only": "Mostrar solo",
     "Show only this source (or double-click it)": "Mostrar solo esta fuente (o haz doble clic sobre ella)",
     "Sources in this entry": "Fuentes de esta entrada", "SOURCES IN THIS ENTRY": "FUENTES DE ESTA ENTRADA",
     "Showing {shown} of {total} sources · your choice is remembered on every entry":
@@ -300,7 +306,8 @@ def search_record(entry: dict, *, english: bool = False, spellings: list[str] = 
             "path": grammar_path(entry["expression"], english=english, spanish=spanish)}
 
 
-BEE = '<svg class="bee" viewBox="0 0 40 40" aria-hidden="true"><path d="M17 14c-9-14-17 0-6 6M23 14c9-14 17 0 6 6" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="20" cy="24" rx="10" ry="11" fill="currentColor"/><path d="M12 20h16M11 26h18" stroke="var(--paper)" stroke-width="3"/><path d="M16 13l-3-5m11 5 3-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+BEE = ('<svg class="bee" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 3.5h16v32l-8-6.5-8 6.5z" fill="currentColor"/>'
+       '<path d="M16 11h8M16 16h5" stroke="var(--paper)" stroke-width="2" stroke-linecap="round"/></svg>')  # 栞, a bookmark
 
 
 def shell(title: str, body: str, *, root: str, path: str, english: bool, translators: str = "",
@@ -315,6 +322,13 @@ def shell(title: str, body: str, *, root: str, path: str, english: bool, transla
     # The original edition has no "English edition" link (user's choice, 2026-12-15).
     edition_link = (f'<a class="edition-link" href="{alternate}">{t(edition)} <span aria-hidden="true">↗</span></a>'
                     if english or spanish else '')
+    # The Spanish edition also links its English twin (the same page under en/), so the
+    # editions can be switched without the L key (on a phone, say).
+    english_twin = ("en/" + path[3:]) if spanish and path.startswith("es/") else "en/" if spanish and path in ("es", "es/") else None
+    if english_twin == "en/sources/":
+        english_twin = "sources/"
+    english_link = (f'<a class="edition-link" href="{root}{english_twin}" hreflang="en">English edition <span aria-hidden="true">↗</span></a>'
+                    if english_twin else '')
     spanish_link = (f'<a class="edition-link" href="{spanish_page}" hreflang="es">Edición en español <span aria-hidden="true">↗</span></a>'
                     if spanish_page and not spanish else '')
     # No model names on the site: the translation credits live in the README (user's choice).
@@ -323,20 +337,22 @@ def shell(title: str, body: str, *, root: str, path: str, english: bool, transla
               else 'Original source text, brought together with care.')
     return f'''<!doctype html>
 <html lang="{'es' if spanish else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(title)} · Bee’s Grammar</title><meta name="description" content="{escape(description)}">
-<meta name="theme-color" content="#f7f5ef"><link rel="canonical" href="{SITE_URL}/{canonical or path}">
-<meta property="og:title" content="{escape(title)} · Bee’s Grammar"><meta property="og:description" content="{escape(description)}">
+<title>{escape(title)} · Shiori</title><meta name="description" content="{escape(description)}">
+<meta name="theme-color" content="#faf8f3"><link rel="canonical" href="{SITE_URL}/{canonical or path}">
+<meta property="og:title" content="{escape(title)} · Shiori"><meta property="og:description" content="{escape(description)}">
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{asset(root, 'site.css')}">
-<script src="{asset(root, 'site.js')}" defer></script></head>
+<script>try{{var d=localStorage.getItem("bees-dark");if(d==="1"||(d===null&&matchMedia("(prefers-color-scheme: dark)").matches)){{document.documentElement.classList.add("dark");document.querySelector('meta[name="theme-color"]').content="#17181a"}}if(localStorage.getItem("bees-notes-open")&&localStorage.getItem("bees-notes-full")){{document.documentElement.classList.add("notes-boot");setTimeout(function(){{document.documentElement.classList.remove("notes-boot")}},3000)}}}}catch(e){{}}</script>
+<script src="{asset(root, 'site.js')}" defer></script><script src="{asset(root, 'quiz.js')}" defer></script><script src="{asset(root, 'edit.js')}" defer></script></head>
 <body data-root="{root}" data-english="{'true' if english else 'false'}"{' data-edition="es"' if spanish else ''}><a class="skip" href="#main">{t('Skip to content')}</a>
-<header class="site-header"><div class="header-inner"><a class="brand" href="{home}">{BEE}<span>bee’s<span class="brand-sub">{t('grammar dictionary')}</span></span></a>
-<nav aria-label="{t('Main navigation')}"><a href="{home}#library">{t('The library')}</a><a class="sources-nav" href="{home if spanish else root}sources/">{t('Our sources')}</a>
-{edition_link}{spanish_link}
-<a href="{home}about/">{t('About')}</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="{home}">{BEE}<span>shiori<span class="brand-sub"><span lang="ja">栞</span> · {t('Japanese grammar')}</span></span></a>
+<nav aria-label="{t('Main navigation')}"><a href="{home}#library">{t('The library')}</a><a class="notes-nav" href="{home}notes/">{t('My notes')}</a><a class="practice-nav" href="{home}practice/">{t('Practice')}</a>
+<a class="sources-nav" href="{home if spanish else root}sources/">{t('Our sources')}</a><a class="help-nav" href="{home}help/">{t('Help')}</a>
+<button type="button" class="theme-toggle" aria-pressed="false" aria-label="{t('Dark mode')}">☾</button>
 <a class="download-nav" href="{home}about/#download">{t('Get the dictionary')} <span aria-hidden="true">↓</span></a></nav></div></header>
 <main id="main">{body}</main>
-<footer class="site-footer"><div class="footer-inner"><a class="brand" href="{home}">{BEE}<span>bee’s<span class="brand-sub">{t('made for the curious')}</span></span></a>
-<p>{t('A little more understanding, one grammar point at a time.')}</p><a href="{REPO_URL}">{t('GitHub ↗')}</a></div>
+<footer class="site-footer"><div class="footer-inner"><a class="brand" href="{home}">{BEE}<span>shiori<span class="brand-sub"><span lang="ja">栞</span> · {t('Japanese grammar')}</span></span></a>
+<a href="{REPO_URL}">{t('GitHub ↗')}</a></div>
+<div class="footer-links">{english_link}{edition_link}{spanish_link}<a href="{home}help/">{t('Shortcuts and settings')}</a></div>
 <div class="footer-credit">{t('Explanations belong to their credited sources.')} {credit}</div></footer></body></html>'''
 
 
@@ -359,29 +375,23 @@ def spanish_homepage(records: list[dict], labels: dict, example_count: int, *, t
     options = "".join(f'<option value="{escape(name)}">{escape(label)}</option>' for name, label in sorted(labels.items(), key=lambda x: x[1]))
     initial = "".join(card(record, root=root, spanish=True) for record in records[:36])
     count = f"{len(records):,}"
-    hero = f'''<section class="hero wrap"><div class="hero-copy"><div class="eyebrow"><span class="small-dot"></span> UNA GUÍA DE CAMPO DEL JAPONÉS</div>
-<h2>Gramática,<br><em>en español.</em></h2><p class="hero-description">Todas las fuentes. Todas las explicaciones. Ahora en español, con el japonés original siempre a mano.</p>
-<p class="translation-note">Edición en español. Las explicaciones escritas en japonés se mantienen en japonés.</p>
-<a class="primary" href="../#library">Busca un punto gramatical <span aria-hidden="true">↗</span></a>
-<div class="hero-stats"><div><strong>{count}</strong><span>entradas gramaticales</span></div><div><strong>{len(labels)}</strong><span>fuentes de gramática</span></div><div><strong>{example_count:,}</strong><span>ejemplos para explorar</span></div></div></div>
-<div class="hero-art" aria-hidden="true"><div class="art-grid"></div><span class="art-note">una pequeña partícula, todo un nuevo significado</span>
-<div class="paper-back"><span lang="ja">日本語の、<br>なるほど。</span></div><div class="paper-front"><div class="paper-meta"><span>NOTAS DE GRAMÁTICA</span><span class="level n4">N4</span></div>
-<div class="paper-word" lang="ja">ながら<span>nagara</span></div><div class="paper-line"></div><p>mientras; al mismo tiempo</p>
-<div class="paper-example" lang="ja">音楽を聞き<span>ながら</span><br>日本語を勉強する。</div><p class="paper-translation">Estudio japonés mientras escucho música.</p>
-<div class="paper-bottom"><span>Un punto. Muchas perspectivas.</span><span>↗</span></div></div><span class="art-star">✳</span></div></section>'''
-    body = f'''<section class="library wrap" id="library"><div class="section-heading"><div class="eyebrow">LA BIBLIOTECA DE GRAMÁTICA</div><h1>Encuentra tu próximo <em>“¡ajá!”.</em></h1><p>Busca una partícula, explora un patrón o descubre qué te funciona.</p></div>
+    hero = f'''<section class="hero hero-plain wrap"><div class="hero-copy"><h2>Acerca de Shiori</h2>
+<p class="hero-description">Shiori reúne en una página, para cada punto gramatical, las explicaciones y los ejemplos de {len(labels)} fuentes de gramática japonesa. En esta edición el texto de las fuentes está traducido al español; las explicaciones escritas en japonés se mantienen en japonés y el original sigue a mano.</p>
+<p class="hero-credit">Basado en Bee’s Ultimate Grammar Dictionary, de bee-san. Cada explicación pertenece a la fuente que la acompaña.</p>
+<a class="primary" href="../#library">Ir a la biblioteca <span aria-hidden="true">→</span></a>
+<div class="hero-stats"><div><strong>{count}</strong><span>entradas gramaticales</span></div><div><strong>{len(labels)}</strong><span>fuentes</span></div><div><strong>{example_count:,}</strong><span>ejemplos</span></div></div></div></section>'''
+    body = f'''<section class="library wrap" id="library"><div class="section-heading"><h1>Biblioteca de gramática</h1><p>Busca por forma, lectura o significado. Filtra por nivel del JLPT, fuente o estado de estudio.</p></div>
 <form class="search-form" role="search"><label class="sr-only" for="grammar-search">Busca gramática, significado o lectura</label><span class="search-icon" aria-hidden="true">⌕</span>
 <input id="grammar-search" name="q" type="search" placeholder="Busca gramática, significado o lectura…" autocomplete="off"><kbd aria-hidden="true">/</kbd></form>
 <div class="filters"><div class="level-filters" role="group" aria-label="Filtrar por nivel del JLPT"><button type="button" class="active" data-level="" aria-pressed="true">Todos los niveles</button>
 {''.join(f'<button type="button" data-level="{level}" aria-pressed="false">{level}</button>' for level in ('N5','N4','N3','N2','N1'))}</div>
 <label class="source-filter">Fuente <select id="source-filter"><option value="">Todas las fuentes</option>{options}</select></label></div>
-<div class="results-heading"><p id="result-count" role="status" aria-live="polite">{count} entradas gramaticales</p><span>Algo nuevo que entender.</span></div>
+<div class="results-heading"><p id="result-count" role="status" aria-live="polite">{count} entradas gramaticales</p></div>
 <div class="grammar-grid" id="grammar-results">{initial}</div><div id="search-empty" class="empty-state" hidden><span>✳</span><h3>No se encontraron puntos gramaticales</h3><p>Prueba con una forma más corta, un significado en español o un filtro distinto.</p><button type="button" id="clear-filters">Borrar búsqueda y filtros</button></div>
 <p id="search-error" class="search-error" role="alert" hidden>No se pudo cargar la búsqueda. <button type="button" id="retry-search">Intentar de nuevo</button></p>
-<button class="load-more" type="button" id="load-more" hidden>Explorar más gramática <span aria-hidden="true">↓</span></button><noscript><p>Activa JavaScript para buscar y filtrar toda la biblioteca.</p></noscript></section>'''
-    about_body = f'''<div class="library-band"><span>UNA BÚSQUEDA. TODAS LAS EXPLICACIONES.</span><span lang="ja">文法がわかると、日本語がもっと楽しくなる。</span><span class="band-flower">✳</span></div>
-{hero}
-<section class="download wrap" id="download"><div><div class="eyebrow">LLEVA LA BIBLIOTECA CONTIGO</div><h2>Un poco de gramática,<br><em>dondequiera que leas.</em></h2><p>Importa Bee’s en Yomitan para tener explicaciones rápidas mientras lees. El diccionario está disponible en su edición original y en inglés; cada entrada enlaza a esta biblioteca para ver todo el detalle.</p></div>
+<button class="load-more" type="button" id="load-more" hidden>Mostrar más <span aria-hidden="true">↓</span></button><noscript><p>Activa JavaScript para buscar y filtrar toda la biblioteca.</p></noscript></section>'''
+    about_body = f'''{hero}
+<section class="download wrap" id="download"><div><h2>Diccionario para Yomitan</h2><p>Importa el diccionario en Yomitan para ver las explicaciones mientras lees; cada entrada enlaza a su página aquí. Está disponible en la edición original y en inglés.</p></div>
 <div class="download-options"><a class="primary" href="{root}downloads/bees-ultimate-grammar-dictionary.zip">Descargar el diccionario original <span aria-hidden="true">↓</span></a><p>Ajustes de Yomitan → Diccionarios → Importar</p></div></section>'''
     if about:
         return shell("Acerca de la biblioteca", about_body, root=root, translators=translators, path="es/about/",
@@ -396,31 +406,25 @@ def homepage(records: list[dict], labels: dict, example_count: int, *, english: 
     root = ("../" if english else "") + ("../" if about else "")
     options = "".join(f'<option value="{escape(name)}">{escape(label)}</option>' for name, label in sorted(labels.items(), key=lambda x: x[1]))
     initial = "".join(card(record, root=root) for record in records[:36])
-    title = "Grammar, in<br><em>plain English.</em>" if english else "Small particles.<br><em>Big possibilities.</em>"
-    intro = ("Every source. Every explanation. Now in English, with the original Japanese close at hand."
-             if english else "The Japanese grammar library you’ll keep coming back to. All your favourite explanations, together in one thoughtful place.")
-    notice = '<p class="translation-note">English translations. Original text included.</p>' if english else ''
-    hero = f'''<section class="hero wrap"><div class="hero-copy"><div class="eyebrow"><span class="small-dot"></span> A FIELD GUIDE TO JAPANESE</div>
-<h2>{title}</h2><p class="hero-description">{intro}</p>{notice}<a class="primary" href="../#library">Find a grammar point <span aria-hidden="true">↗</span></a>
-<div class="hero-stats"><div><strong>{len(records):,}</strong><span>grammar entries</span></div><div><strong>{len(labels)}</strong><span>grammar sources</span></div><div><strong>{example_count:,}</strong><span>examples to explore</span></div></div></div>
-<div class="hero-art" aria-hidden="true"><div class="art-grid"></div><span class="art-note">a little particle, a whole new meaning</span>
-<div class="paper-back"><span lang="ja">日本語の、<br>なるほど。</span></div><div class="paper-front"><div class="paper-meta"><span>GRAMMAR FIELD NOTES</span><span class="level n4">N4</span></div>
-<div class="paper-word" lang="ja">ながら<span>nagara</span></div><div class="paper-line"></div><p>while; at the same time</p>
-<div class="paper-example" lang="ja">音楽を聞き<span>ながら</span><br>日本語を勉強する。</div><p class="paper-translation">Studying Japanese while listening to music.</p>
-<div class="paper-bottom"><span>One point. Many perspectives.</span><span>↗</span></div></div><span class="art-star">✳</span></div></section>'''
-    body = f'''<section class="library wrap" id="library"><div class="section-heading"><div class="eyebrow">THE GRAMMAR LIBRARY</div><h1>Find your next <em>“aha”.</em></h1><p>Look up a particle, explore a pattern, or see what clicks.</p></div>
+    intro = (f"Shiori brings together, for each grammar point, the explanations and examples of {len(labels)} Japanese grammar sources on one page."
+             + (" In this edition the sources’ text is translated into English, with the original kept alongside." if english else ""))
+    hero = f'''<section class="hero hero-plain wrap"><div class="hero-copy"><h2>About Shiori</h2>
+<p class="hero-description">{intro}</p>
+<p class="hero-credit">Based on Bee’s Ultimate Grammar Dictionary, by bee-san. Every explanation belongs to the source shown with it.</p>
+<a class="primary" href="../#library">Go to the library <span aria-hidden="true">→</span></a>
+<div class="hero-stats"><div><strong>{len(records):,}</strong><span>grammar entries</span></div><div><strong>{len(labels)}</strong><span>sources</span></div><div><strong>{example_count:,}</strong><span>examples</span></div></div></div></section>'''
+    body = f'''<section class="library wrap" id="library"><div class="section-heading"><h1>Grammar library</h1><p>Search by form, reading or meaning. Filter by JLPT level, source or study status.</p></div>
 <form class="search-form" role="search"><label class="sr-only" for="grammar-search">Search grammar, meaning or reading</label><span class="search-icon" aria-hidden="true">⌕</span>
 <input id="grammar-search" name="q" type="search" placeholder="Search grammar, meaning or reading…" autocomplete="off"><kbd aria-hidden="true">/</kbd></form>
 <div class="filters"><div class="level-filters" role="group" aria-label="Filter by JLPT level"><button type="button" class="active" data-level="" aria-pressed="true">All levels</button>
 {''.join(f'<button type="button" data-level="{level}" aria-pressed="false">{level}</button>' for level in ('N5','N4','N3','N2','N1'))}</div>
 <label class="source-filter">Source <select id="source-filter"><option value="">All sources</option>{options}</select></label></div>
-<div class="results-heading"><p id="result-count" role="status" aria-live="polite">{len(records):,} grammar entries</p><span>Something new to understand.</span></div>
+<div class="results-heading"><p id="result-count" role="status" aria-live="polite">{len(records):,} grammar entries</p></div>
 <div class="grammar-grid" id="grammar-results">{initial}</div><div id="search-empty" class="empty-state" hidden><span>✳</span><h3>No grammar points found</h3><p>Try a shorter form, an English meaning, or a different filter.</p><button type="button" id="clear-filters">Clear search &amp; filters</button></div>
 <p id="search-error" class="search-error" role="alert" hidden>Search could not load. <button type="button" id="retry-search">Try again</button></p>
-<button class="load-more" type="button" id="load-more" hidden>Explore more grammar <span aria-hidden="true">↓</span></button><noscript><p>Enable JavaScript to search and filter the complete library.</p></noscript></section>'''
-    about_body = f'''<div class="library-band"><span>ONE LOOKUP. ALL THE EXPLANATIONS.</span><span lang="ja">文法がわかると、日本語がもっと楽しくなる。</span><span class="band-flower">✳</span></div>
-{hero}
-<section class="download wrap" id="download"><div><div class="eyebrow">TAKE THE LIBRARY WITH YOU</div><h2>A little grammar,<br><em>wherever you read.</em></h2><p>Import Bee’s into Yomitan for quick explanations as you read. Every entry links back here for the full picture.</p></div>
+<button class="load-more" type="button" id="load-more" hidden>Show more <span aria-hidden="true">↓</span></button><noscript><p>Enable JavaScript to search and filter the complete library.</p></noscript></section>'''
+    about_body = f'''{hero}
+<section class="download wrap" id="download"><div><h2>Dictionary for Yomitan</h2><p>Import the dictionary into Yomitan to see the explanations as you read; every entry links to its page here.</p></div>
 <div class="download-options"><a class="primary" href="{root}downloads/bees-ultimate-grammar-dictionary{'-en' if english else ''}.zip">Download {'English ' if english else ''}dictionary <span aria-hidden="true">↓</span></a><p>Yomitan settings → Dictionaries → Import</p></div></section>'''
     if about:
         return shell("About the library", about_body, root=root, translators=translators,
@@ -752,17 +756,20 @@ def point_page(entry: dict, labels: dict, original: dict, *, english: bool, figu
         language = "ja" if source in MONOLINGUAL_SOURCES else "en"
         name = escape(label)
         toc.append(f'<span class="source-chip" data-source="{escape(source)}" data-lang="{language}">'
-                   f'<button type="button" class="chip-toggle" aria-pressed="true" title="{t("Show or hide this source")}">'
-                   f'<span class="chip-check" aria-hidden="true"></span>{name}</button>'
-                   f'<button type="button" class="chip-solo" aria-label="{t("Show only")} {name}" '
-                   f'title="{t("Show only this source (or double-click it)")}">◎</button></span>')
+                   f'<button type="button" class="chip-toggle" aria-pressed="true" title="{t("Show or hide this source (double-click: only this one)")}">'
+                   f'<span class="chip-check" aria-hidden="true"></span>{name}</button></span>')
         senses = []
         groups = fold(points)
         for index, (point, folded) in enumerate(groups, 1):
             provenance_ = point.get("provenance", {})
             translation = provenance_.get("spanishTranslation") if spanish else provenance_.get("englishTranslation")
             # No per-section model credit in either edition (user's choice).
-            translation_badge = '<span class="translation-badge">English translation</span>' if translation and not spanish else ''
+            # A source written in English may have had only its untranslated examples translated:
+            # then the explanation is the original, and only the examples are labelled.
+            text_translated = bool(translation and (spanish or translation.get("original")))
+            translation_badge = ('' if spanish or not translation else
+                                 '<span class="translation-badge">English translation</span>' if text_translated else
+                                 '<span class="translation-badge">Examples translated</span>')
             level = f'<span class="level {point["jlpt"].lower()}">{point["jlpt"]}</span>' if point.get("jlpt") else ''
             register = provenance_.get("register")
             if isinstance(register, str) and register.strip():
@@ -788,7 +795,7 @@ def point_page(entry: dict, labels: dict, original: dict, *, english: bool, figu
                              else fields_html(original_point, spanish=spanish))
             original_disclosure = (f'<details class="original"><summary>{t("Read the original source text")}</summary>'
                                    f'{original_body}{original_examples}</details>'
-                                   ) if translation and not spanish else ''  # the Spanish edition omits it (user's choice)
+                                   ) if text_translated and not spanish else ''  # the Spanish edition omits it (user's choice)
             lesson_title = provenance_.get("lessonTitle") if source == "imabi" else None
             title = lesson_title or provenance_.get("sectionTitle")
             heading = (f'<h3 class="sense-heading">{escape(title)}</h3>' if title else
@@ -815,18 +822,14 @@ def point_page(entry: dict, labels: dict, original: dict, *, english: bool, figu
         link = f'<a class="upstream-link" href="{escape(upstream)}" rel="noreferrer">{t("Visit source ↗")}</a>' if upstream else ''
         sections.append(f'<section class="source-section" id="source-{escape(source)}" data-source="{escape(source)}"><div class="source-heading"><div><span class="source-number">{len(sections)+1:02}</span><h2>{escape(label)}</h2></div>{link}</div>{"".join(senses)}</section>')
     record = search_record(entry, english=english, spanish=spanish)
-    languages = {"ja" if source in MONOLINGUAL_SOURCES else "en" for source in points_by_source}
-    picker_groups = (f'<button type="button" class="pick" data-pick="ja" title="{t("Only in Japanese")}">日本語</button>'
-                     f'<button type="button" class="pick" data-pick="en" title="{t("Only translated" if spanish else "Only in English")}">'
-                     f'{"ES" if spanish else "EN"}</button>' if len(languages) > 1 else '')
     badges = "".join(f'<span class="level {level.lower()}">{level}</span>' for level in record["levels"])
     # Filter this entry's explanations by JLPT level: one, several or all. Only the
     # levels some explanation here has are offered; with none, there is no filter.
     entry_levels = [level for level in ("N5", "N4", "N3", "N2", "N1") if level in record["levels"]]
     level_picker = (f'<div class="level-picker" role="group" aria-label="{t("Filter explanations by JLPT level")}">'
                     f'<span class="picker-label">{t("Level")}</span>'
-                    f'<button type="button" class="level-pick" data-entry-level="" aria-pressed="true">{"Todos" if spanish else "All"}</button>'
-                    + "".join(f'<button type="button" class="level-pick level-chip {level.lower()}" data-entry-level="{level}" aria-pressed="false">{level}</button>'
+                    f'<button type="button" class="level-pick" data-entry-level="" aria-pressed="true" title="{"Mostrar todos los niveles y todas las fuentes" if spanish else "Show every level and every source"}">{"Ver todo" if spanish else "Show all"}</button>'
+                    + "".join(f'<button type="button" class="level-pick level-chip {level.lower()}" data-entry-level="{level}" aria-pressed="false" title="{"Doble clic: solo este nivel" if spanish else "Double-click: only this level"}">{level}</button>'
                               for level in entry_levels)
                     + f'<span class="level-note" hidden></span></div>') if entry_levels else ''
     variants = ', '.join(entry['variants'])
@@ -840,16 +843,18 @@ def point_page(entry: dict, labels: dict, original: dict, *, english: bool, figu
     else:
         main_note = ''
     edition_badge = ''  # no edition badge in any edition (user's choice, 2026-12-15)
-    body = f'''<div class="entry-wrap wrap"><a class="back-link" href="{home}#library">{t('← Back to the library')}</a><div class="entry-intro"><div class="eyebrow">{t('A CLOSER LOOK')}</div>
+    # Notes and "studied" marks are stored in the browser under the library entry's slug,
+    # the same in every edition; the page's spelling may be another form of that entry.
+    study = main or entry['expression']
+    body = f'''<div class="entry-wrap wrap" data-study-key="{grammar_slug(study)}" data-study-expression="{escape(study)}"><a class="back-link" href="{home}#library">{t('← Back to the library')}</a><div class="entry-intro">
 <h1 lang="{'es' if record.get('title') else 'ja'}">{escape(record.get('title') or entry['expression'])}</h1>{main_note}{f'<p class="entry-reading" lang="ja">{escape(record["reading"])}</p>' if record['reading'] else ''}
-<p class="entry-meaning">{escape(record['summary'])}</p><div class="entry-meta">{badges}<span>{len(points_by_source)} {t('source perspective') if len(points_by_source) == 1 else t('source perspectives')}</span>{edition_badge}</div>
+<p class="entry-meaning">{escape(record['summary'])}</p><div class="entry-meta">{badges}<span>{len(points_by_source)} {t('source perspective') if len(points_by_source) == 1 else t('source perspectives')}</span>{edition_badge}<button type="button" id="furigana-toggle" aria-pressed="false">{t('Hide furigana')}</button></div>
 {f'<p class="variants">{t("Also found as")} <span lang="ja">{escape(variants)}</span></p>' if variants else ''}</div>
 <div class="source-picker" role="group" aria-label="{t('Sources in this entry')}"
  data-last="{t('Keep at least one source visible')}"
  data-fallback="{t('Every source here was hidden, so all are shown')}">
 <div class="picker-bar"><span class="picker-label" title="{t('Your choice is remembered on every entry')}">{t('Sources')} <span class="picker-count"></span></span>
-<button type="button" class="pick" data-pick="all">{t('All')}</button>{picker_groups}
-<button type="button" id="furigana-toggle" aria-pressed="false">{t('Hide furigana')}</button></div>
+</div>
 <div class="picker-chips">{''.join(toc)}</div>{level_picker}
 <span class="picker-status sr-only" aria-live="polite"></span></div>
 <div class="entry-layout"><article class="entry-content">{''.join(sections)}</article></div></div>'''
@@ -860,6 +865,76 @@ def point_page(entry: dict, labels: dict, original: dict, *, english: bool, figu
                  translators=translators, english=english, alternate=alternate, description=record['summary'],
                  canonical=main_path, spanish=spanish,
                  spanish_page=root + grammar_path(expression, spanish=True) if spanish_page else None)
+
+
+def notes_page(*, root: str, english: bool, spanish: bool, spanish_page: bool) -> str:
+    """"My notes": filled in by site.js from the notes stored in this browser."""
+    t = lambda text: tr(text, spanish)  # noqa: E731
+    path = edition_prefix(english=english, spanish=spanish) + "notes/"
+    body = (f'<section class="notes-page wrap" id="my-notes">'
+            f'<h1>{t("My notes")}</h1><p class="notes-lead">{t("Your notes and study marks stay in this browser. Export them to keep a copy or to move them to another device.")}</p>'
+            f'<noscript><p>{t("Enable JavaScript to see your notes.")}</p></noscript></section>')
+    alternate = root + ("notes/" if spanish or english else "en/notes/")
+    return shell(t("My notes"), body, root=root, path=path, english=english, alternate=alternate, spanish=spanish,
+                 spanish_page=root + "es/notes/" if spanish_page and not spanish else None)
+
+
+def practice_page(*, root: str, english: bool, spanish: bool, spanish_page: bool) -> str:
+    """"Practice": your question banks, exams and their history, filled in by quiz.js."""
+    t = lambda text: tr(text, spanish)  # noqa: E731
+    path = edition_prefix(english=english, spanish=spanish) + "practice/"
+    body = (f'<section class="practice-page wrap" id="practice">'
+            f'<h1>{t("Practice")}</h1><p class="notes-lead">{t("Your question banks, timed exams and their history. Everything stays in this browser.")}</p>'
+            f'<noscript><p>{t("Enable JavaScript to practise.")}</p></noscript></section>')
+    alternate = root + ("practice/" if spanish or english else "en/practice/")
+    return shell(t("Practice"), body, root=root, path=path, english=english, alternate=alternate, spanish=spanish,
+                 spanish_page=root + "es/practice/" if spanish_page and not spanish else None)
+
+
+def help_page(*, root: str, english: bool, spanish: bool, spanish_page: bool) -> str:
+    """Shortcuts, mouse gestures and a reset for the remembered filters and preferences."""
+    t = lambda text: tr(text, spanish)  # noqa: E731
+    path = edition_prefix(english=english, spanish=spanish) + "help/"
+    def key(k: str, what: str) -> str:
+        return f'<li><kbd>{k}</kbd><span>{what}</span></li>'
+    def reset(name: str, label: str, what: str) -> str:
+        return (f'<li><button type="button" class="help-reset" data-reset="{name}">{label}</button>'
+                f'<span>{what}</span></li>')
+    editions = (f'<a href="{root}es/help/" hreflang="es">Español</a> · <a href="{root}en/help/">English</a>'
+                f' · <a href="{root}help/">{"Fuentes originales" if spanish else "Original sources"}</a>')
+    if spanish:
+        body = f'''<p class="help-lead">Todo lo que la página recuerda se guarda en este navegador. Aquí están los atajos y la forma de volver a empezar.</p>
+<h2>Teclado</h2><ul class="help-keys">{key("L", "Cambiar entre español e inglés sin perder el punto de lectura")}{key("E", "Abrir o cerrar el modo estudio en una gramática")}{key("Q", "Abrir o cerrar el modo preguntas en una gramática")}{key("M", "Entrar o salir del modo edición en una gramática")}{key("J / K", "Ir a la fuente siguiente o anterior de una gramática; en la biblioteca, a la tarjeta siguiente o anterior")}{key("Mayús + J / K", "Ir a la gramática siguiente o anterior, en el orden y con los filtros de la biblioteca")}{key("/", "Ir al buscador de la biblioteca")}{key("Esc", "Salir de la pantalla completa del modo estudio, cerrar un modo o un diálogo")}{key("D", "Activar o desactivar el modo oscuro (también con ☾ arriba)")}{key("?", "Abrir esta página")}</ul>
+<h3 class="help-sub">Al responder preguntas</h3><ul class="help-keys">{key("Enter", "Comprobar la respuesta o pasar a la siguiente")}{key("1–9", "Elegir una opción; en las tarjetas, 1 = no lo sabía y 2 = lo sabía")}{key("Espacio", "Mostrar la respuesta de una tarjeta")}{key("← / →", "En un examen, pregunta anterior o siguiente")}{key("F", "En un examen, marcar la pregunta para revisarla antes de entregar")}</ul>
+<p class="help-note">Los atajos no actúan mientras escribes en un campo o en una nota.</p>
+<h2>Con el ratón</h2><ul class="help-keys">{key("Doble clic", "En una fuente de una gramática: mostrar solo esa fuente")}{key("Doble clic", "En un nivel (N5…N1) de una gramática: mostrar solo ese nivel")}{key("Ver todo", "Mostrar de nuevo todos los niveles y todas las fuentes")}</ul>
+<h2>Modo estudio</h2><ul class="help-list"><li>En el <strong>Resumen</strong> marcas la gramática como <em>Estudiada</em> o <em>Repasar luego</em>, y escribes tu resumen; debajo tienes tus notas por fuente, cada una con ↥ para ir a ella, ⧉ para copiarla y Editar.</li><li>Cada fuente tiene su nota y su marca de <em>Fuente estudiada</em>. El candado 🔓/🔒 bloquea una nota para que no se edite por accidente.</li><li><strong>Mostrar</strong> elige qué fuentes ves en las pestañas: las que están en pantalla, las que dejan los filtros, o según tu estudio.</li><li><strong>⤢</strong> abre el modo estudio a pantalla completa, con la fuente a un lado y tu nota al otro.</li></ul>
+<h2>Preguntas, bancos y exámenes</h2><ul class="help-list"><li>En una gramática, <strong>? Preguntas</strong> (Q) abre el modo preguntas: crea preguntas de opción múltiple, verdadero o falso, completar huecos, respuesta corta, ordenar, relacionar o tarjetas. Junto a cada ejemplo aparece <strong>＋?</strong> para crear una pregunta con él, y al seleccionar texto de una fuente puedes crear una pregunta con la selección.</li><li>Los <strong>bancos</strong> son tuyos: en <a href="{root}es/practice/">Práctica</a> los creas con nombre, descripción y color, metes las preguntas que quieras (una pregunta puede estar en varios bancos) y las ordenas. Un banco se practica en orden o barajado, y se exporta en JSON (para compartir o importar), CSV o texto para Anki.</li><li>Los <strong>exámenes</strong> toman preguntas de uno o varios bancos, con reloj y nota para aprobar; puedes guardarlos como plantilla. Los exámenes entregados quedan en el <strong>Historial</strong>, con tus respuestas, para consultarlos. Las prácticas no se guardan.</li></ul>
+<h2>Modo edición</h2><ul class="help-list"><li><strong>✐ Editar</strong> (M) te deja rehacer las fuentes de una gramática a tu manera: cada explicación se abre en un editor con título, nivel, registro, bloques de texto (negrita, listas, furigana, enlaces), ejemplos con su traducción e imágenes.</li><li>Puedes añadir explicaciones tuyas, quitar o reordenar las existentes y crear <strong>fuentes propias</strong>. Todo se guarda solo en este navegador y en esta edición.</li><li>Una explicación editada lleva una marca azul y un botón para ver el original; en el modo edición puedes restaurarla, recuperar las quitadas o deshacer todos los cambios de la página.</li></ul>
+<h2>Tus datos</h2><ul class="help-list"><li>Notas, preguntas, bancos, exámenes y ediciones se guardan en este navegador. <a href="{root}es/notes/">Mis notas</a> exporta una copia completa (con imágenes) y la importa en otro dispositivo; la página te lo recuerda si hace tiempo que no la haces.</li><li>Si el almacenamiento del navegador se llena, verás un aviso en lugar de perder lo escrito. Las imágenes que ya no usa ninguna nota ni pregunta se borran solas una semana después.</li><li>Sin una elección tuya, el modo claro u oscuro sigue al de tu sistema.</li></ul>
+<h2>Ediciones</h2><p class="help-editions">{editions}</p>
+<h2>Restablecer</h2><p class="help-note">No borra tus notas ni tus marcas de estudio; para eso está <a href="{root}es/notes/">Mis notas</a>.</p>
+<ul class="help-resets">{reset("library", "Filtros de la biblioteca", "Nivel, fuente y estudio guardados en la biblioteca")}{reset("entry", "Filtros de las gramáticas", "Fuentes ocultas y niveles elegidos")}{reset("study", "Modo estudio", "Qué fuentes mostrar, ir a la fuente, pantalla completa y panel abierto")}{reset("view", "Vista", "Volver a mostrar la furigana y seguir el tema del sistema")}{reset("practice", "Práctica", "Último tipo de pregunta, formulario de examen y paneles abiertos (no borra preguntas, bancos ni exámenes)")}{reset("all", "Todo lo anterior", "Dejar la página como recién abierta")}</ul>
+<p class="help-status" aria-live="polite"></p>'''
+    else:
+        body = f'''<p class="help-lead">Everything the site remembers is kept in this browser. Here are the shortcuts and how to start over.</p>
+<h2>Keyboard</h2><ul class="help-keys">{key("L", "Switch between English and Spanish, keeping your place")}{key("E", "Open or close study mode on a grammar point")}{key("Q", "Open or close questions mode on a grammar point")}{key("M", "Enter or leave edit mode on a grammar point")}{key("J / K", "Next or previous source of a grammar point; in the library, next or previous card")}{key("Shift + J / K", "Next or previous grammar point, in the library's order and with its filters")}{key("/", "Go to the library search")}{key("Esc", "Leave full-screen study mode, close a mode or a dialog")}{key("D", "Turn dark mode on or off (also ☾ at the top)")}{key("?", "Open this page")}</ul>
+<h3 class="help-sub">While answering questions</h3><ul class="help-keys">{key("Enter", "Check the answer or go to the next question")}{key("1–9", "Choose an option; on flashcards 1 = I did not know, 2 = I knew it")}{key("Space", "Show the answer of a flashcard")}{key("← / →", "In an exam, previous or next question")}{key("F", "In an exam, flag the question to check it before handing in")}</ul>
+<p class="help-note">Shortcuts do nothing while you type in a field or a note.</p>
+<h2>Mouse</h2><ul class="help-keys">{key("Double-click", "On a source in a grammar point: show only that source")}{key("Double-click", "On a level (N5…N1) in a grammar point: show only that level")}{key("Show all", "Show every level and every source again")}</ul>
+<h2>Study mode</h2><ul class="help-list"><li>In the <strong>Summary</strong> you mark the grammar point <em>Studied</em> or <em>Review later</em>, and write your summary; below it are your source notes, each with ↥ to go to it, ⧉ to copy it and Edit.</li><li>Each source has its own note and a <em>Source studied</em> mark. The padlock 🔓/🔒 locks a note so it is not edited by accident.</li><li><strong>Show</strong> picks the sources listed in the tabs: those on screen, those the filters leave, or by your study.</li><li><strong>⤢</strong> opens study mode full screen, with the source on one side and your note on the other.</li></ul>
+<h2>Questions, banks and exams</h2><ul class="help-list"><li>On a grammar point, <strong>? Questions</strong> (Q) opens questions mode: multiple choice, true or false, fill in the blanks, short answer, put in order, match pairs and flashcards. Each example gets a <strong>＋?</strong> button to make a question from it, and selected source text can become a question too.</li><li><strong>Banks</strong> are yours: on <a href="{root}{edition_prefix(english=english, spanish=spanish)}practice/">Practice</a> you create them with a name, a description and a colour, put in the questions you want (a question can be in several banks) and order them. A bank is practised in order or shuffled, and exports as JSON (to share or import), CSV or text for Anki.</li><li><strong>Exams</strong> draw questions from one or several banks, with a clock and a pass mark; you can keep them as templates. Exams you hand in stay in the <strong>History</strong>, with your answers, to look back at. Practices are not saved.</li></ul>
+<h2>Edit mode</h2><ul class="help-list"><li><strong>✐ Edit</strong> (M) lets you rework a grammar point's sources your way: each explanation opens in an editor with its title, level, register, text blocks (bold, lists, furigana, links), examples with their translation, and pictures.</li><li>You can add explanations of your own, remove or reorder the existing ones and create <strong>sources of your own</strong>. Everything stays in this browser and this edition.</li><li>An edited explanation has a blue mark and a button to see the original; in edit mode you can restore it, bring back removed ones or undo every change on the page.</li></ul>
+<h2>Your data</h2><ul class="help-list"><li>Notes, questions, banks, exams and edits are kept in this browser. <a href="{root}{edition_prefix(english=english, spanish=spanish)}notes/">My notes</a> exports a full copy (pictures included) and imports it on another device; the site reminds you when your last copy is old.</li><li>If the browser's storage fills up you get a warning instead of losing what you wrote. Pictures no note or question uses any more are deleted a week later.</li><li>Until you choose, light or dark mode follows your system.</li></ul>
+<h2>Editions</h2><p class="help-editions">{editions}</p>
+<h2>Reset</h2><p class="help-note">Your notes and study marks are kept; <a href="{root}{edition_prefix(english=english, spanish=spanish)}notes/">My notes</a> manages those.</p>
+<ul class="help-resets">{reset("library", "Library filters", "Level, source and study filters saved in the library")}{reset("entry", "Grammar page filters", "Hidden sources and chosen levels")}{reset("study", "Study mode", "Which sources to show, go to the source, full screen and open panel")}{reset("view", "View", "Show furigana again and follow the system's theme")}{reset("practice", "Practice", "Last question type, the exam form and open panels (questions, banks and exams are kept)")}{reset("all", "All of the above", "Leave the site as if freshly opened")}</ul>
+<p class="help-status" aria-live="polite"></p>'''
+    body = (f'<section class="help-page wrap" id="help">'
+            f'<h1>{t("Shortcuts and settings")}</h1>{body}</section>')
+    alternate = root + ("help/" if spanish or english else "en/help/")
+    return shell(t("Shortcuts and settings"), body, root=root, path=path, english=english, alternate=alternate,
+                 spanish=spanish, spanish_page=root + "es/help/" if spanish_page and not spanish else None)
 
 
 def build_site(corpus: dict, output: pathlib.Path, *, translations: dict | None = None,
@@ -925,6 +1000,18 @@ def build_site(corpus: dict, output: pathlib.Path, *, translations: dict | None 
             (base / "about" / "index.html").write_text(homepage(records, labels, example_count, english=english,
                                                                 translators=translators, about=True,
                                                                 spanish_page="es/" if has_spanish else None))
+        (base / "notes").mkdir(exist_ok=True)
+        (base / "notes" / "index.html").write_text(notes_page(root="../" * (prefix.count("/") + 1),
+                                                              english=english, spanish=in_spanish,
+                                                              spanish_page=has_spanish))
+        (base / "practice").mkdir(exist_ok=True)
+        (base / "practice" / "index.html").write_text(practice_page(root="../" * (prefix.count("/") + 1),
+                                                                    english=english, spanish=in_spanish,
+                                                                    spanish_page=has_spanish))
+        (base / "help").mkdir(exist_ok=True)
+        (base / "help" / "index.html").write_text(help_page(root="../" * (prefix.count("/") + 1),
+                                                            english=english, spanish=in_spanish,
+                                                            spanish_page=has_spanish))
         pages += [prefix, prefix + "about/"]
         for expression, entry in groups.items():
             path = grammar_path(expression, english=english, spanish=in_spanish)
@@ -940,14 +1027,16 @@ def build_site(corpus: dict, output: pathlib.Path, *, translations: dict | None 
                      for source in labels}
     sources = ''.join(f'<li><h2>{escape(label)}</h2><p>{contributions[source]:,} attributed contributions</p></li>' for source, label in sorted(labels.items()))
     (output / "sources").mkdir(exist_ok=True)
-    (output / "sources" / "index.html").write_text(shell('Our sources', f'<section class="sources-page wrap"><div class="eyebrow">MANY PERSPECTIVES, ONE LIBRARY</div><h1>A good explanation<br><em>starts somewhere.</em></h1><p>Every explanation and example keeps the source it came from. Different sources may describe different senses or assign different JLPT levels; those distinctions remain visible.</p><ul class="sources-list">{sources}</ul><a class="text-link" href="{REPO_URL}/blob/main/SOURCES.md">Read the complete source inventory ↗</a></section>', root='../', path='sources/', english=False, alternate='../en/',
+    (output / "sources" / "index.html").write_text(shell('Our sources', f'<section class="sources-page wrap"><h1>Our sources</h1><p>Every explanation and example keeps the source it came from. Different sources may describe different senses or assign different JLPT levels; those distinctions remain visible.</p><ul class="sources-list">{sources}</ul><a class="text-link" href="{REPO_URL}/blob/main/SOURCES.md">Read the complete source inventory ↗</a></section>', root='../', path='sources/', english=False, alternate='../en/',
                                                          spanish_page='../es/sources/' if has_spanish else None))
     if has_spanish:
         fuentes = ''.join(f'<li><h2>{escape(label)}</h2><p>{contributions[source]:,} aportaciones atribuidas</p></li>' for source, label in sorted(labels.items()))
         (output / "es" / "sources").mkdir(parents=True, exist_ok=True)
-        (output / "es" / "sources" / "index.html").write_text(shell('Nuestras fuentes', f'<section class="sources-page wrap"><div class="eyebrow">MUCHAS PERSPECTIVAS, UNA BIBLIOTECA</div><h1>Una buena explicación<br><em>empieza en algún lugar.</em></h1><p>Cada explicación y cada ejemplo conservan la fuente de la que provienen. Distintas fuentes pueden describir sentidos diferentes o asignar niveles del JLPT distintos; esas diferencias siguen visibles. En esta edición, el texto en inglés de las fuentes está traducido al español, y las explicaciones escritas en japonés se mantienen en japonés.</p><ul class="sources-list">{fuentes}</ul><a class="text-link" href="{REPO_URL}/blob/main/SOURCES.md">Leer el inventario completo de fuentes (en inglés) ↗</a></section>', root='../../', path='es/sources/', english=False, spanish=True, alternate='../../sources/'))
+        (output / "es" / "sources" / "index.html").write_text(shell('Nuestras fuentes', f'<section class="sources-page wrap"><h1>Nuestras fuentes</h1><p>Cada explicación y cada ejemplo conservan la fuente de la que provienen. Distintas fuentes pueden describir sentidos diferentes o asignar niveles del JLPT distintos; esas diferencias siguen visibles. En esta edición, el texto en inglés de las fuentes está traducido al español, y las explicaciones escritas en japonés se mantienen en japonés.</p><ul class="sources-list">{fuentes}</ul><a class="text-link" href="{REPO_URL}/blob/main/SOURCES.md">Leer el inventario completo de fuentes (en inglés) ↗</a></section>', root='../../', path='es/sources/', english=False, spanish=True, alternate='../../sources/'))
         pages.append('es/sources/')
-    (output / '404.html').write_text(shell('Page not found', '<section class="sources-page wrap"><div class="eyebrow">A SMALL DETOUR</div><h1>Let’s find<br><em>your grammar point.</em></h1><p>This page could not be found.</p><a class="primary" href="/bees-ultimate-grammar-dictionary/#library">Search the library →</a></section>', root='/bees-ultimate-grammar-dictionary/', path='404.html', english=False, alternate='/bees-ultimate-grammar-dictionary/en/'))
+    # GitHub Pages serves 404.html at any depth, so its links start from the site's own path.
+    base = urlsplit(SITE_URL).path.rstrip('/') + '/'
+    (output / '404.html').write_text(shell('Page not found', f'<section class="sources-page wrap"><h1>Page not found</h1><p>This page could not be found. / No se encontró esta página.</p><a class="primary" href="{base}#library">Go to the library →</a> <a class="text-link" href="{base}es/#library">Ir a la biblioteca en español →</a></section>', root=base, path='404.html', english=False, alternate=f'{base}en/'))
     sitemap = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE_URL}/{path}</loc></url>' for path in [*pages, 'sources/']) + '</urlset>'
     (output / 'sitemap.xml').write_text(sitemap)
     (output / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n')

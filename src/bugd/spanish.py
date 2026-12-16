@@ -37,6 +37,10 @@ from .english import FIELDS, MONOLINGUAL_SOURCES, SPANISH_SOURCES, same_markup
 TRANSLATOR = "claude-sonnet-5-5"
 TRIAGE = "claude-haiku-5-5"
 REVIEWER = "claude-opus-5-5"
+#: Examples a source prints in Japanese only are translated from the Japanese (kind
+#: JA_SENTENCE), by this model, with the English edition's translation as a reference.
+JA_SENTENCE = "ja-sentence"
+JA_TRANSLATOR = "claude-haiku-5-5"
 MODEL_NAMES = {"claude-sonnet-5-5": "Claude Sonnet 5.5", "claude-opus-5-5": "Claude Opus 5.5",
                "claude-haiku-5-5": "Claude Haiku 5.5"}
 #: Part of every cache key, so a new prompt retranslates everything.
@@ -80,6 +84,7 @@ CACHE_PATH = pathlib.Path("data/translations/es.json")
 _TAG = re.compile(r"<[^>]+>")
 _LATIN_WORD = re.compile(r"[A-Za-z]{3,}")
 _LATIN = re.compile(r"[A-Za-z]")
+_KANA = re.compile(r"[ぁ-ゖァ-ヺ]")
 _CJK = re.compile(r"[぀-ヿ㐀-鿿]")
 #: A Japanese segment: kana, kanji and the marks written inside Japanese text.
 _JAPANESE = re.compile(r"[぀-ヿ㐀-鿿々〆〜～ー]+")
@@ -189,6 +194,13 @@ def point_requests(point: dict) -> Iterator[tuple[str, str, str, str]]:
         english = example.get("english")
         if english and not example.get("ai_generated") and re.search(r"[A-Za-z]{2,}", english):
             yield f"example:{index}", "sentence", english, example.get("japanese", "")
+    # Examples the source gives in Japanese only: translated from the Japanese.
+    for index, example in enumerate(point.get("examples", [])):
+        japanese = example.get("japanese")
+        if (not example.get("english") and not example.get("ai_generated") and isinstance(japanese, str)
+                and _KANA.search(japanese) and not _LATIN.search(japanese)
+                and "→" not in japanese):  # a conversion table (読んでいる → 読んでる) stays in Japanese
+            yield f"example:{index}", JA_SENTENCE, japanese, ""
 
 
 def collect_requests(points: list[dict]) -> dict[str, dict]:
@@ -207,10 +219,29 @@ def _english_share(text: str) -> tuple[int, int]:
     return sum(w in _ENGLISH_WORDS for w in words), len(words)
 
 
+def ja_problems(source: str, spanish: str) -> list[str]:
+    """Deterministic reasons a Spanish translation of a Japanese sentence cannot be published."""
+    found = []
+    source_kana, left_kana = len(_KANA.findall(source)), len(_KANA.findall(spanish))
+    if left_kana > max(3, 0.3 * source_kana):  # a quoted word may stay in Japanese, the sentence may not
+        found.append("Japanese left untranslated")
+    if source.count("\n") != spanish.count("\n"):
+        found.append("line count differs from the source (one line per speaker or sentence)")
+    for mark in _MARKS:
+        if source.count(mark) != spanish.count(mark):
+            found.append(f"count of {mark} differs from the source")
+            break
+    if len(source) > 15 and not 0.7 <= len(spanish) / len(source) <= 8:
+        found.append(f"length is {len(spanish) / len(source):.2f}× the source")
+    return found
+
+
 def problems(source: str, spanish: object) -> list[str]:
     """Deterministic reasons a Spanish translation of `source` cannot be published."""
     if not isinstance(spanish, str) or not spanish.strip():
         return ["empty translation"]
+    if not _LATIN.search(source) and _KANA.search(source):  # a Japanese sentence (kind JA_SENTENCE)
+        return ja_problems(source, spanish)
     found = []
     if not same_markup(source, spanish):
         found.append("HTML tags differ from the source")
@@ -307,6 +338,8 @@ def spanish_corpus(corpus: dict, cache: dict, *, partial: bool = False) -> dict:
                 spanish = accepted(entry, text)
                 if spanish is not None:
                     reviewers.add(reviewed_by(entry))
+                if spanish is None and kind == JA_SENTENCE:
+                    continue  # Optional: the example stays in Japanese until it is translated.
                 if spanish is None:
                     missing += 1
                     if partial:

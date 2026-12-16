@@ -1,6 +1,7 @@
-# Bee's Ultimate Grammar Dictionary — edición en español
+# Shiori 栞 — Japanese grammar library (with a Spanish edition)
 
-17 Grammar Dictionaries in one, with a Spanish edition of the grammar library.
+17 Grammar Dictionaries in one, with a Spanish edition of the grammar library. The website is
+called **Shiori**; the Yomitan dictionaries keep their original name and download addresses.
 
 **Credits:** this project is based on
 [Bee's Ultimate Grammar Dictionary](https://github.com/bee-san/bees-ultimate-grammar-dictionary)
@@ -15,7 +16,7 @@ website changes are added in this repository.
 2. In Yomitan settings, go to Dictionaries → Import
 3. Select the downloaded ZIP
 
-You can also [browse the grammar library](https://vargasjuanp.github.io/bees-diccionario-gramatica-es/)
+You can also [browse the grammar library (Shiori)](https://vargasjuanp.github.io/bees-diccionario-gramatica-es/)
 use the [English website](https://vargasjuanp.github.io/bees-diccionario-gramatica-es/en/) or the [Spanish website](https://vargasjuanp.github.io/bees-diccionario-gramatica-es/es/).
 Every dictionary entry links to its page, with all contributing explanations and
 examples. Search by grammar, reading or meaning, and filter by JLPT level or source.
