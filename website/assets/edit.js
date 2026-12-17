@@ -5,24 +5,13 @@
 // reordered, in the page's sources or in sources of your own. Everything stays in this
 // browser, per edition, and any explanation can be restored to the original.
 // Builds on site.js (Edits, EditState, cleanHtml, placeHtml, addOwnSource, Images, toast, ...).
-(() => {
-  const entry = document.querySelector(".entry-wrap[data-study-key]");
-  const content = entry && entry.querySelector(".entry-content");
-  if (!content) return;
+// The explanation editor, on a grammar page (edit mode) or in a dialog (a source's list):
+// an explanation as a model (title, level, register, blocks) and the form that edits it.
+const SenseEditor = (() => {
   const say = (en, es) => (spanish ? es : en);
-  const key = entry.dataset.studyKey;
-  const expression = entry.dataset.studyExpression;
   const LEVEL_NAMES = ["N5", "N4", "N3", "N2", "N1"];
-  const RESUME_KEY = "bees-edit-resume";
   const esc = text => String(text ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
   const textOf = html => String(html || "").replace(/<rt>.*?<\/rt>|<[^>]+>/gs, "").replace(/&nbsp;/g, " ").trim();
-  const inMode = () => document.body.classList.contains("edit-mode");
-  const stored = () => ({rows: {}, added: {}, removed: {}, order: {}, sources: {}, ...(Edits.get(key) || {})});
-  const write = () => Edits.edit(key, expression);
-  const find = id => content.querySelector(`.sense[data-source-row="${CSS.escape(id)}"]`);
-  const sectionOf = sense => sense.closest(".source-section[data-source]");
-  const sensesIn = section => [...section.querySelectorAll(":scope > .sense[data-source-row]")];
-  const changed = () => document.dispatchEvent(new Event("bees:content-changed"));
   const button = (className, text, title, action) => {
     const node = element("button", className, text);
     node.type = "button";
@@ -128,150 +117,10 @@
     const body = render({...model, title: "", level: "", register: "", badges: "", links: ""}).replace('<div class="sense-meta"></div>', "");
     return !model.title.trim() && !textOf(body) && !/<img\b/i.test(body);
   };
-  // The original, as the editor would write it back, to tell an unchanged explanation.
-  const baseline = new Map();
-  const originalHtml = id => {
-    if (!baseline.has(id)) { const original = EditState.originals.get(id); baseline.set(id, original ? render(parse(original.html)) : null); }
-    return baseline.get(id);
-  };
 
-  // --- showing explanations -----------------------------------------------------------------------
-  const showingOriginal = new Set();
-  const edited = id => !!stored().rows[id] && EditState.originals.has(id);
-  const added = id => !!stored().added[id];
-  function show(sense, html, level) {
-    placeHtml(sense, html);
-    if (level) sense.dataset.level = level; else delete sense.dataset.level;
-    decorate(sense);
-  }
-  function decorate(sense) {
-    for (const node of sense.querySelectorAll(":scope > .edit-chip, :scope > .sense-tools")) node.remove();
-    const id = sense.dataset.sourceRow;
-    sense.classList.toggle("user-edited", edited(id));
-    sense.classList.toggle("user-added", added(id));
-    if (inMode()) { sense.prepend(tools(sense)); return; }
-    if (added(id)) {
-      const placed = stored().added[id].placed;
-      sense.prepend(element("span", "edit-chip own", placed ? "↪ " + say("Placed here by you", "Añadida aquí por ti") : "✎ " + say("Yours", "Tuya")));
-      return;
-    }
-    if (!edited(id)) return;
-    const viewing = showingOriginal.has(sense);
-    const chip = button("edit-chip", viewing ? "↺ " + say("Original · back to your version", "Original · volver a tu versión")
-                                             : "✎ " + say("Edited by you · see the original", "Editada por ti · ver el original"), "", () => {
-      const row = stored().rows[id];
-      if (showingOriginal.has(sense)) { showingOriginal.delete(sense); sense.classList.remove("showing-original"); show(sense, row.html, row.level); }
-      else { showingOriginal.add(sense); sense.classList.add("showing-original"); const original = EditState.originals.get(id); show(sense, original.html, original.level); }
-      changed();
-    });
-    sense.prepend(chip);
-  }
-
-  // --- the tools on each explanation in edit mode --------------------------------------------------
-  function tools(sense) {
-    const id = sense.dataset.sourceRow;
-    const box = element("div", "sense-tools");
-    box.contentEditable = "false";
-    if (sense.classList.contains("user-removed")) {
-      const heading = parse(EditState.originals.get(id)?.html || "").title;
-      box.append(element("span", "sense-tools-note", say("Removed", "Quitada") + (heading ? `: ${heading}` : "")),
-                 button("edit-tool wide", "↺ " + say("Bring back", "Recuperar"), say("Show this explanation again", "Volver a mostrar esta explicación"), () => bringBack(sense)));
-      return box;
-    }
-    const list = sensesIn(sectionOf(sense));
-    const at = list.indexOf(sense);
-    box.append(button("edit-tool wide primary", "✎ " + say("Edit", "Editar"), say("Edit this explanation", "Editar esta explicación"), () => openEditor(sense)));
-    const up = button("edit-tool", "↑", say("Move up", "Subir"), () => move(sense, -1));
-    up.disabled = at <= 0;
-    const down = button("edit-tool", "↓", say("Move down", "Bajar"), () => move(sense, 1));
-    down.disabled = at >= list.length - 1;
-    box.append(up, down, button("edit-tool wide", "＋ " + say("Below", "Debajo"), say("Add an explanation of your own below this one", "Añadir una explicación tuya debajo de esta"), () => addSense(sectionOf(sense), sense)));
-    if (edited(id)) box.append(button("edit-tool wide", "↺ " + say("Original", "Original"), say("Restore the original text", "Restaurar el texto original"), () => {
-      if (confirm(say("Restore this explanation's original text? Your changes to it are lost.", "¿Restaurar el texto original de esta explicación? Se pierden tus cambios en ella."))) restore(sense);
-    }));
-    box.append(button("edit-tool danger", "🗑", added(id) ? say("Delete this explanation of yours", "Eliminar esta explicación tuya") : say("Remove this explanation (it can be brought back)", "Quitar esta explicación (se puede recuperar)"), () => removeSense(sense)));
-    return box;
-  }
-  function saveOrder(section) {
-    const name = section.dataset.source;
-    const ids = sensesIn(section).map(sense => sense.dataset.sourceRow);
-    const page = write();
-    const original = EditState.order.get(name) || [];
-    if (ids.length === original.length && ids.every((id, k) => id === original[k])) delete page.order[name]; else page.order[name] = ids;
-  }
-  function save(message = "") {
-    const ok = Edits.save();
-    status.textContent = ok ? "✓ " + (message || say("Saved", "Guardado")) : say("Not saved", "No guardado");
-    clearTimeout(save.timer);
-    save.timer = setTimeout(counts, 2500);
-    changed();
-    return ok;
-  }
-  function move(sense, delta) {
-    const section = sectionOf(sense);
-    const list = sensesIn(section);
-    const to = list.indexOf(sense) + delta;
-    if (to < 0 || to >= list.length) return;
-    if (delta < 0) list[to].before(sense); else list[to].after(sense);
-    saveOrder(section);
-    save();
-    for (const other of sensesIn(section)) decorate(other);
-    sense.scrollIntoView({block: "nearest"});
-    const again = sense.querySelector(`.sense-tools button[title="${delta < 0 ? say("Move up", "Subir") : say("Move down", "Bajar")}"]`);
-    if (again && !again.disabled) again.focus();
-  }
-  function removeSense(sense) {
-    const id = sense.dataset.sourceRow;
-    const page = write();
-    if (added(id)) {
-      if (!confirm(say("Delete this explanation of yours? This cannot be undone.", "¿Eliminar esta explicación tuya? No se puede deshacer."))) return;
-      const section = sectionOf(sense);
-      delete page.added[id];
-      delete page.rows[id];
-      sense.remove();
-      saveOrder(section);
-      save(say("Deleted", "Eliminada"));
-      for (const other of sensesIn(section)) decorate(other);
-      return;
-    }
-    page.removed[id] = Date.now();
-    sense.classList.add("user-removed");
-    decorate(sense);
-    save(say("Removed", "Quitada"));
-  }
-  function bringBack(sense) {
-    delete write().removed[sense.dataset.sourceRow];
-    sense.classList.remove("user-removed");
-    sense.hidden = false;
-    decorate(sense);
-    save();
-  }
-  function restore(sense) {
-    const id = sense.dataset.sourceRow;
-    delete write().rows[id];
-    showingOriginal.delete(sense);
-    sense.classList.remove("showing-original");
-    const original = EditState.originals.get(id);
-    show(sense, original.html, original.level);
-    save(say("Restored", "Restaurada"));
-  }
-  function addSense(section, after = null) {
-    const sense = element("div", "sense user-added");
-    sense.dataset.sourceRow = "u-" + newId();
-    if (after) after.after(sense); else section.append(sense);
-    openEditor(sense, {fresh: true});
-  }
-
-  // --- the editor ------------------------------------------------------------------------------
-  let open = null;
-  function openEditor(sense, {fresh = false} = {}) {
-    if (open && !closeEditor()) return;
-    const id = sense.dataset.sourceRow;
-    const row = stored().rows[id];
-    const original = EditState.originals.get(id);
-    const model = fresh ? blank() : parse(row ? row.html : original ? original.html : sense.innerHTML);
-    if (!fresh) model.level = (row ? row.level : original ? original.level : sense.dataset.level) || model.level || "";
-    if (!model.blocks.length) model.blocks = blank().blocks;
+  // The form: `original` ({html, level}) offers starting again from it; onCommit and onCancel
+  // are called on Save (Ctrl+Enter) and Cancel (Esc). Returns the form and whether it changed.
+  function form({model, original = null, fresh = false, onCommit, onCancel}) {
     const initial = JSON.stringify(model);
     let lastRich = null;
 
@@ -459,37 +308,18 @@
       head.querySelectorAll("input")[1].value = model.register;
       drawBlocks();
     }));
-    const cancel = button("qe-secondary", say("Cancel", "Cancelar"), "Esc", () => closeEditor());
+    const cancel = button("qe-secondary", say("Cancel", "Cancelar"), "Esc", () => onCancel());
     const saveButton = element("button", "qe-primary", say("Save", "Guardar"));
     saveButton.type = "submit";
     saveButton.title = "Ctrl+Enter";
     foot.append(element("span", "qe-spacer"), cancel, saveButton);
     form.append(foot);
-    form.addEventListener("submit", event => { event.preventDefault(); commit(); });
+    form.addEventListener("submit", event => { event.preventDefault(); onCommit(); });
     form.addEventListener("keydown", event => {
-      if ((event.key === "Enter" || event.key.toLowerCase() === "s") && (event.ctrlKey || event.metaKey)) { event.preventDefault(); commit(); }
-      if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); closeEditor(); }
+      if ((event.key === "Enter" || event.key.toLowerCase() === "s") && (event.ctrlKey || event.metaKey)) { event.preventDefault(); onCommit(); }
+      if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); onCancel(); }
     });
 
-    function commit() {
-      const section = sectionOf(sense);
-      const page = write();
-      if (fresh || added(id)) {
-        if (isEmpty(model)) { toast(say("Write something first, or cancel.", "Escribe algo primero, o cancela."), [], 3000); return; }
-        page.added[id] ||= {source: section.dataset.source, created: Date.now()};
-      }
-      const html = render(model);
-      if (original && html === originalHtml(id) && (model.level || "") === (original.level || "")) delete page.rows[id];
-      else page.rows[id] = {html, level: model.level || "", updated: Date.now(), source: section.dataset.source};
-      if (fresh) saveOrder(section);
-      showingOriginal.delete(sense);
-      sense.classList.remove("showing-original");
-      closeEditor(true);
-      if (page.rows[id]) show(sense, html, model.level); else show(sense, original.html, original.level);
-      for (const other of sensesIn(section)) decorate(other);
-      save();
-      sense.scrollIntoView({block: "nearest"});
-    }
     // Highlight: a <mark>, or none if the selection is already highlighted.
     function highlight() {
       const selection = getSelection();
@@ -552,10 +382,209 @@
       if (!range || range.collapsed) document.execCommand("insertHTML", false, `<a href="${esc(value)}">${esc(value)}</a>`);
       else document.execCommand("createLink", false, value);
     }
+    return {form, dirty: () => JSON.stringify(model) !== initial};
+  }
+  return {say, esc, textOf, parse, render, blank, isEmpty, form, LEVEL_NAMES};
+})();
+
+(() => {
+  const entry = document.querySelector(".entry-wrap[data-study-key]");
+  const content = entry && entry.querySelector(".entry-content");
+  if (!content) return;
+  const say = (en, es) => (spanish ? es : en);
+  const key = entry.dataset.studyKey;
+  const expression = entry.dataset.studyExpression;
+  const LEVEL_NAMES = ["N5", "N4", "N3", "N2", "N1"];
+  const RESUME_KEY = "bees-edit-resume";
+  const esc = text => String(text ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const textOf = html => String(html || "").replace(/<rt>.*?<\/rt>|<[^>]+>/gs, "").replace(/&nbsp;/g, " ").trim();
+  const inMode = () => document.body.classList.contains("edit-mode");
+  const stored = () => ({rows: {}, added: {}, removed: {}, order: {}, sources: {}, ...(Edits.get(key) || {})});
+  const write = () => Edits.edit(key, expression);
+  const find = id => content.querySelector(`.sense[data-source-row="${CSS.escape(id)}"]`);
+  const sectionOf = sense => sense.closest(".source-section[data-source]");
+  const sensesIn = section => [...section.querySelectorAll(":scope > .sense[data-source-row]")];
+  const changed = () => document.dispatchEvent(new Event("bees:content-changed"));
+  const button = (className, text, title, action) => {
+    const node = element("button", className, text);
+    node.type = "button";
+    if (title) { node.title = title; if (text.length <= 2) node.setAttribute("aria-label", title); }
+    node.addEventListener("click", action);
+    return node;
+  };
+
+  const {parse, render, blank, isEmpty} = SenseEditor;
+
+  // The original, as the editor would write it back, to tell an unchanged explanation.
+  const baseline = new Map();
+  const originalHtml = id => {
+    if (!baseline.has(id)) { const original = EditState.originals.get(id); baseline.set(id, original ? render(parse(original.html)) : null); }
+    return baseline.get(id);
+  };
+
+  // --- showing explanations -----------------------------------------------------------------------
+  const showingOriginal = new Set();
+  const edited = id => !!stored().rows[id] && EditState.originals.has(id);
+  const added = id => !!stored().added[id];
+  function show(sense, html, level) {
+    placeHtml(sense, html);
+    if (level) sense.dataset.level = level; else delete sense.dataset.level;
+    decorate(sense);
+  }
+  function decorate(sense) {
+    for (const node of sense.querySelectorAll(":scope > .edit-chip, :scope > .sense-tools")) node.remove();
+    const id = sense.dataset.sourceRow;
+    sense.classList.toggle("user-edited", edited(id));
+    sense.classList.toggle("user-added", added(id));
+    if (inMode()) { sense.prepend(tools(sense)); return; }
+    if (added(id)) {
+      const placed = stored().added[id].placed;
+      sense.prepend(element("span", "edit-chip own", placed ? "↪ " + say("Placed here by you", "Añadida aquí por ti") : "✎ " + say("Yours", "Tuya")));
+      return;
+    }
+    if (!edited(id)) return;
+    const viewing = showingOriginal.has(sense);
+    const chip = button("edit-chip", viewing ? "↺ " + say("Original · back to your version", "Original · volver a tu versión")
+                                             : "✎ " + say("Edited by you · see the original", "Editada por ti · ver el original"), "", () => {
+      const row = stored().rows[id];
+      if (showingOriginal.has(sense)) { showingOriginal.delete(sense); sense.classList.remove("showing-original"); show(sense, row.html, row.level); }
+      else { showingOriginal.add(sense); sense.classList.add("showing-original"); const original = EditState.originals.get(id); show(sense, original.html, original.level); }
+      changed();
+    });
+    sense.prepend(chip);
+  }
+
+  // --- the tools on each explanation in edit mode --------------------------------------------------
+  function tools(sense) {
+    const id = sense.dataset.sourceRow;
+    const box = element("div", "sense-tools");
+    box.contentEditable = "false";
+    if (sense.classList.contains("user-removed")) {
+      const heading = parse(EditState.originals.get(id)?.html || "").title;
+      box.append(element("span", "sense-tools-note", say("Removed", "Quitada") + (heading ? `: ${heading}` : "")),
+                 button("edit-tool wide", "↺ " + say("Bring back", "Recuperar"), say("Show this explanation again", "Volver a mostrar esta explicación"), () => bringBack(sense)));
+      return box;
+    }
+    const list = sensesIn(sectionOf(sense));
+    const at = list.indexOf(sense);
+    box.append(button("edit-tool wide primary", "✎ " + say("Edit", "Editar"), say("Edit this explanation", "Editar esta explicación"), () => openEditor(sense)));
+    const up = button("edit-tool", "↑", say("Move up", "Subir"), () => move(sense, -1));
+    up.disabled = at <= 0;
+    const down = button("edit-tool", "↓", say("Move down", "Bajar"), () => move(sense, 1));
+    down.disabled = at >= list.length - 1;
+    box.append(up, down, button("edit-tool wide", "＋ " + say("Below", "Debajo"), say("Add an explanation of your own below this one", "Añadir una explicación tuya debajo de esta"), () => addSense(sectionOf(sense), sense)));
+    if (edited(id)) box.append(button("edit-tool wide", "↺ " + say("Original", "Original"), say("Restore the original text", "Restaurar el texto original"), () => {
+      if (confirm(say("Restore this explanation's original text? Your changes to it are lost.", "¿Restaurar el texto original de esta explicación? Se pierden tus cambios en ella."))) restore(sense);
+    }));
+    box.append(button("edit-tool danger", "🗑", added(id) ? say("Delete this explanation of yours", "Eliminar esta explicación tuya") : say("Remove this explanation (it can be brought back)", "Quitar esta explicación (se puede recuperar)"), () => removeSense(sense)));
+    return box;
+  }
+  function saveOrder(section) {
+    const name = section.dataset.source;
+    const ids = sensesIn(section).map(sense => sense.dataset.sourceRow);
+    const page = write();
+    const original = EditState.order.get(name) || [];
+    if (ids.length === original.length && ids.every((id, k) => id === original[k])) delete page.order[name]; else page.order[name] = ids;
+  }
+  function save(message = "") {
+    const ok = Edits.save();
+    status.textContent = ok ? "✓ " + (message || say("Saved", "Guardado")) : say("Not saved", "No guardado");
+    clearTimeout(save.timer);
+    save.timer = setTimeout(counts, 2500);
+    changed();
+    return ok;
+  }
+  function move(sense, delta) {
+    const section = sectionOf(sense);
+    const list = sensesIn(section);
+    const to = list.indexOf(sense) + delta;
+    if (to < 0 || to >= list.length) return;
+    if (delta < 0) list[to].before(sense); else list[to].after(sense);
+    saveOrder(section);
+    save();
+    for (const other of sensesIn(section)) decorate(other);
+    sense.scrollIntoView({block: "nearest"});
+    const again = sense.querySelector(`.sense-tools button[title="${delta < 0 ? say("Move up", "Subir") : say("Move down", "Bajar")}"]`);
+    if (again && !again.disabled) again.focus();
+  }
+  function removeSense(sense) {
+    const id = sense.dataset.sourceRow;
+    const page = write();
+    if (added(id)) {
+      if (!confirm(say("Delete this explanation of yours? This cannot be undone.", "¿Eliminar esta explicación tuya? No se puede deshacer."))) return;
+      const section = sectionOf(sense);
+      delete page.added[id];
+      delete page.rows[id];
+      sense.remove();
+      saveOrder(section);
+      save(say("Deleted", "Eliminada"));
+      for (const other of sensesIn(section)) decorate(other);
+      return;
+    }
+    page.removed[id] = Date.now();
+    sense.classList.add("user-removed");
+    decorate(sense);
+    save(say("Removed", "Quitada"));
+  }
+  function bringBack(sense) {
+    delete write().removed[sense.dataset.sourceRow];
+    sense.classList.remove("user-removed");
+    sense.hidden = false;
+    decorate(sense);
+    save();
+  }
+  function restore(sense) {
+    const id = sense.dataset.sourceRow;
+    delete write().rows[id];
+    showingOriginal.delete(sense);
+    sense.classList.remove("showing-original");
+    const original = EditState.originals.get(id);
+    show(sense, original.html, original.level);
+    save(say("Restored", "Restaurada"));
+  }
+  function addSense(section, after = null) {
+    const sense = element("div", "sense user-added");
+    sense.dataset.sourceRow = "u-" + newId();
+    if (after) after.after(sense); else section.append(sense);
+    openEditor(sense, {fresh: true});
+  }
+
+  // --- the editor ------------------------------------------------------------------------------
+  let open = null;
+  function openEditor(sense, {fresh = false} = {}) {
+    if (open && !closeEditor()) return;
+    const id = sense.dataset.sourceRow;
+    const row = stored().rows[id];
+    const original = EditState.originals.get(id);
+    const model = fresh ? blank() : parse(row ? row.html : original ? original.html : sense.innerHTML);
+    if (!fresh) model.level = (row ? row.level : original ? original.level : sense.dataset.level) || model.level || "";
+    if (!model.blocks.length) model.blocks = blank().blocks;
+    const editor = SenseEditor.form({model, original, fresh, onCommit: commit, onCancel: () => closeEditor()});
+    const form = editor.form;
+
+    function commit() {
+      const section = sectionOf(sense);
+      const page = write();
+      if (fresh || added(id)) {
+        if (isEmpty(model)) { toast(say("Write something first, or cancel.", "Escribe algo primero, o cancela."), [], 3000); return; }
+        page.added[id] ||= {source: section.dataset.source, created: Date.now()};
+      }
+      const html = render(model);
+      if (original && html === originalHtml(id) && (model.level || "") === (original.level || "")) delete page.rows[id];
+      else page.rows[id] = {html, level: model.level || "", updated: Date.now(), source: section.dataset.source};
+      if (fresh) saveOrder(section);
+      showingOriginal.delete(sense);
+      sense.classList.remove("showing-original");
+      closeEditor(true);
+      if (page.rows[id]) show(sense, html, model.level); else show(sense, original.html, original.level);
+      for (const other of sensesIn(section)) decorate(other);
+      save();
+      sense.scrollIntoView({block: "nearest"});
+    }
 
     sense.hidden = true;
     sense.after(form);
-    open = {sense, form, fresh, dirty: () => JSON.stringify(model) !== initial};
+    open = {sense, form, fresh, dirty: editor.dirty};
     document.body.classList.add("sense-editing");
     form.scrollIntoView({block: "start", behavior: "smooth"});
     setTimeout(() => (form.querySelector(".se-head input") || form).focus({preventScroll: true}), 0);

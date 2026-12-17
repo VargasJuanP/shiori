@@ -755,7 +755,9 @@ html.dark .se-block,html.dark .se-input{background:#18191b}
 .sb-place-add:hover{border-color:var(--green)}
 .sb-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .sb-actions .quiz-secondary{font-size:12px;padding:5px 12px;text-decoration:none}
-.sb-open[aria-disabled=true]{opacity:.5;pointer-events:none}
+.sb-edit-where{margin:0 0 12px}
+.sb-editor .sense-editor{margin:0}
+.sb-where .sb-place a:hover{color:var(--green);text-decoration:underline}
 .sb-study{background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer;color:var(--ink)}
 .sb-study.on{background:color-mix(in srgb,var(--ok,#2f7a48) 14%,var(--white));border-color:var(--ok,#2f7a48);color:var(--ok,#2f7a48);font-weight:600}
 .sb-more{display:block;margin:16px auto 0}

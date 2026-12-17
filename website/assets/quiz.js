@@ -112,7 +112,7 @@ function acceptImages(area) {
   });
 }
 // A dialog over the page; Escape or the × closes it.
-function modal(title, content, {wide = false, onClose} = {}) {
+function modal(title, content, {wide = false, onClose, canClose} = {}) {
   const shade = element("div", "modal-shade");
   const box = element("div", "modal" + (wide ? " wide" : ""));
   box.setAttribute("role", "dialog");
@@ -127,6 +127,8 @@ function modal(title, content, {wide = false, onClose} = {}) {
   box.append(head, body);
   shade.append(box);
   const before = document.activeElement;
+  // canClose: asked before you close it (×, Esc, a click outside); false keeps it open.
+  const ask = () => { if (!canClose || canClose()) close(); };
   const close = () => {
     shade.remove();
     removeEventListener("keydown", onKey, true);
@@ -136,11 +138,11 @@ function modal(title, content, {wide = false, onClose} = {}) {
   };
   const onKey = event => {
     if (!shade.isConnected || document.querySelector(".runner")) return;
-    if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); close(); return; }
+    if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); ask(); return; }
     if (!typing()) event.stopPropagation();  // the site's shortcuts stay quiet while a dialog is open
   };
-  x.addEventListener("click", close);
-  shade.addEventListener("mousedown", event => { if (event.target === shade) close(); });
+  x.addEventListener("click", ask);
+  shade.addEventListener("mousedown", event => { if (event.target === shade) ask(); });
   addEventListener("keydown", onKey, true);
   document.body.append(shade);
   document.body.classList.add("modal-open");

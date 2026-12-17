@@ -164,15 +164,11 @@
     done.disabled = !live.length;
     done.title = L("Marks this source as studied on the grammar points where it appears", "Marca esta fuente como estudiada en las gramáticas donde aparece");
     done.addEventListener("click", () => setStudied(row, !studied(row)));
-    const open = element("a", "quiz-secondary sb-open", "↗ " + L("Open", "Abrir"));
-    if (live.length) open.href = grammarHref(live[0].slug) + "#row=" + encodeURIComponent(row.u); else open.setAttribute("aria-disabled", "true");
-    const edit = btn("quiz-secondary", "✎ " + L("Edit", "Editar"), L("Opens it in edit mode, on its grammar page", "La abre en modo edición, en su página de gramática"));
+    const edit = btn("quiz-secondary", "✎ " + L("Edit", "Editar"),
+                     L("Edit this explanation; your version shows on every grammar point where it appears", "Editar esta explicación; tu versión se ve en todas las gramáticas donde aparece"));
     edit.disabled = !live.length;
-    edit.addEventListener("click", () => {
-      try { sessionStorage.setItem("bees-edit-resume", JSON.stringify({key: live[0].slug, open: row.u})); } catch { /* ignore */ }
-      location.href = grammarHref(live[0].slug) + "#row=" + encodeURIComponent(row.u);
-    });
-    actions.append(done, open, edit);
+    edit.addEventListener("click", () => editRow(row, edit));
+    actions.append(done, edit);
     li.append(actions);
     return li;
   }
@@ -204,10 +200,17 @@
   }
   // The explanation's text, from one page where it appears (your version if you edited it).
   async function textOf(row) {
+    return mineOf(row) || await originalOf(row);
+  }
+  function mineOf(row) {
     for (const place of placements(row)) {
       const mine = pageOf(place.slug)?.rows?.[row.u];
       if (mine) return {html: mine.html, level: mine.level || ""};
     }
+    return null;
+  }
+  // The site's text, read from a grammar page that has it.
+  async function originalOf(row) {
     for (const place of placements(row).filter(p => p.builtin)) {
       const response = await fetch(grammarHref(place.slug));
       if (!response.ok) continue;
@@ -216,6 +219,41 @@
       if (sense) return {html: cleanHtml(sense.innerHTML), level: sense.dataset.level || row.l || ""};
     }
     return null;
+  }
+  // Editing one explanation, here: your version is kept on every grammar point that shows it.
+  async function editRow(row, trigger) {
+    trigger.disabled = true;
+    const [original, mine] = [await originalOf(row).catch(() => null), mineOf(row)];
+    trigger.disabled = false;
+    const start = mine || original;
+    if (!start) { toast(L("Could not read this explanation's text.", "No se pudo leer el texto de esta explicación."), [], 4000); return; }
+    const model = SenseEditor.parse(start.html);
+    model.level = start.level || model.level || "";
+    if (!model.blocks.length) model.blocks = SenseEditor.blank().blocks;
+    let close = null;
+    const editor = SenseEditor.form({model, original, onCommit: commit, onCancel: () => leave()});
+    const asked = () => !editor.dirty() || confirm(L("Discard your changes to this explanation?", "¿Descartar tus cambios en esta explicación?"));
+    const leave = () => { if (asked()) close(); };
+    const where = shown(row).map(place => place.expression).join(", ");
+    const note = element("p", "qe-help sb-edit-where", L(`Shown on: ${where}. Your version replaces the source's text there; you can restore the original at any time.`,
+                                                         `Aparece en: ${where}. Tu versión sustituye el texto de la fuente ahí; puedes restaurar el original cuando quieras.`));
+    const box = element("div", "sb-editor");
+    box.append(note, editor.form);
+    close = modal(`${LABEL} · ${row.h}`, box, {wide: true, canClose: asked});
+    function commit() {
+      const html = SenseEditor.render(model);
+      const level = model.level || "";
+      const same = original && html === SenseEditor.render(SenseEditor.parse(original.html)) && level === (original.level || "");
+      for (const place of shown(row)) {
+        const edits = Edits.edit(place.slug, place.expression);
+        if (same && place.builtin) delete edits.rows[row.u];
+        else edits.rows[row.u] = {html, level, updated: Date.now(), source: SOURCE};
+      }
+      Edits.save();
+      close();
+      toast("✓ " + (same ? L("Back to the original.", "Vuelve a ser el original.") : L("Saved.", "Guardada.")), [], 2500);
+      draw(true);
+    }
   }
   async function slugOf(expression) {
     const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(expression));
