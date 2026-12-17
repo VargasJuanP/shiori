@@ -263,21 +263,8 @@ const SenseEditor = (() => {
             placeHtml(preview, `<img src="${esc(block.src)}" alt="">`);
           };
           const url = input(/^img:/.test(block.src) ? "" : block.src, value => { block.src = value.trim(); block.width = block.height = ""; drawPreview(); }, "https://…");
-          const upload = element("label", "se-add", "⤒ " + say("Picture from this device", "Imagen de este dispositivo"));
-          const file = element("input");
-          file.type = "file";
-          file.accept = "image/*";
-          file.hidden = true;
-          upload.append(file);
-          file.addEventListener("change", async () => {
-            const chosen = file.files[0];
-            file.value = "";
-            if (!chosen) return;
-            try { block.src = await Images.add(chosen); block.width = block.height = ""; url.value = ""; drawPreview(); }
-            catch { toast(t("Could not save the picture: this browser's storage is full."), [], 8000); }
-          });
           const sources = element("div", "se-image-source");
-          sources.append(field(say("Web address", "Dirección web"), url, "grow"), upload);
+          sources.append(field(say("Web address", "Dirección web"), url, "grow"));
           card.append(sources, field(say("Caption (optional)", "Pie (opcional)"), input(block.caption, value => { block.caption = value; })), preview);
           drawPreview();
         } else {
@@ -296,7 +283,7 @@ const SenseEditor = (() => {
     adds.append(
       button("se-add", "＋ " + say("Text", "Texto"), say("A block of text with an optional heading", "Un bloque de texto con encabezado opcional"), () => { model.blocks.push({type: "field", label: "", lang: spanish ? "es" : "en", html: ""}); drawBlocks(model.blocks.length - 1); }),
       button("se-add", "＋ " + say("Examples", "Ejemplos"), say("Example sentences with their translations", "Frases de ejemplo con su traducción"), () => { model.blocks.push({type: "examples", label: "", items: [{ja: "", tr: "", lang: spanish ? "es" : "en"}]}); drawBlocks(model.blocks.length - 1); }),
-      button("se-add", "＋ " + say("Picture", "Imagen"), say("A picture from the web or from this device", "Una imagen de la web o de este dispositivo"), () => { model.blocks.push({type: "image", src: "", alt: "", caption: "", className: "illustration", width: "", height: ""}); drawBlocks(model.blocks.length - 1); }),
+      button("se-add", "＋ " + say("Picture", "Imagen"), say("A picture from the web, by its address", "Una imagen de la web, por su dirección"), () => { model.blocks.push({type: "image", src: "", alt: "", caption: "", className: "illustration", width: "", height: ""}); drawBlocks(model.blocks.length - 1); }),
     );
     form.append(adds);
     const foot = element("div", "se-foot");

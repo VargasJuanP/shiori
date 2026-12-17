@@ -154,6 +154,16 @@ body.notes-open{padding-bottom:52vh}
 .notes-action:hover{border-color:var(--green);color:var(--green)}
 .notes-filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .notes-filters .pick[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--white)}
+.notes-filters{align-items:center;gap:10px 18px}
+.notes-filter-group{display:flex;flex-wrap:wrap;gap:6px}
+.notes-sort{margin-left:auto;font-size:12px;color:var(--muted)}
+.notes-sort select{border:1px solid var(--line);border-radius:4px;background:var(--white);padding:5px 8px;font-size:12px}
+.notes-safety{font-size:12px;color:var(--muted);margin-bottom:6px}
+.notes-safe{color:var(--green)}
+.notes-protect{background:transparent;border:0;padding:0;font-size:12px;color:var(--green);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.notes-badge.progress{color:#3c6ea6;border-color:#bcd0e6}
+.notes-card-top .level{font-size:10px}
+.notes-filters .level-pick{display:inline-flex;align-items:center;min-width:38px;justify-content:center}
 .notes-summary{font-size:12px;color:var(--muted);margin-bottom:6px}
 .notes-message{font-size:12px;color:var(--green);min-height:18px}
 .notes-list{display:grid;gap:14px}
@@ -775,3 +785,54 @@ html.dark .sb-tools{background:#17181a}
 html.dark .sb-row,html.dark .sb-result{background:#1f2023}
 html.dark .sb-place{background:#18191b}
 @media(max-width:760px){.source-browser>h1{font-size:38px}.sb-count{margin-left:0;width:100%}}
+/* Pictures, sound and video in notes and questions */
+.note-rendered audio.md-audio{display:block;width:100%;max-width:520px;margin:8px 0}
+.note-rendered video.md-video{display:block;max-width:100%;max-height:60vh;border-radius:8px;margin:8px 0;background:#000}
+.md-youtube-wrap{display:block;position:relative;width:100%;max-width:640px;aspect-ratio:16/9;margin:8px 0}
+.md-youtube{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px}
+.qv-play{display:inline-flex;align-items:center;gap:6px;margin:4px 0 8px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:600 12.5px var(--sans);color:var(--green);cursor:pointer}
+.qv-play:disabled{color:var(--muted);cursor:default}
+.qv-option-rich{cursor:pointer;flex-wrap:wrap}
+.qv-option-rich>.note-rendered{flex:1;min-width:0}
+.qv-option-rich[aria-disabled=true]{cursor:default}
+.qv-option .note-rendered img{max-height:180px}
+.qv-options.qv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:560px){.qv-options.qv-grid{grid-template-columns:1fr}}
+.qv-legend{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px}
+.qv-legend li{display:flex;align-items:flex-start;gap:10px;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.qv-legend .note-rendered{flex:1;min-width:0}
+.qv-left .note-rendered,.qv-legend .note-rendered{font-size:inherit}
+.qv-left .note-rendered p,.qv-legend .note-rendered p{margin:0}
+/* Text size and furigana of a question */
+.qv-size-s .qv-prompt,.qv-size-s .qv-front,.qv-size-s .qv-option{font-size:13px}.qv-size-s .qv-cloze{font-size:16px}
+.qv-size-l .qv-prompt,.qv-size-l .qv-option{font-size:21px}.qv-size-l .qv-front{font-size:26px}.qv-size-l .qv-cloze{font-size:26px}
+.qv-size-xl .qv-prompt,.qv-size-xl .qv-option{font-size:26px}.qv-size-xl .qv-front{font-size:34px}.qv-size-xl .qv-cloze{font-size:32px}
+.qv-size-s .qv-option .note-rendered,.qv-size-l .qv-option .note-rendered,.qv-size-xl .qv-option .note-rendered{font-size:inherit}
+.qv-furigana-hide rt,.qv-furigana-hide rp{display:none}
+.qv-furigana-hover rt{visibility:hidden}
+.qv-furigana-hover ruby:hover rt,.qv-furigana-hover ruby:active rt{visibility:visible}
+/* Hint, a question's own clock, points, tags */
+.qv-hintbox{border-left:3px solid var(--gold);background:var(--pale);padding:10px 14px;border-radius:4px;margin-top:16px}
+.qv-hint-title{display:block;font-size:12px;margin-bottom:4px;color:var(--green)}
+.runner-qtimer{font:600 13px var(--sans);font-variant-numeric:tabular-nums;color:var(--green);white-space:nowrap}
+.runner-qtimer.low{color:var(--bad,#b0402c)}
+.runner-expired{font-size:12.5px;color:var(--bad,#b0402c);margin:0 0 10px}
+.qv-expired{opacity:.6}
+.runner-points{border:1px solid var(--line);border-radius:999px;padding:0 8px}
+.q-tag{color:var(--green)}
+/* The question editor: files and links, more options */
+.qe-media{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.qe-media-button{background:transparent;border:1px solid var(--line);border-radius:4px;padding:3px 9px;font-size:11.5px;color:var(--muted);cursor:pointer}
+.qe-media-button:hover{border-color:var(--green);color:var(--green)}
+.qe-rich-input{display:flex;align-items:center;gap:4px;flex:1;min-width:0}
+.qe-rich-input .qe-input{flex:1;min-width:0}
+.qe-media.compact{margin:0;flex:none;gap:2px}
+.qe-media.compact .qe-media-button{border-color:transparent;padding:2px 5px;font-size:13px}
+.qe-media.compact .qe-media-button:hover{border-color:var(--line)}
+.qe-more{border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.qe-more>summary{cursor:pointer;font-size:12.5px;color:var(--muted)}
+.qe-more[open]>summary{margin-bottom:12px}
+.qe-more>.qe-field+.qe-field,.qe-more>.qe-grid,.qe-more>.qe-check{margin-top:12px}
+.qe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px 16px}
+.qe-number{max-width:120px}
+html.dark .qv-play,html.dark .qv-legend li{background:#1f2023}

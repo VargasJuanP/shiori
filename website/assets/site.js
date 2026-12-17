@@ -35,8 +35,8 @@ Object.assign(SPANISH, {
   "Mark this source as studied": "Marcar esta fuente como estudiada",
   "Write a note on this source": "Escribir una nota sobre esta fuente",
   "Summary": "Resumen", "Close notes": "Cerrar notas", "Saved": "Guardado", "Saving…": "Guardando…",
-  "Your summary of this grammar, in your own words… (paste images with Ctrl+V)": "Tu resumen de esta gramática, con tus palabras… (pega imágenes con Ctrl+V)",
-  "Your note on this source… (paste images with Ctrl+V)": "Tu nota sobre esta fuente… (pega imágenes con Ctrl+V)",
+  "Your summary of this grammar, in your own words… (a picture by link: ![](https://…))": "Tu resumen de esta gramática, con tus palabras… (una imagen por enlace: ![](https://…))",
+  "Your note on this source… (a picture by link: ![](https://…))": "Tu nota sobre esta fuente… (una imagen por enlace: ![](https://…))",
   "image": "imagen", "Image not found": "Imagen no encontrada", "This note is empty.": "Esta nota está vacía.",
   "Your notes by source": "Tus notas por fuente", "Show in the page": "Ver en la página", "Edit": "Editar",
   "No notes on the sources yet. Open a source from the tabs to write one.":
@@ -84,7 +84,16 @@ Object.assign(SPANISH, {
   "In the library's order, with its saved filters": "En el orden de la biblioteca, con sus filtros guardados",
   "This is the first grammar of the library with its filters.": "Es la primera gramática de la biblioteca con sus filtros.",
   "This is the last grammar of the library with its filters.": "Es la última gramática de la biblioteca con sus filtros.",
+  "In progress": "En progreso", "in progress": "en progreso", "By level": "Por nivel",
+  "Only this level (click again for all)": "Solo este nivel (otro clic: todos)",
+  "Last full copy": "Última copia completa", "You have not exported a full copy yet": "Aún no has exportado ninguna copia completa",
+  "Protected: the browser will not clear your data on its own": "Protegidos: el navegador no borrará tus datos por su cuenta",
+  "Protect my data": "Proteger mis datos",
+  "Ask the browser not to clear this site's data when it needs space": "Pedir al navegador que no borre los datos de este sitio cuando le falte espacio",
+  "Done: the browser will keep your data.": "Hecho: el navegador conservará tus datos.",
+  "The browser did not allow it. Export a copy now and then to be safe.": "El navegador no lo permitió. Exporta una copia de vez en cuando para estar seguro.",
 });
+const JLPT = ["N5", "N4", "N3", "N2", "N1"];
 
 // --- Saving safely: every store writes through here, so a full browser storage is reported
 // (once in a while) instead of silently losing what was written.
@@ -146,6 +155,21 @@ const Store = {
     } catch { /* ignore */ }
   },
 };
+// Persistent storage: asks the browser not to clear this site's data (notes, questions,
+// pictures) when it runs short of space or the site is not visited for a while.
+const Persist = {
+  async persisted() {
+    try { return navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : null; } catch { return null; }
+  },
+  // Asked by itself at most once a week, once there is data; `now` asks at once (a click).
+  async persist(now = false) {
+    if (!navigator.storage || !navigator.storage.persist) return false;
+    if (await this.persisted()) return true;
+    if (!now && Date.now() - Store.get("bees-persist-asked", 0) < 7 * 864e5) return false;
+    Store.set("bees-persist-asked", String(Date.now()), true);
+    try { return await navigator.storage.persist(); } catch { return false; }
+  },
+};
 
 const STUDY_KEY = "bees-study";
 const Study = {
@@ -177,11 +201,15 @@ const Study = {
   hasNotes(item) {
     return !!item && (!!(item.summary || "").trim() || Object.values(item.sources || {}).some(s => (s.note || "").trim()));
   },
+  // Started but not finished: not marked studied, with a note or a source marked studied.
+  inProgress(item) {
+    return !!item && !item.studied && (this.hasNotes(item) || Object.values(item.sources || {}).some(s => s.studied));
+  },
 };
 Study.load();
 
-// Images in notes. A pasted or dropped picture is kept in this browser (IndexedDB) and
-// written in the note as ![image](img:ID); a picture on the web is ![…](https://…).
+// Pictures, sound and video are written ![…](https://…). Files kept in this browser (IndexedDB,
+// written ![…](img:ID)) can no longer be added, but those already there are still shown and copied.
 const Images = {
   db: null,
   urls: new Map(),
@@ -215,11 +243,6 @@ const Images = {
   refs(text) {
     return [...String(text || "").matchAll(/!\[([^\]]*)\]\((img:[\w-]+|https?:\/\/[^\s)]+)\)/g)].map(m => ({alt: m[1], ref: m[2]}));
   },
-  async add(file) {
-    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-    await this.put(id, file);
-    return "img:" + id;
-  },
   async url(ref) {
     if (!ref.startsWith("img:")) return ref;
     if (!this.urls.has(ref)) {
@@ -228,6 +251,25 @@ const Images = {
       this.urls.set(ref, blob ? URL.createObjectURL(blob) : "");
     }
     return this.urls.get(ref);
+  },
+  // What a reference shows: {src, kind} with kind image, audio, video or youtube.
+  kinds: new Map(),
+  async media(ref) {
+    if (!ref.startsWith("img:")) {
+      const youtube = ref.match(/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/i);
+      if (youtube) return {src: `https://www.youtube-nocookie.com/embed/${youtube[1]}`, kind: "youtube"};
+      const path = ref.split(/[?#]/)[0].toLowerCase();
+      const kind = /\.(mp3|m4a|aac|ogg|oga|opus|wav|flac)$/.test(path) ? "audio" : /\.(mp4|m4v|webm|mov|ogv)$/.test(path) ? "video" : "image";
+      return {src: ref, kind};
+    }
+    const src = await this.url(ref);
+    if (!this.kinds.has(ref)) {
+      let blob = null;
+      try { blob = await this.get(ref.slice(4)); } catch { /* ignore */ }
+      const type = (blob && blob.type) || "";
+      this.kinds.set(ref, type.startsWith("audio/") ? "audio" : type.startsWith("video/") ? "video" : "image");
+    }
+    return {src, kind: this.kinds.get(ref)};
   },
   async dataUrl(ref) {
     const blob = await this.get(ref.slice(4));
@@ -689,7 +731,7 @@ const Backup = {
     if (!data || typeof data !== "object" || (typeof data.grammars !== "object" && typeof data.questions !== "object")) throw new Error("format");
     const counts = {grammars: [0, 0], questions: [0, 0], banks: [0, 0], results: 0, edits: 0, images: 0};
     for (const [id, url] of Object.entries(data.images || {})) {
-      if (/^[\w-]+$/.test(id) && String(url).startsWith("data:image/")) {
+      if (/^[\w-]+$/.test(id) && /^data:(image|audio|video)\//.test(String(url))) {
         try { await Images.fromDataUrl(id, url); counts.images++; } catch { /* ignore */ }
       }
     }
@@ -741,6 +783,10 @@ setTimeout(() => {
                : "You have never exported a copy of your notes, questions and edits; they live only in this browser."),
         [[t("Export a copy"), () => Backup.download(), "toast-button primary-action"], [t("Later"), null]], 0);
 }, 4000);
+// Once there is data, ask the browser to keep it (Chrome and Edge decide without asking you).
+setTimeout(() => {
+  if (Object.keys(Study.data.grammars).length || Questions.all().length || Object.keys(Edits.data.pages).length) Persist.persist().catch(() => {});
+}, 5000);
 // Unused pictures are cleared once a day, when the page is idle.
 setTimeout(() => { if ("indexedDB" in window) Images.cleanup().catch(() => {}); }, 6000);
 
@@ -752,6 +798,7 @@ function renderMarkdown(text) {
   const esc = value => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const inline = value => esc(value)
     .replace(/!\[([^\]]*)\]\((img:[\w-]+|https?:\/\/[^)\s]+)\)/g, '<img data-ref="$2" alt="$1">')
+    .replace(/\{([^{}|]+)\|([^{}]+)\}/g, "<ruby>$1<rp>(</rp><rt>$2</rt><rp>)</rp></ruby>")
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
     .replace(/`([^`]+)`/g, "<code>$1</code>")
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
@@ -781,15 +828,41 @@ function renderMarkdown(text) {
   }
   flush();
   box.innerHTML = html.join("");
+  // Pictures, sound and video: `box.media` resolves to the audio and video players once shown.
+  const players = [];
   for (const img of box.querySelectorAll("img[data-ref]")) {
     img.loading = "lazy";
-    Images.url(img.getAttribute("data-ref")).then(src => {
-      if (src) img.src = src;
-      else img.replaceWith(element("span", "note-image-missing", t("Image not found")));
-    });
+    players.push(Images.media(img.getAttribute("data-ref")).then(({src, kind}) => {
+      if (!src) { img.replaceWith(element("span", "note-image-missing", t("Image not found"))); return null; }
+      if (kind === "image") { img.src = src; return null; }
+      const node = mediaPlayer(kind, src, img.alt);
+      img.replaceWith(node);
+      return kind === "youtube" ? null : node;
+    }).catch(() => null));
     img.addEventListener("click", () => Images.show(img.src, img.alt));
   }
+  box.media = Promise.all(players).then(list => list.filter(Boolean));
   return box;
+}
+function mediaPlayer(kind, src, label) {
+  if (kind === "youtube") {
+    const frame = element("iframe", "md-youtube");
+    frame.src = src;
+    frame.title = label || "YouTube";
+    frame.loading = "lazy";
+    frame.allow = "encrypted-media; picture-in-picture; fullscreen";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    const wrap = element("span", "md-youtube-wrap");
+    wrap.append(frame);
+    return wrap;
+  }
+  const node = element(kind, "md-" + kind);
+  node.controls = true;
+  node.preload = "metadata";
+  node.src = src;
+  if (kind === "video") node.playsInline = true;
+  if (label) node.setAttribute("aria-label", label);
+  return node;
 }
 
 function slugOf(path) { return String(path).split("/").filter(Boolean).pop(); }
@@ -807,13 +880,12 @@ function fold(text) {
     .replace(/[〜~]/g, "").replace(/\s+/g, " ").trim();
 }
 
-// The library's study filter: pending, studied, with notes, review later, due, with questions.
+// The library's study filter: pending, in progress, studied, review later.
 function matchesStudy(want, key) {
   if (!want) return true;
   const item = Study.get(key);
   if (want === "pending") return !(item && item.studied);
-  if (want === "notes") return Study.hasNotes(item);
-  if (want === "questions") return Questions.counts().has(key);
+  if (want === "progress") return Study.inProgress(item);
   return !!(item && item[want]);
 }
 
@@ -884,9 +956,9 @@ if (search) {
   // Your study: a filter next to the source filter, and your progress by JLPT level.
   const studyFilter = element("select");
   studyFilter.id = "study-filter";
-  for (const [value, label] of [["", "All entries"], ["pending", "Not studied"], ["studied", "Studied"],
-                                ["notes", "With notes"], ["later", "Review later"], ["questions", "With questions"]]) {
-    const option = element("option", "", t(label));
+  for (const [value, label] of [["", "All entries"], ["pending", "Not studied"], ["progress", "In progress"], ["studied", "Studied"],
+                                ["later", "Review later"]]) {
+    const option = element("option", "", value === "studied" && spanish ? "Estudiadas" : t(label));
     option.value = value;
     studyFilter.append(option);
   }
@@ -1480,32 +1552,7 @@ if (studyPage) {
   const view = element("div", "notes-view");
   view.hidden = true;
   editor.append(context, area, view, others, state);
-  // Paste or drop pictures into a note.
-  async function insertImages(files) {
-    let text = "";
-    for (const file of files) {
-      try { text += `\n![${t("image")}](${await Images.add(file)})\n`; }
-      catch { toast(t("Could not save the picture: this browser's storage is full."), [[t("Export a copy"), () => Backup.download()]], 12000); }
-    }
-    if (!text) return;
-    const at = area.selectionStart ?? area.value.length;
-    area.setRangeText(text, at, area.selectionEnd ?? at, "end");
-    area.dispatchEvent(new Event("input"));
-  }
-  const imageFiles = list => [...(list || [])].filter(file => file.type.startsWith("image/"));
-  area.addEventListener("paste", event => {
-    const files = imageFiles(event.clipboardData && event.clipboardData.files);
-    if (!files.length || area.readOnly) return;
-    event.preventDefault();
-    insertImages(files);
-  });
-  area.addEventListener("dragover", event => { if (!area.readOnly && [...event.dataTransfer.types].includes("Files")) event.preventDefault(); });
-  area.addEventListener("drop", event => {
-    const files = imageFiles(event.dataTransfer.files);
-    if (!files.length || area.readOnly) return;
-    event.preventDefault();
-    insertImages(files);
-  });
+  // Pictures go in by link only (![](https://…)); files are not kept any more.
   body.append(ref, editor);
   // Which sources the tabs list: those on screen (default), all, pending, studied, with notes.
   const filterRow = element("div", "notes-filter");
@@ -1671,7 +1718,7 @@ if (studyPage) {
     followed = scroll ? name : reading;
     area.value = noteOf(name);
     const s = sections.find(x => x.name === name);
-    area.placeholder = t(name ? "Your note on this source… (paste images with Ctrl+V)" : "Your summary of this grammar, in your own words… (paste images with Ctrl+V)");
+    area.placeholder = t(name ? "Your note on this source… (a picture by link: ![](https://…))" : "Your summary of this grammar, in your own words… (a picture by link: ![](https://…))");
     context.replaceChildren();
     if (s) {
       const link = button("notes-link", "↥ " + t("Show in the page"));
@@ -1920,29 +1967,92 @@ if (notesPage) {
   importLabel.append(importInput);
   toolbar.append(query, exportJson, exportMd, importLabel);
   const summaryLine = element("p", "notes-summary");
+  const safety = element("p", "notes-safety");
   const list = element("div", "notes-list");
   const message = element("p", "notes-message");
   message.setAttribute("aria-live", "polite");
-  notesPage.append(toolbar, filterBox, summaryLine, message, list);
-  let filter = "";
-  for (const [value, label] of [["", "All entries"], ["notes", "With notes"], ["studied", "Studied"], ["later", "Review later"]]) {
-    const node = element("button", "pick", t(label));
+  notesPage.append(toolbar, filterBox, summaryLine, safety, message, list);
+  // Filters: your study mark, a JLPT level, and the order.
+  const saved = Store.get("bees-notes-view") || {};
+  let filter = ["", "progress", "studied", "later"].includes(saved.filter) ? saved.filter : "";
+  let level = JLPT.includes(saved.level) ? saved.level : "";
+  const remember = () => Store.set("bees-notes-view", {filter, level, sort: sortSelect.value}, true);
+  const marks = element("div", "notes-filter-group");
+  for (const [value, label] of [["", "All entries"], ["progress", "In progress"], ["studied", "Studied"], ["later", "Review later"]]) {
+    const node = element("button", "pick", value === "studied" && spanish ? "Estudiadas" : t(label));
     node.type = "button";
     node.dataset.filter = value;
-    node.addEventListener("click", () => { filter = value; render(); });
-    filterBox.append(node);
+    node.addEventListener("click", () => { filter = value; remember(); render(); });
+    marks.append(node);
   }
+  const levels = element("div", "notes-filter-group");
+  for (const value of JLPT) {
+    const node = element("button", "pick level-pick", value);
+    node.type = "button";
+    node.dataset.level = value;
+    node.title = t("Only this level (click again for all)");
+    node.addEventListener("click", () => { level = level === value ? "" : value; remember(); render(); });
+    levels.append(node);
+  }
+  const sortSelect = element("select");
+  for (const [value, label] of [["", "Recent activity"], ["alpha", "Alphabetical"], ["level", "By level"]]) {
+    const option = element("option", "", t(label));
+    option.value = value;
+    sortSelect.append(option);
+  }
+  if ([...sortSelect.options].some(option => option.value === saved.sort)) sortSelect.value = saved.sort;
+  sortSelect.addEventListener("change", () => { remember(); render(); });
+  const sortLabel = element("label", "notes-sort", t("Order") + " ");
+  sortLabel.append(sortSelect);
+  filterBox.append(marks, levels, sortLabel);
+  // The levels of each grammar point come from the search index.
+  let levelOf = null;
+  fetch(root + edition + "search.json").then(response => response.ok ? response.json() : [])
+    .then(records => { levelOf = new Map(records.map(record => [slugOf(record.path), record.levels || []])); render(); })
+    .catch(() => { levelOf = new Map(); });
+  const levelsOf = key => (levelOf && levelOf.get(key)) || [];
+  const easiest = key => Math.max(-1, ...levelsOf(key).map(l => Number(l.slice(1))));
   const pathOf = key => root + edition + "grammar/" + key + "/";
+  // When you last exported a copy, and whether the browser may clear the data on its own.
+  async function showSafety() {
+    const last = Store.get("bees-last-backup", 0);
+    safety.replaceChildren(element("span", "", last ? `${t("Last full copy")}: ${when(Number(last))}` : t("You have not exported a full copy yet")));
+    const persisted = await Persist.persisted();
+    if (persisted === null) return;
+    if (persisted) {
+      safety.append(element("span", "notes-safe", " · 🔒 " + t("Protected: the browser will not clear your data on its own")));
+      return;
+    }
+    const protect = element("button", "notes-protect", t("Protect my data"));
+    protect.type = "button";
+    protect.title = t("Ask the browser not to clear this site's data when it needs space");
+    protect.addEventListener("click", async () => {
+      const ok = await Persist.persist(true);
+      message.textContent = ok ? t("Done: the browser will keep your data.") : t("The browser did not allow it. Export a copy now and then to be safe.");
+      showSafety();
+    });
+    safety.append(" · ", protect);
+  }
+  showSafety();
 
   function render() {
-    const entries = Object.entries(Study.data.grammars).sort((a, b) => (b[1].updated || 0) - (a[1].updated || 0));
+    const recent = (a, b) => (b[1].updated || 0) - (a[1].updated || 0);
+    const name = ([key, i]) => i.expression || key;
+    const order = {
+      "": recent,
+      alpha: (a, b) => name(a).localeCompare(name(b), "ja"),
+      level: (a, b) => easiest(b[0]) - easiest(a[0]) || recent(a, b),
+    }[sortSelect.value] || recent;
+    const entries = Object.entries(Study.data.grammars).sort(order);
     const all = entries.map(([, i]) => i);
     summaryLine.textContent = `${all.filter(i => i.studied).length} ${t("studied")} · ` +
-      `${all.filter(i => Study.hasNotes(i)).length} ${t("with notes")} · ${all.filter(i => i.later).length} ${t("to review")}`;
-    for (const node of filterBox.children) node.setAttribute("aria-pressed", String(node.dataset.filter === filter));
+      `${all.filter(i => Study.inProgress(i)).length} ${t("in progress")} · ${all.filter(i => i.later).length} ${t("to review")}`;
+    for (const node of marks.children) node.setAttribute("aria-pressed", String(node.dataset.filter === filter));
+    for (const node of levels.children) node.setAttribute("aria-pressed", String(node.dataset.level === level));
     const words = fold(query.value).split(" ").filter(Boolean);
-    const shown = entries.filter(([, i]) => (!filter || (filter === "notes" ? Study.hasNotes(i) : i[filter])) &&
-      words.every(word => fold([i.expression, i.summary, ...Object.values(i.sources || {}).map(s => (s.label || "") + " " + (s.note || ""))].join(" ")).includes(word)));
+    const shown = entries.filter(([key, i]) => (!filter || (filter === "progress" ? Study.inProgress(i) : i[filter])) &&
+      (!level || levelsOf(key).includes(level)) &&
+      words.every(word => fold([i.expression, i.summary].join(" ")).includes(word)));
     list.replaceChildren();
     if (!entries.length) { list.append(element("p", "notes-none", t("You have no notes or study marks yet. Open a grammar point and use Notes, Studied or Review later."))); return; }
     if (!shown.length) { list.append(element("p", "notes-none", t("Nothing matches."))); return; }
@@ -1953,7 +2063,9 @@ if (notesPage) {
       name.href = pathOf(key);
       name.lang = "ja";
       top.append(name);
+      for (const value of levelsOf(key)) top.append(element("span", "level " + value.toLowerCase(), value));
       if (i.studied) top.append(element("span", "notes-badge studied", "✓ " + t("Studied")));
+      else if (Study.inProgress(i)) top.append(element("span", "notes-badge progress", "◐ " + t("In progress")));
       if (i.later) top.append(element("span", "notes-badge", "🔖 " + t("Review later")));
       const open = element("a", "notes-card-open", t("Open →"));
       open.href = pathOf(key);
@@ -1970,15 +2082,6 @@ if (notesPage) {
       top.append(open, drop);
       card.append(top);
       if ((i.summary || "").trim()) card.append(renderMarkdown(i.summary));
-      for (const [name, s] of Object.entries(i.sources || {})) {
-        if (!(s.note || "").trim()) continue;
-        const block = element("div", "notes-source");
-        const label = element("a", "notes-source-label", (s.studied ? "✓ " : "") + (s.label || name));
-        label.href = pathOf(key) + "#source-" + encodeURIComponent(name);
-        label.title = t("Go to this source");
-        block.append(label, renderMarkdown(s.note));
-        card.append(block);
-      }
       list.append(card);
     }
   }

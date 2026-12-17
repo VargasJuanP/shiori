@@ -32,8 +32,38 @@ function shuffle(list) {
 }
 // Answers are compared without caring about width, case, spaces or a final full stop.
 const norm = text => String(text ?? "").normalize("NFKC").replace(/\s+/g, " ").trim().replace(/[。.!！?？、,]+$/u, "").toLowerCase();
-const plain = text => String(text || "").replace(/!\[[^\]]*\]\([^)]*\)/g, "🖼").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+// A question's tolerance for typed answers: "normal" (above), "loose" (no spaces or punctuation
+// at all, and hiragana = katakana) or "exact" (only the spaces around are ignored).
+const TOLERANCES = {
+  normal: L("Normal: width, case, spaces and a final full stop do not matter", "Normal: no importan el ancho, las mayúsculas, los espacios ni el punto final"),
+  loose: L("Lenient: also any punctuation or space, and hiragana = katakana", "Flexible: tampoco importan la puntuación, los espacios ni hiragana/katakana"),
+  exact: L("Exact: it must be written exactly the same", "Exacta: tiene que escribirse exactamente igual"),
+};
+const answerKey = (text, mode = "normal") => {
+  if (mode === "exact") return String(text ?? "").trim();
+  if (mode !== "loose") return norm(text);
+  return norm(text).replace(/[\s\p{P}\p{S}]/gu, "").replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+};
+const sameAnswer = (a, b, mode) => answerKey(a, mode) === answerKey(b, mode);
+// Furigana is written {漢字|かんじ}; in plain text only the kanji stay.
+const RUBY = /\{([^{}|]+)\|([^{}]+)\}/g;
+const plain = text => String(text || "").replace(RUBY, "$1").replace(/!\[[^\]]*\]\([^)]*\)/g, "🖼").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
   .replace(/[#>*`_]/g, "").replace(/\s+/g, " ").trim();
+// Text with {漢字|かんじ} furigana, as nodes (for blanks' sentences, pieces and pairs).
+function rubyText(text) {
+  const out = document.createDocumentFragment();
+  let last = 0;
+  text = String(text ?? "");
+  for (const m of text.matchAll(RUBY)) {
+    if (m.index > last) out.append(text.slice(last, m.index));
+    const ruby = element("ruby", "", m[1]);
+    ruby.append(element("rp", "", "("), element("rt", "", m[2]), element("rp", "", ")"));
+    out.append(ruby);
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.append(text.slice(last));
+  return out;
+}
 const splitList = text => String(text || "").split(/[,，、\n]/).map(s => s.trim()).filter(Boolean);
 const CLOZE = /[[［]([^\]］]+)[\]］]/g;
 function parseCloze(text) {
@@ -87,29 +117,32 @@ function duration(ms) {
   return h ? `${h}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}` : `${m}:${String(sec).padStart(2, "0")}`;
 }
 const pct = (a, b) => (b ? Math.round(100 * a / b) : 0);
-// Paste or drop pictures into a text box, as in the notes.
-function acceptImages(area) {
-  const insert = async files => {
-    let text = "";
-    for (const file of files) {
-      try { text += `\n![${t("image")}](${await Images.add(file)})\n`; }
-      catch { toast(t("Could not save the picture: this browser's storage is full."), [], 8000); }
-    }
-    if (!text) return;
-    const at = area.selectionStart ?? area.value.length;
-    area.setRangeText(text, at, area.selectionEnd ?? at, "end");
-    area.dispatchEvent(new Event("input"));
-  };
-  const images = list => [...(list || [])].filter(file => file.type.startsWith("image/"));
-  area.addEventListener("paste", event => {
-    const files = images(event.clipboardData && event.clipboardData.files);
-    if (files.length) { event.preventDefault(); insert(files); }
+// How much a question counts in an exam's score (1 unless you gave it more or fewer points).
+const weight = q => { const n = Number(q && q.points); return Number.isFinite(n) && n > 0 ? n : 1; };
+// Pictures, sound and video in a question: by link only (a picture, an audio or video file, YouTube).
+// Puts text at the cursor of a text box or input, as if typed.
+function insertAtCursor(node, text, block = false) {
+  if (!text) return;
+  if (block) text = `\n${text}\n`;
+  const at = node.selectionStart ?? node.value.length;
+  node.setRangeText(text, at, node.selectionEnd ?? at, "end");
+  node.dispatchEvent(new Event("input"));
+  node.focus();
+}
+// A "🔗 Picture, audio or video" button for a text box (`compact`: an icon, for one-line inputs).
+function mediaButtons(target, {compact = false} = {}) {
+  const box = element("span", "qe-media" + (compact ? " compact" : ""));
+  const link = btn("qe-media-button", compact ? "🔗" : "🔗 " + L("Picture, audio or video (link)", "Imagen, audio o vídeo (enlace)"),
+                   L("A link to a picture, an audio or video file, or a YouTube video", "Un enlace a una imagen, un audio o vídeo, o un vídeo de YouTube"), compact);
+  link.addEventListener("click", () => {
+    const url = (prompt(L("Address (https://…) of a picture, an audio or video file, or a YouTube video:",
+                          "Dirección (https://…) de una imagen, un audio o vídeo, o un vídeo de YouTube:")) || "").trim();
+    if (!url) return;
+    if (!/^https?:\/\/\S+$/i.test(url)) { toast(L("That is not a web address.", "Eso no es una dirección web."), [], 3500); return; }
+    insertAtCursor(target, `![${L("media", "multimedia")}](${url.replace(/\)/g, "%29")})`, !compact);
   });
-  area.addEventListener("dragover", event => { if ([...event.dataTransfer.types].includes("Files")) event.preventDefault(); });
-  area.addEventListener("drop", event => {
-    const files = images(event.dataTransfer.files);
-    if (files.length) { event.preventDefault(); insert(files); }
-  });
+  box.append(link);
+  return box;
 }
 // A dialog over the page; Escape or the × closes it.
 function modal(title, content, {wide = false, onClose, canClose} = {}) {
@@ -176,11 +209,11 @@ function grade(q, a) {
     case "truefalse": return {correct: a === q.answer, score: a === q.answer ? 1 : 0};
     case "cloze": {
       const blanks = parseCloze(q.text).filter(p => p.blank !== undefined);
-      const right = blanks.filter(b => b.answers.some(x => norm(x) === norm((a || [])[b.blank]))).length;
+      const right = blanks.filter(b => b.answers.some(x => sameAnswer(x, (a || [])[b.blank], q.tolerance))).length;
       return {correct: !!blanks.length && right === blanks.length, score: blanks.length ? right / blanks.length : 0};
     }
     case "short": {
-      const ok = (q.answers || []).some(x => norm(x) === norm(a)) && norm(a) !== "";
+      const ok = (q.answers || []).some(x => sameAnswer(x, a, q.tolerance)) && norm(a) !== "";
       return {correct: ok, score: ok ? 1 : 0};
     }
     case "order": {
@@ -215,8 +248,8 @@ function expectedText(q) {
     case "truefalse": return q.answer ? L("True", "Verdadero") : L("False", "Falso");
     case "cloze": return parseCloze(q.text).map(p => (p.blank === undefined ? p.text : `[${p.answers[0]}]`)).join("");
     case "short": return (q.answers || []).join(" / ");
-    case "order": return joinChunks(q.chunks);
-    case "match": return q.pairs.map(p => `${p.left} → ${p.right}`).join("; ");
+    case "order": return joinChunks(q.chunks.map(plain));
+    case "match": return q.pairs.map(p => `${plain(p.left)} → ${plain(p.right)}`).join("; ");
     case "card": return plain(q.back);
     default: return "";
   }
@@ -228,19 +261,21 @@ function answerText(q, a) {
     case "truefalse": case "card": return a ? (q.type === "card" ? L("I knew it", "Lo sabía") : L("True", "Verdadero")) : (q.type === "card" ? L("I did not know", "No lo sabía") : L("False", "Falso"));
     case "cloze": { let k = 0; return parseCloze(q.text).map(p => (p.blank === undefined ? p.text : `[${a[k++] || "…"}]`)).join(""); }
     case "short": return String(a) || "—";
-    case "order": return joinChunks(a.map(i => q.chunks[i])) || "—";
-    case "match": return q.pairs.map((p, i) => `${p.left} → ${a[i] >= 0 ? (q.pairs[a[i]] || {}).right : "…"}`).join("; ");
+    case "order": return joinChunks(a.map(i => plain(q.chunks[i]))) || "—";
+    case "match": return q.pairs.map((p, i) => `${plain(p.left)} → ${a[i] >= 0 ? plain((q.pairs[a[i]] || {}).right) : "…"}`).join("; ");
     default: return "—";
   }
 }
 const promptText = q => plain(q.prompt) || (q.type === "cloze" ? plain(q.text).replace(CLOZE, "＿＿") : "") ||
-  (q.type === "order" ? q.chunks.join(" / ") : "") || (q.type === "match" ? q.pairs.map(p => p.left).join(" · ") : "") || "—";
+  (q.type === "order" ? q.chunks.map(plain).join(" / ") : "") || (q.type === "match" ? q.pairs.map(p => plain(p.left)).join(" · ") : "") || "—";
 
 // --- a question on screen ------------------------------------------------------------------
 // `item` holds the answer and the shuffled order of its options, so both survive a redraw.
 function questionView(item, {locked = false, onChange = () => {}} = {}) {
   const q = item.q;
   const box = element("div", "qv qv-type-" + q.type);
+  if (q.size) box.classList.add("qv-size-" + q.size);
+  if (q.furigana) box.classList.add("qv-furigana-" + q.furigana);
   box.focusFirst = () => {};
   if (q.type !== "card" && (q.prompt || "").trim()) {
     const prompt = renderMarkdown(q.prompt);
@@ -252,19 +287,26 @@ function questionView(item, {locked = false, onChange = () => {}} = {}) {
     const multi = q.options.filter(o => o.correct).length > 1;
     box.append(element("p", "qv-hint", multi ? L("Choose every correct option.", "Elige todas las opciones correctas.") : L("Choose one option.", "Elige una opción.")));
     item.order ||= q.shuffle === false ? q.options.map((_, i) => i) : shuffle(q.options.map((_, i) => i));
-    const list = element("div", "qv-options");
+    const list = element("div", "qv-options" + (q.layout === "grid" ? " qv-grid" : ""));
     const nodes = item.order.map((index, k) => {
       const option = q.options[index] || {text: ""};
-      const node = btn("qv-option");
+      // An option with sound or video is a box, not a button, so that its player works.
+      const rich = /!\[/.test(option.text);
+      const node = rich ? element("div", "qv-option qv-option-rich") : btn("qv-option");
+      if (rich) {
+        node.tabIndex = locked ? -1 : 0;
+        node.setAttribute("role", "button");
+        node.addEventListener("keydown", event => { if ((event.key === "Enter" || event.key === " ") && event.target === node) { event.preventDefault(); event.stopPropagation(); node.click(); } });
+      }
       node.append(element("span", "qv-key", String(k + 1)), renderMarkdown(option.text));
       const chosen = (item.answer || []).includes(index);
       if (locked) {
-        node.disabled = true;
+        if (rich) node.setAttribute("aria-disabled", "true"); else node.disabled = true;
         if (option.correct) node.classList.add("is-right");
         else if (chosen) node.classList.add("is-wrong");
       }
-      node.addEventListener("click", () => {
-        if (locked) return;
+      node.addEventListener("click", event => {
+        if (locked || (event && event.target && event.target.closest && event.target.closest("audio, video, iframe, .qv-play, a"))) return;
         const now = new Set(item.answer || []);
         if (multi) now.has(index) ? now.delete(index) : now.add(index); else { now.clear(); now.add(index); }
         item.answer = [...now];
@@ -308,7 +350,7 @@ function questionView(item, {locked = false, onChange = () => {}} = {}) {
     const inputs = [];
     let lastInput = null;
     for (const part of parts) {
-      if (part.blank === undefined) { line.append(document.createTextNode(part.text)); continue; }
+      if (part.blank === undefined) { line.append(rubyText(part.text)); continue; }
       const input = element("input", "qv-blank");
       input.type = "text";
       input.autocomplete = "off";
@@ -321,7 +363,7 @@ function questionView(item, {locked = false, onChange = () => {}} = {}) {
       line.append(input);
       if (locked) {
         input.disabled = true;
-        const ok = part.answers.some(x => norm(x) === norm(input.value));
+        const ok = part.answers.some(x => sameAnswer(x, input.value, q.tolerance));
         input.classList.add(ok ? "is-right" : "is-wrong");
         if (!ok) line.append(element("span", "qv-fix", part.answers.join(" / ")));
       } else inputs.push(input);
@@ -375,7 +417,8 @@ function questionView(item, {locked = false, onChange = () => {}} = {}) {
       built.replaceChildren();
       pool.replaceChildren();
       item.answer.forEach((index, at) => {
-        const chip = btn("qv-chip placed", q.chunks[index]);
+        const chip = btn("qv-chip placed");
+        chip.append(rubyText(q.chunks[index]));
         if (locked) {
           chip.disabled = true;
           chip.classList.add(norm(q.chunks[index]) === norm(q.chunks[at]) ? "is-right" : "is-wrong");
@@ -386,31 +429,46 @@ function questionView(item, {locked = false, onChange = () => {}} = {}) {
       if (locked) return;
       for (const index of item.pool) {
         if (item.answer.includes(index)) continue;
-        const chip = btn("qv-chip", q.chunks[index]);
+        const chip = btn("qv-chip");
+        chip.append(rubyText(q.chunks[index]));
         chip.addEventListener("click", () => { item.answer.push(index); draw(); onChange(); });
         pool.append(chip);
       }
     };
     draw();
     box.append(built, pool);
-    if (locked && !grade(q, item.answer).correct) box.append(element("p", "qv-fix-line", `${L("Correct order", "Orden correcto")}: ${joinChunks(q.chunks)}`));
+    if (locked && !grade(q, item.answer).correct) box.append(element("p", "qv-fix-line", `${L("Correct order", "Orden correcto")}: ${joinChunks(q.chunks.map(plain))}`));
   } else if (q.type === "match") {
     item.rights ||= shuffle(q.pairs.map((_, i) => i));
     item.answer ||= q.pairs.map(() => -1);
+    // Partners with a picture or sound are listed with a letter, and chosen by it.
+    const rich = q.pairs.some(p => /!\[/.test(p.right));
+    const letter = k => String.fromCharCode(65 + k);
+    if (rich) {
+      const legend = element("ol", "qv-legend");
+      item.rights.forEach((index, k) => {
+        const li = element("li");
+        li.append(element("span", "qv-key", letter(k)), renderMarkdown((q.pairs[index] || {}).right));
+        legend.append(li);
+      });
+      box.append(legend);
+    }
     const table = element("div", "qv-match");
     q.pairs.forEach((pair, i) => {
       const row = element("div", "qv-match-row");
-      const left = element("span", "qv-left", pair.left);
+      const left = element("span", "qv-left");
+      left.append(/!\[|\{/.test(pair.left) ? renderMarkdown(pair.left) : document.createTextNode(pair.left));
       const select = element("select", "qv-right");
-      select.setAttribute("aria-label", pair.left);
+      select.setAttribute("aria-label", plain(pair.left));
       const none = element("option", "", "—");
       none.value = "-1";
       select.append(none);
-      for (const index of item.rights) {
-        const option = element("option", "", (q.pairs[index] || {}).right);
+      item.rights.forEach((index, k) => {
+        const right = plain((q.pairs[index] || {}).right);
+        const option = element("option", "", rich ? `${letter(k)}${right.replace(/🖼/g, "").trim() ? " · " + right : ""}` : right);
         option.value = String(index);
         select.append(option);
-      }
+      });
       select.value = String(item.answer[i]);
       select.addEventListener("change", () => { item.answer[i] = Number(select.value); onChange(); });
       row.append(left, element("span", "qv-arrow", "→"), select);
@@ -418,7 +476,7 @@ function questionView(item, {locked = false, onChange = () => {}} = {}) {
         select.disabled = true;
         const ok = item.answer[i] >= 0 && norm((q.pairs[item.answer[i]] || {}).right) === norm(pair.right);
         row.classList.add(ok ? "is-right" : "is-wrong");
-        if (!ok) row.append(element("span", "qv-fix", pair.right));
+        if (!ok) row.append(element("span", "qv-fix", rich ? letter(item.rights.indexOf(i)) + " · " + plain(pair.right) : plain(pair.right)));
       }
       table.append(row);
     });
@@ -485,9 +543,12 @@ function startRunner(options) {
   const count = element("span", "runner-count");
   progress.append(bar, count);
   const timer = element("span", "runner-timer");
+  const qtimer = element("span", "runner-qtimer");
+  qtimer.hidden = true;
+  qtimer.title = L("Time left for this question", "Tiempo que queda para esta pregunta");
   const flag = btn("runner-flag", "⚑", L("Flag to review before handing in (F)", "Marcar para revisar antes de entregar (F)"), true);
   const close = btn("runner-close", "×", L("Leave (Esc)", "Salir (Esc)"), true);
-  top.append(title, progress, timer);
+  top.append(title, progress, qtimer, timer);
   if (exam) top.append(flag);
   top.append(close);
   const main = element("div", "runner-main");
@@ -523,16 +584,33 @@ function startRunner(options) {
       row.append(link);
     }
     if (q.sourceLabel) row.append(element("span", "runner-source", q.sourceLabel));
+    if (weight(q) !== 1) row.append(element("span", "runner-points", L(`${weight(q)} points`, `${weight(q)} puntos`)));
     if (item.retry) row.append(element("span", "runner-retry", "↻ " + L("again", "otra vez")));
     return row;
   }
   let view = null;
+  const stopMedia = () => { for (const media of shade.querySelectorAll("audio, video")) media.pause(); };
   function draw() {
     const item = current();
     const locked = !exam && item.checked;
+    stopMedia();
     card.replaceChildren(meta(item));
     view = questionView(item, {locked, onChange: buttons});
     card.append(view);
+    // A question whose own time ran out in an exam can be seen, not changed.
+    if (exam && item.expired) {
+      view.inert = true;
+      view.classList.add("qv-expired");
+      card.insertBefore(element("p", "runner-expired", "⏳ " + L("Time is up for this question: its answer can no longer change.", "Se acabó el tiempo de esta pregunta: su respuesta ya no puede cambiar.")), view);
+    }
+    if ((item.q.hint || "").trim() && item.hintShown) {
+      const hint = renderMarkdown(item.q.hint);
+      hint.classList.add("qv-hintbox");
+      hint.prepend(element("strong", "qv-hint-title", "💡 " + L("Hint", "Pista")));
+      card.append(hint);
+    }
+    if (!locked) mediaRules(view, item);
+    lastTick = Date.now();
     if (locked && item.q.type !== "card") card.append(feedbackView(item));
     else if (locked && item.q.type === "card" && (item.q.explanation || "").trim()) card.append(renderMarkdown(item.q.explanation));
     const total = firstItems().length, extra = items.length - total;
@@ -542,6 +620,77 @@ function startRunner(options) {
     buttons();
     main.scrollTop = 0;
     if (!locked) setTimeout(() => (view.focusFirst() || null), 0);
+  }
+  // Sound and video of a question: played at most `plays` times (as in the JLPT listening
+  // section), and started on their own when `autoplay` is set. Counted per question.
+  async function mediaRules(node, item) {
+    const q = item.q;
+    const plays = Math.max(0, Number(q.plays) || 0);
+    if (!plays && !q.autoplay) return;
+    const boxes = [...node.querySelectorAll(".note-rendered")].filter(box => box.media);
+    const players = (await Promise.all(boxes.map(box => box.media))).flat().filter(media => media.isConnected);
+    if (!players.length || !node.isConnected || current() !== item) return;
+    item.plays ||= {};
+    players.forEach((media, k) => {
+      if (!plays) return;
+      media.controls = false;
+      const used = () => item.plays[k] || 0;
+      const button = btn("qv-play", "");
+      const label = () => {
+        const left = plays - used();
+        button.textContent = !media.paused ? "♪ " + L("Playing…", "Reproduciendo…")
+          : left > 0 ? "▶ " + L(`Play (${left} left)`, `Reproducir (${left === 1 ? "queda 1" : `quedan ${left}`})`) : L("No plays left", "Sin reproducciones");
+        button.disabled = left <= 0 || !media.paused;
+      };
+      media.playOnce = () => {
+        if (used() >= plays || !media.paused) return;
+        item.plays[k] = used() + 1;
+        save();
+        media.currentTime = 0;
+        media.play().catch(() => { item.plays[k] = used() - 1; label(); });
+        label();
+      };
+      button.addEventListener("click", media.playOnce);
+      for (const event of ["play", "pause", "ended"]) media.addEventListener(event, label);
+      media.after(button);
+      label();
+    });
+    if (q.autoplay && !item.autoplayed) {
+      item.autoplayed = true;
+      save();
+      const first = players[0];
+      if (first.playOnce) first.playOnce(); else first.play().catch(() => {});
+    }
+  }
+  function showHint() {
+    const item = current();
+    if (!(item.q.hint || "").trim() || item.hintShown) return;
+    item.hintShown = true;
+    save();
+    draw();
+  }
+  // A question's own time limit: counted while it is on screen and still open.
+  let lastTick = Date.now();
+  const clockOpen = item => !!item && Number(item.q.seconds) > 0 && !finished &&
+    (item.q.type === "card" ? !item.revealed : exam ? !item.expired : !item.checked);
+  function questionClock() {
+    const now = Date.now();
+    const item = current();
+    const open = clockOpen(item);
+    if (open) item.spent = (item.spent || 0) + Math.min(now - lastTick, 2000);
+    lastTick = now;
+    qtimer.hidden = !open;
+    if (!open) return;
+    const left = Number(item.q.seconds) * 1000 - item.spent;
+    qtimer.textContent = "⏳ " + duration(Math.max(0, left));
+    qtimer.classList.toggle("low", left < 5000);
+    if (left > 0) return;
+    qtimer.hidden = true;
+    if (item.q.type === "card") { reveal(); return; }
+    if (!exam) { check(!isAnswered(item)); return; }
+    item.expired = true;
+    save();
+    if (index < items.length - 1) go(1); else draw();
   }
   function drawPalette() {
     palette.replaceChildren();
@@ -566,6 +715,7 @@ function startRunner(options) {
     const right = element("div", "runner-actions");
     bottom.append(left, right);
     const add = (where, className, text, action, title) => { const node = btn(className, text, title); node.addEventListener("click", action); where.append(node); return node; };
+    if ((q.hint || "").trim() && !item.hintShown && !(exam ? item.expired : item.checked)) add(left, "runner-secondary", "💡 " + L("Hint", "Pista"), showHint, "H");
     if (exam) {
       add(left, "runner-secondary", "← " + L("Previous", "Anterior"), () => go(-1)).disabled = index === 0;
       if (q.type === "card" && !item.revealed) add(right, "runner-primary", L("Show the answer", "Mostrar la respuesta"), reveal, "Espacio / Space");
@@ -645,14 +795,17 @@ function startRunner(options) {
     const done = exam ? firstItems() : firstItems().filter(item => item.checked);
     if (exam) for (const item of done) item.result = grade(item.q, item.answer);
     if (!done.length) { closeNow(); return; }
-    const points = done.reduce((sum, item) => sum + item.result.score, 0);
+    const points = done.reduce((sum, item) => sum + item.result.score * weight(item.q), 0);
+    const worth = done.reduce((sum, item) => sum + weight(item.q), 0);
     const session = {
       id: newId(), kind: o.kind, mode: o.mode, title: o.title, started, finished: Date.now(), duration: Date.now() - started,
       limit: o.limit, passing: o.passing, template: o.template, banks: o.banks, timeUp: !!timeUp,
-      total: done.length, correct: done.filter(item => item.result.correct).length, score: pct(points, done.length),
+      total: done.length, correct: done.filter(item => item.result.correct).length, score: pct(points, worth),
+      points: Math.round(points * 100) / 100, worth,
       items: done.map(item => ({q: item.q.id, grammar: item.q.grammar, expression: item.q.expression, type: item.q.type,
                                 levels: item.q.levels || [], prompt: promptText(item.q).slice(0, 160),
-                                correct: !!item.result.correct, score: Math.round(item.result.score * 100) / 100,
+                                correct: !!item.result.correct, score: Math.round(item.result.score * 100) / 100, points: weight(item.q),
+                                hint: !!item.hintShown, expired: !!item.expired,
                                 answer: answerText(item.q, item.answer).slice(0, 300), expected: expectedText(item.q).slice(0, 300)})),
     };
     // Only exams are kept, to look back at them; a practice is not saved.
@@ -661,6 +814,7 @@ function startRunner(options) {
     document.dispatchEvent(new Event("bees:data-changed"));
   }
   function showResults(session, done, timeUp) {
+    stopMedia();
     top.replaceChildren(title, close);
     palette.remove();
     bottom.replaceChildren();
@@ -674,6 +828,7 @@ function startRunner(options) {
     summary.append(ring);
     const text = element("div", "results-text");
     text.append(element("p", "results-line", L(`${session.correct} of ${session.total} correct`, `${session.correct} de ${session.total} correctas`)));
+    if (session.worth !== session.total) text.append(element("p", "results-sub", L(`${session.points} of ${session.worth} points`, `${session.points} de ${session.worth} puntos`)));
     text.append(element("p", "results-sub", `⏱ ${duration(session.duration)}` + (session.limit ? ` / ${duration(session.limit * 1000)}` : "")));
     if (o.kind === "exam") text.append(element("p", "results-sub", L("Saved in Practice → History.", "Guardado en Práctica → Historial.")));
     if (passed !== null) text.append(element("p", "results-pass " + (passed ? "pass" : "fail"),
@@ -716,6 +871,7 @@ function startRunner(options) {
   }
   function closeNow() {
     clearInterval(tick);
+    stopMedia();
     shade.remove();
     removeEventListener("keydown", onKey, true);
     document.body.classList.remove("runner-open");
@@ -739,8 +895,10 @@ function startRunner(options) {
   close.addEventListener("click", requestClose);
   flag.addEventListener("click", () => { current().flagged = !current().flagged; save(); draw(); });
   // The timer: an exam's time left (handed in at zero), or the time spent.
-  const tick = setInterval(update, 1000);
+  const tick = setInterval(update, 250);
   function update() {
+    if (finished) return;
+    questionClock();
     if (finished) return;
     if (deadline) {
       const left = deadline - Date.now();
@@ -776,12 +934,13 @@ function startRunner(options) {
         if (exam) return cardAnswer(k === 1);
         return selfGrade(k === 1);
       }
-      if (view && view.pick && !(item.checked && !exam)) view.pick(k);
+      if (view && view.pick && !(item.checked && !exam) && !item.expired) view.pick(k);
       return;
     }
     if (exam && event.key === "ArrowRight") { event.preventDefault(); go(1); }
     if (exam && event.key === "ArrowLeft") { event.preventDefault(); go(-1); }
     if (exam && event.key.toLowerCase() === "f") { item.flagged = !item.flagged; save(); draw(); }
+    if (event.key.toLowerCase() === "h") showHint();
   };
   addEventListener("keydown", onKey, true);
   save();
@@ -794,13 +953,21 @@ const blankQuestion = () => ({
   type: Store.get("bees-practice-prefs", {}).lastType || "choice", prompt: "", explanation: "", source: "",
   options: [{text: "", correct: true}, {text: "", correct: false}, {text: "", correct: false}], shuffle: true,
   answer: true, text: "", bank: false, distractors: "", answers: [""], chunks: [], pairs: [{left: "", right: ""}, {left: "", right: ""}, {left: "", right: ""}], back: "",
+  ...EXTRAS,
 });
-const COMMON = ["id", "type", "grammar", "expression", "levels", "source", "sourceLabel", "prompt", "explanation", "created", "updated"];
-const OWN = {choice: ["options", "shuffle"], truefalse: ["answer"], cloze: ["text", "bank", "distractors"], short: ["answers"],
+// Optional settings of a question; a setting left as here is not stored.
+const EXTRAS = {hint: "", tags: [], points: 1, seconds: 0, size: "", furigana: "", plays: 0, autoplay: false, layout: "list", tolerance: "normal"};
+const COMMON = ["id", "type", "grammar", "expression", "levels", "source", "sourceLabel", "prompt", "explanation",
+                "hint", "tags", "points", "seconds", "size", "furigana", "plays", "autoplay", "created", "updated"];
+const OWN = {choice: ["options", "shuffle", "layout"], truefalse: ["answer"], cloze: ["text", "bank", "distractors", "tolerance"], short: ["answers", "tolerance"],
              order: ["chunks"], match: ["pairs"], card: ["back"]};
+const allTags = () => [...new Set(Questions.all().flatMap(q => q.tags || []))].sort((a, b) => a.localeCompare(b, spanish ? "es" : "en"));
 function cleanQuestion(draft) {
   const q = {};
   for (const field of [...COMMON, ...OWN[draft.type]]) if (draft[field] !== undefined) q[field] = draft[field];
+  if (q.tags) q.tags = [...new Set(q.tags.map(tag => String(tag).trim().replace(/^#/, "")).filter(Boolean))];
+  if (typeof q.hint === "string" && !q.hint.trim()) q.hint = "";
+  for (const [field, value] of Object.entries(EXTRAS)) if (JSON.stringify(q[field]) === JSON.stringify(value)) delete q[field];
   if (q.options) q.options = q.options.filter(o => o.text.trim());
   if (q.answers) q.answers = q.answers.map(a => a.trim()).filter(Boolean);
   if (q.chunks) q.chunks = q.chunks.map(c => c.trim()).filter(Boolean);
@@ -895,6 +1062,7 @@ function questionEditor(container, {question = null, grammar = null, sources = [
     if (control.id === "") control.id = "qe-" + Math.random().toString(36).slice(2, 8);
     name.htmlFor = control.id;
     box.append(name, control);
+    if (control.tools) box.append(control.tools);
     if (help) box.append(element("p", "qe-help", help));
     return box;
   };
@@ -904,8 +1072,16 @@ function questionEditor(container, {question = null, grammar = null, sources = [
     node.value = value || "";
     if (lang) node.lang = lang;
     node.addEventListener("input", () => onInput(node.value));
-    if (images) acceptImages(node);
+    if (images) node.tools = mediaButtons(node);
     return node;
+  };
+  // A one-line text that can hold a picture or a sound too (options, pairs).
+  const richInput = (value, onInput, placeholder) => {
+    const node = input(value, onInput, placeholder);
+    const wrap = element("span", "qe-rich-input");
+    wrap.append(node, mediaButtons(node, {compact: true}));
+    wrap.input = node;
+    return wrap;
   };
   const input = (value, onInput, placeholder = "") => {
     const node = element("input", "qe-input");
@@ -997,13 +1173,14 @@ function questionEditor(container, {question = null, grammar = null, sources = [
   prompt.id = "qe-prompt";
   promptLabel.htmlFor = prompt.id;
   const promptBox = element("div", "qe-field");
-  promptBox.append(promptLabel, prompt);
+  promptBox.append(promptLabel, prompt, prompt.tools);
   form.append(promptBox);
   const specific = element("div", "qe-specific");
   form.append(specific);
   // Explanation and banks
   const explanation = area(draft.explanation, 2, "", value => { draft.explanation = value; }, true);
   form.append(field(L("Explanation (shown after answering, optional)", "Explicación (se muestra al corregir, opcional)"), explanation));
+  form.append(moreOptions());
   const bankBox = element("div", "qe-field");
   bankBox.append(element("span", "qe-label", L("Banks", "Bancos")), bankPicker(inBanks),
                  element("p", "qe-help", L("Optional. A question can be in several banks, or in none.", "Opcional. Una pregunta puede estar en varios bancos, o en ninguno.")));
@@ -1022,6 +1199,65 @@ function questionEditor(container, {question = null, grammar = null, sources = [
   form.append(foot);
   container.replaceChildren(form);
 
+  function choose(value, options, onChange) {
+    const node = element("select", "qe-input");
+    for (const [v, label] of options) node.append(Object.assign(element("option", "", label), {value: String(v)}));
+    node.value = String(value);
+    node.addEventListener("change", () => onChange(node.value));
+    return node;
+  }
+  function toleranceField() {
+    return field(L("How typed answers are compared", "Cómo se comparan las respuestas escritas"),
+                 choose(draft.tolerance || "normal", Object.entries(TOLERANCES), value => { draft.tolerance = value; }));
+  }
+  // Hint, tags, points, time, look and sound: folded away until wanted.
+  function moreOptions() {
+    const box = element("details", "qe-more");
+    box.open = Object.keys(EXTRAS).some(key => !["layout", "tolerance"].includes(key) && JSON.stringify(draft[key] ?? EXTRAS[key]) !== JSON.stringify(EXTRAS[key]));
+    box.append(element("summary", "", "⚙ " + L("More options: hint, tags, points, time, size, furigana, audio", "Más opciones: pista, etiquetas, puntos, tiempo, tamaño, furigana, audio")));
+    const hint = area(draft.hint, 2, "", value => { draft.hint = value; }, true);
+    box.append(field(L("Hint (shown only if asked for, with 💡 or H)", "Pista (solo se muestra si la pides, con 💡 o H)"), hint));
+    const tags = input((draft.tags || []).join(", "), value => { draft.tags = value.split(/[,，、]/); }, L("e.g. listening, Thursday exam", "p. ej. escucha, examen jueves"));
+    const known = allTags();
+    if (known.length) {
+      const list = element("datalist");
+      list.id = "qe-tags-" + Math.random().toString(36).slice(2, 8);
+      for (const tag of known) list.append(Object.assign(element("option"), {value: tag}));
+      tags.setAttribute("list", list.id);
+      box.append(list);
+    }
+    box.append(field(L("Tags (separated by commas)", "Etiquetas (separadas por comas)"), tags,
+                     known.length ? L("Yours: ", "Las tuyas: ") + known.join(", ") : L("To find the question and build exams with them.", "Para encontrar la pregunta y crear exámenes con ellas.")));
+    const grid = element("div", "qe-grid");
+    const points = element("input", "qe-input qe-number");
+    points.type = "number";
+    points.min = "0.5";
+    points.max = "100";
+    points.step = "0.5";
+    points.value = String(draft.points ?? 1);
+    points.addEventListener("input", () => { const n = Number(points.value); draft.points = Number.isFinite(n) && n > 0 ? Math.min(100, n) : 1; });
+    grid.append(field(L("Points in an exam", "Puntos en un examen"), points));
+    grid.append(field(L("Time to answer", "Tiempo para responder"),
+      choose(draft.seconds || 0, [[0, L("No limit", "Sin límite")], ...[10, 15, 20, 30, 45, 60, 90, 120, 180, 300].map(n => [n, n < 60 ? `${n} s` : `${n / 60} min`])],
+             value => { draft.seconds = Number(value); })));
+    grid.append(field(L("Text size", "Tamaño del texto"),
+      choose(draft.size || "", [["s", L("Small", "Pequeño")], ["", L("Normal", "Normal")], ["l", L("Large", "Grande")], ["xl", L("Very large", "Muy grande")]], value => { draft.size = value; })));
+    grid.append(field(L("Furigana", "Furigana"),
+      choose(draft.furigana || "", [["", L("Show", "Mostrar")], ["hover", L("On hover or tap", "Al pasar el ratón o tocar")], ["hide", L("Hide", "Ocultar")]], value => { draft.furigana = value; })));
+    grid.append(field(L("Audio and video plays", "Reproducciones de audio y vídeo"),
+      choose(draft.plays || 0, [[0, L("Unlimited", "Sin límite")], [1, L("Once", "Una vez")], [2, L("Twice", "Dos veces")], [3, L("Three times", "Tres veces")]],
+             value => { draft.plays = Number(value); })));
+    box.append(grid);
+    const auto = element("label", "qe-check");
+    const autoBox = element("input");
+    autoBox.type = "checkbox";
+    autoBox.checked = !!draft.autoplay;
+    autoBox.addEventListener("change", () => { draft.autoplay = autoBox.checked; });
+    auto.append(autoBox, element("span", "", L("Start the first audio or video on its own when the question appears", "Empezar solo el primer audio o vídeo al mostrar la pregunta")));
+    box.append(auto, element("p", "qe-help", L("Furigana: write the reading as {漢字|かんじ} in any text of the question. Pictures, audio and video: 🔗 with a link. The plays limit does not apply to YouTube.",
+                                               "Furigana: escribe la lectura así: {漢字|かんじ}, en cualquier texto de la pregunta. Imágenes, audio y vídeo: 🔗 con un enlace. El límite de reproducciones no se aplica a YouTube.")));
+    return box;
+  }
   function drawType() {
     for (const node of typeButtons) node.setAttribute("aria-checked", String(node.dataset.type === draft.type));
     const labels = {choice: L("Question", "Pregunta"), truefalse: L("Statement", "Afirmación"), cloze: L("Instruction or hint (optional)", "Instrucción o pista (opcional)"),
@@ -1042,7 +1278,7 @@ function questionEditor(container, {question = null, grammar = null, sources = [
           right.title = L("Correct", "Correcta");
           right.setAttribute("aria-label", L(`Option ${i + 1} is correct`, `La opción ${i + 1} es correcta`));
           right.addEventListener("change", () => { option.correct = right.checked; });
-          const text = input(option.text, value => { option.text = value; }, L(`Option ${i + 1}`, `Opción ${i + 1}`));
+          const text = richInput(option.text, value => { option.text = value; }, L(`Option ${i + 1}`, `Opción ${i + 1}`));
           const remove = btn("qe-icon", "×", L("Remove option", "Quitar opción"), true);
           remove.disabled = draft.options.length <= 2;
           remove.addEventListener("click", () => { draft.options.splice(i, 1); drawOptions(); });
@@ -1059,7 +1295,11 @@ function questionEditor(container, {question = null, grammar = null, sources = [
       box.checked = draft.shuffle !== false;
       box.addEventListener("change", () => { draft.shuffle = box.checked; });
       mix.append(box, element("span", "", L("Shuffle the options", "Barajar las opciones")));
-      specific.append(element("span", "qe-label", L("Options: tick the correct one(s)", "Opciones: marca la(s) correcta(s)")), list, add, mix);
+      const layout = choose(draft.layout || "list", [["list", L("In a list", "En lista")], ["grid", L("In a grid (two columns, good for pictures)", "En cuadrícula (dos columnas, útil para imágenes)")]],
+                            value => { draft.layout = value; });
+      specific.append(element("span", "qe-label", L("Options: tick the correct one(s)", "Opciones: marca la(s) correcta(s)")), list, add, mix,
+                      field(L("Layout of the options", "Disposición de las opciones"), layout,
+                            L("An option can be a picture or a sound too: 🔗 next to it.", "Una opción también puede ser una imagen o un sonido: 🔗 a su lado.")));
     } else if (type === "truefalse") {
       const row = element("div", "qe-tf");
       const draw = () => row.querySelectorAll("button").forEach(node => node.setAttribute("aria-pressed", String((node.dataset.value === "1") === draft.answer)));
@@ -1077,7 +1317,7 @@ function questionEditor(container, {question = null, grammar = null, sources = [
       const drawPreview = () => {
         preview.replaceChildren();
         for (const part of parseCloze(draft.text)) {
-          if (part.blank === undefined) preview.append(document.createTextNode(part.text));
+          if (part.blank === undefined) preview.append(rubyText(part.text));
           else preview.append(element("span", "qe-blank", part.answers.join(" | ")));
         }
       };
@@ -1107,12 +1347,12 @@ function questionEditor(container, {question = null, grammar = null, sources = [
       distract.lang = "ja";
       distract.hidden = !draft.bank;
       bank.addEventListener("change", () => { draft.bank = bank.checked; distract.hidden = !bank.checked; });
-      specific.append(box, tools, element("span", "qe-label", L("Preview", "Vista previa")), preview, bankRow, distract);
+      specific.append(box, tools, element("span", "qe-label", L("Preview", "Vista previa")), preview, bankRow, distract, toleranceField());
       drawPreview();
     } else if (type === "short") {
       const answers = area((draft.answers || []).join("\n"), 3, "", value => { draft.answers = value.split("\n"); });
       specific.append(field(L("Accepted answers (one per line)", "Respuestas aceptadas (una por línea)"), answers,
-        L("Any of them counts; width, case, spaces and a final full stop do not matter.", "Vale cualquiera; no importan el ancho, las mayúsculas, los espacios ni el punto final.")));
+        L("Any of them counts.", "Vale cualquiera.")), toleranceField());
     } else if (type === "order") {
       const preview = element("div", "qe-chips");
       preview.lang = "ja";
@@ -1135,8 +1375,8 @@ function questionEditor(container, {question = null, grammar = null, sources = [
         list.replaceChildren();
         draft.pairs.forEach((pair, i) => {
           const row = element("div", "qe-pair");
-          const left = input(pair.left, value => { pair.left = value; }, L(`Item ${i + 1}`, `Elemento ${i + 1}`));
-          const right = input(pair.right, value => { pair.right = value; }, L("Its partner", "Su pareja"));
+          const left = richInput(pair.left, value => { pair.left = value; }, L(`Item ${i + 1}`, `Elemento ${i + 1}`));
+          const right = richInput(pair.right, value => { pair.right = value; }, L("Its partner", "Su pareja"));
           const remove = btn("qe-icon", "×", L("Remove pair", "Quitar pareja"), true);
           remove.disabled = draft.pairs.length <= 2;
           remove.addEventListener("click", () => { draft.pairs.splice(i, 1); drawPairs(); });
@@ -1146,7 +1386,7 @@ function questionEditor(container, {question = null, grammar = null, sources = [
       };
       drawPairs();
       const add = btn("qe-add", "＋ " + L("Add pair", "Añadir pareja"));
-      add.addEventListener("click", () => { if (draft.pairs.length < 10) { draft.pairs.push({left: "", right: ""}); drawPairs(); list.lastChild.querySelector("input").focus(); } });
+      add.addEventListener("click", () => { if (draft.pairs.length < 10) { draft.pairs.push({left: "", right: ""}); drawPairs(); list.lastChild.querySelector("input[type=text]").focus(); } });
       specific.append(element("span", "qe-label", L("Pairs", "Parejas")), list, add);
     } else if (type === "card") {
       const back = area(draft.back, 4, "", value => { draft.back = value; }, true);
@@ -1206,6 +1446,7 @@ function questionRow(q, {onEdit, onChanged, compact = false, bank = null}) {
   if (!compact && q.expression) { const word = element("a", "q-grammar", q.expression); word.lang = "ja"; word.href = grammarUrl(q.grammar); info.append(word); }
   if (q.sourceLabel) info.append(element("span", "", q.sourceLabel));
   for (const b of Banks.of(q.id)) if (!bank || b.id !== bank.id) info.append(bankChip(b, "bank-chip small"));
+  for (const tag of q.tags || []) info.append(element("span", "q-tag", "#" + tag));
   body.append(info);
   const tools = element("div", "q-tools");
   const play = btn("q-tool", "▶", L("Try it", "Probar"), true);
@@ -1501,7 +1742,7 @@ const Exams = {
   save() { return Store.set(EXAMS_KEY, this.data); },
 };
 Exams.load();
-const defaultExam = () => ({name: "", banks: [], levels: [], types: [], count: 20, minutes: 15, mode: "exam", shuffle: true, passing: 70});
+const defaultExam = () => ({name: "", banks: [], levels: [], types: [], tags: [], count: 20, minutes: 15, mode: "exam", shuffle: true, passing: 70});
 // The questions an exam draws from: those of the chosen banks (all of them when none is chosen).
 function examPool(config) {
   const banks = (config.banks || []).map(id => Banks.get(id)).filter(Boolean);
@@ -1510,6 +1751,7 @@ function examPool(config) {
   return base.filter(q => {
     if ((config.levels || []).length && !(q.levels || []).some(level => config.levels.includes(level))) return false;
     if ((config.types || []).length && !config.types.includes(q.type)) return false;
+    if ((config.tags || []).length && !(q.tags || []).some(tag => config.tags.includes(tag))) return false;
     return true;
   });
 }
@@ -1523,7 +1765,7 @@ function startExam(config, template = null) {
 }
 const plural = (n, en, es) => L(`${n} ${en}${n === 1 ? "" : "s"}`, `${n} ${es}${n === 1 ? "" : "s"}`);
 const questionCount = n => plural(n, "question", "pregunta");
-const searchText = q => fold(JSON.stringify([q.prompt, q.text, q.options, q.answers, q.chunks, q.pairs, q.back, q.explanation, q.expression, q.sourceLabel]));
+const searchText = q => fold(JSON.stringify([q.prompt, q.text, q.options, q.answers, q.chunks, q.pairs, q.back, q.explanation, q.hint, q.tags, q.expression, q.sourceLabel]));
 
 // A bank's name, description and colour.
 function bankForm(bank, onSave) {
@@ -1709,9 +1951,9 @@ if (practicePage) {
   }
 
   // One bank: its questions in your order.
-  const bankState = {id: null, q: "", type: "", selected: new Set()};
+  const bankState = {id: null, q: "", type: "", tag: "", selected: new Set()};
   function drawBank(bank) {
-    if (bankState.id !== bank.id) Object.assign(bankState, {id: bank.id, q: "", type: "", selected: new Set()});
+    if (bankState.id !== bank.id) Object.assign(bankState, {id: bank.id, q: "", type: "", tag: "", selected: new Set()});
     const questions = Banks.questions(bank);
     const head = element("div", "bank-head");
     head.style.setProperty("--bank", bank.color);
@@ -1751,11 +1993,11 @@ if (practicePage) {
     addOld.addEventListener("click", () => pickQuestions(bank));
     const search = searchBox(bankState, L("Search in this bank…", "Buscar en este banco…"));
     const type = typeSelect(bankState);
-    bar.append(create, addOld, element("span", "qe-spacer"), search, type);
+    bar.append(create, addOld, element("span", "qe-spacer"), search, type, tagSelect(bankState));
     view.append(bar);
     const words = fold(bankState.q).split(" ").filter(Boolean);
-    const filtered = Boolean(words.length || bankState.type);
-    const list = questions.filter(q => (!bankState.type || q.type === bankState.type) && words.every(w => searchText(q).includes(w)));
+    const filtered = Boolean(words.length || bankState.type || bankState.tag);
+    const list = questions.filter(q => (!bankState.type || q.type === bankState.type) && tagged(q, bankState) && words.every(w => searchText(q).includes(w)));
     const scope = () => (bankState.selected.size ? list.filter(q => bankState.selected.has(q.id)) : list);
     view.append(listView(list, bankState, {bank, filtered,
       empty: questions.length ? L("No question matches.", "Ninguna pregunta coincide.")
@@ -1774,7 +2016,7 @@ if (practicePage) {
   }
 
   // Every question, with a few filters.
-  const listState = {group: "all", q: "", type: "", sort: "recent", selected: new Set()};
+  const listState = {group: "all", q: "", type: "", tag: "", sort: "recent", selected: new Set()};
   function drawQuestions() {
     const all = Questions.all();
     const banked = new Set(Banks.all().flatMap(b => b.items));
@@ -1802,11 +2044,11 @@ if (practicePage) {
     sort.value = listState.sort;
     sort.addEventListener("change", () => { listState.sort = sort.value; render(); });
     bar.append(create, group, searchBox(listState, L("Search questions, answers, grammar…", "Buscar en preguntas, respuestas, gramática…")), typeSelect(listState), sort,
-               element("span", "qe-spacer"), importButton());
+               tagSelect(listState), element("span", "qe-spacer"), importButton());
     view.append(bar);
     const test = (groups.find(([id]) => id === listState.group) || groups[0])[2];
     const words = fold(listState.q).split(" ").filter(Boolean);
-    const list = all.filter(q => test(q) && (!listState.type || q.type === listState.type) && words.every(w => searchText(q).includes(w)));
+    const list = all.filter(q => test(q) && (!listState.type || q.type === listState.type) && tagged(q, listState) && words.every(w => searchText(q).includes(w)));
     const sorts = {
       recent: (a, b) => (b.created || 0) - (a.created || 0),
       old: (a, b) => (a.created || 0) - (b.created || 0),
@@ -1836,6 +2078,20 @@ if (practicePage) {
     });
     return search;
   }
+  // Your tags, to show only the questions with one of them.
+  function tagSelect(state) {
+    const tags = allTags();
+    if (!tags.includes(state.tag)) state.tag = "";
+    if (!tags.length) return document.createTextNode("");
+    const select = element("select", "bank-select");
+    select.setAttribute("aria-label", L("Tag", "Etiqueta"));
+    select.append(Object.assign(element("option", "", L("All tags", "Todas las etiquetas")), {value: ""}));
+    for (const tag of tags) select.append(Object.assign(element("option", "", "#" + tag), {value: tag}));
+    select.value = state.tag;
+    select.addEventListener("change", () => { state.tag = select.value; render(); });
+    return select;
+  }
+  const tagged = (q, state) => !state.tag || (q.tags || []).includes(state.tag);
   function typeSelect(state) {
     const select = element("select", "bank-select");
     select.setAttribute("aria-label", L("Type", "Tipo"));
@@ -2076,14 +2332,15 @@ if (practicePage) {
   // Adds questions from elsewhere: new ones are added, ones you have are replaced only by a newer version.
   async function mergeQuestions(list, images) {
     for (const [id, url] of Object.entries(images || {})) {
-      if (/^[\w-]+$/.test(id) && String(url).startsWith("data:image/")) { try { await Images.fromDataUrl(id, url); } catch { /* ignore */ } }
+      if (/^[\w-]+$/.test(id) && /^data:(image|audio|video)\//.test(String(url))) { try { await Images.fromDataUrl(id, url); } catch { /* ignore */ } }
     }
     let added = 0, updated = 0;
     const ids = [];
     for (const q of list) {
       if (!q || typeof q !== "object" || !TYPES[q.type]) continue;
       delete q.stats;
-      delete q.tags;
+      // Tags are a list of words (an old format had something else there).
+      if (q.tags !== undefined) { q.tags = Array.isArray(q.tags) ? q.tags.filter(tag => typeof tag === "string" && tag.trim()) : []; if (!q.tags.length) delete q.tags; }
       const mine = q.id && Questions.get(q.id);
       if (!mine) { q.id ||= newId(); Questions.data.questions[q.id] = q; added++; }
       else if ((q.updated || 0) > (mine.updated || 0)) { Questions.data.questions[q.id] = q; updated++; }
@@ -2164,6 +2421,9 @@ if (practicePage) {
     form.append(row(L("Banks", "Bancos"), bankChips, element("span", "qe-help", draft.banks.length ? "" : L("None chosen: all your questions.", "Ninguno elegido: todas tus preguntas."))));
     form.append(row(L("Levels", "Niveles"), chips(LEVELS, draft.levels, v => v)));
     form.append(row(L("Types", "Tipos"), chips(Object.keys(TYPES), draft.types, type => `${TYPES[type].icon} ${TYPES[type].name}`)));
+    draft.tags = (draft.tags || []).filter(tag => allTags().includes(tag));
+    if (allTags().length) form.append(row(L("Tags", "Etiquetas"), chips(allTags(), draft.tags, tag => "#" + tag),
+                                          element("span", "qe-help", draft.tags.length ? L("Questions with any of them.", "Preguntas con alguna de ellas.") : L("None chosen: any.", "Ninguna elegida: cualquiera."))));
     const available = examPool(draft).length;
     const count = element("input", "qe-input exam-number");
     count.type = "number";
@@ -2239,7 +2499,7 @@ if (practicePage) {
       const card = element("div", "exam-card");
       card.append(element("h3", "", exam.name));
       const bankNames = (c.banks || []).map(id => Banks.get(id)).filter(Boolean).map(b => b.name);
-      const parts = [bankNames.join(", ") || L("all questions", "todas las preguntas"), c.levels.join(" "), `${c.count} ${L("questions", "preguntas")}`,
+      const parts = [bankNames.join(", ") || L("all questions", "todas las preguntas"), c.levels.join(" "), (c.tags || []).map(tag => "#" + tag).join(" "), `${c.count} ${L("questions", "preguntas")}`,
                      c.mode === "exam" ? (c.minutes ? `${c.minutes} min` : L("no limit", "sin límite")) : L("practice", "práctica")].filter(Boolean);
       card.append(element("p", "exam-meta", parts.join(" · ")));
       const taken = Results.data.sessions.filter(s => s.template === exam.id);
@@ -2291,7 +2551,7 @@ if (practicePage) {
   function examPackage(exam) {
     const full = Object.assign(defaultExam(), exam.config);
     const {banks, name, ...config} = full;  // the banks are yours; the questions go instead
-    const questions = examPool(full).map(({stats, tags, ...q}) => q);
+    const questions = examPool(full).map(({stats, ...q}) => q);
     return {app: "shiori-exam", v: 1, name: exam.name, config, questions};
   }
   async function shareExam(exam) {
@@ -2351,7 +2611,7 @@ if (practicePage) {
     const strings = value => Array.isArray(value) ? value.filter(v => typeof v === "string").slice(0, 20) : [];
     const name = String(pack.name || L("Shared exam", "Examen compartido")).trim().slice(0, 80) || L("Shared exam", "Examen compartido");
     const config = Object.assign(defaultExam(), {
-      name, banks: [], levels: strings(raw.levels), types: strings(raw.types).filter(type => TYPES[type]),
+      name, banks: [], levels: strings(raw.levels), types: strings(raw.types).filter(type => TYPES[type]), tags: strings(raw.tags),
       count: number(raw.count, 1, 500, 20), minutes: number(raw.minutes, 0, 600, 15), passing: number(raw.passing, 0, 100, 70),
       mode: raw.mode === "practice" ? "practice" : "exam", shuffle: raw.shuffle !== false,
     });
