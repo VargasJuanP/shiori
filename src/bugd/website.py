@@ -8,6 +8,7 @@ through the same allowlisted rich-text converter used by the dictionary.
 from __future__ import annotations
 
 from collections import defaultdict
+from collections.abc import Iterable
 import html
 import hashlib
 import json
@@ -39,7 +40,7 @@ SPANISH_UI = {
     "Explore the source explanations for this grammar point.": "Explora las explicaciones de las fuentes sobre este punto gramatical.",
     "Explore Japanese grammar with all explanations in one place.": "Explora la gramática japonesa con todas las explicaciones en un solo lugar.",
     "Skip to content": "Saltar al contenido", "grammar dictionary": "diccionario de gramática",
-    "Main navigation": "Navegación principal", "The library": "La biblioteca", "Our sources": "Nuestras fuentes",
+    "Main navigation": "Navegación principal", "The library": "La biblioteca", "Our sources": "Nuestras fuentes", "← All sources": "← Todas las fuentes", "Enable JavaScript to browse this source.": "Activa JavaScript para explorar esta fuente.",
     "Original sources": "Fuentes originales", "English edition": "Edición en inglés",
     "Edición en español": "Edición en español", "Get the dictionary": "Obtén el diccionario",
     "Japanese grammar": "gramática japonesa",
@@ -201,12 +202,55 @@ def grouped_entries(corpus: dict) -> dict[str, dict]:
         # redirect plus an IMABI lesson ながら already shows) is a spelling of it, too:
         # one grammar point, one set of marks, notes, questions and edits.
         alias = has_alias and own <= from_targets
-        return dict(group, alias=alias, aliasOf=targets if alias else [], absorbed=bool(alias and own),
-                    contributions=expanded, variants=list(dict.fromkeys(variants)))
+        # How many sources the form reaches, its redirects included: what decides which
+        # form of a merged grammar point the library lists it under.
+        reach = sorted({p["source"] for p in expanded})
+        extra = {}
+        if has_alias and not alias:
+            # Its own explanations, for when the other form turns out to be another grammar
+            # point (see keep_own_explanations).
+            mine = list({_identity(p): p for p in points}.values())
+            extra = {"ownPoints": mine, "ownVariants": list(group["variants"]), "redirects": targets}
+        return dict(group, alias=alias, reach=reach, aliasOf=targets if alias else [], absorbed=bool(alias and own),
+                    contributions=expanded, variants=list(dict.fromkeys(variants)), **extra)
     return {expression: resolve(expression, frozenset()) for expression in groups}
 
 
 _NOTATION = re.compile(r"[\s・/／〜～~（）()]")
+
+
+GRAMMAR_FILED_UNDER = pathlib.Path(__file__).with_name("grammar_filed_under.json")
+
+
+def keep_own_explanations(groups: dict[str, dict], main_of: dict[str, str],
+                          forms: Iterable[str] | None = None, wrong: Iterable[str] = ()) -> None:
+    """Pages of grammar points that a source files under a different grammar point.
+
+    の話では has an explanation of its own (AIUEO), and 毎日のんびり日本語教師 files it
+    under によると: によると's twelve explanations are not about の話では. For the forms
+    in `forms` (default: the reviewed list in grammar_filed_under.json), the page keeps
+    only its own explanations and the redirect shows as a link to the other point. Most
+    redirects name the same grammar in another form (に基づく -> にもとづいて); those
+    pages keep showing everything. Spellings of a trimmed page show what it shows.
+    A redirect listed in `wrong` points somewhere unrelated by mistake and is left out.
+    """
+    if forms is None:
+        reviewed = json.loads(GRAMMAR_FILED_UNDER.read_text(encoding="utf-8"))
+        forms, wrong = reviewed["forms"], reviewed.get("wrongRedirects", {})
+    wrong = set(wrong or ())
+    forms = set(forms) | wrong
+    trimmed = set()
+    for form, group in list(groups.items()):
+        if form not in forms or "ownPoints" not in group or main_of[form] != form:
+            continue
+        if any(main_of.get(target) == form for target in group["redirects"]):
+            continue
+        own = [p for p in group["ownPoints"] if form not in wrong or not p.get("provenance", {}).get("aliasOf")]
+        groups[form] = dict(group, contributions=own, variants=group["ownVariants"])
+        trimmed.add(form)
+    for form, group in list(groups.items()):
+        if form not in trimmed and main_of[form] in trimmed and group.get("alias"):
+            groups[form] = dict(group, contributions=groups[main_of[form]]["contributions"])
 
 
 def _identity(point: dict) -> tuple:
@@ -276,7 +320,7 @@ def merge_grammar(groups: dict[str, dict], main_of: dict[str, str],
         mains = list(dict.fromkeys(main_of[form] for form in members if form in groups))
         if len(mains) < 2:
             continue
-        main = min(mains, key=lambda form: (-len({p["source"] for p in groups[form]["contributions"]}),
+        main = min(mains, key=lambda form: (-len(groups[form].get("reach") or {p["source"] for p in groups[form]["contributions"]}),
                                             len(form), form))
         target = groups[main] = dict(groups[main])
         contributions = list(target["contributions"])
@@ -818,8 +862,8 @@ def point_page(entry: dict, labels: dict, original: dict, *, english: bool, figu
             alias = provenance_.get("aliasOf")
             if not explanation and alias:
                 target = f'<a href="{root}{grammar_path(str(alias), english=english, spanish=spanish)}" lang="ja">{escape(alias)}</a>'
-                explanation = (f'<p>Consulta {target} para ver las explicaciones de esta forma.</p>' if spanish
-                               else f'<p>See {target} for this form’s explanations.</p>')
+                explanation = (f'<p>Esta fuente trata esta forma dentro de {target}: consulta allí sus explicaciones.</p>' if spanish
+                               else f'<p>This source covers this form under {target}; see its explanations there.</p>')
             if not explanation and not point.get("examples") and not figure:
                 explanation = f'<p>{t("This source lists the form without an explanation.")}</p>'
             original_point = original_points.get(point.get("row_uid") or point["source_id"], point)
@@ -902,6 +946,67 @@ def point_page(entry: dict, labels: dict, original: dict, *, english: bool, figu
                  spanish_page=root + grammar_path(expression, spanish=True) if spanish_page else None)
 
 
+def _snippet(text: object, limit: int = 140) -> str:
+    """A short plain-text line: no furigana, tags or repeated spaces."""
+    text = re.sub(r"<rt>.*?</rt>|<[^>]+>", " ", str(text or ""))
+    text = " ".join(html.unescape(text).split())
+    return text if len(text) <= limit else text[:limit - 1].rsplit(" ", 1)[0] + "…"
+
+
+def _row_order(point: dict) -> tuple:
+    """A source's own order: its row number, else its id."""
+    uid = str(point.get("row_uid") or "")
+    number = uid.rsplit(":", 1)[-1]
+    return (0, int(number), "") if number.isdigit() else (1, 0, str(point.get("source_id") or uid))
+
+
+def source_entries(groups: dict[str, dict], main_of: dict[str, str], labels: dict) -> dict[str, list[dict]]:
+    """Every explanation of every source, in the source's order, with the library entries
+    whose pages show it (one explanation may be filed under several grammar points)."""
+    found: dict[str, dict[str, dict]] = defaultdict(dict)
+    for form, group in groups.items():
+        if main_of[form] != form:
+            continue
+        for point in group["contributions"]:
+            uid = point.get("row_uid")
+            if not uid or point["source"] not in labels:
+                continue
+            row = found[point["source"]].get(uid)
+            if row is None:
+                heading = point.get("expression") or form
+                meaning = (point.get("meaning") or point.get("explanation") or point.get("structure")
+                           or point.get("explanation_ja") or "")
+                row = found[point["source"]][uid] = {
+                    "u": uid, "h": _snippet(heading, 80), "l": point.get("jlpt") or "", "m": _snippet(meaning),
+                    "g": [], "_order": _row_order(point)}
+            if form not in [g[0] for g in row["g"]]:
+                row["g"].append([form, grammar_slug(form)])
+    result = {}
+    for source, rows in found.items():
+        ordered = sorted(rows.values(), key=lambda r: r.pop("_order"))
+        for number, row in enumerate(ordered, 1):
+            row["n"] = number
+        result[source] = ordered
+    return result
+
+
+def source_page(source: str, label: str, rows: list[dict], *, spanish: bool, root: str, path: str) -> str:
+    """One source's explanations, filtered and managed by sources.js."""
+    t = lambda text: tr(text, spanish)  # noqa: E731
+    data = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    lead = (f'{len(rows):,} explicaciones, en el orden de la fuente. Ábrelas, márcalas como estudiadas, '
+            f'edítalas o cambia en qué gramáticas aparecen; los cambios se guardan en este navegador.' if spanish else
+            f'{len(rows):,} explanations, in the source’s order. Open them, mark them studied, edit them or change '
+            f'which grammar points they appear on; changes are kept in this browser.')
+    body = (f'<section class="source-browser wrap" id="source-browser" data-source="{escape(source)}" data-label="{escape(label)}">'
+            f'<a class="back-link" href="../">{t("← All sources")}</a><h1>{escape(label)}</h1>'
+            f'<p class="notes-lead">{lead}</p><noscript><p>{t("Enable JavaScript to browse this source.")}</p></noscript>'
+            f'<script type="application/json" id="source-entries">{data}</script>'
+            f'<script src="{asset(root, "sources.js")}" defer></script></section>')
+    return shell(f'{label} — {t("Our sources")}', body, root=root, path=path, english=False, spanish=spanish,
+                 alternate=root + f"sources/{source}/", spanish_page=None if spanish else root + f"es/sources/{source}/")
+
+
 def notes_page(*, root: str, english: bool, spanish: bool, spanish_page: bool) -> str:
     """"My notes": filled in by site.js from the notes stored in this browser."""
     t = lambda text: tr(text, spanish)  # noqa: E731
@@ -945,7 +1050,7 @@ def help_page(*, root: str, english: bool, spanish: bool, spanish_page: bool) ->
 <h2>Con el ratón</h2><ul class="help-keys">{key("Doble clic", "En una fuente de una gramática: mostrar solo esa fuente")}{key("Doble clic", "En un nivel (N5…N1) de una gramática: mostrar solo ese nivel")}{key("Ver todo", "Mostrar de nuevo todos los niveles y todas las fuentes")}</ul>
 <h2>Modo estudio</h2><ul class="help-list"><li>En el <strong>Resumen</strong> marcas la gramática como <em>Estudiada</em> o <em>Repasar luego</em>, y escribes tu resumen; debajo tienes tus notas por fuente, cada una con ↥ para ir a ella, ⧉ para copiarla y Editar.</li><li>Cada fuente tiene su nota y su marca de <em>Fuente estudiada</em>. El candado 🔓/🔒 bloquea una nota para que no se edite por accidente.</li><li><strong>Mostrar</strong> elige qué fuentes ves en las pestañas: las que están en pantalla, las que dejan los filtros, o según tu estudio.</li><li><strong>⤢</strong> abre el modo estudio a pantalla completa, con la fuente a un lado y tu nota al otro.</li></ul>
 <h2>Preguntas, bancos y exámenes</h2><ul class="help-list"><li>En una gramática, <strong>? Preguntas</strong> (Q) abre el modo preguntas: crea preguntas de opción múltiple, verdadero o falso, completar huecos, respuesta corta, ordenar, relacionar o tarjetas. Junto a cada ejemplo aparece <strong>＋?</strong> para crear una pregunta con él, y al seleccionar texto de una fuente puedes crear una pregunta con la selección.</li><li>Los <strong>bancos</strong> son tuyos: en <a href="{root}es/practice/">Práctica</a> los creas con nombre, descripción y color, metes las preguntas que quieras (una pregunta puede estar en varios bancos) y las ordenas. Un banco se practica en orden o barajado, y se exporta en JSON (para compartir o importar), CSV o texto para Anki.</li><li>Los <strong>exámenes</strong> toman preguntas de uno o varios bancos, con reloj y nota para aprobar; puedes guardarlos como plantilla y compartirlos (🔗) con un enlace o un archivo que lleva sus preguntas; quien lo abre puede añadirlo como banco y examen propios. Los exámenes entregados quedan en el <strong>Historial</strong>, con tus respuestas, para consultarlos. Las prácticas no se guardan.</li></ul>
-<h2>Modo edición</h2><ul class="help-list"><li><strong>✐ Editar</strong> (M) te deja rehacer las fuentes de una gramática a tu manera: cada explicación se abre en un editor con título, nivel, registro, bloques de texto (negrita, listas, furigana, enlaces), ejemplos con su traducción e imágenes.</li><li>Puedes añadir explicaciones tuyas, quitar o reordenar las existentes y crear <strong>fuentes propias</strong>. Todo se guarda solo en este navegador y en esta edición.</li><li>Una explicación editada lleva una marca azul y un botón para ver el original; en el modo edición puedes restaurarla, recuperar las quitadas o deshacer todos los cambios de la página.</li></ul>
+<h2>Modo edición</h2><ul class="help-list"><li><strong>✐ Editar</strong> (M) te deja rehacer las fuentes de una gramática a tu manera: cada explicación se abre en un editor con título, nivel, registro, bloques de texto (negrita, listas, furigana, enlaces), ejemplos con su traducción e imágenes.</li><li>Puedes añadir explicaciones tuyas, quitar o reordenar las existentes y crear <strong>fuentes propias</strong>. Todo se guarda solo en este navegador y en esta edición.</li><li>Una explicación editada lleva una marca azul y un botón para ver el original; en el modo edición puedes restaurarla, recuperar las quitadas o deshacer todos los cambios de la página.</li><li>En <strong>Nuestras fuentes</strong>, cada fuente lista todas sus explicaciones en su orden, con filtros. Desde ahí puedes abrirlas, marcarlas como estudiadas, editarlas, y cambiar en qué gramáticas aparecen (añadirlas a otra, moverlas o quitarlas).</li></ul>
 <h2>Tus datos</h2><ul class="help-list"><li>Notas, preguntas, bancos, exámenes y ediciones se guardan en este navegador. <a href="{root}es/notes/">Mis notas</a> exporta una copia completa (con imágenes) y la importa en otro dispositivo; la página te lo recuerda si hace tiempo que no la haces.</li><li>Si el almacenamiento del navegador se llena, verás un aviso en lugar de perder lo escrito. Las imágenes que ya no usa ninguna nota ni pregunta se borran solas una semana después.</li><li>Sin una elección tuya, el modo claro u oscuro sigue al de tu sistema.</li></ul>
 <h2>Ediciones</h2><p class="help-editions">{editions}</p>
 <h2>Restablecer</h2><p class="help-note">No borra tus notas ni tus marcas de estudio; para eso está <a href="{root}es/notes/">Mis notas</a>.</p>
@@ -959,7 +1064,7 @@ def help_page(*, root: str, english: bool, spanish: bool, spanish_page: bool) ->
 <h2>Mouse</h2><ul class="help-keys">{key("Double-click", "On a source in a grammar point: show only that source")}{key("Double-click", "On a level (N5…N1) in a grammar point: show only that level")}{key("Show all", "Show every level and every source again")}</ul>
 <h2>Study mode</h2><ul class="help-list"><li>In the <strong>Summary</strong> you mark the grammar point <em>Studied</em> or <em>Review later</em>, and write your summary; below it are your source notes, each with ↥ to go to it, ⧉ to copy it and Edit.</li><li>Each source has its own note and a <em>Source studied</em> mark. The padlock 🔓/🔒 locks a note so it is not edited by accident.</li><li><strong>Show</strong> picks the sources listed in the tabs: those on screen, those the filters leave, or by your study.</li><li><strong>⤢</strong> opens study mode full screen, with the source on one side and your note on the other.</li></ul>
 <h2>Questions, banks and exams</h2><ul class="help-list"><li>On a grammar point, <strong>? Questions</strong> (Q) opens questions mode: multiple choice, true or false, fill in the blanks, short answer, put in order, match pairs and flashcards. Each example gets a <strong>＋?</strong> button to make a question from it, and selected source text can become a question too.</li><li><strong>Banks</strong> are yours: on <a href="{root}{edition_prefix(english=english, spanish=spanish)}practice/">Practice</a> you create them with a name, a description and a colour, put in the questions you want (a question can be in several banks) and order them. A bank is practised in order or shuffled, and exports as JSON (to share or import), CSV or text for Anki.</li><li><strong>Exams</strong> draw questions from one or several banks, with a clock and a pass mark; you can keep them as templates and share them (🔗) as a link or a file that carries their questions; whoever opens it can add it as their own bank and exam. Exams you hand in stay in the <strong>History</strong>, with your answers, to look back at. Practices are not saved.</li></ul>
-<h2>Edit mode</h2><ul class="help-list"><li><strong>✐ Edit</strong> (M) lets you rework a grammar point's sources your way: each explanation opens in an editor with its title, level, register, text blocks (bold, lists, furigana, links), examples with their translation, and pictures.</li><li>You can add explanations of your own, remove or reorder the existing ones and create <strong>sources of your own</strong>. Everything stays in this browser and this edition.</li><li>An edited explanation has a blue mark and a button to see the original; in edit mode you can restore it, bring back removed ones or undo every change on the page.</li></ul>
+<h2>Edit mode</h2><ul class="help-list"><li><strong>✐ Edit</strong> (M) lets you rework a grammar point's sources your way: each explanation opens in an editor with its title, level, register, text blocks (bold, lists, furigana, links), examples with their translation, and pictures.</li><li>You can add explanations of your own, remove or reorder the existing ones and create <strong>sources of your own</strong>. Everything stays in this browser and this edition.</li><li>An edited explanation has a blue mark and a button to see the original; in edit mode you can restore it, bring back removed ones or undo every change on the page.</li><li>In <strong>Our sources</strong>, each source lists all its explanations in its order, with filters. From there you can open them, mark them studied, edit them, and change which grammar points they appear on (add them to another, move them or take them out).</li></ul>
 <h2>Your data</h2><ul class="help-list"><li>Notes, questions, banks, exams and edits are kept in this browser. <a href="{root}{edition_prefix(english=english, spanish=spanish)}notes/">My notes</a> exports a full copy (pictures included) and imports it on another device; the site reminds you when your last copy is old.</li><li>If the browser's storage fills up you get a warning instead of losing what you wrote. Pictures no note or question uses any more are deleted a week later.</li><li>Until you choose, light or dark mode follows your system.</li></ul>
 <h2>Editions</h2><p class="help-editions">{editions}</p>
 <h2>Reset</h2><p class="help-note">Your notes and study marks are kept; <a href="{root}{edition_prefix(english=english, spanish=spanish)}notes/">My notes</a> manages those.</p>
@@ -1003,9 +1108,12 @@ def build_site(corpus: dict, output: pathlib.Path, *, translations: dict | None 
     has_spanish = spanish is not None
     pages = []
     entry_count = 0
+    listed: dict[bool, dict[str, int]] = {}
     for english, in_spanish, edition in editions:
         groups = grouped_entries(edition)
-        main_of = merge_grammar(groups, main_entries(groups))
+        firsts = main_entries(groups)
+        keep_own_explanations(groups, merge_grammar(dict(groups), firsts))
+        main_of = merge_grammar(groups, firsts)
         spellings = defaultdict(list)
         for expression, main in main_of.items():
             if main != expression:
@@ -1058,14 +1166,28 @@ def build_site(corpus: dict, output: pathlib.Path, *, translations: dict | None 
                                                              spanish_page=has_spanish))
             if main_of[expression] == expression:
                 pages.append(path)
-    contributions = {source: sum(p["source"] == source for entry in corpus["entries"] for p in entry["contributions"])
-                     for source in labels}
-    sources = ''.join(f'<li><h2>{escape(label)}</h2><p>{contributions[source]:,} attributed contributions</p></li>' for source, label in sorted(labels.items()))
+        if not english:
+            # Each source's explanations, in its order (the original and Spanish editions).
+            entries = source_entries(groups, main_of, labels)
+            listed[in_spanish] = {source: len(rows) for source, rows in entries.items()}
+            for source, rows in entries.items():
+                page_path = f"{prefix}sources/{source}/"
+                (output / page_path).mkdir(parents=True, exist_ok=True)
+                (output / page_path / "index.html").write_text(source_page(
+                    source, labels.get(source, source), rows, spanish=in_spanish,
+                    root="../" * (page_path.count("/")), path=page_path))
+                pages.append(page_path)
+    def source_card(source: str, label: str, spanish: bool) -> str:
+        count = listed.get(spanish, {}).get(source, 0)
+        text = (f'{count:,} explicaciones · ver todas →' if spanish else f'{count:,} explanations · see them all →')
+        inner = f'<h2>{escape(label)}</h2><p>{text if count else ""}</p>'
+        return f'<li><a href="{source}/">{inner}</a></li>' if count else f'<li>{inner}</li>'
+    sources = ''.join(source_card(source, label, False) for source, label in sorted(labels.items()))
     (output / "sources").mkdir(exist_ok=True)
     (output / "sources" / "index.html").write_text(shell('Our sources', f'<section class="sources-page wrap"><h1>Our sources</h1><p>Every explanation and example keeps the source it came from. Different sources may describe different senses or assign different JLPT levels; those distinctions remain visible.</p><ul class="sources-list">{sources}</ul><a class="text-link" href="{REPO_URL}/blob/main/SOURCES.md">Read the complete source inventory ↗</a></section>', root='../', path='sources/', english=False, alternate='../en/',
                                                          spanish_page='../es/sources/' if has_spanish else None))
     if has_spanish:
-        fuentes = ''.join(f'<li><h2>{escape(label)}</h2><p>{contributions[source]:,} aportaciones atribuidas</p></li>' for source, label in sorted(labels.items()))
+        fuentes = ''.join(source_card(source, label, True) for source, label in sorted(labels.items()))
         (output / "es" / "sources").mkdir(parents=True, exist_ok=True)
         (output / "es" / "sources" / "index.html").write_text(shell('Nuestras fuentes', f'<section class="sources-page wrap"><h1>Nuestras fuentes</h1><p>Cada explicación y cada ejemplo conservan la fuente de la que provienen. Distintas fuentes pueden describir sentidos diferentes o asignar niveles del JLPT distintos; esas diferencias siguen visibles. En esta edición, el texto en inglés de las fuentes está traducido al español, y las explicaciones escritas en japonés se mantienen en japonés.</p><ul class="sources-list">{fuentes}</ul><a class="text-link" href="{REPO_URL}/blob/main/SOURCES.md">Leer el inventario completo de fuentes (en inglés) ↗</a></section>', root='../../', path='es/sources/', english=False, spanish=True, alternate='../../sources/'))
         pages.append('es/sources/')

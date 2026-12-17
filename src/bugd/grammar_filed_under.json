@@ -1,0 +1,15 @@
+{
+"_comment": "Grammar points with explanations of their own that a source files under a different grammar point (reviewed 2026-12-16). Their pages show only their own explanations; that source's redirect shows as a link. Forms filed under the same grammar in another form (に基づく -> にもとづいて) are not listed: their pages keep showing everything. Forms in `wrongRedirects` point somewhere unrelated by mistake: the redirect is left out.",
+"forms": {
+"の話では": "毎日のんびり日本語教師 files it under によると, a different way to name a source",
+"かと思ったら": "毎日のんびり日本語教師 files it under かと思いきや, which expresses a different meaning",
+"かいもなく": "folded under かいあって, its opposite",
+"のほう": "IMABI explains the honorific ～のほう; the redirect points at より (comparison)"
+},
+"wrongRedirects": {
+"ご": "the redirect points at Bunpro's colloquial volitional (Verb よう・う ⇒ Verb よ・お), unrelated to honorific ご",
+"します": "the redirect points at Bunpro's colloquial volitional, unrelated to humble します",
+"になります": "the redirect points at Bunpro's colloquial volitional, unrelated to honorific になります",
+"申し上げる": "the redirect points at Bunpro's colloquial volitional, unrelated to humble 申し上げる"
+}
+}

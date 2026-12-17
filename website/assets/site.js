@@ -589,7 +589,9 @@ const ownSourceLabel = name => name;
   if (!page) return;
   const find = id => content.querySelector(`.sense[data-source-row="${CSS.escape(id)}"]`);
   const section = name => content.querySelector(`.source-section[data-source="${CSS.escape(name)}"]`);
-  for (const [name, source] of Object.entries(page.sources || {})) if (!section(name)) addOwnSource(name, source);
+  // A source of yours, or one of the site's that you placed an explanation of here.
+  const placedFrom = name => Object.values(page.added || {}).some(item => item.source === name);
+  for (const [name, source] of Object.entries(page.sources || {})) if (!section(name) && (!source.builtin || placedFrom(name))) addOwnSource(name, source);
   for (const [id, added] of Object.entries(page.added || {})) {
     const home = section(added.source);
     if (!home || find(id)) continue;
@@ -1213,6 +1215,23 @@ function scrollToPlace(place) {
   }
 }
 restorePlace();
+
+// "#row=<id>" (from a source's list) opens a page at one explanation and marks it for a moment.
+(function jumpToRow() {
+  const match = location.hash.match(/^#row=(.+)$/);
+  if (!match) return;
+  const id = decodeURIComponent(match[1]);
+  const go = () => {
+    const sense = document.querySelector(`.sense[data-source-row="${CSS.escape(id)}"]`);
+    if (!sense) return;
+    const section = sense.closest(".source-section");
+    if (section && section.hidden) section.hidden = false;
+    sense.scrollIntoView({block: "start"});
+    sense.classList.add("row-flash");
+    setTimeout(() => sense.classList.remove("row-flash"), 2600);
+  };
+  if (document.readyState === "complete") setTimeout(go, 50); else addEventListener("load", () => setTimeout(go, 50), {once: true});
+})();
 
 // Dark mode: the header button or D; remembered (a script in <head> applies it before paint).
 // With no choice of yours, the site follows the system's light or dark setting.

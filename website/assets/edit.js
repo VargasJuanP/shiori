@@ -150,7 +150,11 @@
     sense.classList.toggle("user-edited", edited(id));
     sense.classList.toggle("user-added", added(id));
     if (inMode()) { sense.prepend(tools(sense)); return; }
-    if (added(id)) { sense.prepend(element("span", "edit-chip own", "✎ " + say("Yours", "Tuya"))); return; }
+    if (added(id)) {
+      const placed = stored().added[id].placed;
+      sense.prepend(element("span", "edit-chip own", placed ? "↪ " + say("Placed here by you", "Añadida aquí por ti") : "✎ " + say("Yours", "Tuya")));
+      return;
+    }
     if (!edited(id)) return;
     const viewing = showingOriginal.has(sense);
     const chip = button("edit-chip", viewing ? "↺ " + say("Original · back to your version", "Original · volver a tu versión")
@@ -428,9 +432,10 @@
           card.append(sources, field(say("Caption (optional)", "Pie (opcional)"), input(block.caption, value => { block.caption = value; })), preview);
           drawPreview();
         } else {
-          const preview = element("div", "se-raw");
-          placeHtml(preview, block.html);
-          card.append(preview, element("p", "qe-help", say("This part is kept as it is; you can move or remove it.", "Esta parte se conserva tal cual; puedes moverla o quitarla.")));
+          // A part with its own layout (a NINJAL entry, a figure…): its text is edited in place.
+          const box = rich(block.html, html => { block.html = html; });
+          box.classList.add("se-raw-text");
+          card.append(box, element("p", "qe-help", say("Edit its text right here; its layout is kept.", "Edita su texto aquí mismo; se conserva su formato.")));
         }
         blocks.append(card);
         if (at === focus) setTimeout(() => card.querySelector(".se-rich, input, button")?.focus({preventScroll: false}), 0);
@@ -621,7 +626,7 @@
       box.append(button("edit-tool wide", "＋ " + say("Explanation", "Explicación"), say("Add an explanation of your own at the end of this source", "Añadir una explicación tuya al final de esta fuente"), () => addSense(section)));
       const name = section.dataset.source;
       const own = stored().sources[name];
-      if (own) {
+      if (own && !own.builtin) {
         box.append(button("edit-tool", "✎", say("Rename this source", "Renombrar esta fuente"), () => {
           let close = null;
           close = modal(say("Your source", "Tu fuente"), sourceForm(own, values => { close(); Object.assign(write().sources[name], values, {updated: Date.now()}); Edits.save(); reload(); }));

@@ -1,0 +1,292 @@
+"use strict";
+// One source's explanations, in the source's order: find them, open them, mark them studied,
+// edit them, and choose which grammar points they appear on (your edits, in this browser).
+// Builds on site.js (Study, Edits, element, toast) and quiz.js (L, btn, modal).
+(function sourceBrowser() {
+  const page = document.querySelector("#source-browser");
+  const data = document.querySelector("#source-entries");
+  if (!page || !data) return;
+  const SOURCE = page.dataset.source, LABEL = page.dataset.label;
+  const ROWS = JSON.parse(data.textContent);
+  const EDITION = spanish ? "es" : english ? "en" : "orig";
+  const PREFIX = spanish ? "es/" : english ? "en/" : "";
+  const STATE_KEY = "bees-source-filter:" + SOURCE;
+  const LEVELS = ["N5", "N4", "N3", "N2", "N1"];
+  const grammarHref = slug => `${root}${PREFIX}grammar/${slug}/`;
+  const pageOf = slug => Edits.data.pages[`${EDITION}:${slug}`] || null;
+
+  // Where an explanation is shown now: the grammar points it was filed under, less the ones you
+  // took it out of, plus the ones you put it on.
+  function placements(row) {
+    const list = row.g.map(([expression, slug]) => ({expression, slug, builtin: true, removed: !!pageOf(slug)?.removed?.[row.u]}));
+    for (const [key, edits] of Object.entries(Edits.data.pages)) {
+      if (!key.startsWith(EDITION + ":") || !edits.added || !edits.added[row.u]) continue;
+      const slug = key.slice(EDITION.length + 1);
+      if (!list.some(place => place.slug === slug)) list.push({expression: edits.expression || slug, slug, builtin: false, removed: false});
+    }
+    return list;
+  }
+  const shown = row => placements(row).filter(place => !place.removed);
+  const editedByYou = row => Object.entries(Edits.data.pages).some(([key, edits]) =>
+    key.startsWith(EDITION + ":") && edits.rows && edits.rows[row.u] && !(edits.added && edits.added[row.u]));
+  const movedByYou = row => placements(row).some(place => place.removed || !place.builtin);
+  const studied = row => { const places = shown(row); return places.length > 0 && places.every(place => Study.get(place.slug)?.sources?.[SOURCE]?.studied); };
+
+  // --- filters ------------------------------------------------------------------------------------
+  let state = {q: "", levels: [], view: "all", sort: "source"};
+  try { state = Object.assign(state, JSON.parse(sessionStorage.getItem(STATE_KEY) || "{}")); } catch { /* ignore */ }
+  const save = () => { try { sessionStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch { /* ignore */ } };
+  const tools = element("div", "sb-tools");
+  const search = element("input", "notes-search sb-search");
+  search.type = "search";
+  search.placeholder = L("Search by form, meaning or grammar point", "Buscar por forma, significado o gramática");
+  search.value = state.q;
+  search.addEventListener("input", () => { state.q = search.value; save(); draw(); });
+  const levels = element("div", "sb-levels");
+  for (const level of [...LEVELS, ""]) {
+    const chip = btn("level-pick sb-level" + (level ? " level-chip " + level.toLowerCase() : ""), level || L("No level", "Sin nivel"));
+    chip.setAttribute("aria-pressed", String(state.levels.includes(level)));
+    chip.addEventListener("click", () => {
+      const at = state.levels.indexOf(level);
+      at < 0 ? state.levels.push(level) : state.levels.splice(at, 1);
+      chip.setAttribute("aria-pressed", String(at < 0));
+      save(); draw();
+    });
+    levels.append(chip);
+  }
+  const select = (options, value, onChange, label) => {
+    const node = element("select", "bank-select");
+    node.setAttribute("aria-label", label);
+    for (const [key, text] of options) node.append(Object.assign(element("option", "", text), {value: key}));
+    node.value = value;
+    node.addEventListener("change", () => { onChange(node.value); save(); draw(); });
+    return node;
+  };
+  const views = [["all", L("All", "Todas")], ["several", L("On several grammar points", "En varias gramáticas")],
+                 ["studied", L("Studied", "Estudiadas")], ["unstudied", L("Not studied", "Sin estudiar")],
+                 ["edited", L("Edited by you", "Editadas por ti")], ["moved", L("Placed or removed by you", "Cambiadas de gramática por ti")],
+                 ["nowhere", L("On no grammar point", "En ninguna gramática")]];
+  const view = select(views, state.view, value => { state.view = value; }, L("Show", "Mostrar"));
+  const sort = select([["source", L("Source order", "Orden de la fuente")], ["form", L("Form (A–Z)", "Forma (A–Z)")], ["level", L("Level", "Nivel")]],
+                      state.sort, value => { state.sort = value; }, L("Order", "Orden"));
+  const count = element("span", "sb-count");
+  const reset = btn("notes-link", L("Clear filters", "Quitar filtros"));
+  reset.addEventListener("click", () => {
+    state = {q: "", levels: [], view: "all", sort: state.sort};
+    search.value = ""; view.value = "all";
+    for (const chip of levels.children) chip.setAttribute("aria-pressed", "false");
+    save(); draw();
+  });
+  tools.append(search, levels, view, sort, count, reset);
+  const list = element("ol", "sb-list");
+  const more = btn("quiz-secondary sb-more", "");
+  page.append(tools, list, more);
+
+  const matches = row => {
+    if (state.levels.length && !state.levels.includes(row.l || "")) return false;
+    if (state.q.trim()) {
+      const needle = fold(state.q.trim());
+      const hay = fold([row.h, row.m, ...placements(row).map(place => place.expression)].join(" "));
+      if (!hay.includes(needle)) return false;
+    }
+    switch (state.view) {
+      case "several": return shown(row).length > 1;
+      case "studied": return studied(row);
+      case "unstudied": return !studied(row);
+      case "edited": return editedByYou(row);
+      case "moved": return movedByYou(row);
+      case "nowhere": return !shown(row).length;
+      default: return true;
+    }
+  };
+  const ordered = rows => {
+    if (state.sort === "form") return [...rows].sort((a, b) => a.h.localeCompare(b.h, "ja"));
+    if (state.sort === "level") return [...rows].sort((a, b) => (LEVELS.indexOf(a.l) + 1 || 9) - (LEVELS.indexOf(b.l) + 1 || 9) || a.n - b.n);
+    return rows;
+  };
+
+  // --- the list -----------------------------------------------------------------------------------
+  const STEP = 150;
+  let limit = STEP;
+  function draw(keep = false) {
+    if (!keep) limit = STEP;
+    const rows = ordered(ROWS.filter(matches));
+    count.textContent = rows.length === ROWS.length ? L(`${ROWS.length} explanations`, `${ROWS.length} explicaciones`)
+                                                    : L(`${rows.length} of ${ROWS.length}`, `${rows.length} de ${ROWS.length}`);
+    reset.hidden = !state.q && !state.levels.length && state.view === "all";
+    list.replaceChildren(...rows.slice(0, limit).map(item));
+    if (!rows.length) list.append(element("li", "notes-none", L("Nothing matches these filters.", "Nada coincide con estos filtros.")));
+    more.hidden = rows.length <= limit;
+    more.textContent = L(`Show ${Math.min(STEP, rows.length - limit)} more`, `Mostrar ${Math.min(STEP, rows.length - limit)} más`);
+  }
+  more.addEventListener("click", () => { limit += STEP; draw(true); });
+
+  function item(row) {
+    const li = element("li", "sb-row");
+    const places = placements(row);
+    const live = places.filter(place => !place.removed);
+    li.classList.toggle("studied", studied(row));
+    const top = element("div", "sb-row-top");
+    top.append(element("span", "sb-number", String(row.n)));
+    const heading = element("span", "sb-heading", row.h);
+    heading.lang = "ja";
+    top.append(heading);
+    if (row.l) top.append(element("span", "level " + row.l.toLowerCase(), row.l));
+    if (editedByYou(row)) top.append(element("span", "sb-flag", "✎ " + L("edited", "editada")));
+    li.append(top);
+    if (row.m) li.append(element("p", "sb-meaning", row.m));
+    const where = element("div", "sb-where");
+    where.append(element("span", "sb-where-label", L("On:", "En:")));
+    for (const place of places) {
+      const chip = element("span", "sb-place" + (place.removed ? " removed" : "") + (place.builtin ? "" : " yours"));
+      const link = element("a", "", place.expression);
+      link.lang = "ja";
+      link.href = grammarHref(place.slug) + "#row=" + encodeURIComponent(row.u);
+      chip.append(link);
+      if (place.removed) {
+        chip.title = L("You took it out of this grammar point", "La quitaste de esta gramática");
+        chip.append(btn("sb-place-tool", "↺", L("Show it here again", "Volver a mostrarla aquí"), true));
+        chip.lastChild.addEventListener("click", () => { restore(row, place); });
+      } else {
+        if (!place.builtin) chip.title = L("You put it here", "La añadiste tú aquí");
+        chip.append(btn("sb-place-tool", "×", L(`Take it out of ${place.expression}`, `Quitarla de ${place.expression}`), true));
+        chip.lastChild.addEventListener("click", () => takeOut(row, place));
+      }
+      where.append(chip);
+    }
+    if (!places.length) where.append(element("span", "qe-help", L("none", "ninguna")));
+    const add = btn("sb-place-add", "＋ " + L("Grammar point", "Gramática"), L("Show it on another grammar point too, or move it there", "Mostrarla también en otra gramática, o moverla allí"));
+    add.addEventListener("click", () => placeRow(row));
+    where.append(add);
+    li.append(where);
+    const actions = element("div", "sb-actions");
+    const done = btn("sb-study" + (studied(row) ? " on" : ""), studied(row) ? "✓ " + L("Studied", "Estudiada") : "○ " + L("Mark studied", "Marcar estudiada"));
+    done.disabled = !live.length;
+    done.title = L("Marks this source as studied on the grammar points where it appears", "Marca esta fuente como estudiada en las gramáticas donde aparece");
+    done.addEventListener("click", () => setStudied(row, !studied(row)));
+    const open = element("a", "quiz-secondary sb-open", "↗ " + L("Open", "Abrir"));
+    if (live.length) open.href = grammarHref(live[0].slug) + "#row=" + encodeURIComponent(row.u); else open.setAttribute("aria-disabled", "true");
+    const edit = btn("quiz-secondary", "✎ " + L("Edit", "Editar"), L("Opens it in edit mode, on its grammar page", "La abre en modo edición, en su página de gramática"));
+    edit.disabled = !live.length;
+    edit.addEventListener("click", () => {
+      try { sessionStorage.setItem("bees-edit-resume", JSON.stringify({key: live[0].slug, open: row.u})); } catch { /* ignore */ }
+      location.href = grammarHref(live[0].slug) + "#row=" + encodeURIComponent(row.u);
+    });
+    actions.append(done, open, edit);
+    li.append(actions);
+    return li;
+  }
+
+  // --- changes ------------------------------------------------------------------------------------
+  function setStudied(row, on) {
+    for (const place of shown(row)) {
+      const entry = Study.edit(place.slug, place.expression);
+      Study.source(entry, SOURCE, LABEL).studied = on;
+    }
+    Study.save();
+    draw(true);
+  }
+  function takeOut(row, place) {
+    if (shown(row).length === 1 && !confirm(L(`This is the only grammar point where it appears. Take it out of ${place.expression}?`,
+                                                `Es la única gramática donde aparece. ¿Quitarla de ${place.expression}?`))) return;
+    const edits = Edits.edit(place.slug, place.expression);
+    if (place.builtin) edits.removed[row.u] = Date.now();
+    else { delete edits.added[row.u]; delete edits.rows[row.u]; }
+    Edits.save();
+    toast("✓ " + L(`Taken out of ${place.expression}.`, `Quitada de ${place.expression}.`), [], 2500);
+    draw(true);
+  }
+  function restore(row, place) {
+    const edits = Edits.edit(place.slug, place.expression);
+    delete edits.removed[row.u];
+    Edits.save();
+    draw(true);
+  }
+  // The explanation's text, from one page where it appears (your version if you edited it).
+  async function textOf(row) {
+    for (const place of placements(row)) {
+      const mine = pageOf(place.slug)?.rows?.[row.u];
+      if (mine) return {html: mine.html, level: mine.level || ""};
+    }
+    for (const place of placements(row).filter(p => p.builtin)) {
+      const response = await fetch(grammarHref(place.slug));
+      if (!response.ok) continue;
+      const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+      const sense = doc.querySelector(`.sense[data-source-row="${CSS.escape(row.u)}"]`);
+      if (sense) return {html: cleanHtml(sense.innerHTML), level: sense.dataset.level || row.l || ""};
+    }
+    return null;
+  }
+  async function slugOf(expression) {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(expression));
+    return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 20);
+  }
+  let records = null;
+  async function placeRow(row) {
+    const box = element("div", "sb-picker");
+    const live = shown(row);
+    box.append(element("p", "", L(`Where should “${row.h}” also appear?`, `¿En qué otra gramática debe aparecer «${row.h}»?`)));
+    const input = element("input", "qe-input");
+    input.type = "search";
+    input.placeholder = L("Search the library: e.g. によると", "Buscar en la biblioteca: p. ej. によると");
+    const moveBox = element("label", "sb-move");
+    const move = element("input");
+    move.type = "checkbox";
+    moveBox.append(move, document.createTextNode(" " + (live.length === 1 ? L(`and take it out of ${live[0].expression} (move it)`, `y quitarla de ${live[0].expression} (moverla)`)
+                                                                         : L("and take it out of where it is now (move it)", "y quitarla de donde está ahora (moverla)"))));
+    moveBox.hidden = !live.length;
+    const results = element("div", "sb-results");
+    box.append(input, moveBox, results);
+    const close = modal(L("Show on another grammar point", "Mostrar en otra gramática"), box, {wide: true});
+    if (!records) {
+      results.append(element("p", "qe-help", L("Loading the library…", "Cargando la biblioteca…")));
+      try { records = await (await fetch(`${root}${PREFIX}search.json`)).json(); }
+      catch { results.replaceChildren(element("p", "qe-errors", L("Could not load the library.", "No se pudo cargar la biblioteca."))); return; }
+    }
+    const here = new Set(live.map(p => p.expression));
+    const drawResults = () => {
+      const needle = fold(input.value.trim());
+      results.replaceChildren();
+      if (!needle) { results.append(element("p", "qe-help", L("Type a form to find the grammar point.", "Escribe una forma para encontrar la gramática."))); return; }
+      const found = records.filter(r => fold([r.expression, ...(r.forms || []), r.title || ""].join(" ")).includes(needle))
+        .sort((a, b) => (fold(a.expression) === needle ? 0 : 1) - (fold(b.expression) === needle ? 0 : 1) || a.expression.length - b.expression.length).slice(0, 30);
+      if (!found.length) results.append(element("p", "qe-help", L("No grammar point matches.", "Ninguna gramática coincide.")));
+      for (const record of found) {
+        const option = btn("sb-result", "");
+        const name = element("strong", "", record.expression);
+        name.lang = "ja";
+        option.append(name, element("span", "", (record.summary || "").slice(0, 90)));
+        option.disabled = here.has(record.expression);
+        if (option.disabled) option.title = L("It is already there", "Ya está ahí");
+        option.addEventListener("click", async () => {
+          option.disabled = true;
+          const text = await textOf(row).catch(() => null);
+          if (!text) { toast(L("Could not read this explanation's text.", "No se pudo leer el texto de esta explicación."), [], 4000); option.disabled = false; return; }
+          const slug = await slugOf(record.expression);
+          const edits = Edits.edit(slug, record.expression);
+          if (row.g.some(([, s]) => s === slug)) delete edits.removed[row.u];
+          else {
+            edits.added[row.u] = {source: SOURCE, created: Date.now(), placed: true};
+            edits.rows[row.u] = {html: text.html, level: text.level, updated: Date.now(), source: SOURCE};
+            edits.sources[SOURCE] ||= {label: LABEL, builtin: true, updated: Date.now()};
+          }
+          if (move.checked) for (const old of live) {
+            const from = Edits.edit(old.slug, old.expression);
+            if (old.builtin) from.removed[row.u] = Date.now(); else { delete from.added[row.u]; delete from.rows[row.u]; }
+          }
+          Edits.save();
+          close();
+          toast("✓ " + (move.checked ? L(`Moved to ${record.expression}.`, `Movida a ${record.expression}.`) : L(`Also shown on ${record.expression}.`, `También aparece en ${record.expression}.`)), [], 3000);
+          draw(true);
+        });
+        results.append(option);
+      }
+    };
+    input.addEventListener("input", drawResults);
+    drawResults();
+    input.focus();
+  }
+
+  addEventListener("storage", event => { if (event.key === "bees-edits") { Edits.load(); draw(true); } if (event.key === "bees-study") { Study.load(); draw(true); } });
+  draw();
+})();
