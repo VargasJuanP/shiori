@@ -1344,7 +1344,7 @@ document.addEventListener("keydown", event => {
 const helpPage = document.querySelector("#help");
 if (helpPage) {
   const groups = {
-    library: ["bees-library-filters"],
+    library: ["bees-library-filters", "bees-notes-view"],
     entry: ["bees-hidden-sources", "bees-entry-levels"],
     study: ["bees-notes-filter", "bees-notes-jump", "bees-notes-full", "bees-notes-open"],
     view: ["bees-hide-furigana", "bees-dark"],
@@ -1359,7 +1359,84 @@ if (helpPage) {
       for (const name of groups[node.dataset.reset] || []) { try { localStorage.removeItem(name); } catch { /* ignore */ } }
       if (["view", "all"].includes(node.dataset.reset)) { setFurigana(false); setDark(systemDark.matches, false); }
       if (["study", "all"].includes(node.dataset.reset)) { try { sessionStorage.removeItem("bees-notes-tab"); } catch { /* ignore */ } }
+      // The filters of each source's list (kept for this tab).
+      if (["library", "all"].includes(node.dataset.reset)) {
+        try { for (const name of Object.keys(sessionStorage)) if (name.startsWith("bees-source-filter:")) sessionStorage.removeItem(name); } catch { /* ignore */ }
+      }
       status.textContent = `✓ ${t("Done")}: ${node.textContent}`;
+    });
+  }
+  // Deleting your own data, by kind or all of it; each asks first and offers a copy before.
+  const wipeStatus = helpPage.querySelector(".help-wipe-status");
+  const stored = key => Store.get(key) || {};
+  const say = (en, es) => (spanish ? es : en);
+  const fileIds = async () => { try { return await Images.keys(); } catch { return []; } };
+  const clearFiles = async () => {
+    try {
+      const db = await Images.open();
+      await new Promise(resolve => { const tx = db.transaction("images", "readwrite"); tx.objectStore("images").clear(); tx.oncomplete = resolve; tx.onerror = resolve; });
+    } catch { /* ignore */ }
+  };
+  const remove = keys => { for (const key of keys) Store.remove(key); };
+  const WIPES = {
+    notes: {keys: ["bees-study"], count: async () => Object.keys(stored("bees-study").grammars || {}).length, unit: say("grammar points", "gramáticas")},
+    questions: {keys: ["bees-questions", "bees-banks", "bees-quiz-filter"], count: async () => Object.keys(stored("bees-questions").questions || {}).length, unit: say("questions", "preguntas")},
+    exams: {keys: ["bees-exams", "bees-results", "bees-exam-progress", "bees-exam-draft"],
+            count: async () => Object.keys(stored("bees-exams").exams || {}).length + (stored("bees-results").sessions || []).length, unit: say("exams and results", "exámenes y resultados")},
+    edits: {keys: ["bees-edits", "bees-edit-resume"], count: async () => Object.keys(stored("bees-edits").pages || {}).length, unit: say("pages", "páginas")},
+    files: {keys: ["bees-image-orphans", "bees-image-sweep"], count: async () => (await fileIds()).length, unit: say("files", "archivos"), files: true},
+    all: {keys: null, files: true},
+  };
+  async function showCounts() {
+    for (const [name, wipe] of Object.entries(WIPES)) {
+      const slot = helpPage.querySelector(`[data-count="${name}"]`);
+      if (!slot || !wipe.count) continue;
+      const n = await wipe.count();
+      slot.textContent = `(${n} ${wipe.unit})`;
+      helpPage.querySelector(`[data-wipe="${name}"]`).disabled = !n;
+    }
+  }
+  showCounts();
+  try {
+    const flash = sessionStorage.getItem("bees-help-flash");
+    if (flash) { wipeStatus.textContent = flash; sessionStorage.removeItem("bees-help-flash"); }
+  } catch { /* ignore */ }
+  async function wipe(name, label) {
+    const plan = WIPES[name];
+    if (plan.keys) remove(plan.keys);
+    else {
+      for (const key of Object.keys(localStorage)) if (key.startsWith("bees-") || key === "edition-place") Store.remove(key);
+      try { for (const key of Object.keys(sessionStorage)) if (key.startsWith("bees-")) sessionStorage.removeItem(key); } catch { /* ignore */ }
+    }
+    if (plan.files) await clearFiles();
+    try { sessionStorage.setItem("bees-help-flash", `✓ ${say("Deleted", "Borrado")}: ${label}`); } catch { /* ignore */ }
+    // Reloaded, so nothing still open on this page writes the old data back.
+    location.reload();
+  }
+  for (const node of helpPage.querySelectorAll("[data-wipe]")) {
+    node.addEventListener("click", async () => {
+      for (const old of helpPage.querySelectorAll(".help-wipe-confirm")) old.remove();
+      const name = node.dataset.wipe, label = node.textContent;
+      const plan = WIPES[name];
+      const n = plan.count ? await plan.count() : null;
+      const box = element("li", "help-wipe-confirm");
+      box.setAttribute("role", "alertdialog");
+      box.append(element("p", "", say(`Delete “${label}”${n !== null ? ` (${n} ${plan.unit})` : ""} from this browser? This cannot be undone.`,
+                                       `¿Borrar «${label}»${n !== null ? ` (${n} ${plan.unit})` : ""} de este navegador? No se puede deshacer.`)));
+      const row = element("div", "help-wipe-actions");
+      const copy = element("button", "help-reset", "↓ " + say("Export a full copy first", "Exportar antes una copia completa"));
+      copy.type = "button";
+      copy.addEventListener("click", async () => { await Backup.download(); copy.textContent = "✓ " + say("Copy exported", "Copia exportada"); });
+      const yes = element("button", "help-reset help-wipe-yes", say("Delete for good", "Borrar definitivamente"));
+      yes.type = "button";
+      yes.addEventListener("click", () => { yes.disabled = true; wipe(name, label); });
+      const no = element("button", "help-reset", say("Cancel", "Cancelar"));
+      no.type = "button";
+      no.addEventListener("click", () => { box.remove(); node.focus(); });
+      row.append(copy, yes, no);
+      box.append(row);
+      node.closest("li").after(box);
+      no.focus();
     });
   }
 }
