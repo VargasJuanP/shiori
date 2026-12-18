@@ -87,8 +87,6 @@ Object.assign(SPANISH, {
   "In progress": "En progreso", "in progress": "en progreso", "By level": "Por nivel",
   "Only this level (click again for all)": "Solo este nivel (otro clic: todos)",
   "Last full copy": "Última copia completa", "You have not exported a full copy yet": "Aún no has exportado ninguna copia completa",
-  "Protected: the browser will not clear your data on its own": "Protegidos: el navegador no borrará tus datos por su cuenta",
-  "Protect my data": "Proteger mis datos",
   "Ask the browser not to clear this site's data when it needs space": "Pedir al navegador que no borre los datos de este sitio cuando le falte espacio",
   "Done: the browser will keep your data.": "Hecho: el navegador conservará tus datos.",
   "The browser did not allow it. Export a copy now and then to be safe.": "El navegador no lo permitió. Exporta una copia de vez en cuando para estar seguro.",
@@ -472,10 +470,36 @@ const Edits = {
     const data = Store.get(EDITS_KEY);
     this.data = data && data.pages ? data : {v: 2, pages: {}};
   },
-  empty(page) { return ["rows", "added", "removed", "order", "sources"].every(part => !Object.keys(page[part] || {}).length); },
+  // A page's parts, and its "head" (your description and "Also found as", if you changed them).
+  empty(page) { return !page.head && ["rows", "added", "removed", "order", "sources"].every(part => !Object.keys(page[part] || {}).length); },
   save() {
     for (const [key, page] of Object.entries(this.data.pages)) if (this.empty(page)) delete this.data.pages[key];
     return Store.set(EDITS_KEY, this.data);
+  },
+  // Your own sources, one list for every grammar point ("mine"): their name and link live here,
+  // their explanations on each page. Sources made before the list existed join it.
+  mine() {
+    const mine = this.data.mine ||= {};
+    for (const page of Object.values(this.data.pages)) {
+      for (const [name, source] of Object.entries(page.sources || {})) {
+        if (!name.startsWith("own-") || source.builtin || mine[name]) continue;
+        mine[name] = {label: source.label || name, url: source.url || "", created: source.updated || Date.now(), updated: source.updated || Date.now()};
+      }
+    }
+    return mine;
+  },
+  ownSource(name) { return (this.mine()[name]) || null; },
+  // Where a source of yours has explanations: [{key, expression, edition, ids}] (this edition first).
+  uses(name) {
+    const here = this.page("").slice(0, -1);
+    const list = [];
+    for (const [pageKey, page] of Object.entries(this.data.pages)) {
+      const ids = Object.entries(page.added || {}).filter(([, item]) => item.source === name).map(([id]) => id);
+      if (!ids.length) continue;
+      const [edition, key] = [pageKey.slice(0, pageKey.indexOf(":")), pageKey.slice(pageKey.indexOf(":") + 1)];
+      list.push({key, expression: page.expression || key, edition, ids, here: edition === here});
+    }
+    return list.sort((a, b) => (b.here - a.here) || a.expression.localeCompare(b.expression, "ja"));
   },
   page(key) { return `${spanish ? "es" : english ? "en" : "orig"}:${key}`; },
   get(key) { return this.data.pages[this.page(key)] || null; },
@@ -488,6 +512,56 @@ const Edits = {
 };
 
 for (const store of [Questions, Banks, Results, Edits]) store.load();
+
+// Settings that are yours but not data: the default description of every grammar point, the
+// editor's preview… (kept in "bees-prefs" and in a full copy).
+const PREFS_KEY = "bees-prefs";
+const Prefs = {
+  all() { const value = Store.get(PREFS_KEY, {}); return value && typeof value === "object" ? value : {}; },
+  get(name, fallback = null) { const value = this.all()[name]; return value === undefined ? fallback : value; },
+  set(name, value) {
+    const all = this.all();
+    if (value === undefined || value === null) delete all[name]; else all[name] = value;
+    Store.set(PREFS_KEY, all, true);
+  },
+};
+// Sources you took away: not shown on any grammar point (they can be brought back in "Our sources").
+const DROPPED_KEY = "bees-dropped-sources";
+const Dropped = {
+  all() { const value = Store.get(DROPPED_KEY, []); return new Set(Array.isArray(value) ? value : []); },
+  has(name) { return this.all().has(name); },
+  set(name, on) { const all = this.all(); if (on) all.add(name); else all.delete(name); Store.set(DROPPED_KEY, [...all], true); },
+};
+const HIDDEN_KEY = "bees-hidden-sources";
+const HiddenSources = {
+  all() { const value = Store.get(HIDDEN_KEY, []); return new Set(Array.isArray(value) ? value : []); },
+  set(name, on) { const all = this.all(); if (on) all.add(name); else all.delete(name); Store.set(HIDDEN_KEY, [...all], true); },
+};
+
+// A grammar point's description: the site's (auto), your summary (mine), the first text of one
+// source (source) or a text of yours (fixed). Chosen per grammar point, or for all by default.
+const Describe = {
+  MODES: ["auto", "mine", "source", "fixed"],
+  choice(key) {
+    const page = key ? Edits.get(key) : null;
+    const own = page && page.head && page.head.summary;
+    return own ? {...own, scope: "page"} : {...(Prefs.get("summary") || {mode: "auto"}), scope: "default"};
+  },
+  // Markdown and markup to one plain line.
+  plain(text, max = 240) {
+    let value = String(text || "").replace(/<rt>.*?<\/rt>|<[^>]+>/gs, " ").replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\{([^{}|]+)\|[^{}]+\}/g, "$1").replace(/\+\+([^+]+)\+\+/g, "$1")
+      .replace(/[*_`>#]+/g, "").replace(/&nbsp;/g, " ").split(/\n\s*\n/).map(part => part.replace(/\s+/g, " ").trim()).filter(Boolean)[0] || "";
+    return value.length > max ? value.slice(0, max - 1).trimEnd() + "…" : value;
+  },
+  // The text for a choice; "" falls back to the site's. `fromSource` reads a source's first text.
+  text(choice, key, fromSource = null) {
+    if (choice.mode === "mine") return this.plain((Study.get(key) || {}).summary);
+    if (choice.mode === "fixed") return String(choice.text || "").trim();
+    if (choice.mode === "source" && fromSource) return this.plain(fromSource(choice.source));
+    return "";
+  },
+};
 addEventListener("storage", event => {
   const store = {[QUESTIONS_KEY]: Questions, [BANKS_KEY]: Banks, [RESULTS_KEY]: Results, [EDITS_KEY]: Edits}[event.key];
   if (store) { store.load(); document.dispatchEvent(new Event("bees:data-changed")); }
@@ -541,9 +615,12 @@ const MovedKeys = {
         if (!page) continue;
         const into = Edits.data.pages[`${edition}:${to.key}`];
         if (!into) Edits.data.pages[`${edition}:${to.key}`] = Object.assign(page, {expression: to.expression});
-        else for (const part of ["rows", "added", "removed", "order", "sources"]) {
-          into[part] ||= {};
-          for (const [id, value] of Object.entries(page[part] || {})) if (!(id in into[part])) into[part][id] = value;
+        else {
+          for (const part of ["rows", "added", "removed", "order", "sources"]) {
+            into[part] ||= {};
+            for (const [id, value] of Object.entries(page[part] || {})) if (!(id in into[part])) into[part][id] = value;
+          }
+          if (page.head && !into.head) into.head = page.head;
         }
         delete Edits.data.pages[`${edition}:${old}`];
         moved++;
@@ -633,7 +710,7 @@ const ownSourceLabel = name => name;
   const section = name => content.querySelector(`.source-section[data-source="${CSS.escape(name)}"]`);
   // A source of yours, or one of the site's that you placed an explanation of here.
   const placedFrom = name => Object.values(page.added || {}).some(item => item.source === name);
-  for (const [name, source] of Object.entries(page.sources || {})) if (!section(name) && (!source.builtin || placedFrom(name))) addOwnSource(name, source);
+  for (const [name, source] of Object.entries(page.sources || {})) if (!section(name) && (!source.builtin || placedFrom(name))) addOwnSource(name, Edits.ownSource(name) || source);
   for (const [id, added] of Object.entries(page.added || {})) {
     const home = section(added.source);
     if (!home || find(id)) continue;
@@ -660,6 +737,72 @@ const ownSourceLabel = name => name;
     sense.hidden = true;
   }
 })();
+// Sources you took away leave every grammar point (unless that would leave it empty).
+(function dropSources() {
+  const content = document.querySelector(".entry-wrap[data-study-key] .entry-content");
+  if (!content) return;
+  const dropped = Dropped.all();
+  const sections = [...content.querySelectorAll(".source-section[data-source]")];
+  const gone = sections.filter(section => dropped.has(section.dataset.source));
+  if (!gone.length || gone.length === sections.length) return;
+  for (const section of gone) {
+    section.remove();
+    document.querySelector(`.source-picker .source-chip[data-source="${CSS.escape(section.dataset.source)}"]`)?.remove();
+  }
+  const note = element("p", "dropped-note");
+  note.append(spanish ? `${gone.length} fuente${gone.length === 1 ? "" : "s"} quitada${gone.length === 1 ? "" : "s"} por ti no se muestra${gone.length === 1 ? "" : "n"} aquí. `
+                      : `${gone.length} source${gone.length === 1 ? "" : "s"} you took away ${gone.length === 1 ? "is" : "are"} not shown here. `);
+  const link = element("a", "", spanish ? "Gestionar fuentes" : "Manage sources");
+  link.href = `${root}${edition}sources/#mine`;
+  note.append(link);
+  content.prepend(note);
+})();
+// Your description and "Also found as", where you changed them (edit mode, ✎ on the heading).
+const HeadState = {meaning: null, variants: null};
+function applyHead() {
+  const entry = document.querySelector(".entry-wrap[data-study-key]");
+  if (!entry) return;
+  const key = entry.dataset.studyKey;
+  const meaning = entry.querySelector(".entry-meaning");
+  const variants = entry.querySelector("p.variants");
+  if (HeadState.meaning === null) {
+    HeadState.meaning = meaning ? meaning.textContent : "";
+    HeadState.variants = variants ? variants.querySelector("span").textContent : "";
+  }
+  const page = Edits.get(key);
+  const head = page && page.head || {};
+  if (meaning) {
+    const choice = Describe.choice(key);
+    const text = Describe.text(choice, key, name => {
+      const section = entry.querySelector(`.source-section[data-source="${CSS.escape(name)}"]`);
+      const first = section && [...section.querySelectorAll(":scope > .sense:not(.user-removed) .definition-field .source-prose, :scope > .sense:not(.user-removed) .definition-field")]
+        .find(node => node.textContent.trim());
+      return first ? first.innerHTML : "";
+    });
+    meaning.textContent = text || HeadState.meaning;
+    meaning.classList.toggle("user-meaning", !!text);
+    meaning.title = text ? ({mine: spanish ? "Tu resumen" : "Your summary", fixed: spanish ? "Tu descripción" : "Your description",
+                             source: (spanish ? "Primera explicación de: " : "First explanation of: ") + (entry.querySelector(`.source-section[data-source="${CSS.escape(choice.source)}"] h2`)?.textContent || choice.source)}[choice.mode] || "") : "";
+  }
+  if (typeof head.variants === "string") {
+    const list = head.variants.split(/[,、，\n]/).map(form => form.trim()).filter(Boolean);
+    let node = entry.querySelector("p.variants");
+    if (!node && list.length) {
+      node = element("p", "variants", (spanish ? "También aparece como" : "Also found as") + " ");
+      const span = element("span");
+      span.lang = "ja";
+      node.append(span);
+      entry.querySelector(".entry-meta")?.after(node);
+    }
+    if (node) { node.hidden = !list.length; node.querySelector("span").textContent = list.join(", "); node.classList.add("user-variants"); }
+  } else if (variants) {
+    variants.hidden = !HeadState.variants;
+    variants.querySelector("span").textContent = HeadState.variants;
+    variants.classList.remove("user-variants");
+  }
+}
+applyHead();
+document.addEventListener("bees:data-changed", applyHead);
 // A source of your own: a section like the others and its chip in the source picker.
 function addOwnSource(name, source) {
   const content = document.querySelector(".entry-content");
@@ -719,7 +862,8 @@ const Backup = {
     }
     return {app: "shiori", v: 3, exported: new Date().toISOString(), grammars: Study.data.grammars,
             questions: Questions.data.questions, banks: Banks.data.banks, results: Results.data.sessions,
-            edits: Edits.data.pages, exams: (Store.get("bees-exams") || {exams: {}}).exams, images};
+            edits: Edits.data.pages, mine: Edits.mine(), exams: (Store.get("bees-exams") || {exams: {}}).exams,
+            settings: {prefs: Prefs.all(), hiddenSources: [...HiddenSources.all()], droppedSources: [...Dropped.all()]}, images};
   },
   async download() {
     saveFile(`shiori-${today()}.json`, "application/json", JSON.stringify(await this.collect(), null, 1));
@@ -758,6 +902,20 @@ const Backup = {
       const [added, updated] = merge(mine.rows, page.rows, row => row.updated || 0);
       counts.edits += added + updated;
       for (const part of ["added", "removed", "order", "sources"]) for (const [id, value] of Object.entries(page[part] || {})) if (!(id in mine[part])) mine[part][id] = value;
+      if (page.head && typeof page.head === "object" && (!mine.head || (page.head.updated || 0) > (mine.head.updated || 0))) { mine.head = page.head; counts.edits++; }
+    }
+    if (data.mine && typeof data.mine === "object") {
+      const list = Edits.mine();
+      for (const [name, source] of Object.entries(data.mine)) {
+        if (!/^own-[\w-]+$/.test(name) || !source || typeof source !== "object") continue;
+        if (!list[name] || (source.updated || 0) > (list[name].updated || 0)) list[name] = {label: String(source.label || name).slice(0, 80), url: /^https?:\/\//i.test(source.url || "") ? source.url : "", created: source.created || Date.now(), updated: source.updated || Date.now()};
+      }
+    }
+    const settings = data.settings && typeof data.settings === "object" ? data.settings : null;
+    if (settings) {
+      if (settings.prefs && typeof settings.prefs === "object") for (const [name, value] of Object.entries(settings.prefs)) if (Prefs.get(name) === null) Prefs.set(name, value);
+      for (const name of Array.isArray(settings.hiddenSources) ? settings.hiddenSources : []) if (typeof name === "string") HiddenSources.set(name, true);
+      for (const name of Array.isArray(settings.droppedSources) ? settings.droppedSources : []) if (typeof name === "string") Dropped.set(name, true);
     }
     if (data.exams && typeof data.exams === "object") {
       const exams = Store.get("bees-exams") || {v: 1, exams: {}};
@@ -802,6 +960,7 @@ function renderMarkdown(text) {
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
     .replace(/`([^`]+)`/g, "<code>$1</code>")
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\+\+([^+]+)\+\+/g, "<u>$1</u>")
     .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
   const html = [];
   let paragraph = [], list = null, quote = [];
@@ -858,10 +1017,24 @@ function mediaPlayer(kind, src, label) {
   }
   const node = element(kind, "md-" + kind);
   node.controls = true;
-  node.preload = "metadata";
+  // A linked file is only fetched when played: a bank full of links does not download them
+  // all at once (servers such as Wikimedia refuse many requests in a row).
+  const remote = /^https?:/i.test(src);
+  node.preload = remote ? "none" : "metadata";
   node.src = src;
   if (kind === "video") node.playsInline = true;
   if (label) node.setAttribute("aria-label", label);
+  if (!remote) return node;
+  node.addEventListener("error", () => {
+    if (node.nextSibling && node.nextSibling.classList && node.nextSibling.classList.contains("md-failed")) return;
+    const note = element("span", "md-failed", (spanish ? "No se pudo cargar. " : "Could not load it. "));
+    const link = element("a", "", spanish ? "Abrir el archivo ↗" : "Open the file ↗");
+    link.href = src;
+    link.target = "_blank";
+    link.rel = "noopener";
+    note.append(link);
+    node.after(note);
+  });
   return node;
 }
 
@@ -914,9 +1087,43 @@ function grammarCard(record) {
   const count = record.sources.length;
   footer.append(element("span", "", `${count} ${t(count === 1 ? "source" : "sources")}`));
   footer.append(element("span", "", t("Read explanations →")));
-  card.append(element("p", "card-meaning", record.summary), footer);
+  card.append(element("p", "card-meaning", Describe.text(Describe.choice(slugOf(record.path)), slugOf(record.path)) || record.summary), footer);
   studyMarks(card, record.path);
+  quickMarks(card, record);
   return card;
+}
+// Two quick marks on a library card (shown on hover or focus): studied, review later.
+function quickMarks(card, record) {
+  const key = slugOf(record.path);
+  const box = element("span", "card-quick");
+  const make = (field, icon, label) => {
+    const node = element("button", "card-quick-button", icon);
+    node.type = "button";
+    node.title = label;
+    node.setAttribute("aria-label", `${label}: ${record.expression}`);
+    node.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      const item = Study.edit(key, record.expression);
+      item[field] = !item[field];
+      if (field === "studied" && item.studied) item.studiedAt = Date.now();
+      Study.save();
+      card.querySelector(".card-study")?.remove();
+      studyMarks(card, record.path);
+      sync();
+    });
+    return node;
+  };
+  const studied = make("studied", "✓", t("Studied"));
+  const later = make("later", "🔖", t("Review later"));
+  const sync = () => {
+    const item = Study.get(key) || {};
+    studied.setAttribute("aria-pressed", String(!!item.studied));
+    later.setAttribute("aria-pressed", String(!!item.later));
+  };
+  sync();
+  box.append(studied, later);
+  card.querySelector(".card-top").append(box);
 }
 
 // Best match first: a form or reading equal to the query, then one starting with it,
@@ -1111,7 +1318,7 @@ try { if (localStorage.getItem("bees-hide-furigana")) setFurigana(true); } catch
 // sources or only the English/translated ones. Hidden sources are remembered on every entry.
 const picker = document.querySelector(".source-picker");
 if (picker) {
-  const KEY = "bees-hidden-sources";
+  const KEY = HIDDEN_KEY;
   const chips = [...picker.querySelectorAll(".source-chip")];
   const onPage = chips.map(chip => chip.dataset.source);
   const sections = new Map([...document.querySelectorAll(".source-section[data-source]")]
@@ -1122,6 +1329,13 @@ if (picker) {
   try { hidden = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch { hidden = new Set(); }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...hidden])); } catch { /* private mode */ } };
   let note = "";
+  let unfolded = false;
+  const foldButton = element("button", "chip-fold");
+  foldButton.type = "button";
+  foldButton.title = spanish ? "Las fuentes que ocultaste, en todas las gramáticas: despliégalas para volver a mostrar alguna"
+                       : "The sources you hid, on every grammar point: unfold them to show one again";
+  foldButton.addEventListener("click", () => { unfolded = !unfolded; apply(); });
+  (picker.querySelector(".picker-chips") || picker).append(foldButton);
   function apply() {
     const visible = onPage.filter(source => !hidden.has(source));
     const fallback = visible.length === 0;
@@ -1148,6 +1362,13 @@ if (picker) {
       apply.timer = setTimeout(() => delete picker.dataset.note, 3500);
     }
     note = "";
+    // The sources you hid are folded away behind one button (they stay hidden on every page).
+    const folded = fallback ? 0 : chips.filter(chip => hidden.has(chip.dataset.source)).length;
+    for (const chip of chips) chip.hidden = !unfolded && !fallback && hidden.has(chip.dataset.source);
+    foldButton.hidden = !folded;
+    foldButton.textContent = unfolded ? (spanish ? "Plegar las ocultas" : "Fold the hidden ones")
+                                : (spanish ? `＋ ${folded} oculta${folded === 1 ? "" : "s"}` : `＋ ${folded} hidden`);
+    foldButton.setAttribute("aria-expanded", String(unfolded));
     document.dispatchEvent(new Event("bees:sources-changed"));
   }
   function only(sources) {
@@ -1288,6 +1509,270 @@ function scrollToPlace(place) {
 }
 restorePlace();
 
+// The header marks the section you are in (a grammar point belongs to the library).
+(function currentSection() {
+  const here = location.pathname;
+  for (const link of document.querySelectorAll(".site-header nav>a:not(.download-nav)")) {
+    const url = new URL(link.href, location.href);
+    const hit = url.hash === "#library" ? here === url.pathname || /\/grammar\//.test(here) : here.startsWith(url.pathname);
+    if (hit) link.setAttribute("aria-current", "page");
+  }
+})();
+
+// "Our sources": what you did with each source (studied on how many grammar points, questions).
+(function sourcesProgress() {
+  const items = document.querySelectorAll(".sources-list li[data-source]");
+  if (!items.length) return;
+  const grammars = Object.values(Study.data.grammars);
+  const questions = Questions.all();
+  for (const item of items) {
+    const name = item.dataset.source;
+    const studied = grammars.filter(g => g.sources && g.sources[name] && g.sources[name].studied).length;
+    const asked = questions.filter(q => q.source === name).length;
+    const parts = [];
+    if (studied) parts.push(spanish ? `✓ estudiada en ${studied} gramática${studied === 1 ? "" : "s"}` : `✓ studied on ${studied} grammar point${studied === 1 ? "" : "s"}`);
+    if (asked) parts.push(spanish ? `${asked} pregunta${asked === 1 ? "" : "s"}` : `${asked} question${asked === 1 ? "" : "s"}`);
+    if (!parts.length) continue;
+    (item.querySelector("a") || item).append(element("p", "sources-mine", parts.join(" · ")));
+  }
+})();
+
+// "Our sources": show, hide or take away each source, and your own sources (create, rename,
+// see where you used them, add an explanation to a grammar point, delete them everywhere).
+(function sourcesManage() {
+  const list = document.querySelector(".sources-page .sources-list");
+  if (!list) return;
+  const say = (en, es) => (spanish ? es : en);
+  const make = (className, text, title, action) => {
+    const node = element("button", className, text);
+    node.type = "button";
+    if (title) node.title = title;
+    node.addEventListener("click", action);
+    return node;
+  };
+  const intro = element("p", "sources-manage-help", say(
+    "Hide a source and it starts folded away on every grammar point (you can still open it there). Take it away and it is not shown at all, until you bring it back here.",
+    "Oculta una fuente y aparecerá plegada en todas las gramáticas (allí aún puedes abrirla). Quítala y no se mostrará en ninguna, hasta que la recuperes aquí."));
+  list.before(intro);
+  function drawBuiltin() {
+    const hidden = HiddenSources.all(), dropped = Dropped.all();
+    for (const item of list.querySelectorAll("li[data-source]")) {
+      const name = item.dataset.source;
+      item.querySelector(".source-manage")?.remove();
+      const box = element("div", "source-manage");
+      const isDropped = dropped.has(name), isHidden = hidden.has(name);
+      item.classList.toggle("is-hidden", isHidden && !isDropped);
+      item.classList.toggle("is-dropped", isDropped);
+      if (isDropped) {
+        box.append(element("span", "source-state", say("Taken away", "Quitada")),
+                   make("source-manage-button", "↺ " + say("Bring back", "Recuperar"), say("Show it on every grammar point again", "Volver a mostrarla en todas las gramáticas"), () => { Dropped.set(name, false); drawBuiltin(); }));
+      } else {
+        box.append(element("span", "source-state", isHidden ? say("Hidden", "Oculta") : say("Shown", "Visible")),
+                   make("source-manage-button", isHidden ? "👁 " + say("Show", "Mostrar") : "🙈 " + say("Hide", "Ocultar"),
+                        isHidden ? say("Show it on every grammar point", "Mostrarla en todas las gramáticas") : say("Fold it away on every grammar point", "Plegarla en todas las gramáticas"),
+                        () => { HiddenSources.set(name, !isHidden); drawBuiltin(); }),
+                   make("source-manage-button danger", "✕ " + say("Take away", "Quitar"), say("Do not show it on any grammar point (it can be brought back here)", "No mostrarla en ninguna gramática (se puede recuperar aquí)"), () => {
+                     Dropped.set(name, true);
+                     drawBuiltin();
+                     toast(say("Source taken away.", "Fuente quitada."), [[say("Undo", "Deshacer"), () => { Dropped.set(name, false); drawBuiltin(); }]], 6000);
+                   }));
+      }
+      item.append(box);
+    }
+  }
+  drawBuiltin();
+
+  // Your sources
+  const mineBox = element("section", "sources-yours");
+  mineBox.id = "mine";
+  list.after(mineBox);
+  const grammarHref = key => `${root}${edition}grammar/${key}/`;
+  function sourceForm(source, onSave) {
+    const form = element("form", "bank-form");
+    form.noValidate = true;
+    const name = element("input", "qe-input");
+    name.value = source ? source.label : "";
+    name.placeholder = say("e.g. My textbook, Class notes, Teacher", "p. ej. Mi libro, Apuntes de clase, Profesora");
+    const url = element("input", "qe-input");
+    url.value = source ? source.url || "" : "";
+    url.placeholder = "https://… " + say("(optional)", "(opcional)");
+    const error = element("p", "qe-errors");
+    const foot = element("div", "qe-foot");
+    const ok = element("button", "qe-primary", source ? say("Save", "Guardar") : say("Create source", "Crear fuente"));
+    ok.type = "submit";
+    foot.append(element("span", "qe-spacer"), ok);
+    const row = (text, control) => { const label = element("label", "qe-field"); label.append(element("span", "qe-label", text), control); return label; };
+    form.append(row(say("Name", "Nombre"), name), row(say("Link", "Enlace"), url), error, foot);
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!name.value.trim()) { error.textContent = say("Give the source a name.", "Ponle un nombre a la fuente."); return name.focus(); }
+      if (url.value.trim() && !/^https?:\/\/\S+$/i.test(url.value.trim())) { error.textContent = say("The link must be a web address (https://…).", "El enlace debe ser una dirección web (https://…)."); return url.focus(); }
+      onSave({label: name.value.trim().slice(0, 80), url: url.value.trim()});
+    });
+    setTimeout(() => name.focus(), 0);
+    return form;
+  }
+  // Choose a grammar point, then its page opens in edit mode with a new explanation in this source.
+  async function addTo(name) {
+    const box = element("div", "sb-picker");
+    const input = element("input", "qe-input");
+    input.type = "search";
+    input.placeholder = say("Search the library: e.g. ながら", "Buscar en la biblioteca: p. ej. ながら");
+    const results = element("div", "sb-results");
+    box.append(element("p", "", say(`Which grammar point gets an explanation of “${Edits.ownSource(name).label}”?`, `¿Qué gramática recibe una explicación de «${Edits.ownSource(name).label}»?`)), input, results);
+    modal(say("Add an explanation", "Añadir una explicación"), box, {wide: true});
+    setTimeout(() => input.focus(), 0);
+    let records = [];
+    try { records = (await loadRecords()).list; } catch { results.append(element("p", "qe-errors", say("Could not load the library.", "No se pudo cargar la biblioteca."))); return; }
+    const draw = () => {
+      const needle = fold(input.value.trim());
+      results.replaceChildren();
+      if (!needle) { results.append(element("p", "qe-help", say("Type a form to find the grammar point.", "Escribe una forma para encontrar la gramática."))); return; }
+      const score = r => { const forms = [r.expression, ...(r.forms || [])].map(fold); return forms[0] === needle ? 0 : forms.includes(needle) ? 1 : forms.some(f => f.startsWith(needle)) ? 2 : 3; };
+      const found = records.filter(r => fold([r.expression, ...(r.forms || []), r.title || ""].join(" ")).includes(needle)).sort((a, b) => score(a) - score(b)).slice(0, 30);
+      if (!found.length) results.append(element("p", "qe-help", say("Nothing found.", "No se encontró nada.")));
+      for (const record of found) {
+        const go = make("sb-result", "", "", () => {
+          try { sessionStorage.setItem("bees-edit-resume", JSON.stringify({key: record.key, addTo: name})); } catch { /* ignore */ }
+          location.href = grammarHref(record.key);
+        });
+        const form = element("strong", "", record.expression);
+        form.lang = "ja";
+        go.append(form, element("span", "", " " + (record.title || record.summary || "").slice(0, 80)));
+        results.append(go);
+      }
+    };
+    input.addEventListener("input", draw);
+    draw();
+  }
+  // Your sources' explanations only, on every page (what "Export" takes and "Delete" removes).
+  function ownEdits(names) {
+    const edits = {};
+    for (const [key, page] of Object.entries(Edits.data.pages)) {
+      const ids = Object.entries(page.added || {}).filter(([, item]) => names.includes(item.source)).map(([id]) => id);
+      const sources = Object.fromEntries(Object.entries(page.sources || {}).filter(([name]) => names.includes(name)));
+      if (!ids.length && !Object.keys(sources).length) continue;
+      edits[key] = {expression: page.expression, rows: Object.fromEntries(ids.filter(id => page.rows && page.rows[id]).map(id => [id, page.rows[id]])),
+                    added: Object.fromEntries(ids.map(id => [id, page.added[id]])), removed: {},
+                    order: Object.fromEntries(Object.entries(page.order || {}).filter(([name]) => names.includes(name))), sources};
+    }
+    return edits;
+  }
+  function dropOwn(name) {
+    for (const page of Object.values(Edits.data.pages)) {
+      for (const [id, item] of Object.entries(page.added || {})) if (item.source === name) { delete page.added[id]; delete (page.rows || {})[id]; }
+      delete (page.sources || {})[name];
+      delete (page.order || {})[name];
+    }
+    delete Edits.mine()[name];
+  }
+  function removeEverywhere(name) {
+    const snapshot = JSON.stringify(Edits.data);
+    const label = Edits.ownSource(name).label;
+    for (const page of Object.values(Edits.data.pages)) {
+      for (const [id, item] of Object.entries(page.added || {})) if (item.source === name) { delete page.added[id]; delete (page.rows || {})[id]; }
+      delete (page.sources || {})[name];
+      delete (page.order || {})[name];
+    }
+    delete Edits.mine()[name];
+    Edits.save();
+    drawMine();
+    toast(say(`“${label}” deleted.`, `«${label}» eliminada.`), [[say("Undo", "Deshacer"), () => { Edits.data = JSON.parse(snapshot); Edits.save(); drawMine(); }]], 8000);
+  }
+  function drawMine() {
+    const mine = Object.entries(Edits.mine()).sort((a, b) => a[1].label.localeCompare(b[1].label));
+    const hidden = HiddenSources.all();
+    mineBox.replaceChildren();
+    const top = element("div", "sources-yours-head");
+    const actions = element("div", "sources-yours-actions");
+    if (typeof Transfer !== "undefined") actions.append(Transfer.bar({
+      exports: () => [[say("Your sources, with their explanations", "Tus fuentes, con sus explicaciones") + ` (${Object.keys(Edits.mine()).length})`,
+                       () => ({mine: true, edits: ownEdits(Object.keys(Edits.mine()))}), say("my-sources", "mis-fuentes")],
+                      [say("Which sources you hid or took away", "Qué fuentes ocultaste o quitaste"), () => ({settings: true}), say("settings", "ajustes")]],
+      deletes: () => [[say("All your sources and their explanations", "Todas tus fuentes y sus explicaciones"), Object.keys(Edits.mine()).length,
+                       () => { for (const name of Object.keys(Edits.mine())) dropOwn(name); Edits.save(); }, say("Your sources were deleted.", "Tus fuentes se eliminaron.")],
+                      [say("Hidden and taken away (show them all again)", "Ocultas y quitadas (volver a mostrarlas todas)"), HiddenSources.all().size + Dropped.all().size,
+                       () => { Store.set(HIDDEN_KEY, [], true); Store.set(DROPPED_KEY, [], true); }, say("Every source is shown again.", "Todas las fuentes vuelven a mostrarse.")]],
+      done: () => { drawBuiltin(); drawMine(); },
+    }));
+    top.append(element("h2", "", say("Your sources", "Tus fuentes")), actions);
+    actions.append(
+               make("quiz-primary", "＋ " + say("New source", "Nueva fuente"), say("A textbook, your class notes, a teacher…", "Un libro, tus apuntes de clase, una profesora…"), () => {
+                 let close = null;
+                 close = modal(say("A source of your own", "Una fuente propia"), sourceForm(null, values => {
+                   close();
+                   const name = "own-" + newId();
+                   Edits.mine()[name] = {...values, created: Date.now(), updated: Date.now()};
+                   Edits.save();
+                   drawMine();
+                   toast("✓ " + say("Source created. Add its first explanation to a grammar point.", "Fuente creada. Añade su primera explicación a una gramática."),
+                         [[say("Add now", "Añadir ahora"), () => addTo(name), "toast-button primary-action"]], 8000);
+                 }));
+               }));
+    mineBox.append(top, element("p", "sources-manage-help", say(
+      "Your own sources work like the site's: their explanations appear on the grammar points where you add them, with their own chip in the source picker. Everything stays in this browser (and in your full copy).",
+      "Tus fuentes funcionan como las del sitio: sus explicaciones aparecen en las gramáticas donde las añadas, con su propio botón en el selector de fuentes. Todo se queda en este navegador (y en tu copia completa).")));
+    if (!mine.length) { mineBox.append(element("p", "qe-help", say("You have none yet.", "Aún no tienes ninguna."))); return; }
+    const grid = element("ul", "sources-list sources-own");
+    for (const [name, source] of mine) {
+      const uses = Edits.uses(name);
+      const here = uses.filter(use => use.here);
+      const item = element("li", "own-source" + (hidden.has(name) ? " is-hidden" : ""));
+      item.dataset.source = name;
+      const title = element("h2", "", source.label);
+      item.append(title);
+      if (/^https?:\/\//i.test(source.url || "")) {
+        const link = element("a", "own-source-link", source.url.replace(/^https?:\/\//, "").slice(0, 60) + " ↗");
+        link.href = source.url;
+        link.target = "_blank";
+        link.rel = "noreferrer";
+        item.append(link);
+      }
+      const count = here.reduce((sum, use) => sum + use.ids.length, 0);
+      item.append(element("p", "", here.length ? say(`${count} explanation${count === 1 ? "" : "s"} on ${here.length} grammar point${here.length === 1 ? "" : "s"}`, `${count} explicaci${count === 1 ? "ón" : "ones"} en ${here.length} gramática${here.length === 1 ? "" : "s"}`)
+                                                 : say("No explanations in this edition yet.", "Aún sin explicaciones en esta edición.")));
+      if (here.length) {
+        const where = element("div", "own-source-uses");
+        here.forEach((use, n) => {
+          const link = element("a", "own-use", `${use.expression}${use.ids.length > 1 ? ` (${use.ids.length})` : ""}`);
+          link.lang = "ja";
+          link.href = `${grammarHref(use.key)}#source-${name}`;
+          link.hidden = n >= 12;
+          where.append(link);
+        });
+        if (here.length > 12) {
+          const all = make("own-use own-use-more", say(`All ${here.length} ▾`, `Ver las ${here.length} ▾`), "", () => {
+            for (const link of where.querySelectorAll("a[hidden]")) link.hidden = false;
+            all.remove();
+          });
+          where.append(all);
+        }
+        item.append(where);
+      }
+      const tools = element("div", "source-manage");
+      tools.append(make("source-manage-button", "＋ " + say("Explanation", "Explicación"), say("Add an explanation of this source to a grammar point", "Añadir una explicación de esta fuente a una gramática"), () => addTo(name)),
+        make("source-manage-button", "✎ " + say("Rename", "Renombrar"), say("Its name and link, on every grammar point", "Su nombre y enlace, en todas las gramáticas"), () => {
+          let close = null;
+          close = modal(say("Your source", "Tu fuente"), sourceForm(source, values => {
+            close();
+            Object.assign(Edits.mine()[name], values, {updated: Date.now()});
+            for (const page of Object.values(Edits.data.pages)) if ((page.sources || {})[name]) Object.assign(page.sources[name], values, {updated: Date.now()});
+            Edits.save();
+            drawMine();
+          }));
+        }),
+        make("source-manage-button", hidden.has(name) ? "👁 " + say("Show", "Mostrar") : "🙈 " + say("Hide", "Ocultar"), say("Fold it away on every grammar point, or show it again", "Plegarla en todas las gramáticas, o volver a mostrarla"), () => { HiddenSources.set(name, !hidden.has(name)); drawMine(); }),
+        make("source-manage-button danger", "🗑 " + say("Delete", "Eliminar"), say("Delete this source and all its explanations, on every grammar point", "Eliminar esta fuente y todas sus explicaciones, en todas las gramáticas"), () => removeEverywhere(name)));
+      item.append(tools);
+      grid.append(item);
+    }
+    mineBox.append(grid);
+  }
+  document.addEventListener("DOMContentLoaded", () => drawMine());
+  document.addEventListener("bees:data-changed", () => { drawBuiltin(); drawMine(); });
+  if (location.hash === "#mine") setTimeout(() => mineBox.scrollIntoView({block: "start"}), 50);
+})();
+
 // "#row=<id>" (from a source's list) opens a page at one explanation and marks it for a moment.
 (function jumpToRow() {
   const match = location.hash.match(/^#row=(.+)$/);
@@ -1331,6 +1816,85 @@ document.addEventListener("keydown", event => {
   setDark(!document.documentElement.classList.contains("dark"));
 });
 
+// Help · Personalisation: the default description of every grammar point, the editor's preview,
+// and the sources you hid or took away.
+(function personalSettings() {
+  const box = document.querySelector(".help-personal");
+  if (!box) return;
+  const say = (en, es) => (spanish ? es : en);
+  const row = (label, control, help = "") => {
+    const node = element("div", "help-setting");
+    const name = element("label", "help-setting-name", label);
+    node.append(name, control);
+    if (help) node.append(element("p", "help-setting-help", help));
+    return node;
+  };
+  // Default description
+  const choice = {mode: "auto", ...(Prefs.get("summary") || {})};
+  const mode = element("select", "qe-input");
+  for (const [value, label] of [["auto", say("The site's", "La del sitio")], ["mine", say("My summary, when I have one", "Mi resumen, cuando lo tenga")],
+                                ["source", say("The first explanation of a source", "La primera explicación de una fuente")], ["fixed", say("The same text of mine", "Un mismo texto mío")]]) mode.append(Object.assign(element("option", "", label), {value}));
+  mode.value = choice.mode;
+  const source = element("select", "qe-input");
+  source.hidden = mode.value !== "source";
+  const fixed = element("input", "qe-input");
+  fixed.value = choice.text || "";
+  fixed.placeholder = say("Your description", "Tu descripción");
+  fixed.hidden = mode.value !== "fixed";
+  fixed.addEventListener("change", () => store());
+  const store = () => {
+    source.hidden = mode.value !== "source";
+    fixed.hidden = mode.value !== "fixed";
+    const value = mode.value === "auto" ? null : mode.value === "source" ? {mode: "source", source: source.value}
+                : mode.value === "fixed" ? {mode: "fixed", text: fixed.value.trim().slice(0, 400)} : {mode: mode.value};
+    if ((mode.value === "source" && !source.value) || (mode.value === "fixed" && !fixed.value.trim())) return;
+    Prefs.set("summary", value);
+    status.textContent = "✓ " + say("Saved", "Guardado");
+  };
+  mode.addEventListener("change", () => { store(); if (mode.value === "fixed") fixed.focus(); });
+  source.addEventListener("change", store);
+  fetch(`${root}${edition}sources/`).then(response => response.text()).then(html => {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    for (const item of doc.querySelectorAll(".sources-list li[data-source]")) source.append(Object.assign(element("option", "", item.querySelector("h2")?.textContent || item.dataset.source), {value: item.dataset.source}));
+    for (const [name, own] of Object.entries(Edits.mine())) source.append(Object.assign(element("option", "", own.label + " · " + say("yours", "tuya")), {value: name}));
+    if (choice.source) source.value = choice.source;
+  }).catch(() => {});
+  const describeBox = element("div", "help-setting-controls");
+  describeBox.append(mode, source, fixed);
+  // Editor preview
+  const preview = element("input");
+  preview.type = "checkbox";
+  preview.checked = Prefs.get("editorPreview", true) !== false;
+  preview.addEventListener("change", () => { Prefs.set("editorPreview", preview.checked); status.textContent = "✓ " + say("Saved", "Guardado"); });
+  const previewBox = element("label", "help-check");
+  previewBox.append(preview, document.createTextNode(" " + say("Show the preview while editing an explanation", "Mostrar la vista previa al editar una explicación")));
+  // Sources
+  const hidden = HiddenSources.all().size, dropped = Dropped.all().size, mine = Object.keys(Edits.mine()).length;
+  const sources = element("p", "help-setting-controls");
+  sources.append(say(`${hidden} hidden · ${dropped} taken away · ${mine} of your own · `, `${hidden} oculta${hidden === 1 ? "" : "s"} · ${dropped} quitada${dropped === 1 ? "" : "s"} · ${mine} propia${mine === 1 ? "" : "s"} · `));
+  const manage = element("a", "", say("Manage sources →", "Gestionar fuentes →"));
+  manage.href = `${root}${edition}sources/#mine`;
+  sources.append(manage);
+  const status = element("p", "help-status");
+  status.setAttribute("aria-live", "polite");
+  box.append(
+    row(say("Description under each title", "Descripción bajo cada título"), describeBox,
+        say("For every grammar point without its own (edit mode → ✎ Heading sets one per grammar point; there you can also write a fixed text). When there is nothing to show, the site's is used.",
+            "Para todas las gramáticas sin una propia (modo edición → ✎ Encabezado la cambia en una gramática; allí también puedes escribir un texto fijo). Si no hay nada que mostrar, se usa la del sitio.")),
+    row(say("Editor", "Editor"), previewBox),
+    row(say("Sources", "Fuentes"), sources, say("Hide or take away the site's sources, and create your own.", "Oculta o quita las fuentes del sitio, y crea las tuyas.")),
+    status);
+  // Everything at once: the full copy, or only these settings.
+  document.addEventListener("DOMContentLoaded", () => box.insertBefore(row(say("Your data", "Tus datos"), Transfer.bar({
+    exports: () => [[say("Full copy: everything of yours", "Copia completa: todo lo tuyo"), () => Backup.download(), "", {run: true}],
+                    [say("Only these settings", "Solo estos ajustes"), () => ({settings: true}), say("settings", "ajustes")]],
+    deletes: () => [[say("These settings (back to the defaults)", "Estos ajustes (volver a los de siempre)"), Object.keys(Prefs.all()).length,
+                     () => Store.set(PREFS_KEY, {}, true), say("Settings reset.", "Ajustes restablecidos.")]],
+    done: () => location.reload(),
+  }), say("Every page has its own Import · Export · Delete for what it shows. Any exported file can be imported on any page. To delete everything, see the end of this page.",
+          "Cada página tiene su Importar · Exportar · Eliminar para lo que muestra. Cualquier archivo exportado se puede importar en cualquier página. Para borrarlo todo, ve al final de esta página.")), status));
+})();
+
 // "?" opens the shortcuts and settings page of this edition.
 document.addEventListener("keydown", event => {
   if (event.key !== "?" || event.ctrlKey || event.metaKey || event.altKey) return;
@@ -1345,9 +1909,9 @@ const helpPage = document.querySelector("#help");
 if (helpPage) {
   const groups = {
     library: ["bees-library-filters", "bees-notes-view"],
-    entry: ["bees-hidden-sources", "bees-entry-levels"],
+    entry: ["bees-hidden-sources", "bees-dropped-sources", "bees-entry-levels"],
     study: ["bees-notes-filter", "bees-notes-jump", "bees-notes-full", "bees-notes-open"],
-    view: ["bees-hide-furigana", "bees-dark"],
+    view: ["bees-hide-furigana", "bees-dark", "bees-prefs"],
     practice: ["bees-practice-prefs", "bees-quiz-open", "bees-quiz-filter", "bees-exam-draft"],
   };
   groups.all = Object.values(groups).flat();
@@ -2032,23 +2596,35 @@ if (notesPage) {
   const query = element("input", "notes-search");
   query.type = "search";
   query.placeholder = t("Search your notes…");
-  const exportJson = element("button", "notes-action", t("Export a full copy"));
   const exportMd = element("button", "notes-action", t("Export as Markdown"));
-  const importLabel = element("label", "notes-action", t("Import a copy"));
-  importLabel.title = t("A Shiori copy: what is new is added; of anything in both, the version changed last is kept");
-  exportMd.title = t("Markdown: your notes only, to read or print");
-  const importInput = element("input");
-  importInput.type = "file";
-  importInput.accept = "application/json,.json";
-  importInput.hidden = true;
-  importLabel.append(importInput);
-  toolbar.append(query, exportJson, exportMd, importLabel);
+  toolbar.append(query);
   const summaryLine = element("p", "notes-summary");
-  const safety = element("p", "notes-safety");
   const list = element("div", "notes-list");
-  const message = element("p", "notes-message");
-  message.setAttribute("aria-live", "polite");
-  notesPage.append(toolbar, filterBox, summaryLine, safety, message, list);
+  // Import · Export ▾ · Delete ▾ (quiz.js, which runs after this file, makes the bar).
+  let lastShown = [];
+  document.addEventListener("DOMContentLoaded", () => toolbar.append(Transfer.bar({
+    exports: () => [
+      [spanish ? "Copia completa: todo lo tuyo" : "Full copy: everything of yours", () => Backup.download(), "", {run: true, title: t("Everything: notes, questions, banks, exams, edits and pictures")}],
+      [(spanish ? "Las notas que se ven" : "The notes shown") + ` (${lastShown.length})`, () => ({grammars: lastShown}), spanish ? "notas" : "notes"],
+      [spanish ? "Markdown, para leer o imprimir" : "Markdown, to read or print", () => exportMd.click(), "", {run: true}],
+    ],
+    deletes: () => {
+      const all = Object.keys(Study.data.grammars);
+      const list = [];
+      if (lastShown.length < all.length) list.push([spanish ? "Las notas que se ven" : "The notes shown", lastShown.length,
+        () => { for (const key of lastShown) delete Study.data.grammars[key]; Study.save(); }, spanish ? "Notas y marcas borradas." : "Notes and marks deleted."]);
+      list.push([spanish ? "Todas tus notas y marcas" : "All your notes and marks", all.length,
+        () => { Study.data.grammars = {}; Study.save(); }, spanish ? "Todas las notas y marcas borradas." : "All notes and marks deleted."]);
+      return list;
+    },
+    done: () => render(),
+  })));
+  // The questions of the grammar points shown (with the filters you chose), in one practice.
+  const practiseShown = element("button", "quiz-secondary notes-practise");
+  practiseShown.type = "button";
+  const summaryRow = element("div", "notes-summary-row");
+  summaryRow.append(summaryLine, practiseShown);
+  notesPage.append(toolbar, filterBox, summaryRow, list);
   // Filters: your study mark, a JLPT level, and the order.
   const saved = Store.get("bees-notes-view") || {};
   let filter = ["", "progress", "studied", "later"].includes(saved.filter) ? saved.filter : "";
@@ -2090,29 +2666,12 @@ if (notesPage) {
   const levelsOf = key => (levelOf && levelOf.get(key)) || [];
   const easiest = key => Math.max(-1, ...levelsOf(key).map(l => Number(l.slice(1))));
   const pathOf = key => root + edition + "grammar/" + key + "/";
-  // When you last exported a copy, and whether the browser may clear the data on its own.
-  async function showSafety() {
-    const last = Store.get("bees-last-backup", 0);
-    safety.replaceChildren(element("span", "", last ? `${t("Last full copy")}: ${when(Number(last))}` : t("You have not exported a full copy yet")));
-    const persisted = await Persist.persisted();
-    if (persisted === null) return;
-    if (persisted) {
-      safety.append(element("span", "notes-safe", " · 🔒 " + t("Protected: the browser will not clear your data on its own")));
-      return;
-    }
-    const protect = element("button", "notes-protect", t("Protect my data"));
-    protect.type = "button";
-    protect.title = t("Ask the browser not to clear this site's data when it needs space");
-    protect.addEventListener("click", async () => {
-      const ok = await Persist.persist(true);
-      message.textContent = ok ? t("Done: the browser will keep your data.") : t("The browser did not allow it. Export a copy now and then to be safe.");
-      showSafety();
-    });
-    safety.append(" · ", protect);
-  }
-  showSafety();
 
-  function render() {
+  // Long lists come in pages of 40; long notes are folded to a few lines (▾ shows all).
+  const PAGE = 40;
+  let notesShown = PAGE;
+  function render(keep = false) {
+    if (keep !== true) notesShown = PAGE;
     const recent = (a, b) => (b[1].updated || 0) - (a[1].updated || 0);
     const name = ([key, i]) => i.expression || key;
     const order = {
@@ -2130,10 +2689,17 @@ if (notesPage) {
     const shown = entries.filter(([key, i]) => (!filter || (filter === "progress" ? Study.inProgress(i) : i[filter])) &&
       (!level || levelsOf(key).includes(level)) &&
       words.every(word => fold([i.expression, i.summary].join(" ")).includes(word)));
+    const keys = new Set(shown.map(([key]) => key));
+    lastShown = [...keys];
+    const asked = Questions.all().filter(q => keys.has(q.grammar));
+    practiseShown.hidden = !asked.length;
+    practiseShown.textContent = (spanish ? "▶ Practicar sus preguntas" : "▶ Practise their questions") + ` (${asked.length})`;
+    practiseShown.title = spanish ? "Las preguntas de las gramáticas que se ven ahora, con estos filtros" : "The questions of the grammar points shown now, with these filters";
+    practiseShown.onclick = () => startRunner({title: spanish ? "Práctica · Mis notas" : "Practice · My notes", questions: asked, kind: "practice"});
     list.replaceChildren();
     if (!entries.length) { list.append(element("p", "notes-none", t("You have no notes or study marks yet. Open a grammar point and use Notes, Studied or Review later."))); return; }
     if (!shown.length) { list.append(element("p", "notes-none", t("Nothing matches."))); return; }
-    for (const [key, i] of shown) {
+    for (const [key, i] of shown.slice(0, notesShown)) {
       const card = element("article", "notes-card");
       const top = element("div", "notes-card-top");
       const name = element("a", "notes-card-title", i.expression || key);
@@ -2151,20 +2717,46 @@ if (notesPage) {
       drop.title = t("Delete the notes and marks of this grammar point");
       drop.setAttribute("aria-label", drop.title);
       drop.addEventListener("click", () => {
-        if (!confirm(`${t("Delete your notes and study marks on")} ${i.expression || key}? ${t("This cannot be undone.")}`)) return;
+        const kept = Study.data.grammars[key];
         delete Study.data.grammars[key];
         Study.save();
         render();
+        toast((spanish ? "Notas y marcas borradas: " : "Notes and marks deleted: ") + (i.expression || key),
+              [[spanish ? "Deshacer" : "Undo", () => { Study.data.grammars[key] = kept; Study.save(); render(); }]], 9000);
       });
-      top.append(open, drop);
+      const actions = element("span", "notes-card-actions");
+      actions.append(open, drop);
+      top.append(actions);
       card.append(top);
-      if ((i.summary || "").trim()) card.append(renderMarkdown(i.summary));
+      if ((i.summary || "").trim()) {
+        const body = element("div", "notes-card-body");
+        body.append(renderMarkdown(i.summary));
+        card.append(body);
+        const unfold = element("button", "notes-card-more", spanish ? "Ver todo ▾" : "Show all ▾");
+        unfold.type = "button";
+        unfold.hidden = true;
+        unfold.addEventListener("click", () => {
+          const open = body.classList.toggle("open");
+          unfold.textContent = open ? (spanish ? "Plegar ▴" : "Fold ▴") : (spanish ? "Ver todo ▾" : "Show all ▾");
+        });
+        card.append(unfold);
+        const measure = () => { if (!body.classList.contains("open")) { const long = body.scrollHeight > body.clientHeight + 4; unfold.hidden = !long; body.classList.toggle("folded", long); } };
+        requestAnimationFrame(measure);
+        for (const img of body.querySelectorAll("img")) img.addEventListener("load", measure, {once: true});
+      } else card.append(element("p", "notes-card-empty", spanish ? "Sin resumen todavía: ábrela y escríbelo en el modo estudio (E)."
+                                                                 : "No summary yet: open it and write one in study mode (E)."));
       list.append(card);
+    }
+    if (shown.length > notesShown) {
+      const left = shown.length - notesShown;
+      const more = element("button", "quiz-secondary notes-more", spanish ? `Mostrar ${Math.min(PAGE, left)} más (quedan ${left} de ${shown.length})`
+                                                                         : `Show ${Math.min(PAGE, left)} more (${left} of ${shown.length} left)`);
+      more.type = "button";
+      more.addEventListener("click", () => { notesShown += PAGE; const y = scrollY; render(true); scrollTo(0, y); });
+      list.append(more);
     }
   }
   // The JSON export is the full copy (notes, questions, banks, exams, edits, pictures).
-  exportJson.title = t("Everything: notes, questions, banks, exams, edits and pictures");
-  exportJson.addEventListener("click", () => Backup.download());
   exportMd.addEventListener("click", async () => {
     const images = {};
     // Only the pictures the notes use go into the Markdown file.
@@ -2183,20 +2775,8 @@ if (notesPage) {
     }
     saveFile(`shiori-notes-${today()}.md`, "text/markdown", parts.join("\n"));
   });
-  importInput.addEventListener("change", async () => {
-    const file = importInput.files[0];
-    importInput.value = "";
-    if (!file) return;
-    try {
-      const counts = await Backup.restore(JSON.parse(await file.text()));
-      message.textContent = `${t("Imported")}: ${counts.grammars[0]} ${t("new")}, ${counts.grammars[1]} ${t("updated")}` +
-        (counts.questions[0] + counts.questions[1] ? ` · ${counts.questions[0] + counts.questions[1]} ${t("questions")}` : "") +
-        (counts.banks[0] + counts.banks[1] ? ` · ${counts.banks[0] + counts.banks[1]} ${t("banks")}` : "") +
-        (counts.edits ? ` · ${counts.edits} ${t("edits")}` : "") + ".";
-      render();
-    } catch { message.textContent = t("This file is not a notes export."); }
-  });
   query.addEventListener("input", render);
   addEventListener("storage", event => { if (event.key === STUDY_KEY) { Study.load(); render(); } });
+  document.addEventListener("bees:data-changed", () => render());
   render();
 }

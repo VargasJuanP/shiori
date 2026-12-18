@@ -1,7 +1,9 @@
 "use strict";
 // One source's explanations, in the source's order: find them, open them, mark them studied,
-// edit them, and choose which grammar points they appear on (your edits, in this browser).
-// Builds on site.js (Study, Edits, element, toast) and quiz.js (L, btn, modal).
+// edit them, choose which grammar points they appear on (your edits, in this browser), and
+// write, see and practise the questions tied to each one.
+// Builds on site.js (Study, Edits, Questions, element, toast) and quiz.js (L, btn, modal,
+// questionEditor, questionRow, startRunner, loadRecords).
 (function sourceBrowser() {
   const page = document.querySelector("#source-browser");
   const data = document.querySelector("#source-entries");
@@ -31,6 +33,9 @@
     key.startsWith(EDITION + ":") && edits.rows && edits.rows[row.u] && !(edits.added && edits.added[row.u]));
   const movedByYou = row => placements(row).some(place => place.removed || !place.builtin);
   const studied = row => { const places = shown(row); return places.length > 0 && places.every(place => Study.get(place.slug)?.sources?.[SOURCE]?.studied); };
+  // The questions tied to an explanation (on any grammar point where it appears).
+  const questionsOf = row => Questions.all().filter(q => q.entry === row.u).sort((a, b) => (a.created || 0) - (b.created || 0));
+  const openRows = new Set();
 
   // --- filters ------------------------------------------------------------------------------------
   let state = {q: "", levels: [], view: "all", sort: "source"};
@@ -64,6 +69,7 @@
   };
   const views = [["all", L("All", "Todas")], ["several", L("On several grammar points", "En varias gramáticas")],
                  ["studied", L("Studied", "Estudiadas")], ["unstudied", L("Not studied", "Sin estudiar")],
+                 ["questions", L("With questions", "Con preguntas")], ["noquestions", L("Without questions", "Sin preguntas")],
                  ["edited", L("Edited by you", "Editadas por ti")], ["moved", L("Placed or removed by you", "Cambiadas de gramática por ti")],
                  ["nowhere", L("On no grammar point", "En ninguna gramática")]];
   const view = select(views, state.view, value => { state.view = value; }, L("Show", "Mostrar"));
@@ -78,6 +84,39 @@
     save(); draw();
   });
   tools.append(search, levels, view, sort, count, reset);
+  // Import · Export · Delete: your edits of this source and the questions tied to it.
+  const ROW_IDS = new Set(ROWS.map(row => row.u));
+  function sourceEdits() {
+    const edits = {};
+    for (const [key, page] of Object.entries(Edits.data.pages)) {
+      if (!key.startsWith(EDITION + ":")) continue;
+      const rows = Object.fromEntries(Object.entries(page.rows || {}).filter(([id, row]) => ROW_IDS.has(id) || row.source === SOURCE));
+      const added = Object.fromEntries(Object.entries(page.added || {}).filter(([id, item]) => ROW_IDS.has(id) || item.source === SOURCE));
+      const removed = Object.fromEntries(Object.entries(page.removed || {}).filter(([id]) => ROW_IDS.has(id)));
+      const order = page.order && page.order[SOURCE] ? {[SOURCE]: page.order[SOURCE]} : {};
+      const sources = page.sources && page.sources[SOURCE] ? {[SOURCE]: page.sources[SOURCE]} : {};
+      if (![rows, added, removed, order, sources].some(part => Object.keys(part).length)) continue;
+      edits[key] = {expression: page.expression, rows, added, removed, order, sources};
+    }
+    return edits;
+  }
+  const sourceQuestions = () => Questions.all().filter(q => q.source === SOURCE);
+  tools.append(Transfer.bar({
+    exports: () => [[L("Your edits of this source", "Tus ediciones de esta fuente") + ` (${Object.keys(sourceEdits()).length})`, () => ({edits: sourceEdits()}), L("edits-", "ediciones-") + SOURCE],
+                    [L("The questions tied to this source", "Las preguntas asociadas a esta fuente") + ` (${sourceQuestions().length})`,
+                     () => ({questions: sourceQuestions().map(q => q.id)}), L("questions-", "preguntas-") + SOURCE]],
+    deletes: () => [[L("Your edits of this source, back to the original", "Tus ediciones de esta fuente, volviendo al original"), Object.keys(sourceEdits()).length, () => {
+                       for (const [key, mine] of Object.entries(sourceEdits())) {
+                         const page = Edits.data.pages[key];
+                         for (const part of ["rows", "added", "removed", "order", "sources"]) for (const id of Object.keys(mine[part])) delete page[part][id];
+                       }
+                       Edits.save();
+                     }, L("Your edits of this source were undone.", "Se deshicieron tus ediciones de esta fuente.")],
+                    [L("The questions tied to this source", "Las preguntas asociadas a esta fuente"), sourceQuestions().length,
+                     () => Questions.remove(sourceQuestions().map(q => q.id)), L("Questions deleted.", "Preguntas eliminadas.")]],
+    done: () => draw(true),
+    className: "sb-data",
+  }));
   const list = element("ol", "sb-list");
   const more = btn("quiz-secondary sb-more", "");
   page.append(tools, list, more);
@@ -96,6 +135,8 @@
       case "edited": return editedByYou(row);
       case "moved": return movedByYou(row);
       case "nowhere": return !shown(row).length;
+      case "questions": return questionsOf(row).length > 0;
+      case "noquestions": return !questionsOf(row).length;
       default: return true;
     }
   };
@@ -113,6 +154,9 @@
     const rows = ordered(ROWS.filter(matches));
     count.textContent = rows.length === ROWS.length ? L(`${ROWS.length} explanations`, `${ROWS.length} explicaciones`)
                                                     : L(`${rows.length} of ${ROWS.length}`, `${rows.length} de ${ROWS.length}`);
+    const ids = new Set(ROWS.map(row => row.u));
+    const asked = Questions.all().filter(q => q.entry && ids.has(q.entry)).length;
+    if (asked) count.textContent += " · " + L(`${asked} question${asked === 1 ? "" : "s"}`, `${asked} pregunta${asked === 1 ? "" : "s"}`);
     reset.hidden = !state.q && !state.levels.length && state.view === "all";
     list.replaceChildren(...rows.slice(0, limit).map(item));
     if (!rows.length) list.append(element("li", "notes-none", L("Nothing matches these filters.", "Nada coincide con estos filtros.")));
@@ -168,9 +212,81 @@
                      L("Edit this explanation; your version shows on every grammar point where it appears", "Editar esta explicación; tu versión se ve en todas las gramáticas donde aparece"));
     edit.disabled = !live.length;
     edit.addEventListener("click", () => editRow(row, edit));
-    actions.append(done, edit);
+    const asked = questionsOf(row);
+    const ask = btn("quiz-secondary", "＋ " + L("Question", "Pregunta"), L("Write a question about this explanation", "Escribir una pregunta sobre esta explicación"));
+    ask.disabled = !live.length;
+    if (!live.length) ask.title = L("It is on no grammar point: put it on one first", "No está en ninguna gramática: ponla antes en una");
+    ask.addEventListener("click", () => newQuestion(row, ask));
+    actions.append(done, edit, ask);
+    if (asked.length) {
+      const open = openRows.has(row.u);
+      const toggle = btn("sb-questions-toggle" + (open ? " on" : ""), `◇ ${asked.length} ` + L(asked.length === 1 ? "question" : "questions", asked.length === 1 ? "pregunta" : "preguntas"),
+                         open ? L("Hide its questions", "Ocultar sus preguntas") : L("Show its questions", "Ver sus preguntas"));
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.addEventListener("click", () => { open ? openRows.delete(row.u) : openRows.add(row.u); draw(true); });
+      const practise = btn("quiz-secondary", "▶ " + L("Practise", "Practicar"), L("Practise this explanation's questions", "Practicar las preguntas de esta explicación"));
+      practise.addEventListener("click", () => startRunner({title: L(`Practice · ${LABEL} · ${row.h}`, `Práctica · ${LABEL} · ${row.h}`), questions: questionsOf(row), kind: "practice"}));
+      actions.append(toggle, practise);
+    }
     li.append(actions);
+    if (asked.length && openRows.has(row.u)) {
+      const box = element("div", "sb-questions quiz-list");
+      for (const q of asked) box.append(questionRow(q, {onEdit: q2 => editQuestion(row, q2), onChanged: () => draw(true)}));
+      li.append(box);
+    }
     return li;
+  }
+
+  // --- questions ------------------------------------------------------------------------------------
+  // Asks on which grammar point (if it is on several) and opens the editor for it.
+  async function newQuestion(row, trigger) {
+    const live = shown(row);
+    if (!live.length) return;
+    let levels = new Map();
+    try { const {map} = await loadRecords(); levels = new Map(live.map(place => [place.slug, (map.get(place.slug) || {}).levels || []])); } catch { /* without levels */ }
+    const open = place => questionWindow(row, null, {key: place.slug, expression: place.expression, levels: levels.get(place.slug) || []});
+    if (live.length === 1) { open(live[0]); return; }
+    const box = element("div", "sb-picker");
+    box.append(element("p", "", L(`“${row.h}” is on several grammar points. Which one is the question about?`,
+                                  `«${row.h}» está en varias gramáticas. ¿De cuál es la pregunta?`)));
+    const choices = element("div", "sb-results");
+    let close = null;
+    for (const place of live) {
+      const choice = btn("sb-result", "");
+      const name = element("strong", "", place.expression);
+      name.lang = "ja";
+      choice.append(name);
+      choice.addEventListener("click", () => { close(); open(place); });
+      choices.append(choice);
+    }
+    box.append(choices);
+    close = modal(L("New question", "Nueva pregunta"), box, {wide: true});
+    trigger.blur();
+  }
+  function editQuestion(row, q) {
+    questionWindow(row, q, {key: q.grammar || "", expression: q.expression || "", levels: q.levels || []});
+  }
+  // The question editor in a dialog, with this source and this explanation chosen.
+  async function questionWindow(row, question, grammar) {
+    // The entry's name as its grammar page gives it (two entries with one name get a number there).
+    const here = (await grammarSources(grammar.key).catch(() => [])).find(s => s.name === SOURCE);
+    const label = ((here && here.entries.find(e => e.id === row.u)) || {label: row.h}).label;
+    const holder = element("div", "sb-question-editor");
+    let editor = null;
+    const asked = () => !editor || !editor.isDirty() || confirm(L("Discard the changes?", "¿Descartar los cambios?"));
+    const title = (question ? L("Edit question", "Editar pregunta") : L("New question", "Nueva pregunta")) + (grammar.expression ? ` · ${grammar.expression}` : "");
+    const close = modal(title, holder, {wide: true, canClose: asked});
+    const sources = [{name: SOURCE, label: LABEL, entries: [{id: row.u, label}]}];
+    editor = questionEditor(holder, {question, grammar: grammar.key ? grammar : null, sources, prefill: question ? null : {source: SOURCE, entry: row.u},
+      onDone: (q, again) => {
+        close();
+        if (q) {
+          toast("✓ " + L("Question saved", "Pregunta guardada"), [], 2000);
+          openRows.add(row.u);
+        }
+        draw(true);
+        if (q && again) questionWindow(row, null, grammar);
+      }});
   }
 
   // --- changes ------------------------------------------------------------------------------------
@@ -182,14 +298,22 @@
     Study.save();
     draw(true);
   }
+  // Done at once; "Undo" puts the grammar point's edits back as they were.
   function takeOut(row, place) {
-    if (shown(row).length === 1 && !confirm(L(`This is the only grammar point where it appears. Take it out of ${place.expression}?`,
-                                                `Es la única gramática donde aparece. ¿Quitarla de ${place.expression}?`))) return;
+    const pageKey = `${EDITION}:${place.slug}`;
+    const before = Edits.data.pages[pageKey] ? JSON.parse(JSON.stringify(Edits.data.pages[pageKey])) : null;
+    const last = shown(row).length === 1;
     const edits = Edits.edit(place.slug, place.expression);
     if (place.builtin) edits.removed[row.u] = Date.now();
     else { delete edits.added[row.u]; delete edits.rows[row.u]; }
     Edits.save();
-    toast("✓ " + L(`Taken out of ${place.expression}.`, `Quitada de ${place.expression}.`), [], 2500);
+    toast("✓ " + L(`Taken out of ${place.expression}.`, `Quitada de ${place.expression}.`) +
+          (last ? " " + L("It is on no grammar point now.", "Ya no está en ninguna gramática.") : ""),
+          [[L("Undo", "Deshacer"), () => {
+            if (before) Edits.data.pages[pageKey] = before; else delete Edits.data.pages[pageKey];
+            Edits.save();
+            draw(true);
+          }]], 9000);
     draw(true);
   }
   function restore(row, place) {
@@ -326,5 +450,6 @@
   }
 
   addEventListener("storage", event => { if (event.key === "bees-edits") { Edits.load(); draw(true); } if (event.key === "bees-study") { Study.load(); draw(true); } });
+  document.addEventListener("bees:data-changed", () => draw(true));
   draw();
 })();

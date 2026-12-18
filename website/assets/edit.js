@@ -31,7 +31,7 @@ const SenseEditor = (() => {
   function parse(html) {
     const doc = new DOMParser().parseFromString(`<div>${html}</div>`, "text/html");
     const box = doc.body.firstChild;
-    for (const node of box.querySelectorAll(".example-ask, .edit-chip, .sense-tools")) node.remove();
+    for (const node of box.querySelectorAll(".example-ask, .sense-ask, .edit-chip, .sense-tools")) node.remove();
     const model = {title: "", links: "", level: "", register: "", badges: "", blocks: []};
     for (const node of [...box.childNodes]) {
       if (node.nodeType === 3) {
@@ -154,6 +154,45 @@ const SenseEditor = (() => {
       tool("↷", say("Redo (Ctrl+Y)", "Rehacer (Ctrl+Y)"), command("redo")),
     );
     form.append(bar);
+    // The editor on the left, and how the explanation will look on the right (or below, when
+    // there is no room); the preview follows every change.
+    const grid = element("div", "se-grid");
+    const main = element("div", "se-main");
+    const preview = element("aside", "se-preview");
+    preview.setAttribute("aria-label", say("Preview", "Vista previa"));
+    const mock = element("div", "sense");
+    const mockSection = element("div", "source-section se-preview-section");
+    mockSection.append(mock);
+    preview.append(element("p", "se-preview-label", say("Preview · this is how it will look", "Vista previa · así se verá")), mockSection);
+    grid.append(main, preview);
+    form.append(grid);
+    let previewOn = Prefs.get("editorPreview", true) !== false;
+    let previewTimer = 0;
+    const drawPreview = () => {
+      clearTimeout(previewTimer);
+      previewTimer = setTimeout(() => {
+        if (!previewOn) return;
+        placeHtml(mock, render(model));
+        if (!mock.textContent.trim() && !mock.querySelector("img")) mock.replaceChildren(element("p", "qe-help", say("Write something to see it here.", "Escribe algo para verlo aquí.")));
+      }, 120);
+    };
+    const previewToggle = button("se-tool se-preview-toggle", "👁 " + say("Preview", "Vista previa"), say("Show or hide how it will look", "Mostrar u ocultar cómo se verá"), () => setPreview(!previewOn, true));
+    previewToggle.addEventListener("mousedown", event => event.preventDefault());
+    bar.append(element("span", "qe-spacer"), previewToggle);
+    function setPreview(on, remember = false) {
+      previewOn = on;
+      if (remember) Prefs.set("editorPreview", on);
+      preview.hidden = !on;
+      form.classList.toggle("with-preview", on);
+      previewToggle.setAttribute("aria-pressed", String(on));
+      form.closest(".modal")?.classList.toggle("xwide", on);
+      document.body.classList.toggle("se-wide", on && !!form.closest(".entry-content"));
+      if (on) drawPreview();
+    }
+    for (const type of ["input", "change", "click"]) form.addEventListener(type, drawPreview);
+    form.setPreview = setPreview;
+    // Once the form is on the page (its place decides the layout).
+    requestAnimationFrame(() => setPreview(previewOn));
 
     const field = (label, control, className = "") => { const box = element("label", "se-field " + className); box.append(element("span", "se-label", label), control); return box; };
     const input = (value, onInput, placeholder = "") => {
@@ -197,9 +236,9 @@ const SenseEditor = (() => {
     head.append(field(say("Title", "Título"), input(model.title, value => { model.title = value; }, say("Optional, e.g. “Usage 2: with nouns”", "Opcional, p. ej. «Uso 2: con sustantivos»")), "grow"),
                 field(say("Level", "Nivel"), levelSelect),
                 field(say("Register", "Registro"), input(model.register, value => { model.register = value; }, say("e.g. formal", "p. ej. formal"))));
-    form.append(head);
+    main.append(head);
     const blocks = element("div", "se-blocks");
-    form.append(blocks);
+    main.append(blocks);
 
     function drawBlocks(focus = -1) {
       blocks.replaceChildren();
@@ -285,7 +324,7 @@ const SenseEditor = (() => {
       button("se-add", "＋ " + say("Examples", "Ejemplos"), say("Example sentences with their translations", "Frases de ejemplo con su traducción"), () => { model.blocks.push({type: "examples", label: "", items: [{ja: "", tr: "", lang: spanish ? "es" : "en"}]}); drawBlocks(model.blocks.length - 1); }),
       button("se-add", "＋ " + say("Picture", "Imagen"), say("A picture from the web, by its address", "Una imagen de la web, por su dirección"), () => { model.blocks.push({type: "image", src: "", alt: "", caption: "", className: "illustration", width: "", height: ""}); drawBlocks(model.blocks.length - 1); }),
     );
-    form.append(adds);
+    main.append(adds);
     const foot = element("div", "se-foot");
     if (!fresh && original) foot.append(button("notes-link", "↺ " + say("Start again from the original", "Volver a empezar desde el original"), "", () => {
       if (!confirm(say("Replace what is in the editor with the original text?", "¿Reemplazar lo que hay en el editor por el texto original?"))) return;
@@ -419,7 +458,7 @@ const SenseEditor = (() => {
     decorate(sense);
   }
   function decorate(sense) {
-    for (const node of sense.querySelectorAll(":scope > .edit-chip, :scope > .sense-tools")) node.remove();
+    for (const node of sense.querySelectorAll(":scope > .edit-chip, :scope > .sense-tools, :scope > .sense-ask")) node.remove();
     const id = sense.dataset.sourceRow;
     sense.classList.toggle("user-edited", edited(id));
     sense.classList.toggle("user-added", added(id));
@@ -555,6 +594,9 @@ const SenseEditor = (() => {
       if (fresh || added(id)) {
         if (isEmpty(model)) { toast(say("Write something first, or cancel.", "Escribe algo primero, o cancela."), [], 3000); return; }
         page.added[id] ||= {source: section.dataset.source, created: Date.now()};
+        // A source of yours shown here for the first time: this page keeps its name too.
+        const own = Edits.ownSource(section.dataset.source);
+        if (own && !page.sources[section.dataset.source]) page.sources[section.dataset.source] = {label: own.label, url: own.url || "", updated: Date.now()};
       }
       const html = render(model);
       if (original && html === originalHtml(id) && (model.level || "") === (original.level || "")) delete page.rows[id];
@@ -583,7 +625,7 @@ const SenseEditor = (() => {
     const {sense, form, fresh} = open;
     open = null;
     form.remove();
-    document.body.classList.remove("sense-editing");
+    document.body.classList.remove("sense-editing", "se-wide");
     if (fresh && !saved) { const section = sectionOf(sense); sense.remove(); for (const other of sensesIn(section)) decorate(other); return true; }
     sense.hidden = sense.classList.contains("user-removed") && !inMode();
     return true;
@@ -618,21 +660,41 @@ const SenseEditor = (() => {
     try { sessionStorage.setItem(RESUME_KEY, JSON.stringify({key, open: open_})); } catch { /* ignore */ }
     location.reload();
   }
+  // A source of yours on this page: one you already have (from any grammar point) or a new one.
+  // It is saved with its first explanation.
+  function startOwn(name, source) {
+    const section = content.querySelector(`.source-section[data-source="${CSS.escape(name)}"]`) || addOwnSource(name, source);
+    sourceTools();
+    addSense(section);
+    // Straight to the editor (a smooth scroll down a long page takes too long).
+    setTimeout(() => content.querySelector(".sense-editor")?.scrollIntoView({block: "start", behavior: "instant"}), 60);
+  }
   function newSource() {
     if (open && !closeEditor()) return;
+    const onPage = new Set([...content.querySelectorAll(".source-section[data-source]")].map(section => section.dataset.source));
+    const mine = Object.entries(Edits.mine()).filter(([name]) => !onPage.has(name)).sort((a, b) => a[1].label.localeCompare(b[1].label));
+    const box = element("div", "own-picker");
     let close = null;
-    close = modal(say("A source of your own", "Una fuente propia"), sourceForm(null, values => {
+    if (mine.length) {
+      box.append(element("p", "qe-label", say("One of your sources", "Una de tus fuentes")));
+      const list = element("div", "own-list");
+      for (const [name, source] of mine) {
+        const uses = Edits.uses(name).length;
+        list.append(button("quiz-secondary own-pick", `＋ ${source.label}`, say(`Used on ${uses} grammar point${uses === 1 ? "" : "s"}`, `Usada en ${uses} gramática${uses === 1 ? "" : "s"}`),
+                           () => { close(); startOwn(name, source); }));
+      }
+      box.append(list, element("p", "qe-label own-or", say("Or a new one", "O una nueva")));
+    }
+    box.append(sourceForm(null, values => {
       close();
-      const page = write();
       const name = "own-" + newId();
-      page.sources[name] = {...values, updated: Date.now()};
-      const id = "u-" + newId();
-      page.added[id] = {source: name, created: Date.now()};
-      page.rows[id] = {html: render(blank()), level: "", updated: Date.now(), source: name};
-      page.order[name] = [id];
+      Edits.mine()[name] = {...values, created: Date.now(), updated: Date.now()};
       Edits.save();
-      reload(id);
+      startOwn(name, values);
     }));
+    box.append(element("p", "qe-help", say("Your sources are listed in “Sources”, where you can rename them, see where you used them or delete them.",
+                                           "Tus fuentes aparecen en «Fuentes», donde puedes renombrarlas, ver dónde las usaste o eliminarlas.")));
+    close = modal(say("A source of your own", "Una fuente propia"), box);
   }
   function sourceTools() {
     for (const node of content.querySelectorAll(".source-tools")) node.remove();
@@ -641,14 +703,21 @@ const SenseEditor = (() => {
       const box = element("div", "source-tools");
       box.append(button("edit-tool wide", "＋ " + say("Explanation", "Explicación"), say("Add an explanation of your own at the end of this source", "Añadir una explicación tuya al final de esta fuente"), () => addSense(section)));
       const name = section.dataset.source;
-      const own = stored().sources[name];
-      if (own && !own.builtin) {
-        box.append(button("edit-tool", "✎", say("Rename this source", "Renombrar esta fuente"), () => {
+      const own = Edits.ownSource(name) || (stored().sources[name] && !stored().sources[name].builtin ? stored().sources[name] : null);
+      if (own) {
+        box.append(button("edit-tool", "✎", say("Rename this source (on every grammar point)", "Renombrar esta fuente (en todas las gramáticas)"), () => {
           let close = null;
-          close = modal(say("Your source", "Tu fuente"), sourceForm(own, values => { close(); Object.assign(write().sources[name], values, {updated: Date.now()}); Edits.save(); reload(); }));
+          close = modal(say("Your source", "Tu fuente"), sourceForm(own, values => {
+            close();
+            Object.assign(Edits.mine()[name] ||= {created: Date.now()}, values, {updated: Date.now()});
+            if (write().sources[name]) Object.assign(write().sources[name], values, {updated: Date.now()});
+            Edits.save();
+            reload();
+          }));
         }));
-        box.append(button("edit-tool danger", "🗑", say("Delete this source of yours and its explanations", "Eliminar esta fuente tuya y sus explicaciones"), () => {
-          if (!confirm(say(`Delete “${own.label}” and its explanations? This cannot be undone.`, `¿Eliminar «${own.label}» y sus explicaciones? No se puede deshacer.`))) return;
+        box.append(button("edit-tool danger", "🗑", say("Take this source of yours and its explanations off this grammar point", "Quitar esta fuente tuya y sus explicaciones de esta gramática"), () => {
+          if (!confirm(say(`Take “${own.label}” and its explanations here off this grammar point? (The source stays in your list.)`,
+                           `¿Quitar «${own.label}» y sus explicaciones de esta gramática? (La fuente sigue en tu lista.)`))) return;
           const page = write();
           for (const [id, item] of Object.entries(page.added)) if (item.source === name) { delete page.added[id]; delete page.rows[id]; }
           delete page.sources[name];
@@ -668,6 +737,36 @@ const SenseEditor = (() => {
                      "Modo edición: reescribe, añade, quita y reordena explicaciones, o añade fuentes propias; solo en este navegador — Atajo: tecla M");
   opener.setAttribute("aria-pressed", "false");
   (document.querySelector(".study-bar") || entry).append(opener);
+  // ⇅ Data: everything of yours on this grammar point, to export, import or delete.
+  const dataInput = element("input");
+  dataInput.type = "file";
+  dataInput.accept = "application/json,.json";
+  dataInput.hidden = true;
+  dataInput.addEventListener("change", async () => {
+    const file = dataInput.files[0];
+    dataInput.value = "";
+    if (!file) return;
+    try { await Transfer.importData(JSON.parse(await file.text())); setTimeout(() => location.reload(), 1200); }
+    catch { toast(say("This file is not something exported from Shiori.", "Este archivo no es algo exportado desde Shiori."), [], 5000); }
+  });
+  const dataMenu = Transfer.menu("⇅ " + say("Data", "Datos"), () => {
+    const notes = !!Study.get(key);
+    const asked = Questions.of(key);
+    const page = Edits.get(key);
+    return [
+      [say("Export everything of yours here", "Exportar todo lo tuyo de aquí"), () => Transfer.download(expression, {grammars: [key], questions: asked.map(q => q.id), pages: [Edits.page(key)]}),
+       {disabled: !notes && !asked.length && !page, title: say("Your notes and marks, the questions and your edits of this grammar point", "Tus notas y marcas, las preguntas y tus ediciones de esta gramática")}],
+      [say("Import…", "Importar…"), () => dataInput.click(), {title: say("Any file exported from Shiori", "Cualquier archivo exportado desde Shiori")}],
+      [say("Delete your notes and marks here", "Eliminar tus notas y marcas de aquí"), () => Transfer.remove(say("Notes and marks deleted.", "Notas y marcas eliminadas."),
+        () => { delete Study.data.grammars[key]; Study.save(); }, "reload"), {danger: true, disabled: !notes}],
+      [say(`Delete its questions (${asked.length})`, `Eliminar sus preguntas (${asked.length})`), () => Transfer.remove(say("Questions deleted.", "Preguntas eliminadas."),
+        () => Questions.remove(asked.map(q => q.id)), "reload"), {danger: true, disabled: !asked.length}],
+      [say("Undo all your edits here", "Deshacer todas tus ediciones de aquí"), () => Transfer.remove(say("Your edits of this page were undone.", "Se deshicieron tus ediciones de esta página."),
+        () => { delete Edits.data.pages[Edits.page(key)]; Edits.save(); }, "reload"), {danger: true, disabled: !page}],
+    ];
+  }, "study-data");
+  dataMenu.append(dataInput);
+  (document.querySelector(".study-bar") || entry).append(dataMenu);
   const bar = element("div", "edit-bar");
   bar.hidden = true;
   bar.setAttribute("role", "toolbar");
@@ -675,15 +774,130 @@ const SenseEditor = (() => {
   const status = element("span", "edit-status");
   status.setAttribute("aria-live", "polite");
   const ownSource = button("edit-action", "＋ " + say("Source of your own", "Fuente propia"), say("Add a source of your own to this grammar point", "Añadir una fuente propia a esta gramática"), newSource);
+ // The heading: the description under the title and "Also found as".
+  const headButton = button("edit-action", "✎ " + say("Heading", "Encabezado"), say("Change the description under the title and the “Also found as” forms", "Cambiar la descripción bajo el título y las formas de «También aparece como»"), () => headDialog());
+  function sourceNames() {
+    return [...content.querySelectorAll(".source-section[data-source]")].map(section => [section.dataset.source, section.querySelector(".source-heading h2")?.textContent.trim() || section.dataset.source]);
+  }
+  function headDialog() {
+    if (open && !closeEditor()) return;
+    const page = stored();
+    const head = page.head || {};
+    const current = Describe.choice(key);
+    const choice = {mode: current.mode || "auto", source: current.source || "", text: current.text || ""};
+    const box = element("form", "head-form");
+    box.noValidate = true;
+    // Description
+    const fieldset = element("fieldset", "head-modes");
+    fieldset.append(element("legend", "qe-label", say("Description under the title", "Descripción bajo el título")));
+    const radio = (mode, label, extra = null) => {
+      const row = element("label", "head-mode");
+      const input = element("input");
+      input.type = "radio";
+      input.name = "head-mode";
+      input.value = mode;
+      input.checked = choice.mode === mode;
+      input.addEventListener("change", () => { choice.mode = mode; draw(); });
+      row.append(input, element("span", "", label));
+      fieldset.append(row);
+      if (extra) fieldset.append(extra);
+    };
+    const sources = element("select", "qe-input head-source");
+    for (const [name, label] of sourceNames()) sources.append(Object.assign(element("option", "", label), {value: name}));
+    if (choice.source && !sources.querySelector(`option[value="${CSS.escape(choice.source)}"]`)) sources.append(Object.assign(element("option", "", choice.source), {value: choice.source}));
+    sources.value = choice.source || sources.options[0]?.value || "";
+    sources.addEventListener("change", () => { choice.source = sources.value; choice.mode = "source"; fieldset.querySelector('input[value="source"]').checked = true; draw(); });
+    const fixed = element("textarea", "qe-input head-text");
+    fixed.rows = 2;
+    fixed.value = choice.text;
+    fixed.placeholder = say("Your description", "Tu descripción");
+    fixed.addEventListener("input", () => { choice.text = fixed.value; choice.mode = "fixed"; fieldset.querySelector('input[value="fixed"]').checked = true; draw(); });
+    const summary = Describe.plain((Study.get(key) || {}).summary);
+    radio("auto", say("The site's", "La del sitio") + ` · «${Describe.plain(HeadState.meaning, 70)}»`);
+    radio("mine", say("My summary", "Mi resumen") + " · " + (summary ? `«${Describe.plain(summary, 70)}»` : say("(you have none yet: the site's is shown)", "(aún no tienes: se muestra la del sitio)")));
+    radio("source", say("The first explanation of a source", "La primera explicación de una fuente"), sources);
+    radio("fixed", say("A text of mine", "Un texto mío"), fixed);
+    // Scope
+    const scope = element("fieldset", "head-scope");
+    scope.append(element("legend", "qe-label", say("Use it", "Usarla")));
+    let where = current.scope;
+    for (const [value, label] of [["page", say("only on this grammar point", "solo en esta gramática")], ["default", say("by default, on every grammar point without its own", "por defecto, en todas las gramáticas sin una propia")]]) {
+      const row = element("label", "head-mode");
+      const input = element("input");
+      input.type = "radio";
+      input.name = "head-scope";
+      input.value = value;
+      input.checked = where === value;
+      input.addEventListener("change", () => { where = value; draw(); });
+      row.append(input, element("span", "", label));
+      scope.append(row);
+    }
+    const scopeNote = element("p", "qe-help");
+    const result = element("p", "head-result");
+    // Also found as
+    const original = HeadState.variants || "";
+    const variants = element("textarea", "qe-input head-variants");
+    variants.rows = 2;
+    variants.lang = "ja";
+    variants.value = typeof head.variants === "string" ? head.variants : original;
+    variants.placeholder = say("Forms separated by commas (empty: not shown)", "Formas separadas por comas (vacío: no se muestra)");
+    const variantsBox = element("label", "qe-field");
+    const reset = button("notes-link", "↺ " + say("The site's", "Las del sitio"), original || say("(none)", "(ninguna)"), () => { variants.value = original; variants.dataset.reset = "1"; });
+    variants.addEventListener("input", () => delete variants.dataset.reset);
+    variantsBox.append(element("span", "qe-label", say("“Also found as”", "«También aparece como»")), variants);
+    const variantsHelp = element("p", "qe-help");
+    variantsHelp.append(say("Other forms of this grammar point, shown under the title. ", "Otras formas de esta gramática, bajo el título. "), reset);
+    function textFor() {
+      return Describe.text(choice, key, name => {
+        const section = content.querySelector(`.source-section[data-source="${CSS.escape(name)}"]`);
+        const first = section && [...section.querySelectorAll(":scope > .sense:not(.user-removed) .definition-field")].find(node => node.textContent.trim());
+        return first ? first.innerHTML : "";
+      }) || HeadState.meaning;
+    }
+    function draw() {
+      sources.disabled = !sources.options.length;
+      result.replaceChildren(element("span", "qe-label", say("It will read: ", "Se leerá: ")), document.createTextNode(textFor()));
+      scopeNote.textContent = where === "default"
+        ? (choice.mode === "source" ? say("Grammar points without that source show the site's description.", "Las gramáticas sin esa fuente muestran la descripción del sitio.")
+                                    : choice.mode === "mine" ? say("Grammar points without a summary of yours show the site's description.", "Las gramáticas sin resumen tuyo muestran la descripción del sitio.")
+                                                             : choice.mode === "fixed" ? say("The same text on every grammar point: usually you want this only here.", "El mismo texto en todas las gramáticas: normalmente lo quieres solo aquí.") : "")
+        : (Prefs.get("summary") && Prefs.get("summary").mode !== "auto" ? say("Your default for the others stays as it is.", "Tu opción por defecto para las demás no cambia.") : "");
+    }
+    draw();
+    const foot = element("div", "qe-foot");
+    const ok = element("button", "qe-primary", say("Save", "Guardar"));
+    ok.type = "submit";
+    const cancel = button("qe-secondary", say("Cancel", "Cancelar"), "", () => close());
+    foot.append(element("span", "qe-spacer"), cancel, ok);
+    box.append(fieldset, scope, scopeNote, result, variantsBox, variantsHelp, foot);
+    box.addEventListener("submit", event => {
+      event.preventDefault();
+      if (choice.mode === "fixed" && !choice.text.trim()) { fixed.focus(); return toast(say("Write the description, or choose another option.", "Escribe la descripción, o elige otra opción."), [], 3000); }
+      const value = {mode: choice.mode, ...(choice.mode === "source" ? {source: choice.source || sources.value} : {}), ...(choice.mode === "fixed" ? {text: choice.text.trim().slice(0, 400)} : {})};
+      const target = write();
+      const next = {...(target.head || {})};
+      if (where === "default") { Prefs.set("summary", value.mode === "auto" ? null : value); delete next.summary; }
+      else next.summary = value;
+      const list = variants.value.split(/[,、，\n]/).map(form => form.trim()).filter(Boolean).join(", ");
+      if (variants.dataset.reset || list === original.split(/[,、，]/).map(form => form.trim()).filter(Boolean).join(", ")) delete next.variants;
+      else next.variants = list;
+      delete next.updated;
+      if (Object.keys(next).length) target.head = {...next, updated: Date.now()}; else delete target.head;
+      close();
+      applyHead();
+      save();
+      counts();
+    });
+    let close = null;
+    close = modal(say("Heading of this grammar point", "Encabezado de esta gramática"), box, {wide: true});
+  }
   const restoreAll = button("edit-action", "↺ " + say("Restore all", "Restaurar todo"), say("Undo every change on this page: edits, additions, removals, order and your sources", "Deshacer todos los cambios de esta página: ediciones, añadidos, quitados, orden y tus fuentes"), () => {
-    if (!confirm(say("Undo every change you made to this page (your own explanations and sources included)? This cannot be undone.",
-                     "¿Deshacer todos los cambios que hiciste en esta página (incluidas tus explicaciones y fuentes propias)? No se puede deshacer."))) return;
-    delete Edits.data.pages[Edits.page(key)];
-    Edits.save();
-    reload();
+    if (open && !closeEditor()) return;
+    Transfer.remove(say("Every change on this page was undone.", "Se deshicieron todos los cambios de esta página."),
+                    () => { delete Edits.data.pages[Edits.page(key)]; Edits.save(); }, "reload");
   });
   const done = button("edit-action primary", "✓ " + say("Done", "Listo"), say("Leave edit mode (M)", "Salir del modo edición (M)"), () => setMode(false));
-  bar.append(element("span", "edit-label", say("Edit mode", "Modo edición")), status, element("span", "qe-spacer"), ownSource, restoreAll, done);
+  bar.append(element("span", "edit-label", say("Edit mode", "Modo edición")), status, element("span", "qe-spacer"), headButton, ownSource, restoreAll, done);
   document.body.append(bar);
   const hint = element("p", "edit-hint", say("Each explanation has its tools: ✎ opens it in an editor (title, level, texts, examples with furigana, pictures), ↑↓ reorder, ＋ adds one of your own, 🗑 removes. Everything is saved in this browser only, and the original can always be restored.",
                                              "Cada explicación tiene sus herramientas: ✎ la abre en un editor (título, nivel, textos, ejemplos con furigana, imágenes), ↑↓ la reordenan, ＋ añade una tuya, 🗑 la quita. Todo se guarda solo en este navegador y el original siempre se puede restaurar."));
@@ -693,7 +907,8 @@ const SenseEditor = (() => {
   function counts() {
     const page = stored();
     const n = Object.keys(page.rows).filter(id => EditState.originals.has(id)).length + Object.keys(page.added).length +
-              Object.keys(page.removed).length + Object.keys(page.order).length + Object.keys(page.sources).length;
+              Object.keys(page.removed).length + Object.keys(page.order).length + Object.keys(page.sources).length +
+              (page.head ? Object.keys(page.head).filter(part => part !== "updated").length : 0);
     opener.textContent = "✐ " + say("Edit", "Editar") + (n ? ` (${n})` : "");
     opener.classList.toggle("has-edits", n > 0);
     restoreAll.disabled = !n;
@@ -718,8 +933,18 @@ const SenseEditor = (() => {
       decorate(sense);
     }
     sourceTools();
+    headTools();
     counts();
     changed();
+  }
+  // In edit mode the heading has its own ✎, next to the description.
+  function headTools() {
+    document.querySelector(".head-edit")?.remove();
+    if (!inMode()) return;
+    const meaning = entry.querySelector(".entry-meaning");
+    if (!meaning) return;
+    const chip = button("edit-tool wide head-edit", "✎ " + say("Description and other forms", "Descripción y otras formas"), say("Change the description and “Also found as”", "Cambiar la descripción y «También aparece como»"), () => headDialog());
+    meaning.after(chip);
   }
   opener.addEventListener("click", () => setMode(!inMode()));
   addEventListener("keydown", event => {
@@ -739,5 +964,7 @@ const SenseEditor = (() => {
     setMode(true);
     const sense = resume.open && find(resume.open);
     if (sense) openEditor(sense);
+    const own = resume.addTo && Edits.ownSource(resume.addTo);
+    if (own) startOwn(resume.addTo, own);
   }
 })();
