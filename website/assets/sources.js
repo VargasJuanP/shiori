@@ -172,8 +172,9 @@
     li.classList.toggle("studied", studied(row));
     const top = element("div", "sb-row-top");
     top.append(element("span", "sb-number", String(row.n)));
-    const heading = element("span", "sb-heading", row.h);
+    const heading = btn("sb-heading", row.h, L("Read it (← → for the next ones in this list)", "Leerla (← → para las siguientes de esta lista)"));
     heading.lang = "ja";
+    heading.addEventListener("click", () => read(row));
     top.append(heading);
     if (row.l) top.append(element("span", "level " + row.l.toLowerCase(), row.l));
     if (editedByYou(row)) top.append(element("span", "sb-flag", "✎ " + L("edited", "editada")));
@@ -217,7 +218,9 @@
     ask.disabled = !live.length;
     if (!live.length) ask.title = L("It is on no grammar point: put it on one first", "No está en ninguna gramática: ponla antes en una");
     ask.addEventListener("click", () => newQuestion(row, ask));
-    actions.append(done, edit, ask);
+    const look = btn("quiz-secondary", "👁 " + L("Read", "Leer"), L("Read the explanation, then go on to the next one with → (as filtered now)", "Leer la explicación y pasar a la siguiente con → (según el filtro actual)"));
+    look.addEventListener("click", () => read(row));
+    actions.append(look, done, edit, ask);
     if (asked.length) {
       const open = openRows.has(row.u);
       const toggle = btn("sb-questions-toggle" + (open ? " on" : ""), `◇ ${asked.length} ` + L(asked.length === 1 ? "question" : "questions", asked.length === 1 ? "pregunta" : "preguntas"),
@@ -225,7 +228,7 @@
       toggle.setAttribute("aria-expanded", String(open));
       toggle.addEventListener("click", () => { open ? openRows.delete(row.u) : openRows.add(row.u); draw(true); });
       const practise = btn("quiz-secondary", "▶ " + L("Practise", "Practicar"), L("Practise this explanation's questions", "Practicar las preguntas de esta explicación"));
-      practise.addEventListener("click", () => startRunner({title: L(`Practice · ${LABEL} · ${row.h}`, `Práctica · ${LABEL} · ${row.h}`), questions: questionsOf(row), kind: "practice"}));
+      practise.addEventListener("click", () => practiseDialog(questionsOf(row), {title: L(`Practice · ${LABEL} · ${row.h}`, `Práctica · ${LABEL} · ${row.h}`)}));
       actions.append(toggle, practise);
     }
     li.append(actions);
@@ -235,6 +238,62 @@
       li.append(box);
     }
     return li;
+  }
+
+  // --- reading the explanations one by one ----------------------------------------------------------
+  // In the order and with the filters of the list now; your version if you edited it.
+  const texts = new Map();
+  const readText = async row => mineOf(row) || texts.get(row.u) || (await originalOf(row).then(text => { if (text) texts.set(row.u, text); return text; }).catch(() => null));
+  function read(row) {
+    const rows = ordered(ROWS.filter(matches));
+    const at = rows.indexOf(row);
+    browseModal({items: at < 0 ? [row] : rows, index: Math.max(0, at), className: "browse-sense", show: async (row, page, view) => {
+      const top = element("div", "browse-meta");
+      top.append(element("span", "sb-number", String(row.n)));
+      if (row.l) top.append(element("span", "level " + row.l.toLowerCase(), row.l));
+      if (editedByYou(row)) top.append(element("span", "sb-flag", "✎ " + L("edited by you", "editada por ti")));
+      const places = shown(row);
+      if (places.length) {
+        top.append(element("span", "sb-where-label", L("On:", "En:")));
+        for (const place of places) {
+          const link = element("a", "q-grammar", place.expression);
+          link.lang = "ja";
+          link.href = grammarHref(place.slug) + "#row=" + encodeURIComponent(row.u);
+          top.append(link);
+        }
+      } else top.append(element("span", "qe-help", L("On no grammar point", "En ninguna gramática")));
+      page.append(top);
+      const tools = element("div", "browse-switch");
+      const done = btn("sb-study" + (studied(row) ? " on" : ""), studied(row) ? "✓ " + L("Studied", "Estudiada") : "○ " + L("Mark studied", "Marcar estudiada"));
+      done.disabled = !places.length;
+      done.addEventListener("click", () => { setStudied(row, !studied(row)); view.redraw(); });
+      const edit = btn("quiz-secondary", "✎ " + L("Edit", "Editar"));
+      edit.disabled = !places.length;
+      edit.addEventListener("click", () => editRow(row, edit, () => view.stale()));
+      const ask = btn("quiz-secondary", "＋ " + L("Question", "Pregunta"));
+      ask.disabled = !places.length;
+      ask.addEventListener("click", () => { view.stale(); newQuestion(row, ask); });
+      tools.append(done, edit, ask);
+      const asked = questionsOf(row);
+      if (asked.length) {
+        const see = btn("quiz-secondary", "👁 " + L(`Its questions (${asked.length})`, `Sus preguntas (${asked.length})`));
+        see.addEventListener("click", () => { view.stale(); browseQuestions(asked, 0, {onEdit: q => editQuestion(row, q)}); });
+        const practise = btn("quiz-secondary", "▶ " + L("Practise", "Practicar"));
+        practise.addEventListener("click", () => practiseDialog(asked, {title: L(`Practice · ${LABEL} · ${row.h}`, `Práctica · ${LABEL} · ${row.h}`)}));
+        tools.append(see, practise);
+      }
+      page.append(tools);
+      const text = await readText(row);
+      if (row.m && !text) page.append(element("p", "sb-meaning", row.m));
+      const holder = element("div", "se-preview-section browse-sense-text");
+      if (text) {
+        const sense = element("div", "sense");
+        sense.innerHTML = text.html;
+        holder.append(sense);
+      } else holder.append(element("p", "notes-none", L("Could not read this explanation's text.", "No se pudo leer el texto de esta explicación.")));
+      page.append(holder);
+      return `${LABEL} · ${row.h}`;
+    }});
   }
 
   // --- questions ------------------------------------------------------------------------------------
@@ -345,7 +404,7 @@
     return null;
   }
   // Editing one explanation, here: your version is kept on every grammar point that shows it.
-  async function editRow(row, trigger) {
+  async function editRow(row, trigger, after = () => {}) {
     trigger.disabled = true;
     const [original, mine] = [await originalOf(row).catch(() => null), mineOf(row)];
     trigger.disabled = false;
@@ -363,7 +422,7 @@
                                                          `Aparece en: ${where}. Tu versión sustituye el texto de la fuente ahí; puedes restaurar el original cuando quieras.`));
     const box = element("div", "sb-editor");
     box.append(note, editor.form);
-    close = modal(`${LABEL} · ${row.h}`, box, {wide: true, canClose: asked});
+    close = modal(`${LABEL} · ${row.h}`, box, {wide: true, canClose: asked, onClose: after});
     function commit() {
       const html = SenseEditor.render(model);
       const level = model.level || "";

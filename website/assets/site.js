@@ -45,8 +45,8 @@ Object.assign(SPANISH, {
   "Your progress": "Tu progreso", "studied": "estudiadas", "Total": "Total",
   "Search your notes…": "Buscar en tus notas…", "Export (JSON)": "Exportar (JSON)", "Import": "Importar",
   "Export as Markdown": "Exportar como Markdown",
-  "You have no notes or study marks yet. Open a grammar point and use Notes, Studied or Review later.":
-    "Todavía no tienes notas ni marcas. Abre un punto gramatical y usa Notas, Estudiada o Repasar luego.",
+  "You have no notes or study marks yet. Open a grammar point and use Study mode (E) to write notes and mark it as studied or to review later.":
+    "Aún no tienes notas ni marcas de estudio. Abre una gramática y usa el modo estudio (E) para escribir notas y marcarla como estudiada o para repasar.",
   "Nothing matches.": "Nada coincide.", "Open →": "Abrir →",
   "grammar points": "gramáticas", "with notes": "con notas", "to review": "para repasar",
   "Imported": "Importadas", "new": "nuevas", "updated": "actualizadas",
@@ -58,7 +58,7 @@ Object.assign(SPANISH, {
   "Delete your notes and study marks on": "¿Borrar tus notas y marcas de estudio de", "This cannot be undone.": "No se puede deshacer.",
   "Go to this source": "Ir a esta fuente",
   "Everything: notes, questions, banks, exams, edits and pictures": "Todo: notas, preguntas, bancos, exámenes, ediciones e imágenes",
-  "Source": "Fuente", "My notes": "Mis notas",
+  "Source": "Fuente",
   "Sources": "Fuentes", "On screen": "En pantalla", "Filtered": "Filtradas", "Show": "Mostrar", "From the page": "Según la página", "From your study": "Según tu estudio",
   "Full screen": "Pantalla completa", "Back to the side": "Volver al lateral", "Go to the source": "Ir a la fuente",
   "Scroll the page to a source when you open its note": "Desplazar la página hasta la fuente al abrir su nota", "All": "Todas", "Studied (sources)": "Estudiadas",
@@ -333,7 +333,7 @@ const Images = {
   },
 };
 
-// --- Questions, banks, exam results and edits (all in this browser, shared by every edition) ---
+// --- Questions, banks, old exam results and edits (all in this browser, shared by every edition) ---
 const DAY = 864e5;
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
@@ -444,7 +444,7 @@ const Banks = {
   },
 };
 
-// Finished exams, kept to look back at them.
+// Finished exams, as older versions kept them: only read now, to move them elsewhere (retireResults).
 const RESULTS_KEY = "bees-results";
 const Results = {
   data: {v: 1, sessions: []},
@@ -852,7 +852,7 @@ function saveFile(name, type, text) {
 }
 const today = () => new Date().toISOString().slice(0, 10);
 
-// A full copy: notes and marks, questions and banks, exams and their results, edits and pictures.
+// A full copy: notes and marks, questions and banks, how you answered them, exams, formats, edits and pictures.
 // The notes stay at the top level ("grammars"), as in the first notes exports.
 const Backup = {
   async collect() {
@@ -861,9 +861,11 @@ const Backup = {
       try { const data = await Images.dataUrl("img:" + id); if (data) images[id] = data; } catch { /* ignore */ }
     }
     return {app: "shiori", v: 3, exported: new Date().toISOString(), grammars: Study.data.grammars,
-            questions: Questions.data.questions, banks: Banks.data.banks, results: Results.data.sessions,
+            questions: Questions.data.questions, banks: Banks.data.banks, results: [],
             edits: Edits.data.pages, mine: Edits.mine(), exams: (Store.get("bees-exams") || {exams: {}}).exams,
-            settings: {prefs: Prefs.all(), hiddenSources: [...HiddenSources.all()], droppedSources: [...Dropped.all()]}, images};
+            settings: {prefs: Prefs.all(), hiddenSources: [...HiddenSources.all()], droppedSources: [...Dropped.all()]},
+            formats: (Store.get("bees-formats") || {formats: {}}).formats, hiddenFormats: (Store.get("bees-formats") || {}).hidden || [],
+            answers: (Store.get("bees-answers") || {q: {}}).q, images};
   },
   async download() {
     saveFile(`shiori-${today()}.json`, "application/json", JSON.stringify(await this.collect(), null, 1));
@@ -873,7 +875,7 @@ const Backup = {
   // Adds what is new and keeps, of anything in both, the version changed last.
   async restore(data) {
     if (!data || typeof data !== "object" || (typeof data.grammars !== "object" && typeof data.questions !== "object")) throw new Error("format");
-    const counts = {grammars: [0, 0], questions: [0, 0], banks: [0, 0], results: 0, edits: 0, images: 0};
+    const counts = {grammars: [0, 0], questions: [0, 0], banks: [0, 0], results: 0, edits: 0, images: 0, formats: 0};
     for (const [id, url] of Object.entries(data.images || {})) {
       if (/^[\w-]+$/.test(id) && /^data:(image|audio|video)\//.test(String(url))) {
         try { await Images.fromDataUrl(id, url); counts.images++; } catch { /* ignore */ }
@@ -922,7 +924,25 @@ const Backup = {
       for (const [id, exam] of Object.entries(data.exams)) if (exam && !exams.exams[id]) exams.exams[id] = exam;
       Store.set("bees-exams", exams);
     }
+    // Formats (yours, and your changes to the ready-made ones) before the questions that use them
+    // are checked; and what you answered, keeping the most recent of each question.
+    if (typeof Formats !== "undefined") {
+      for (const [id, format] of Object.entries(data.formats && typeof data.formats === "object" ? data.formats : {})) {
+        if (!format || typeof format !== "object" || !format.type || !format.name) continue;
+        const mine = Formats.data.formats[id];
+        if (!mine || (format.updated || 0) > (mine.updated || 0)) { Formats.data.formats[id] = {...format, id}; counts.formats++; }
+      }
+      for (const id of Array.isArray(data.hiddenFormats) ? data.hiddenFormats : []) if (typeof id === "string" && !Formats.data.hidden.includes(id)) Formats.data.hidden.push(id);
+      Formats.save();
+    }
+    if (typeof Answers !== "undefined" && data.answers && typeof data.answers === "object") {
+      for (const [id, a] of Object.entries(data.answers)) if (a && typeof a === "object" && (!Answers.data.q[id] || (a.last || 0) > (Answers.data.q[id].last || 0))) Answers.data.q[id] = a;
+      Answers.save();
+    }
     Study.save(); Questions.save(); Banks.save(); Results.save(); Edits.save();
+    if (typeof Formats !== "undefined") Formats.migrate();
+    // An old copy's exam results become each question's record and each template's last score.
+    if (typeof retireResults !== "undefined") { Exams.load(); counts.results = retireResults(); }  // with the templates just imported
     await MovedKeys.run();
     return counts;
   },
@@ -948,14 +968,45 @@ setTimeout(() => {
 // Unused pictures are cleared once a day, when the page is idle.
 setTimeout(() => { if ("indexedDB" in window) Images.cleanup().catch(() => {}); }, 6000);
 
+// Pitch accent (Tokyo): {はし:2} is the word in kana and its accent number (0 heiban, 1 atamadaka,
+// n the mora after which the pitch falls). Small kana join the mora before; っ, ー and ん count.
+// Drawn as a line over the high morae and under the low ones, with a tick where it falls, and a
+// small mark for the particle after the word (high only in heiban).
+const PITCH = /\{([\u3041-\u30ff]+):(\d{1,2})\}/g;
+const morae = kana => (kana.match(/.[ぁぃぅぇぉゃゅょゎァィゥェォャュョヮヵヶ]*/gu) || []);
+function pitchNode(kana, n) {
+  const list = morae(kana);
+  n = Number(n);
+  if (!list.length || n > list.length) return null;
+  const high = i => n === 1 ? i === 0 : i > 0 && (n === 0 || i < n);
+  const box = element("span", "pitch");
+  box.lang = "ja";
+  const label = `${kana} [${n}]`;
+  box.title = label;
+  box.setAttribute("aria-label", label);
+  list.forEach((mora, i) => {
+    const node = element("span", "pm " + (high(i) ? "h" : "l"), mora);
+    if (high(i) && i > 0 && !high(i - 1)) node.classList.add("up");
+    if (high(i) && (i === list.length - 1 ? n !== 0 : !high(i + 1))) node.classList.add("down");
+    node.setAttribute("aria-hidden", "true");
+    box.append(node);
+  });
+  const particle = element("span", "pm pp " + (n === 0 ? "h" : "l"), "▸");
+  particle.setAttribute("aria-hidden", "true");
+  box.append(particle);
+  return box;
+}
+
 // A note shown as Markdown: paragraphs, # headings, - and 1. lists, > quotes, **bold**,
-// *italic*, `code`, [links](https://…) and ![pictures](img:…|https://…). Text is escaped
+// *italic*, `code`, {漢字|かんじ} furigana, {はし:2} pitch accent, [links](https://…) and
+// ![pictures](img:…|https://…). Text is escaped
 // first; only web and stored-picture addresses become links or images.
 function renderMarkdown(text) {
   const box = element("div", "note-rendered");
   const esc = value => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const inline = value => esc(value)
     .replace(/!\[([^\]]*)\]\((img:[\w-]+|https?:\/\/[^)\s]+)\)/g, '<img data-ref="$2" alt="$1">')
+    .replace(PITCH, (all, kana, n) => { const node = pitchNode(kana, n); return node ? node.outerHTML : all; })
     .replace(/\{([^{}|]+)\|([^{}]+)\}/g, "<ruby>$1<rp>(</rp><rt>$2</rt><rp>)</rp></ruby>")
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
     .replace(/`([^`]+)`/g, "<code>$1</code>")
@@ -1944,9 +1995,9 @@ if (helpPage) {
   const remove = keys => { for (const key of keys) Store.remove(key); };
   const WIPES = {
     notes: {keys: ["bees-study"], count: async () => Object.keys(stored("bees-study").grammars || {}).length, unit: say("grammar points", "gramáticas")},
-    questions: {keys: ["bees-questions", "bees-banks", "bees-quiz-filter"], count: async () => Object.keys(stored("bees-questions").questions || {}).length, unit: say("questions", "preguntas")},
+    questions: {keys: ["bees-questions", "bees-banks", "bees-quiz-filter", "bees-answers", "bees-practice-setup"], count: async () => Object.keys(stored("bees-questions").questions || {}).length, unit: say("questions", "preguntas")},
     exams: {keys: ["bees-exams", "bees-results", "bees-exam-progress", "bees-exam-draft"],
-            count: async () => Object.keys(stored("bees-exams").exams || {}).length + (stored("bees-results").sessions || []).length, unit: say("exams and results", "exámenes y resultados")},
+            count: async () => Object.keys(stored("bees-exams").exams || {}).length, unit: say("exams", "exámenes")},
     edits: {keys: ["bees-edits", "bees-edit-resume"], count: async () => Object.keys(stored("bees-edits").pages || {}).length, unit: say("pages", "páginas")},
     files: {keys: ["bees-image-orphans", "bees-image-sweep"], count: async () => (await fileIds()).length, unit: say("files", "archivos"), files: true},
     all: {keys: null, files: true},
@@ -2144,7 +2195,22 @@ if (studyPage) {
     Study.save(); refresh();
   });
   later.addEventListener("click", () => { const c = Study.edit(key, expression); c.later = !c.later; Study.save(); refresh(); });
-  notesButton.addEventListener("click", () => panel.hidden ? openPanel(current || "") : closePanel());
+  // Opened from My notes ("Open →"): closing study mode takes you back there.
+  let returnTo = null;
+  try {
+    const back = JSON.parse(sessionStorage.getItem("bees-study-return") || "null");
+    sessionStorage.removeItem("bees-study-return");
+    if (back && back.key === key && Date.now() - (back.at || 0) < 6 * 3600 * 1000 && /^https?:/.test(back.url || "")) returnTo = back;
+  } catch { /* ignore */ }
+  const closeByHand = () => {
+    closePanel();
+    if (!returnTo) return false;
+    const back = returnTo;
+    returnTo = null;
+    if (document.referrer === back.url && history.length > 1) history.back(); else location.href = back.url;
+    return true;
+  };
+  notesButton.addEventListener("click", () => panel.hidden ? openPanel(current || "") : closeByHand());
   // Shortcut: E opens or closes study mode (not while typing).
   notesButton.title += " — " + t("Shortcut: E");
   document.addEventListener("keydown", event => {
@@ -2153,7 +2219,7 @@ if (studyPage) {
     if (active && (["INPUT", "TEXTAREA", "SELECT"].includes(active.tagName) || active.isContentEditable)) return;
     event.preventDefault();
     if (panel.hidden) openPanel(current || "");
-    else { closePanel(); notesButton.focus(); }
+    else if (!closeByHand()) notesButton.focus();
   });
 
   // The notes panel: beside the page on a wide screen, under it on a narrow one, so the
@@ -2443,14 +2509,14 @@ if (studyPage) {
     try { localStorage.removeItem("bees-notes-open"); } catch { /* ignore */ }
     refresh(false);
   }
-  close.addEventListener("click", closePanel);
+  close.addEventListener("click", () => closeByHand());
   // Only one side panel at a time: opening the questions closes the notes.
   document.addEventListener("bees:panel", event => { if (event.detail !== "notes" && !panel.hidden) closePanel(); });
   // Escape: out of full screen first, then closes (wherever the focus is).
   document.addEventListener("keydown", event => {
     if (event.key !== "Escape" || panel.hidden) return;
     if (isFull()) setFull(false);
-    else { closePanel(); notesButton.focus(); }
+    else if (!closeByHand()) notesButton.focus();
   });
 
   function isFull() { return panel.classList.contains("full"); }
@@ -2693,11 +2759,11 @@ if (notesPage) {
     lastShown = [...keys];
     const asked = Questions.all().filter(q => keys.has(q.grammar));
     practiseShown.hidden = !asked.length;
-    practiseShown.textContent = (spanish ? "▶ Practicar sus preguntas" : "▶ Practise their questions") + ` (${asked.length})`;
-    practiseShown.title = spanish ? "Las preguntas de las gramáticas que se ven ahora, con estos filtros" : "The questions of the grammar points shown now, with these filters";
-    practiseShown.onclick = () => startRunner({title: spanish ? "Práctica · Mis notas" : "Practice · My notes", questions: asked, kind: "practice"});
+    practiseShown.textContent = (spanish ? "▶ Practicar sus preguntas…" : "▶ Practise their questions…") + ` (${asked.length})`;
+    practiseShown.title = spanish ? "Elige cuántas y cuáles de las preguntas de las gramáticas que se ven ahora" : "Choose how many and which questions of the grammar points shown now";
+    practiseShown.onclick = () => practiseDialog(asked, {title: spanish ? "Práctica · Notas" : "Practice · Notes"});
     list.replaceChildren();
-    if (!entries.length) { list.append(element("p", "notes-none", t("You have no notes or study marks yet. Open a grammar point and use Notes, Studied or Review later."))); return; }
+    if (!entries.length) { list.append(element("p", "notes-none", t("You have no notes or study marks yet. Open a grammar point and use Study mode (E) to write notes and mark it as studied or to review later."))); return; }
     if (!shown.length) { list.append(element("p", "notes-none", t("Nothing matches."))); return; }
     for (const [key, i] of shown.slice(0, notesShown)) {
       const card = element("article", "notes-card");
@@ -2712,6 +2778,15 @@ if (notesPage) {
       if (i.later) top.append(element("span", "notes-badge", "🔖 " + t("Review later")));
       const open = element("a", "notes-card-open", t("Open →"));
       open.href = pathOf(key);
+      open.title = spanish ? "Abrir en el modo estudio; al cerrarlo vuelves aquí" : "Open in study mode; closing it brings you back here";
+      open.addEventListener("click", event => {
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        studyHere(key);
+      });
+      const look = element("button", "notes-card-read", spanish ? "👁 Leer" : "👁 Read");
+      look.type = "button";
+      look.title = spanish ? "Leer el resumen y las notas por fuente; ← → para las demás de esta lista" : "Read the summary and the notes by source; ← → for the others in this list";
+      look.addEventListener("click", () => readNotes(key));
       const drop = element("button", "notes-card-delete", "🗑");
       drop.type = "button";
       drop.title = t("Delete the notes and marks of this grammar point");
@@ -2725,12 +2800,13 @@ if (notesPage) {
               [[spanish ? "Deshacer" : "Undo", () => { Study.data.grammars[key] = kept; Study.save(); render(); }]], 9000);
       });
       const actions = element("span", "notes-card-actions");
-      actions.append(open, drop);
+      actions.append(look, open, drop);
       top.append(actions);
       card.append(top);
       if ((i.summary || "").trim()) {
         const body = element("div", "notes-card-body");
-        body.append(renderMarkdown(i.summary));
+        const rendered = renderMarkdown(i.summary);
+        body.append(rendered);
         card.append(body);
         const unfold = element("button", "notes-card-more", spanish ? "Ver todo ▾" : "Show all ▾");
         unfold.type = "button";
@@ -2738,10 +2814,27 @@ if (notesPage) {
         unfold.addEventListener("click", () => {
           const open = body.classList.toggle("open");
           unfold.textContent = open ? (spanish ? "Plegar ▴" : "Fold ▴") : (spanish ? "Ver todo ▾" : "Show all ▾");
+          if (open) body.style.maxHeight = ""; else measure();
         });
         card.append(unfold);
-        const measure = () => { if (!body.classList.contains("open")) { const long = body.scrollHeight > body.clientHeight + 4; unfold.hidden = !long; body.classList.toggle("folded", long); } };
+        // Folded, the card still shows its first video, audio or YouTube player whole.
+        const measure = () => {
+          if (body.classList.contains("open")) return;
+          body.style.maxHeight = "";
+          body.style.removeProperty("--fold-solid");
+          const player = body.querySelector("video, audio, .md-youtube-wrap");
+          if (player) {
+            const bottom = player.getBoundingClientRect().bottom - body.getBoundingClientRect().top + 30;
+            if (bottom > body.clientHeight) body.style.maxHeight = Math.min(bottom, 640) + "px";
+            body.style.setProperty("--fold-solid", Math.min(bottom - 26, 614) + "px");
+          }
+          const long = body.scrollHeight > body.clientHeight + 4;
+          unfold.hidden = !long;
+          body.classList.toggle("folded", long);
+        };
         requestAnimationFrame(measure);
+        Promise.resolve(rendered.media).then(() => requestAnimationFrame(measure)).catch(() => {});
+        body.addEventListener("loadedmetadata", measure, true);
         for (const img of body.querySelectorAll("img")) img.addEventListener("load", measure, {once: true});
       } else card.append(element("p", "notes-card-empty", spanish ? "Sin resumen todavía: ábrela y escríbelo en el modo estudio (E)."
                                                                  : "No summary yet: open it and write one in study mode (E)."));
@@ -2756,6 +2849,46 @@ if (notesPage) {
       list.append(more);
     }
   }
+  // Opening a grammar point in study mode; closing it brings you back here.
+  function studyHere(key) {
+    try {
+      localStorage.setItem("bees-notes-open", "1");
+      sessionStorage.setItem("bees-study-return", JSON.stringify({key, url: location.href, at: Date.now()}));
+    } catch { /* ignore */ }
+  }
+  // Reading the notes one by one, in the order and with the filters of the list now.
+  function readNotes(key) {
+    const keys = lastShown.includes(key) ? lastShown : [key];
+    browseModal({items: keys, index: keys.indexOf(key), className: "browse-notes", show: (key, page) => {
+      const i = Study.data.grammars[key];
+      if (!i) { page.append(element("p", "notes-none", spanish ? "Estas notas se borraron." : "These notes were deleted.")); return key; }
+      const top = element("div", "browse-meta");
+      for (const value of levelsOf(key)) top.append(element("span", "level " + value.toLowerCase(), value));
+      if (i.studied) top.append(element("span", "notes-badge studied", "✓ " + t("Studied")));
+      else if (Study.inProgress(i)) top.append(element("span", "notes-badge progress", "◐ " + t("In progress")));
+      if (i.later) top.append(element("span", "notes-badge", "🔖 " + t("Review later")));
+      const go = element("a", "quiz-primary browse-go", spanish ? "Abrir en el modo estudio →" : "Open in study mode →");
+      go.href = pathOf(key);
+      go.title = spanish ? "Con las notas de todas sus fuentes; al cerrarlo vuelves aquí" : "With the notes of all its sources; closing it brings you back here";
+      go.addEventListener("click", event => { if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey) studyHere(key); });
+      top.append(element("span", "qe-spacer"), go);
+      page.append(top);
+      page.append(element("h3", "browse-label", spanish ? "Resumen" : "Summary"));
+      page.append((i.summary || "").trim() ? renderMarkdown(i.summary)
+        : element("p", "notes-card-empty", spanish ? "Sin resumen todavía." : "No summary yet."));
+      const notes = Object.entries(i.sources || {}).filter(([, s]) => (s.note || "").trim() || s.studied);
+      if (notes.length) {
+        page.append(element("h3", "browse-label", spanish ? "Notas por fuente" : "Notes by source"));
+        for (const [name, source] of notes) {
+          const box = element("section", "browse-source");
+          box.append(element("h4", "", (source.label || name) + (source.studied ? " ✓" : "")));
+          if ((source.note || "").trim()) box.append(renderMarkdown(source.note));
+          page.append(box);
+        }
+      }
+      return i.expression || key;
+    }});
+  }
   // The JSON export is the full copy (notes, questions, banks, exams, edits, pictures).
   exportMd.addEventListener("click", async () => {
     const images = {};
@@ -2766,7 +2899,7 @@ if (notesPage) {
       try { const data = await Images.dataUrl(ref); if (data) images[id] = data; } catch { /* ignore */ }
     }
     const inline = text => String(text).replace(/\(img:([\w-]+)\)/g, (all, id) => images[id] ? `(${images[id]})` : all);
-    const parts = [`# ${t("My notes")}\n`];
+    const parts = [`# ${t("Notes")}\n`];
     for (const [key, i] of Object.entries(Study.data.grammars)) {
       const marks = [i.studied ? "✓ " + t("Studied") : "", i.later ? "🔖 " + t("Review later") : ""].filter(Boolean).join(" · ");
       parts.push(`## ${i.expression || key}\n${marks ? `_${marks}_\n` : ""}`);
