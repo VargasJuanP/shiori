@@ -285,6 +285,8 @@ function browseQuestions(list, start = 0, {onEdit = q => editInModal(q)} = {}) {
     top.append(element("span", "browse-state " + state, {new: L("Never answered", "Sin responder aún"),
       missed: L("Missed last time", "Fallada la última vez"), shaky: L("Right last time, missed before", "Acertada la última vez, fallada antes"),
       known: L("Always right", "Siempre acertada")}[state] + (a ? ` · ${a.n}×` : "")));
+    const rate = rateNode(q, "q-rate browse-rate");
+    if (rate) top.append(rate);
     for (const b of Banks.of(q.id).slice(0, 3)) top.append(bankChip(b, "bank-chip small"));
     page.append(top);
     const toggle = element("div", "browse-switch");
@@ -1448,6 +1450,16 @@ const Formats = {
       }
       if (f.type === "star" && !(q.pieces || []).some(p => String(p).trim())) { q.pieces = ["", "", "", ""]; q.star = 2; }
     }
+    // Fixed options: every question has the format's, and only marks which are right. A mark
+    // stays with its text, or with its place when the format renamed the option.
+    if (f.type === "choice" && f.fixed && (f.labels || []).length >= 2) {
+      const old = q.options || [];
+      const was = before && before.fixed ? before.labels || [] : [];
+      q.options = f.labels.map((text, i) => {
+        const same = old.find(o => o.text === text) || (was[i] !== undefined ? old.find(o => o.text === was[i]) : null);
+        return {text, correct: !!(same && same.correct)};
+      });
+    }
     return q;
   },
   // A question taken out of its format keeps everything; the instruction joins its text.
@@ -1489,10 +1501,13 @@ Formats.migrate();
 // What you answered, per question (practices and exams): times answered, times wrong, when, and
 // whether the last answer was right. It decides what a practice asks first.
 const ANSWERS_KEY = "bees-answers";
+// Per question: how many times you answered it (n), how many wrong, when (last), whether the
+// last one was right (ok) and the last 20 as 1/0 (h). Its success rate is right / answered.
 const Answers = {
   data: {v: 1, q: {}},
-  load() { const data = Store.get(ANSWERS_KEY); this.data = data && data.q ? data : {v: 1, q: {}}; },
-  save() { return Store.set(ANSWERS_KEY, this.data); },
+  version: 0,
+  load() { const data = Store.get(ANSWERS_KEY); this.data = data && data.q ? data : {v: 1, q: {}}; this.version++; },
+  save() { this.version++; return Store.set(ANSWERS_KEY, this.data); },
   get(id) { return this.data.q[id] || null; },
   record(list) {
     const now = Date.now();
@@ -1503,13 +1518,198 @@ const Answers = {
       if (!correct) a.wrong++;
       a.last = now;
       a.ok = !!correct;
+      a.h = ((a.h || "") + (correct ? "1" : "0")).slice(-20);
     }
     this.save();
   },
   // new: never answered; missed: wrong the last time; shaky: right now, wrong before; known.
   state(id) { const a = this.get(id); return !a ? "new" : !a.ok ? "missed" : a.wrong ? "shaky" : "known"; },
+  // Success rate, 0–100, or null if never answered.
+  rate(id) { const a = this.get(id); return a && a.n ? Math.round(100 * Math.max(0, a.n - (a.wrong || 0)) / a.n) : null; },
+  // In bands, for filters: new, low (under 50 %), mid (50–79 %), high (80 % or more).
+  band(id) { const rate = this.rate(id); return rate === null ? "new" : rate < 50 ? "low" : rate < 80 ? "mid" : "high"; },
+  // The average rate of a list (of those answered), or null.
+  average(list) { const rates = list.map(q => this.rate(q.id)).filter(rate => rate !== null); return rates.length ? Math.round(rates.reduce((a, b) => a + b, 0) / rates.length) : null; },
   count() { return Object.keys(this.data.q).length; },
 };
+const BANDS = {new: L("Never answered", "Sin responder"), low: L("Under 50 %", "Menos del 50 %"), mid: L("50–79 %", "Del 50 al 79 %"), high: L("80 % or more", "80 % o más")};
+const STATES = {new: L("Never answered", "Sin responder"), missed: L("Missed last time", "Fallada la última vez"),
+                shaky: L("Right last time, missed before", "Acertada la última vez, fallada antes"), known: L("Always right", "Siempre acertada")};
+// A small "72 %" with its colour, and the detail in its tooltip.
+function rateNode(q, className = "q-rate") {
+  const a = Answers.get(q.id), rate = Answers.rate(q.id);
+  if (rate === null) return null;
+  const node = element("span", `${className} ${Answers.band(q.id)}`, `${rate} %`);
+  const right = a.n - (a.wrong || 0);
+  node.title = L(`Success rate: ${right} of ${a.n} right`, `Acierto: ${right} de ${a.n} bien`) + " · " +
+               (a.ok ? L("right last time", "acertada la última vez") : L("missed last time", "fallada la última vez")) + (a.last ? ` (${when(a.last)})` : "") +
+               (a.h && a.h.length > 1 ? "\n" + [...a.h].map(c => (c === "1" ? "●" : "○")).join("") : "");
+  return node;
+}
+
+// A bank's filter: every condition you set must hold; within one, any of its values will do.
+// {levels, tags, types, formats, grammars, states: [...], min, max: success rate %, days: not
+// answered for that many days, text: words in the question}.
+function ruleMatches(q, rule) {
+  const any = (wanted, values) => !wanted || !wanted.length || values.some(value => wanted.includes(value));
+  if (!any(rule.levels, q.levels && q.levels.length ? q.levels : [""])) return false;
+  if (!any(rule.tags, q.tags || [])) return false;
+  if (!any(rule.types, [q.type])) return false;
+  if (!any(rule.formats, [q.format || ""])) return false;
+  if (!any(rule.grammars, [q.grammar || ""])) return false;
+  if (!any(rule.states, [Answers.state(q.id)])) return false;
+  if (rule.min != null || rule.max != null) {
+    const rate = Answers.rate(q.id);
+    if (rate === null || (rule.min != null && rate < rule.min) || (rule.max != null && rate > rule.max)) return false;
+  }
+  if (rule.days) { const a = Answers.get(q.id); if (a && Date.now() - (a.last || 0) < rule.days * DAY) return false; }
+  if (rule.text && !fold(rule.text).split(" ").filter(Boolean).every(word => searchText(q).includes(word))) return false;
+  return true;
+}
+// A filter in a few words: "N3 · #partículas · acierto < 50 %".
+function ruleText(rule = {}) {
+  const parts = [];
+  const names = (list, show) => list && list.length ? parts.push(list.map(show).join(L(" or ", " o "))) : 0;
+  names(rule.levels, v => v || L("no level", "sin nivel"));
+  names(rule.tags, v => "#" + v);
+  names(rule.types, v => (TYPES[v] || {name: v}).name);
+  names(rule.formats, v => v ? "◇ " + (Formats.get(v) || {name: v}).name : L("no format", "sin formato"));
+  names(rule.grammars, v => v ? (Questions.all().find(q => q.grammar === v) || {}).expression || v : L("no grammar", "sin gramática"));
+  names(rule.states, v => STATES[v].toLowerCase());
+  if (rule.min != null && rule.max != null) parts.push(L(`success ${rule.min}–${rule.max} %`, `acierto ${rule.min}–${rule.max} %`));
+  else if (rule.max != null) parts.push(L(`success under ${rule.max + 1} %`, `acierto < ${rule.max + 1} %`));
+  else if (rule.min != null) parts.push(L(`success ${rule.min} % or more`, `acierto ≥ ${rule.min} %`));
+  if (rule.days) parts.push(L(`not answered for ${rule.days} days`, `sin responder en ${rule.days} día${rule.days === 1 ? "" : "s"}`));
+  if (rule.text) parts.push(`«${rule.text}»`);
+  return parts.join(" · ") || L("every question", "todas las preguntas");
+}
+// Writing or changing a filter: what it looks for, and what it finds now, as you go.
+function filterEditor({title, name = "", rule = {}, onSave, saveLabel = L("Save", "Guardar")}) {
+  const all = Questions.all();
+  const r = JSON.parse(JSON.stringify(rule));
+  const box = element("div", "fe-filter pd");
+  const nameInput = element("input", "qe-input");
+  nameInput.value = name;
+  nameInput.placeholder = L("Name (optional): e.g. My weak N3", "Nombre (opcional): p. ej. Mis flojas de N3");
+  nameInput.setAttribute("aria-label", L("Name of the filter", "Nombre del filtro"));
+  const row = (label, content, help) => {
+    const node = element("div", "pd-row");
+    const body = element("div", "fe-body");
+    body.append(content);
+    if (help) body.append(element("p", "qe-help", help));
+    node.append(element("span", "pd-label", label), body);
+    return node;
+  };
+  const pills = (field, values) => {
+    const group = element("div", "pd-pills");
+    for (const [value, label, n] of values) {
+      const pill = btn("pd-pill", label + (n === undefined ? "" : ` (${n})`));
+      const sync = () => pill.setAttribute("aria-pressed", String((r[field] || []).includes(value)));
+      pill.addEventListener("click", () => {
+        const list = r[field] ||= [];
+        const at = list.indexOf(value);
+        at < 0 ? list.push(value) : list.splice(at, 1);
+        if (!list.length) delete r[field];
+        sync(); count();
+      });
+      sync();
+      group.append(pill);
+    }
+    return group;
+  };
+  const used = (values, show) => {
+    const counts = new Map();
+    for (const q of all) for (const value of values(q)) counts.set(value, (counts.get(value) || 0) + 1);
+    return [...counts].map(([value, n]) => [value, show(value), n]);
+  };
+  box.append(row(L("Name", "Nombre"), nameInput));
+  // How you did
+  box.append(row(L("How you did", "Cómo te fue"), pills("states", Object.entries(STATES).map(([value, label]) => [value, label, all.filter(q => Answers.state(q.id) === value).length]))));
+  const rates = element("div", "pd-pills fe-rates");
+  const min = element("input", "qe-input qe-number");
+  const max = element("input", "qe-input qe-number");
+  for (const [input, value] of [[min, r.min], [max, r.max]]) { input.type = "number"; input.min = "0"; input.max = "100"; input.value = value ?? ""; }
+  min.placeholder = "0"; max.placeholder = "100";
+  min.setAttribute("aria-label", L("From (%)", "Desde (%)"));
+  max.setAttribute("aria-label", L("To (%)", "Hasta (%)"));
+  const presets = [[L("Any", "Cualquiera"), null, null], [L("Under 50 %", "Menos del 50 %"), null, 49], [L("Under 80 %", "Menos del 80 %"), null, 79], [L("80 % or more", "80 % o más"), 80, null]];
+  const presetPills = presets.map(([label, lo, hi]) => {
+    const pill = btn("pd-pill", label);
+    pill.addEventListener("click", () => { min.value = lo ?? ""; max.value = hi ?? ""; readRates(); });
+    return [pill, lo, hi];
+  });
+  const readRates = () => {
+    const lo = min.value === "" ? null : Math.max(0, Math.min(100, Math.round(Number(min.value))));
+    const hi = max.value === "" ? null : Math.max(0, Math.min(100, Math.round(Number(max.value))));
+    if (lo === null) delete r.min; else r.min = lo;
+    if (hi === null) delete r.max; else r.max = hi;
+    for (const [pill, a, b] of presetPills) pill.setAttribute("aria-pressed", String((r.min ?? null) === a && (r.max ?? null) === b));
+    count();
+  };
+  min.addEventListener("input", readRates);
+  max.addEventListener("input", readRates);
+  const custom = element("span", "fe-range");
+  custom.append(L("from ", "de "), min, L(" to ", " a "), max, " %");
+  rates.append(...presetPills.map(([pill]) => pill), custom);
+  box.append(row(L("Success rate", "Acierto"), rates, L("Only questions you have answered; a rate counts every time you answered.", "Solo las que has respondido alguna vez; cuenta todas las veces que la respondiste.")));
+  const days = element("select", "qe-input fe-days");
+  for (const [value, label] of [[0, L("Any time", "Da igual")], [1, L("1 day", "1 día")], [3, L("3 days", "3 días")], [7, L("a week", "una semana")], [14, L("2 weeks", "2 semanas")], [30, L("a month", "un mes")]]) {
+    days.append(Object.assign(element("option", "", label), {value: String(value)}));
+  }
+  days.value = String(r.days || 0);
+  days.addEventListener("change", () => { const n = Number(days.value); if (n) r.days = n; else delete r.days; count(); });
+  box.append(row(L("Not answered for at least", "Sin responder desde hace al menos"), days));
+  // What the questions are
+  const levels = used(q => q.levels && q.levels.length ? q.levels : [""], v => v || L("No level", "Sin nivel")).sort((a, b) => (LEVELS.indexOf(a[0]) + 1 || 9) - (LEVELS.indexOf(b[0]) + 1 || 9));
+  if (levels.length) box.append(row(L("Level", "Nivel"), pills("levels", levels)));
+  const tags = used(q => q.tags || [], v => "#" + v).sort((a, b) => b[2] - a[2]);
+  if (tags.length) box.append(row(L("Tag", "Etiqueta"), pills("tags", tags)));
+  const types = used(q => [q.type], v => `${(TYPES[v] || {}).icon || ""} ${(TYPES[v] || {name: v}).name}`);
+  if (types.length > 1) box.append(row(L("Type", "Tipo"), pills("types", types)));
+  const formats = used(q => [q.format || ""], v => v ? "◇ " + (Formats.get(v) || {name: v}).name : L("No format", "Sin formato"));
+  if (formats.length > 1) box.append(row(L("Format", "Formato"), pills("formats", formats)));
+  const grammars = used(q => [q.grammar || ""], v => v ? (all.find(q => q.grammar === v) || {}).expression || v : L("No grammar", "Sin gramática")).sort((a, b) => a[1].localeCompare(b[1], "ja"));
+  if (grammars.length > 1) {
+    const holder = element("div", "fe-grammars");
+    const find = element("input", "qe-input");
+    find.type = "search";
+    find.placeholder = L("Find a grammar point…", "Buscar una gramática…");
+    const group = pills("grammars", grammars);
+    for (const pill of group.children) pill.lang = "ja";
+    find.addEventListener("input", () => { const needle = fold(find.value); [...group.children].forEach((pill, i) => { pill.hidden = needle && !fold(grammars[i][1]).includes(needle); }); });
+    holder.append(find, group);
+    box.append(row(L("Grammar point", "Gramática"), holder));
+  }
+  const text = element("input", "qe-input");
+  text.type = "search";
+  text.value = r.text || "";
+  text.placeholder = L("Words in the question or its answer", "Palabras de la pregunta o su respuesta");
+  text.addEventListener("input", () => { if (text.value.trim()) r.text = text.value.trim(); else delete r.text; count(); });
+  box.append(row(L("Contains", "Contiene"), text));
+  // What it finds now
+  const found = element("div", "fe-found");
+  const foot = element("div", "pd-foot fe-foot");
+  const now = element("p", "fe-found-head");
+  const cancel = btn("quiz-secondary", L("Cancel", "Cancelar"));
+  const save = btn("quiz-primary", saveLabel);
+  foot.append(now, cancel, save);
+  box.append(found, foot);
+  function count() {
+    const list = all.filter(q => ruleMatches(q, r));
+    found.replaceChildren();
+    now.replaceChildren(element("strong", "", questionCount(list.length)), " " + L("now", "ahora") + " · " + ruleText(r));
+    found.append(element("span", "pd-label", L("Some of them", "Algunas")));
+    const some = element("ul", "fe-found-list");
+    for (const q of list.slice(0, 4)) some.append(element("li", "", promptText(q).slice(0, 90)));
+    if (list.length > 4) some.append(element("li", "fe-more", L(`…and ${list.length - 4} more`, `…y ${list.length - 4} más`)));
+    found.append(some);
+  }
+  readRates();
+  const close = modal(title, box, {wide: true});
+  cancel.addEventListener("click", () => close());
+  save.addEventListener("click", () => { close(); onSave({name: nameInput.value.trim().slice(0, 80), rule: r}); });
+  setTimeout(() => nameInput.focus(), 0);
+}
 Answers.load();
 
 
@@ -1668,8 +1868,10 @@ function practiseDialog(pool, {title = L("Practice", "Práctica")} = {}) {
   if (!pool.length) { toast(L("There are no questions here yet.", "Aún no hay preguntas aquí."), [], 3500); return; }
   const saved = Store.get("bees-practice-setup", {}) || {};
   const state = {count: Number.isFinite(saved.count) ? saved.count : 10, pick: saved.pick || "smart", spread: saved.spread !== false,
-                 filters: {type: new Set(), format: new Set(), level: new Set(), tag: new Set()}};
+                 filters: {rate: new Set(), type: new Set(), format: new Set(), level: new Set(), tag: new Set()}};
+  const BAND_ORDER = ["new", "low", "mid", "high"];
   const facets = {
+    rate: [L("Success rate", "Acierto"), q => [Answers.band(q.id)], v => BANDS[v], (a, b) => BAND_ORDER.indexOf(a) - BAND_ORDER.indexOf(b)],
     type: [L("Type", "Tipo"), q => [q.type], v => `${(TYPES[v] || {}).icon || ""} ${(TYPES[v] || {name: v}).name}`],
     format: [L("Format", "Formato"), q => [q.format || ""], v => v ? (Formats.get(v) || {name: v}).name : L("No format", "Sin formato")],
     level: [L("Level", "Nivel"), q => q.levels && q.levels.length ? q.levels : [""], v => v || L("No level", "Sin nivel")],
@@ -1687,11 +1889,14 @@ function practiseDialog(pool, {title = L("Practice", "Práctica")} = {}) {
     const mixed = shuffle(list);
     if (state.pick === "random") return mixed;
     const last = q => (Answers.get(q.id) || {}).last || 0;
-    return mixed.sort((a, b) => RANK[Answers.state(a.id)] - RANK[Answers.state(b.id)] || last(a) - last(b));
+    const rate = q => { const value = Answers.rate(q.id); return value === null ? 101 : value; };
+    if (state.pick === "weak") return mixed.sort((a, b) => rate(a) - rate(b) || last(a) - last(b));
+    return mixed.sort((a, b) => RANK[Answers.state(a.id)] - RANK[Answers.state(b.id)] || rate(a) - rate(b) || last(a) - last(b));
   };
   const choose = () => {
     let list = filtered();
     if (state.pick === "missed") list = list.filter(q => Answers.state(q.id) === "missed");
+    if (state.pick === "weak") list = list.filter(q => Answers.rate(q.id) !== null);
     if (state.pick === "new") list = list.filter(q => Answers.state(q.id) === "new");
     const grammars = new Set(list.map(q => q.grammar || ""));
     let ordered;
@@ -1724,12 +1929,13 @@ function practiseDialog(pool, {title = L("Practice", "Práctica")} = {}) {
   box.append(summary, row(L("How many", "Cuántas"), howMany), row(L("Which first", "Cuáles"), which), spread, refine, foot);
 
   // Filters: only those that split this set of questions.
-  for (const [name, [label, values, show]] of Object.entries(facets)) {
+  for (const [name, [label, values, show, sort]] of Object.entries(facets)) {
     const all = [...new Set(pool.flatMap(values))];
     if (all.length < 2) continue;
     const group = element("div", "pd-pills");
-    for (const value of all.sort((a, b) => String(a).localeCompare(String(b)))) {
-      const chip = btn("pd-pill", show(value));
+    for (const value of all.sort(sort || ((a, b) => String(a).localeCompare(String(b))))) {
+      const n = pool.filter(q => values(q).includes(value)).length;
+      const chip = btn("pd-pill", show(value) + (name === "rate" ? ` (${n})` : ""));
       chip.dataset.facet = name;
       chip.dataset.value = value;
       chip.addEventListener("click", () => { const set = state.filters[name]; set.has(value) ? set.delete(value) : set.add(value); draw(); });
@@ -1743,9 +1949,11 @@ function practiseDialog(pool, {title = L("Practice", "Práctica")} = {}) {
     const list = filtered();
     const c = counts(list);
     const grammars = new Set(list.map(q => q.grammar || "")).size;
+    const average = Answers.average(list);
     summary.textContent = L(`${questionCount(list.length)}`, `${questionCount(list.length)}`) +
       (grammars > 1 ? L(` from ${grammars} grammar points`, ` de ${grammars} gramáticas`) : "") +
-      ` · ${c.new} ${L("never answered", c.new === 1 ? "sin hacer" : "sin hacer")} · ${c.missed} ${L("missed last time", c.missed === 1 ? "fallada la última vez" : "falladas la última vez")}`;
+      ` · ${c.new} ${L("never answered", c.new === 1 ? "sin hacer" : "sin hacer")} · ${c.missed} ${L("missed last time", c.missed === 1 ? "fallada la última vez" : "falladas la última vez")}` +
+      (average === null ? "" : ` · ${L("average success", "acierto medio")} ${average} %`);
     howMany.replaceChildren();
     const options = [5, 10, 20, 40].filter(n => n < list.length);
     if (state.count && !options.includes(state.count) && state.count < list.length) options.push(state.count);
@@ -1760,6 +1968,7 @@ function practiseDialog(pool, {title = L("Practice", "Práctica")} = {}) {
       ["smart", L("What you need most", "Lo que más necesitas"), L("Missed first, then never answered, then the ones not seen for longest", "Primero las falladas, luego las que no has hecho y luego las que hace más que no ves"), null],
       ["missed", L("Only the missed ones", "Solo las falladas"), L("Wrong the last time you answered them", "Fallaste la última vez que las respondiste"), c.missed],
       ["new", L("Only new ones", "Solo las nuevas"), L("Never answered", "Nunca respondidas"), c.new],
+      ["weak", L("Lowest success rate first", "Las de menor acierto"), L("Those you answered, from the lowest success rate up", "Las que ya respondiste, de menor a mayor acierto"), list.length - c.new],
       ["random", L("At random", "Al azar"), "", null],
     ]) {
       const pill = btn("pd-pill", label + (n === null ? "" : ` (${n})`), help);
@@ -1793,7 +2002,9 @@ function practiseDialog(pool, {title = L("Practice", "Práctica")} = {}) {
 // What a format sets, in a few words (for its card).
 function formatSummary(f) {
   const parts = [(TYPES[f.type] || {name: f.type}).name];
-  if (f.type === "choice") parts.push(`${f.options || 4} ${L("options", "opciones")}` + (f.layout === "grid" ? L(", grid", ", cuadrícula") : "") + (f.shuffle === false ? L(", in order", ", sin barajar") : ""));
+  if (f.type === "choice") parts.push((f.fixed && (f.labels || []).length ? `${L("fixed options", "opciones fijas")}: ${f.labels.map(label => plain(label)).join(" · ")}`
+                                                                          : `${f.options || 4} ${L("options", "opciones")}`) +
+                                      (f.layout === "grid" ? L(", grid", ", cuadrícula") : "") + (f.shuffle === false ? L(", in order", ", sin barajar") : ""));
   if (f.plays) parts.push(f.plays === 1 ? L("audio once", "audio una vez") : L(`audio ${f.plays} times`, `audio ${f.plays} veces`));
   if (f.autoplay) parts.push(L("plays on its own", "suena solo"));
   if (f.seconds) parts.push(f.seconds < 60 ? `${f.seconds} s` : `${f.seconds / 60} min`);
@@ -1889,6 +2100,51 @@ function formatEditor(format, {onSave = () => {}, asNew = false} = {}) {
     settings.replaceChildren();
     const grid = element("div", "qe-grid");
     if (f.type === "choice") {
+      // The answer options: each question writes its own, or the format fixes them for all.
+      const fixedBox = element("div", "fe-fixed");
+      const modes = element("div", "fe-fixed-modes");
+      modes.setAttribute("role", "radiogroup");
+      modes.setAttribute("aria-label", L("Answer options", "Opciones de respuesta"));
+      for (const [value, label, help] of [[false, L("Each question writes its own", "Cada pregunta escribe las suyas"), L("The usual: different options in each question.", "Lo normal: opciones distintas en cada pregunta.")],
+                                          [true, L("Fixed: the same in all its questions", "Fijas: las mismas en todas sus preguntas"), L("Each question only marks the right one(s). Changing them here changes them in every question.", "Cada pregunta solo marca la(s) correcta(s). Si las cambias aquí, cambian en todas sus preguntas.")]]) {
+        const pill = btn("pd-pill", label, help);
+        pill.setAttribute("role", "radio");
+        pill.setAttribute("aria-checked", String(!!f.fixed === value));
+        pill.addEventListener("click", () => {
+          f.fixed = value;
+          if (value) { f.labels = (f.labels || []).filter(t => String(t).trim()); while (f.labels.length < 2) f.labels.push(""); f.options = f.labels.length; }
+          else delete f.fixed;
+          drawSettings();
+        });
+        modes.append(pill);
+      }
+      fixedBox.append(element("span", "qe-label", L("Answer options", "Opciones de respuesta")), modes);
+      if (f.fixed) {
+        const rows = element("div", "qe-options");
+        const drawRows = focus => {
+          rows.replaceChildren();
+          f.labels.forEach((value, i) => {
+            const row = element("div", "qe-option");
+            const input = text(value, typed => { f.labels[i] = typed; f.options = f.labels.length; preview.replaceChildren(...f.labels.map(t => renderMarkdown(t || "…"))); }, L(`Option ${i + 1}`, `Opción ${i + 1}`));
+            const up = btn("qe-icon", "↑", L("Move up", "Subir"), true);
+            up.disabled = i === 0;
+            up.addEventListener("click", () => { f.labels.splice(i - 1, 0, f.labels.splice(i, 1)[0]); drawRows(i - 1); });
+            const remove = btn("qe-icon", "×", L("Remove option", "Quitar opción"), true);
+            remove.disabled = f.labels.length <= 2;
+            remove.addEventListener("click", () => { f.labels.splice(i, 1); f.options = f.labels.length; drawRows(); });
+            row.append(element("span", "fe-fixed-number", String(i + 1)), input, up, remove);
+            rows.append(row);
+          });
+          preview.replaceChildren(...f.labels.map(t => renderMarkdown(t || "…")));
+          if (focus !== undefined) rows.children[focus]?.querySelector("input")?.focus();
+        };
+        const preview = element("div", "fe-fixed-preview");
+        const add = btn("qe-add", "＋ " + L("Add option", "Añadir opción"));
+        add.addEventListener("click", () => { if (f.labels.length < 8) { f.labels.push(""); f.options = f.labels.length; drawRows(f.labels.length - 1); } });
+        drawRows();
+        fixedBox.append(rows, add, element("p", "qe-help", L("Furigana {漢字|かんじ} and pitch accent {はし:2} work here too. As they look:", "Aquí también valen el furigana {漢字|かんじ} y el acento {はし:2}. Así se ven:")), preview);
+      }
+      settings.append(fixedBox);
       settings.append(check(f.shuffle !== false, L("Shuffle the options", "Barajar las opciones"), value => { f.shuffle = value; }));
       grid.append(field(L("Layout of the options", "Disposición de las opciones"),
         choose(f.layout || "list", [["list", L("In a list", "En lista")], ["grid", L("In a grid", "En cuadrícula")]], value => { f.layout = value; })));
@@ -1916,7 +2172,7 @@ function formatEditor(format, {onSave = () => {}, asNew = false} = {}) {
     settings.append(grid, check(f.autoplay, L("Start the first audio or video on its own", "Empezar solo el primer audio o vídeo"), value => { f.autoplay = value; }));
     // Starting text of a new question
     templateBody.replaceChildren();
-    if (f.type === "choice") {
+    if (f.type === "choice" && !f.fixed) {
       const row = element("div", "qe-grid");
       row.append(field(L("Number of options", "Número de opciones"), choose(f.options || 4, [2, 3, 4, 5, 6].map(n => [n, String(n)]), value => { f.options = Number(value); })));
       row.append(field(L("Fixed option texts (optional)", "Textos fijos de las opciones (opcional)"),
@@ -1945,6 +2201,13 @@ function formatEditor(format, {onSave = () => {}, asNew = false} = {}) {
     f.name = (f.name || "").trim();
     f.group = (f.group || "").trim() || L("My formats", "Mis formatos");
     if (!f.name) { errors.replaceChildren(element("li", "", L("Give it a name.", "Ponle un nombre."))); name.focus(); return; }
+    if (f.type === "choice" && f.fixed) {
+      f.labels = (f.labels || []).map(t => String(t).trim()).filter(Boolean);
+      if (f.labels.length < 2) { errors.replaceChildren(element("li", "", L("Fixed options: write at least two.", "Opciones fijas: escribe al menos dos."))); while (f.labels.length < 2) f.labels.push(""); drawSettings(); return; }
+      if (new Set(f.labels).size < f.labels.length) { errors.replaceChildren(element("li", "", L("Two fixed options are the same.", "Hay dos opciones fijas iguales."))); return; }
+      f.options = f.labels.length;
+    }
+    if (f.type !== "choice") delete f.fixed;
     if (Formats.all().some(other => other.id !== f.id && other.name.toLowerCase() === f.name.toLowerCase())) {
       errors.replaceChildren(element("li", "", L("Another format already has that name.", "Ya hay otro formato con ese nombre."))); name.focus(); return;
     }
@@ -2436,16 +2699,25 @@ function questionEditor(container, {question = null, grammar = null, sources = [
     const type = draft.type;
     if (type === "choice") {
       const list = element("div", "qe-options");
+      // A format with fixed options: they are shown as they look; only the right one is chosen here.
+      const fixed = linked() && linked().type === "choice" && linked().fixed;
       const drawOptions = () => {
         list.replaceChildren();
         draft.options.forEach((option, i) => {
-          const row = element("div", "qe-option");
+          const row = element(fixed ? "label" : "div", "qe-option" + (fixed ? " is-fixed" : ""));
           const right = element("input");
           right.type = "checkbox";
           right.checked = !!option.correct;
           right.title = L("Correct", "Correcta");
           right.setAttribute("aria-label", L(`Option ${i + 1} is correct`, `La opción ${i + 1} es correcta`));
           right.addEventListener("change", () => { option.correct = right.checked; });
+          if (fixed) {
+            const shown = renderMarkdown(option.text);
+            shown.classList.add("qe-fixed-option");
+            row.append(right, shown);
+            list.append(row);
+            return;
+          }
           const text = richInput(option.text, value => { option.text = value; }, L(`Option ${i + 1}`, `Opción ${i + 1}`));
           const remove = btn("qe-icon", "×", L("Remove option", "Quitar opción"), true);
           remove.disabled = draft.options.length <= 2;
@@ -2456,6 +2728,7 @@ function questionEditor(container, {question = null, grammar = null, sources = [
       };
       drawOptions();
       const add = btn("qe-add", "＋ " + L("Add option", "Añadir opción"));
+      add.hidden = !!fixed;
       add.addEventListener("click", () => { if (draft.options.length < 8) { draft.options.push({text: "", correct: false}); drawOptions(); list.lastChild.querySelector("input[type=text]").focus(); } });
       const mix = element("label", "qe-check");
       const box = element("input");
@@ -2466,7 +2739,8 @@ function questionEditor(container, {question = null, grammar = null, sources = [
       lockNode(box, "shuffle");
       const layout = choose(draft.layout || "list", [["list", L("In a list", "En lista")], ["grid", L("In a grid (two columns, good for pictures)", "En cuadrícula (dos columnas, útil para imágenes)")]],
                             value => { draft.layout = value; });
-      specific.append(element("span", "qe-label", L("Options: tick the correct one(s)", "Opciones: marca la(s) correcta(s)")), list, add, mix,
+      specific.append(element("span", "qe-label", fixed ? L("Options (the format sets them): tick the correct one(s)", "Opciones (las fija el formato): marca la(s) correcta(s)")
+                                                       : L("Options: tick the correct one(s)", "Opciones: marca la(s) correcta(s)")), list, add, mix,
                       field(L("Layout of the options", "Disposición de las opciones"), layout,
                             L("An option can be a picture or a sound too: 🔗 next to it.", "Una opción también puede ser una imagen o un sonido: 🔗 a su lado.")));
       lockNode(layout, "layout");
@@ -2649,6 +2923,8 @@ function questionRow(q, {onEdit, onChanged, compact = false, bank = null, list =
   const format = Formats.get(q.format);
   if (format) { const chip = element("span", "q-format", "◇ " + format.name); chip.title = L("Linked to this format", "Vinculada a este formato"); info.append(chip); }
   if (Answers.state(q.id) === "missed") { const miss = element("span", "q-missed", "✗"); miss.title = L("You missed it last time", "La fallaste la última vez"); info.append(miss); }
+  const rate = rateNode(q);
+  if (rate) info.append(rate);
   // Two banks and two tags at most; the rest as "+N" (all of them in its tooltip).
   const others = Banks.of(q.id).filter(b => !bank || b.id !== bank.id);
   for (const b of others.slice(0, 2)) info.append(bankChip(b, "bank-chip small"));
@@ -3523,11 +3799,20 @@ if (practicePage) {
       case "format": { const f = Formats.get(ref.id); return "◇ " + (f ? f.name : L("deleted format", "formato eliminado")); }
       case "tag": return "#" + ref.id;
       case "level": return ref.id;
+      case "filter": return "🔎 " + (ref.name || ruleText(ref.rule));
       default: return "?";
     }
   }
   const KIND_NAMES = {bank: [L("bank", "banco"), L("banks", "bancos")], grammar: [L("grammar point", "gramática"), L("grammar points", "gramáticas")],
-                      format: [L("format", "formato"), L("formats", "formatos")], tag: [L("tag", "etiqueta"), L("tags", "etiquetas")], level: [L("level", "nivel"), L("levels", "niveles")]};
+                      format: [L("format", "formato"), L("formats", "formatos")], tag: [L("tag", "etiqueta"), L("tags", "etiquetas")], level: [L("level", "nivel"), L("levels", "niveles")],
+                      filter: [L("filter", "filtro"), L("filters", "filtros")]};
+  // A filter for a bank: new, or changing one it has.
+  function editFilter(bank, ref = null) {
+    filterEditor({title: (ref ? L("Change the filter", "Cambiar el filtro") : L("A filter that keeps up to date", "Un filtro que se mantiene al día")) + " · " + (bank.name || ""),
+                  name: ref ? ref.name || "" : "", rule: ref ? ref.rule || {} : {},
+                  saveLabel: ref ? L("Save", "Guardar") : L("Include it", "Incluirlo"),
+                  onSave: ({name, rule}) => { if (ref) Banks.setFilter(bank.id, ref.id, {name, rule}); else Banks.include(bank.id, [{kind: "filter", name, rule}]); render(); }});
+  }
   function makeup(bank) {
     const groups = BANK_KINDS.map(kind => [kind, (bank.include || []).filter(r => r.kind === kind).length]).filter(([, n]) => n)
       .map(([kind, n]) => `${n} ${KIND_NAMES[kind][n === 1 ? 0 : 1]}`);
@@ -3635,7 +3920,7 @@ if (practicePage) {
       const steps = element("ol", "p-steps");
       for (const text of [
         L("Create a bank and give it a name: a topic, a level, a textbook lesson, your mistakes… whatever suits you.", "Crea un banco y ponle nombre: un tema, un nivel, una lección del libro, tus errores… lo que te sirva."),
-        L("Fill it with questions chosen one by one, or with whole groups that keep up to date: other banks, grammar points, formats, tags or levels.", "Llénalo con preguntas elegidas una a una, o con grupos enteros que se mantienen al día: otros bancos, gramáticas, formatos, etiquetas o niveles."),
+        L("Fill it with questions chosen one by one, or with whole groups that keep up to date: other banks, grammar points, formats, tags, levels or a filter (by level, tag, success rate, the ones you missed…).", "Llénalo con preguntas elegidas una a una, o con grupos enteros que se mantienen al día: otros bancos, gramáticas, formatos, etiquetas, niveles o un filtro (por nivel, etiqueta, acierto, las que fallaste…)."),
         L("Write questions here, or in a grammar point: press Q there; the ＋? beside each example makes one in a click.", "Escribe preguntas aquí, o en una gramática: pulsa Q allí; el ＋? junto a cada ejemplo crea una con un clic."),
         L("Practise a bank, or build a timed exam from one or several banks.", "Practica un banco o prepara un examen con tiempo a partir de uno o varios bancos."),
       ]) steps.append(element("li", "", text));
@@ -3655,6 +3940,7 @@ if (practicePage) {
       ["◇ " + L("A format's questions…", "Las preguntas de un formato…"), () => pickRefs(bank, "format")],
       ["# " + L("A tag's questions…", "Las preguntas de una etiqueta…"), () => pickRefs(bank, "tag")],
       ["▤ " + L("A level's questions…", "Las preguntas de un nivel…"), () => pickRefs(bank, "level")],
+      ["🔎 " + L("A filter: level, tags, success rate, missed…", "Un filtro: nivel, etiquetas, acierto, falladas…"), () => editFilter(bank)],
     ], "bank-makeup-add");
     head.append(add);
     box.append(head);
@@ -3670,6 +3956,12 @@ if (practicePage) {
         link.href = "#bank/" + encodeURIComponent(ref.id);
         link.append(label);
         chip.append(link);
+      } else if (ref.kind === "filter") {
+        const change = btn("bank-part-edit", "", L("Change the filter", "Cambiar el filtro") + (ref.name ? ` · ${ruleText(ref.rule)}` : ""));
+        change.append(label);
+        change.addEventListener("click", () => editFilter(bank, ref));
+        chip.classList.add("is-filter");
+        chip.append(change);
       } else chip.append(label);
       const x = btn("bank-part-x", "×", L("Stop including it (questions chosen one by one stay)", "Dejar de incluirlo (las elegidas una a una se quedan)"), true);
       x.addEventListener("click", () => {
@@ -3758,7 +4050,7 @@ if (practicePage) {
   // One bank: its questions in your order.
   const bankState = {id: null, q: "", type: "", tag: "", selected: new Set()};
   function drawBank(bank) {
-    if (bankState.id !== bank.id) Object.assign(bankState, {id: bank.id, q: "", type: "", tag: "", selected: new Set()});
+    if (bankState.id !== bank.id) Object.assign(bankState, {id: bank.id, q: "", type: "", tag: "", result: "", selected: new Set()});
     const questions = Banks.questions(bank);
     const head = element("div", "bank-head");
     head.style.setProperty("--bank", bank.color);
@@ -3796,16 +4088,16 @@ if (practicePage) {
     create.addEventListener("click", () => editInModal(null, [bank.id]));
     const search = searchBox(bankState, L("Search in this bank…", "Buscar en este banco…"));
     const type = typeSelect(bankState);
-    bar.append(create, element("span", "qe-spacer"), search, type, tagSelect(bankState));
+    bar.append(create, element("span", "qe-spacer"), search, type, tagSelect(bankState), resultSelect(bankState, questions));
     view.append(bar);
     const words = fold(bankState.q).split(" ").filter(Boolean);
-    const filtered = Boolean(words.length || bankState.type || bankState.tag);
-    const list = questions.filter(q => (!bankState.type || q.type === bankState.type) && tagged(q, bankState) && words.every(w => searchText(q).includes(w)));
+    const filtered = Boolean(words.length || bankState.type || bankState.tag || bankState.result);
+    const list = questions.filter(q => (!bankState.type || q.type === bankState.type) && tagged(q, bankState) && resulted(q, bankState) && words.every(w => searchText(q).includes(w)));
     const scope = () => (bankState.selected.size ? list.filter(q => bankState.selected.has(q.id)) : list);
     view.append(listView(list, bankState, {bank, filtered,
       empty: questions.length ? L("No question matches.", "Ninguna pregunta coincide.")
-        : L("This bank is empty. Write a new question, or use ＋ Add: questions one by one, or a whole bank, grammar point, format, tag or level.",
-            "Este banco está vacío. Escribe una pregunta nueva o usa ＋ Añadir: preguntas una a una, o un banco, una gramática, un formato, una etiqueta o un nivel enteros.")}));
+        : L("This bank is empty. Write a new question, or use ＋ Add: questions one by one, a whole bank, grammar point, format, tag or level, or a filter (e.g. N3 under 80 % right).",
+            "Este banco está vacío. Escribe una pregunta nueva o usa ＋ Añadir: preguntas una a una, un banco, una gramática, un formato, una etiqueta o un nivel enteros, o un filtro (p. ej. N3 con menos del 80 % de acierto).")}));
   }
   // Done at once; the message offers to undo it, or to delete too the questions that were only in it.
   function deleteBank(bank) {
@@ -3822,7 +4114,7 @@ if (practicePage) {
   }
 
   // Every question, with a few filters.
-  const listState = {group: "all", q: "", type: "", tag: "", format: "", sort: "recent", selected: new Set()};
+  const listState = {group: "all", q: "", type: "", tag: "", format: "", result: "", sort: "recent", selected: new Set()};
   function drawQuestions() {
     const all = Questions.all();
     const banked = new Set(Banks.all().flatMap(b => Banks.ids(b)));
@@ -3844,13 +4136,14 @@ if (practicePage) {
     group.addEventListener("change", () => { listState.group = group.value; listState.selected.clear(); render(); });
     const sort = element("select", "bank-select");
     sort.setAttribute("aria-label", L("Order", "Orden"));
-    for (const [value, label] of [["recent", L("Newest first", "Más recientes")], ["old", L("Oldest first", "Más antiguas")], ["grammar", L("By grammar", "Por gramática")]]) {
+    for (const [value, label] of [["recent", L("Newest first", "Más recientes")], ["old", L("Oldest first", "Más antiguas")], ["grammar", L("By grammar", "Por gramática")],
+                                  ["weak", L("Lowest success first", "Menor acierto primero")]]) {
       sort.append(Object.assign(element("option", "", label), {value}));
     }
     sort.value = listState.sort;
     sort.addEventListener("change", () => { listState.sort = sort.value; render(); });
     bar.append(create, group, searchBox(listState, L("Search questions, answers, grammar…", "Buscar en preguntas, respuestas, gramática…")), typeSelect(listState), sort,
-               tagSelect(listState), formatSelect(listState, all), element("span", "qe-spacer"), dataBar({
+               tagSelect(listState), formatSelect(listState, all), resultSelect(listState, all), element("span", "qe-spacer"), dataBar({
       exports: () => [[L("The questions shown", "Las preguntas que se ven") + ` (${list.length})`, () => ({questions: list.map(q => q.id)}), L("questions", "preguntas")],
                       [L("All questions", "Todas las preguntas") + ` (${all.length})`, () => ({questions: true}), L("questions", "preguntas")],
                       [L("The questions shown, as CSV", "Las preguntas que se ven, en CSV"), () => exportQuestions(list, "csv"), "", {run: true}],
@@ -3862,8 +4155,10 @@ if (practicePage) {
     view.append(bar);
     const test = (groups.find(([id]) => id === listState.group) || groups[0])[2];
     const words = fold(listState.q).split(" ").filter(Boolean);
-    const list = all.filter(q => test(q) && (!listState.type || q.type === listState.type) && tagged(q, listState) && formatted(q, listState) && words.every(w => searchText(q).includes(w)));
+    const list = all.filter(q => test(q) && (!listState.type || q.type === listState.type) && tagged(q, listState) && formatted(q, listState) && resulted(q, listState) && words.every(w => searchText(q).includes(w)));
+    const rateOf = q => { const rate = Answers.rate(q.id); return rate === null ? 101 : rate; };
     const sorts = {
+      weak: (a, b) => rateOf(a) - rateOf(b) || (b.created || 0) - (a.created || 0),
       recent: (a, b) => (b.created || 0) - (a.created || 0),
       old: (a, b) => (a.created || 0) - (b.created || 0),
       grammar: (a, b) => (a.expression || "￿").localeCompare(b.expression || "￿", "ja") || (a.created || 0) - (b.created || 0),
@@ -3906,6 +4201,21 @@ if (practicePage) {
     return select;
   }
   const tagged = (q, state) => !state.tag || (q.tags || []).includes(state.tag);
+  // How you did with them: never answered, missed last time, or a band of success rate.
+  function resultSelect(state, all) {
+    const select = element("select", "bank-select");
+    select.setAttribute("aria-label", L("How you did", "Cómo te fue"));
+    const options = [["", L("Any result", "Cualquier resultado")], ["missed", STATES.missed], ["new", STATES.new],
+                     ["low", L("Success under 50 %", "Acierto < 50 %")], ["mid", L("Success 50–79 %", "Acierto 50–79 %")], ["high", L("Success 80 % or more", "Acierto ≥ 80 %")]];
+    for (const [value, label] of options) {
+      const n = value ? all.filter(q => resulted(q, {result: value})).length : all.length;
+      select.append(Object.assign(element("option", "", value ? `${label} (${n})` : label), {value}));
+    }
+    select.value = state.result || "";
+    select.addEventListener("change", () => { state.result = select.value; render(); });
+    return select;
+  }
+  const resulted = (q, state) => !state.result || (state.result === "missed" ? Answers.state(q.id) === "missed" : state.result === "new" ? Answers.rate(q.id) === null : Answers.band(q.id) === state.result);
   // The formats your questions use, to show only those of one (or those without any).
   function formatSelect(state, all) {
     const used = new Map();
@@ -4552,9 +4862,11 @@ if (practicePage) {
     box.append(input, list, element("p", "qs-hint", L("↑↓ move · Enter opens · Esc closes", "↑↓ para moverte · Intro abre · Esc cierra")));
     const close = modal(L("Go to…", "Ir a…"), box, {wide: true, onClose: () => { open = false; }});
     let records = [];
-    let items = [], at = 0;
+    let items = [], at = 0, found = [];
     const go = item => {
       close();
+      // "Next grammar" on its page goes through these results.
+      if (item.key && found.includes(item.key)) Trail.set(found, L(`Search “${input.value.trim()}”`, `Búsqueda «${input.value.trim()}»`), item.key);
       if (item.question) { try { sessionStorage.setItem("bees-open-question", item.question); } catch { /* ignore */ } }
       if (item.question && document.querySelector("#practice")) { location.hash = "questions"; location.reload(); return; }
       location.href = item.href;
@@ -4577,9 +4889,10 @@ if (practicePage) {
           const forms = [r.expression, ...(r.forms || [])].map(fold);
           return forms[0] === query ? -1 : forms.includes(query) ? 0 : forms.some(f => f.startsWith(query)) ? 1 : forms.some(f => f.includes(query)) ? 2 : 3;
         };
-        const found = records.filter(r => has(`${r.terms} ${r.title || ""}`)).map(r => [score(r), r])
+        const matches = records.filter(r => has(`${r.terms} ${r.title || ""}`)).map(r => [score(r), r])
           .sort((a, b) => a[0] - b[0] || a[1].expression.length - b[1].expression.length).map(([, r]) => r);
-        for (const r of found.slice(0, 7)) items.push({kind: L("Grammar", "Gramática"), label: r.expression, ja: true, detail: (r.levels || []).join(" ") + " · " + (r.title || r.summary || "").slice(0, 70), href: grammarUrl(r.key)});
+        found = matches.map(r => r.key);
+        for (const r of matches.slice(0, 7)) items.push({kind: L("Grammar", "Gramática"), label: r.expression, ja: true, key: r.key, detail: (r.levels || []).join(" ") + " · " + (r.title || r.summary || "").slice(0, 70), href: grammarUrl(r.key)});
         for (const [key, i] of Object.entries(Study.data.grammars)) {
           const text = [i.summary, ...Object.values(i.sources || {}).map(s => s.note)].join(" ");
           if (has([i.expression, text].join(" ")) && has(text)) items.push({kind: L("Your notes", "Tus notas"), label: i.expression || key, ja: true, detail: plain(i.summary).slice(0, 80), href: grammarUrl(key)});

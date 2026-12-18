@@ -220,7 +220,12 @@
     ask.addEventListener("click", () => newQuestion(row, ask));
     const look = btn("quiz-secondary", "👁 " + L("Read", "Leer"), L("Read the explanation, then go on to the next one with → (as filtered now)", "Leer la explicación y pasar a la siguiente con → (según el filtro actual)"));
     look.addEventListener("click", () => read(row));
-    actions.append(look, done, edit, ask);
+    const noted = live.some(place => noteOf(place).trim());
+    const note = btn("quiz-secondary sb-note-button" + (noted ? " on" : ""), "📝 " + (noted ? L("Your note", "Tu nota") : L("Note", "Nota")),
+                     noted ? L("See or edit your note on it", "Ver o editar tu nota sobre ella") : L("Write a note on it (the same as in study mode)", "Escribir una nota sobre ella (la misma que en el modo estudio)"));
+    note.disabled = !live.length;
+    note.addEventListener("click", () => read(row, {note: true}));
+    actions.append(look, note, done, edit, ask);
     if (asked.length) {
       const open = openRows.has(row.u);
       const toggle = btn("sb-questions-toggle" + (open ? " on" : ""), `◇ ${asked.length} ` + L(asked.length === 1 ? "question" : "questions", asked.length === 1 ? "pregunta" : "preguntas"),
@@ -230,6 +235,13 @@
       const practise = btn("quiz-secondary", "▶ " + L("Practise", "Practicar"), L("Practise this explanation's questions", "Practicar las preguntas de esta explicación"));
       practise.addEventListener("click", () => practiseDialog(questionsOf(row), {title: L(`Practice · ${LABEL} · ${row.h}`, `Práctica · ${LABEL} · ${row.h}`)}));
       actions.append(toggle, practise);
+    }
+    const lines = live.filter(place => noteOf(place).trim());
+    if (lines.length) {
+      const line = btn("sb-note-line", "", L("Read it in full or edit it", "Leerla entera o editarla"));
+      line.append("📝 " + (live.length > 1 ? `${lines[0].expression}: ` : "") + plain(noteOf(lines[0])).replace(/\s+/g, " ").slice(0, 140) + (lines.length > 1 ? ` · +${lines.length - 1}` : ""));
+      line.addEventListener("click", () => read(row, {note: true}));
+      li.append(line);
     }
     li.append(actions);
     if (asked.length && openRows.has(row.u)) {
@@ -244,9 +256,68 @@
   // In the order and with the filters of the list now; your version if you edited it.
   const texts = new Map();
   const readText = async row => mineOf(row) || texts.get(row.u) || (await originalOf(row).then(text => { if (text) texts.set(row.u, text); return text; }).catch(() => null));
-  function read(row) {
+  // Your note on this source, on a grammar point (the same note study mode shows for it).
+  const noteOf = place => ((Study.get(place.slug) || {}).sources || {})[SOURCE]?.note || "";
+  function noteBox(row, {editNow = false} = {}) {
+    const box = element("section", "sb-note");
+    box.append(element("h3", "browse-label", "📝 " + L("Your note", "Tu nota")));
+    const places = shown(row);
+    if (!places.length) { box.append(element("p", "qe-help", L("It is on no grammar point, so it has no note.", "No está en ninguna gramática, así que no tiene nota."))); return box; }
+    for (const place of places) {
+      const part = element("div", "sb-note-part");
+      const paint = editing => {
+        part.replaceChildren();
+        if (places.length > 1) {
+          const head = element("a", "q-grammar", place.expression);
+          head.lang = "ja";
+          head.href = grammarHref(place.slug);
+          part.append(head);
+        }
+        const text = noteOf(place);
+        if (!editing) {
+          part.append(text.trim() ? renderMarkdown(text) : element("p", "notes-card-empty", L("No note yet.", "Aún sin nota.")));
+          const edit = btn("quiz-secondary", text.trim() ? "✎ " + L("Edit the note", "Editar la nota") : "＋ " + L("Write a note", "Escribir una nota"));
+          edit.addEventListener("click", () => paint(true));
+          part.append(edit);
+          return;
+        }
+        const area = element("textarea", "qe-text sb-note-text");
+        area.rows = 6;
+        area.value = text;
+        area.placeholder = L("Markdown. The same note study mode shows for this source on this grammar point.",
+                             "Markdown. Es la misma nota que muestra el modo estudio para esta fuente en esta gramática.");
+        const save = btn("quiz-primary", L("Save", "Guardar"));
+        save.title = "Ctrl+Enter";
+        const cancel = btn("quiz-secondary", L("Cancel", "Cancelar"));
+        const store = () => {
+          const entry = Study.edit(place.slug, place.expression);
+          Study.source(entry, SOURCE, LABEL).note = area.value;
+          Study.save();
+          paint(false);
+          draw(true);
+          toast("✓ " + L("Note saved.", "Nota guardada."), [], 2000);
+        };
+        save.addEventListener("click", store);
+        cancel.addEventListener("click", () => { if (area.value === text || confirm(L("Discard the changes?", "¿Descartar los cambios?"))) paint(false); });
+        area.addEventListener("keydown", event => {
+          if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) { event.preventDefault(); store(); }
+          if (event.key === "Escape" && area.value === text) { event.stopPropagation(); paint(false); }
+          event.stopPropagation();
+        });
+        const tools = element("div", "sb-note-tools");
+        tools.append(mediaButtons(area), element("span", "qe-spacer"), cancel, save);
+        part.append(area, tools);
+        setTimeout(() => area.focus(), 0);
+      };
+      paint(editNow && !noteOf(place).trim() && places.length === 1);
+      box.append(part);
+    }
+    return box;
+  }
+  function read(row, {note = false} = {}) {
     const rows = ordered(ROWS.filter(matches));
     const at = rows.indexOf(row);
+    let noteFirst = note ? row.u : null;
     browseModal({items: at < 0 ? [row] : rows, index: Math.max(0, at), className: "browse-sense", show: async (row, page, view) => {
       const top = element("div", "browse-meta");
       top.append(element("span", "sb-number", String(row.n)));
@@ -292,6 +363,10 @@
         holder.append(sense);
       } else holder.append(element("p", "notes-none", L("Could not read this explanation's text.", "No se pudo leer el texto de esta explicación.")));
       page.append(holder);
+      // Your note comes after the text; opened from "Note", the reader goes straight to it.
+      const notes = noteBox(row, {editNow: noteFirst === row.u});
+      page.append(notes);
+      if (noteFirst === row.u) { noteFirst = null; setTimeout(() => notes.scrollIntoView({block: "start"}), 0); }
       return `${LABEL} · ${row.h}`;
     }});
   }

@@ -383,7 +383,9 @@ const BANK_COLORS = ["#b7791f", "#2f7a48", "#3c6ea6", "#8a4fa3", "#b0402c", "#2b
 // levels. What it ends up with is all of that once, less the questions you took out (exclude).
 // A bank inside a bank is followed all the way down; a loop stops where it closes. Deleting a
 // bank takes it out of the banks that included it, and with it the questions only it brought.
-const BANK_KINDS = ["bank", "grammar", "format", "tag", "level"];
+// A "filter" is a search that keeps up to date too: level, tag, type, format, grammar point,
+// how you did (never answered, missed last time…), your success rate, or not seen for a while.
+const BANK_KINDS = ["bank", "grammar", "format", "tag", "level", "filter"];
 const Banks = {
   data: {v: 1, banks: {}},
   cache: null,
@@ -413,6 +415,7 @@ const Banks = {
       case "format": return all().filter(q => q.format === ref.id).map(q => q.id);
       case "tag": return all().filter(q => (q.tags || []).includes(ref.id)).map(q => q.id);
       case "level": return all().filter(q => (q.levels || []).includes(ref.id)).map(q => q.id);
+      case "filter": return typeof ruleMatches === "function" ? all().filter(q => ruleMatches(q, ref.rule || {})).map(q => q.id) : [];
       default: return [];
     }
   },
@@ -427,7 +430,8 @@ const Banks = {
   // What each bank ends up with, worked out again only when banks or questions change.
   ids(bank) {
     if (!bank) return [];
-    const version = Questions.version || 0;
+    // Filters on how you did change with every answer, so answers count too.
+    const version = `${Questions.version || 0}:${typeof Answers !== "undefined" ? Answers.version || 0 : 0}`;
     if (!this.cache || this.cache.version !== version) this.cache = {version, ids: new Map(), sets: new Map()};
     if (!this.cache.ids.has(bank.id)) this.cache.ids.set(bank.id, this.walk(bank));
     return this.cache.ids.get(bank.id);
@@ -463,8 +467,18 @@ const Banks = {
     bank.include ||= [];
     for (const ref of [].concat(refs)) {
       if (!BANK_KINDS.includes(ref.kind) || !this.canInclude(bankId, ref)) continue;
+      if (ref.kind === "filter") { bank.include.push({kind: "filter", id: ref.id || newId(), name: ref.name || "", rule: ref.rule || {}}); continue; }
       if (!bank.include.some(r => r.kind === ref.kind && r.id === ref.id)) bank.include.push({kind: ref.kind, id: ref.id});
     }
+    this.touch(bank);
+    this.save();
+  },
+  // A filter changed: same place in the bank, new conditions.
+  setFilter(bankId, id, {name = "", rule = {}}) {
+    const bank = this.get(bankId);
+    const ref = bank && (bank.include || []).find(r => r.kind === "filter" && r.id === id);
+    if (!ref) return;
+    Object.assign(ref, {name, rule});
     this.touch(bank);
     this.save();
   },
@@ -644,6 +658,59 @@ const HIDDEN_KEY = "bees-hidden-sources";
 const HiddenSources = {
   all() { const value = Store.get(HIDDEN_KEY, []); return new Set(Array.isArray(value) ? value : []); },
   set(name, on) { const all = this.all(); if (on) all.add(name); else all.delete(name); Store.set(HIDDEN_KEY, [...all], true); },
+};
+// Which sources a grammar point shows, and in what order. What you set in Sources is the
+// default for all of them; a grammar point can have its own (shown or hidden there, its order).
+const VIEW_KEY = "bees-entry-view";
+const SourceView = {
+  data: null,
+  load() { const data = Store.get(VIEW_KEY); this.data = data && data.pages && typeof data.pages === "object" ? data : {v: 1, pages: {}}; return this.data; },
+  pages() { return (this.data || this.load()).pages; },
+  page(key) { return this.pages()[key] || null; },
+  // Keeps only what differs from the default; nothing left, nothing kept.
+  set(key, page) {
+    const pages = this.pages();
+    const clean = {hide: [...new Set(page && page.hide || [])], show: [...new Set(page && page.show || [])], order: page && page.order && page.order.length ? page.order : null};
+    if (clean.hide.length || clean.show.length || clean.order) pages[key] = {...clean, expression: page.expression || (pages[key] || {}).expression || "", updated: Date.now()};
+    else delete pages[key];
+    Store.set(VIEW_KEY, this.data, true);
+  },
+  clear(keys = null) { const pages = this.pages(); for (const key of keys || Object.keys(pages)) delete pages[key]; Store.set(VIEW_KEY, this.data, true); },
+  order() { const value = Prefs.get("sourceOrder"); return Array.isArray(value) ? value : []; },
+  setOrder(list) { Prefs.set("sourceOrder", list && list.length ? list : null); },
+  // Hidden on this grammar point: its own choice first, then the one in Sources.
+  hidden(key, name, defaults = HiddenSources.all()) {
+    const page = key ? this.page(key) : null;
+    if (page && page.show.includes(name)) return false;
+    if (page && page.hide.includes(name)) return true;
+    return defaults.has(name);
+  },
+  // An order applied to a list: the names it has first, in its order, then the rest as they were.
+  by(names, order) { return [...order.filter(name => names.includes(name)), ...names.filter(name => !order.includes(name))]; },
+  sorted(key, names) { const page = key ? this.page(key) : null; return this.by(this.by(names, this.order()), page && page.order || []); },
+};
+// The list a grammar point was opened from (the library's results, a search, your notes): the
+// "next / previous grammar" buttons (and Shift+J / K) follow it. `open` is the grammar point it
+// was opened for, so a list left behind is not followed from a grammar reached another way.
+const TRAIL_KEY = "bees-trail";
+const Trail = {
+  set(keys, label, open) { try { sessionStorage.setItem(TRAIL_KEY, JSON.stringify({keys: keys.slice(0, 5000), label: label || "", open})); } catch { /* ignore */ } },
+  get() { try { const value = JSON.parse(sessionStorage.getItem(TRAIL_KEY) || "null"); return value && Array.isArray(value.keys) ? value : null; } catch { return null; } },
+  // The list, if this grammar point was opened from it: on that visit (and its reloads or a
+  // step back), not on a later visit that came another way.
+  here(key) {
+    if (this.found && this.found.key === key) return this.found.trail;
+    const trail = this.get();
+    let ok = !!trail && trail.open === key && trail.keys.includes(key);
+    if (ok && trail.used) {
+      const type = (performance.getEntriesByType("navigation")[0] || {}).type;
+      ok = type === "reload" || type === "back_forward";
+    }
+    if (ok && !trail.used) { trail.used = true; try { sessionStorage.setItem(TRAIL_KEY, JSON.stringify(trail)); } catch { /* ignore */ } }
+    this.found = {key, trail: ok ? trail : null};
+    return this.found.trail;
+  },
+  go(trail, key) { this.set(trail.keys, trail.label, key); },
 };
 
 // A grammar point's description: the site's (auto), your summary (mine), the first text of one
@@ -865,6 +932,118 @@ const ownSourceLabel = name => name;
   note.append(link);
   content.prepend(note);
 })();
+// Sources in your order: this grammar point's own, or the one in Sources, or the site's. The
+// site's order is kept to go back to it.
+let siteSourceOrder = null;
+function orderSources() {
+  const content = document.querySelector(".entry-wrap[data-study-key] .entry-content");
+  if (!content) return;
+  const key = content.closest(".entry-wrap").dataset.studyKey;
+  const sections = [...content.querySelectorAll(":scope > .source-section[data-source]")];
+  if (!sections.length) return;
+  const names = sections.map(section => section.dataset.source);
+  siteSourceOrder = siteSourceOrder ? [...siteSourceOrder.filter(name => names.includes(name)), ...names.filter(name => !siteSourceOrder.includes(name))] : names;
+  const wanted = SourceView.sorted(key, siteSourceOrder);
+  const marker = document.createComment("sources");
+  sections[0].before(marker);
+  let at = marker;
+  for (const name of wanted) { const section = sections[names.indexOf(name)]; at.after(section); at = section; }
+  marker.remove();
+  wanted.forEach((name, index) => {
+    const number = sections[names.indexOf(name)].querySelector(".source-number");
+    if (number) number.textContent = String(index + 1).padStart(2, "0");
+  });
+  const chips = document.querySelector(".source-picker .picker-chips");
+  if (chips) {
+    const byName = new Map([...chips.querySelectorAll(":scope > .source-chip[data-source]")].map(chip => [chip.dataset.source, chip]));
+    const first = chips.firstElementChild;
+    const placed = wanted.map(name => byName.get(name)).filter(Boolean);
+    if (first) first.before(...placed); else chips.append(...placed);
+  }
+}
+orderSources();
+
+// Showing or hiding sources and putting them in order (↑ ↓, or dragging). On a grammar point it
+// is for that one; in Sources, for all of them. `onSave` gets {order, hidden, moved}.
+function sourceSetupDialog({title, intro, items, hidden, siteOrder = null, onSave, extra = []}) {
+  const say = (en, es) => (spanish ? es : en);
+  let order = items.map(item => item.name);
+  const labels = new Map(items.map(item => [item.name, item.label]));
+  const off = new Set([...hidden].filter(name => order.includes(name)));
+  let moved = false;
+  const box = element("div", "ss");
+  if (intro) box.append(element("p", "qe-help ss-intro", intro));
+  const tools = element("div", "ss-tools");
+  const make = (className, text, title, action) => { const node = element("button", className, text); node.type = "button"; if (title) node.title = title; node.addEventListener("click", action); return node; };
+  const showAll = make("quiz-secondary", "👁 " + say("Show all", "Mostrar todas"), "", () => { off.clear(); draw(); });
+  const reset = make("quiz-secondary", "↺ " + say("The site's order", "Orden del sitio"), say("Back to the order the site gives", "Volver al orden que da el sitio"), () => {
+    order = siteOrder ? SourceView.by(order, siteOrder) : order.slice().sort((a, b) => labels.get(a).localeCompare(labels.get(b)));
+    moved = "site";
+    draw();
+  });
+  tools.append(showAll, reset);
+  const list = element("ol", "ss-list");
+  const count = element("p", "qe-help ss-count");
+  box.append(tools, list, count);
+  const move = (name, to) => {
+    const at = order.indexOf(name);
+    if (at < 0 || to < 0 || to >= order.length || to === at) return;
+    order.splice(to, 0, order.splice(at, 1)[0]);
+    moved = true;
+  };
+  let dragged = null;
+  function draw(focus = null) {
+    list.replaceChildren();
+    order.forEach((name, index) => {
+      const row = element("li", "ss-row" + (off.has(name) ? " is-off" : ""));
+      row.draggable = true;
+      row.dataset.name = name;
+      const grip = element("span", "ss-grip", "⋮⋮");
+      grip.setAttribute("aria-hidden", "true");
+      const check = element("label", "ss-check");
+      const input = element("input");
+      input.type = "checkbox";
+      input.checked = !off.has(name);
+      input.addEventListener("change", () => { input.checked ? off.delete(name) : off.add(name); row.classList.toggle("is-off", !input.checked); counted(); });
+      check.append(input, element("span", "ss-name", labels.get(name)));
+      const up = make("q-tool ss-up", "↑", say("Move up", "Subir"), () => { move(name, index - 1); draw([name, "up"]); });
+      const down = make("q-tool ss-down", "↓", say("Move down", "Bajar"), () => { move(name, index + 1); draw([name, "down"]); });
+      up.disabled = index === 0;
+      down.disabled = index === order.length - 1;
+      row.append(grip, element("span", "ss-number", String(index + 1).padStart(2, "0")), check, up, down);
+      row.addEventListener("dragstart", event => { dragged = name; row.classList.add("is-dragged"); event.dataTransfer.effectAllowed = "move"; event.dataTransfer.setData("text/plain", name); });
+      row.addEventListener("dragend", () => { dragged = null; draw(); });
+      row.addEventListener("dragover", event => {
+        if (!dragged || dragged === name) return;
+        event.preventDefault();
+        move(dragged, order.indexOf(name));
+        draw();
+        list.querySelector(`[data-name="${CSS.escape(dragged)}"]`)?.classList.add("is-dragged");
+      });
+      list.append(row);
+    });
+    if (focus) {
+      const node = list.querySelector(`[data-name="${CSS.escape(focus[0])}"] .ss-${focus[1]}`);
+      (node && !node.disabled ? node : list.querySelector(`[data-name="${CSS.escape(focus[0])}"] input`))?.focus();
+    }
+    counted();
+  }
+  function counted() {
+    const shown = order.filter(name => !off.has(name)).length;
+    count.textContent = say(`${shown} of ${order.length} shown`, `${shown} de ${order.length} visibles`) + (shown ? "" : " · " + say("with none, all of them are shown", "si no queda ninguna, se muestran todas"));
+  }
+  draw();
+  const foot = element("div", "qe-foot ss-foot");
+  const state = () => ({order: [...order], hidden: new Set(off), moved});
+  for (const [label, action, help] of extra) foot.append(make("quiz-secondary", label, help || "", () => { action(state()); close(); }));
+  const cancel = make("qe-secondary", say("Cancel", "Cancelar"), "", () => close());
+  const save = make("qe-primary", say("Save", "Guardar"), "", () => { onSave(state()); close(); });
+  foot.append(element("span", "qe-spacer"), cancel, save);
+  box.append(foot);
+  const close = modal(title, box, {wide: true});
+  setTimeout(() => save.focus(), 0);
+}
+
 // Your description and "Also found as", where you changed them (edit mode, ✎ on the heading).
 const HeadState = {meaning: null, variants: null};
 function applyHead() {
@@ -971,7 +1150,7 @@ const Backup = {
     return {app: "shiori", v: 3, exported: new Date().toISOString(), grammars: Study.data.grammars,
             questions: Questions.data.questions, banks: Banks.data.banks, results: [],
             edits: Edits.data.pages, mine: Edits.mine(), exams: (Store.get("bees-exams") || {exams: {}}).exams,
-            settings: {prefs: Prefs.all(), hiddenSources: [...HiddenSources.all()], droppedSources: [...Dropped.all()]},
+            settings: {prefs: Prefs.all(), hiddenSources: [...HiddenSources.all()], droppedSources: [...Dropped.all()], entryView: SourceView.pages()},
             formats: (Store.get("bees-formats") || {formats: {}}).formats, hiddenFormats: (Store.get("bees-formats") || {}).hidden || [],
             answers: (Store.get("bees-answers") || {q: {}}).q, images};
   },
@@ -1026,6 +1205,16 @@ const Backup = {
       if (settings.prefs && typeof settings.prefs === "object") for (const [name, value] of Object.entries(settings.prefs)) if (Prefs.get(name) === null) Prefs.set(name, value);
       for (const name of Array.isArray(settings.hiddenSources) ? settings.hiddenSources : []) if (typeof name === "string") HiddenSources.set(name, true);
       for (const name of Array.isArray(settings.droppedSources) ? settings.droppedSources : []) if (typeof name === "string") Dropped.set(name, true);
+      // A grammar point's own sources setup: the most recent one wins.
+      if (settings.entryView && typeof settings.entryView === "object") {
+        const pages = SourceView.pages();
+        for (const [key, page] of Object.entries(settings.entryView)) {
+          if (!page || typeof page !== "object" || (pages[key] && (pages[key].updated || 0) >= (page.updated || 0))) continue;
+          pages[key] = {hide: Array.isArray(page.hide) ? page.hide.filter(n => typeof n === "string") : [], show: Array.isArray(page.show) ? page.show.filter(n => typeof n === "string") : [],
+                        order: Array.isArray(page.order) ? page.order.filter(n => typeof n === "string") : null, expression: String(page.expression || ""), updated: page.updated || Date.now()};
+        }
+        Store.set(VIEW_KEY, SourceView.data, true);
+      }
     }
     if (data.exams && typeof data.exams === "object") {
       const exams = Store.get("bees-exams") || {v: 1, exams: {}};
@@ -1362,6 +1551,16 @@ if (search) {
   }
   let shown = 36;
   let matches = [];
+  // Opening a card: "next grammar" on its page follows these results, in this order.
+  let trailLabel = "";
+  grid.addEventListener("click", event => {
+    const card = event.target.closest("a.grammar-card");
+    if (card) Trail.set(matches.map(record => slugOf(record.path)), trailLabel, slugOf(card.getAttribute("href")));
+  });
+  grid.addEventListener("auxclick", event => {
+    const card = event.target.closest("a.grammar-card");
+    if (card) Trail.set(matches.map(record => slugOf(record.path)), trailLabel, slugOf(card.getAttribute("href")));
+  });
   search.value = params.get("q") || "";
   if ([...source.options].some(option => option.value === params.get("source"))) source.value = params.get("source");
   if (!buttons.some(button => button.dataset.level === level)) level = "";
@@ -1389,6 +1588,8 @@ if (search) {
     const fragment = document.createDocumentFragment();
     for (const record of matches.slice(0, shown)) fragment.append(grammarCard(record));
     grid.replaceChildren(fragment);
+    trailLabel = search.value.trim() ? (spanish ? `Búsqueda «${search.value.trim()}»` : `Search “${search.value.trim()}”`)
+      : level || source.value || studyFilter.value ? (spanish ? "La biblioteca, filtrada" : "The library, filtered") : (spanish ? "La biblioteca" : "The library");
     count.textContent = `${matches.length.toLocaleString()} ${t(matches.length === 1 ? "grammar entry" : "grammar entries")}`;
     empty.hidden = matches.length > 0;
     more.hidden = shown >= matches.length;
@@ -1484,15 +1685,88 @@ if (picker) {
     .map(section => [section.dataset.source, section]));
   const status = picker.querySelector(".picker-status");
   const count = picker.querySelector(".picker-count");
-  let hidden;
-  try { hidden = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch { hidden = new Set(); }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...hidden])); } catch { /* private mode */ } };
+  // What you show or hide here is for this grammar point only; Sources keeps the default.
+  const entryWrap = document.querySelector(".entry-wrap[data-study-key]");
+  const entryKey = entryWrap ? entryWrap.dataset.studyKey : "";
+  const entryName = entryWrap ? entryWrap.dataset.studyExpression || "" : "";
+  const say = (en, es) => (spanish ? es : en);
+  let hidden = new Set(onPage.filter(name => entryKey ? SourceView.hidden(entryKey, name) : HiddenSources.all().has(name)));
+  const save = () => {
+    if (!entryKey) { Store.set(KEY, [...hidden], true); return; }
+    const base = HiddenSources.all();
+    const page = SourceView.page(entryKey) || {};
+    SourceView.set(entryKey, {...page, expression: entryName, hide: onPage.filter(name => hidden.has(name) && !base.has(name)),
+                              show: onPage.filter(name => !hidden.has(name) && base.has(name))});
+    drawOwn();
+  };
+  const label = picker.querySelector(".picker-label");
+  if (label) label.title = say("By default, what you set in Sources; what you change here is for this grammar point only",
+                               "Por defecto, lo que fijaste en Fuentes; lo que cambies aquí vale solo para esta gramática");
+  const bar = picker.querySelector(".picker-bar") || picker;
+  const own = element("span", "picker-own");
+  const setup = element("button", "picker-setup", "⇅ " + say("Order and visibility", "Orden y visibilidad"));
+  setup.type = "button";
+  setup.title = say("Show, hide and order the sources of this grammar point", "Mostrar, ocultar y ordenar las fuentes de esta gramática");
+  bar.append(setup, own);
+  function drawOwn() {
+    const page = entryKey ? SourceView.page(entryKey) : null;
+    own.replaceChildren();
+    own.hidden = !page;
+    if (!page) return;
+    own.append(element("span", "picker-own-text", say("Own setup for this grammar point", "Ajuste propio de esta gramática")));
+    const back = element("button", "picker-own-reset", "↺ " + say("Use the one in Sources", "Usar el de Fuentes"));
+    back.type = "button";
+    back.title = say("Forget this grammar point's own choice: it shows and orders its sources as set in Sources", "Olvidar el ajuste de esta gramática: mostrará y ordenará sus fuentes como en Fuentes");
+    back.addEventListener("click", () => {
+      const before = SourceView.page(entryKey);
+      SourceView.set(entryKey, null);
+      refreshView();
+      toast(say("This grammar point follows Sources again.", "Esta gramática vuelve a seguir lo de Fuentes."),
+            [[say("Undo", "Deshacer"), () => { SourceView.set(entryKey, before); refreshView(); }]], 6000);
+    });
+    own.append(back);
+  }
+  function refreshView() {
+    hidden = new Set(onPage.filter(name => SourceView.hidden(entryKey, name)));
+    orderSources();
+    drawOwn();
+    apply();
+  }
+  setup.addEventListener("click", () => {
+    const current = [...document.querySelectorAll(".entry-content > .source-section[data-source]")].map(section => section.dataset.source).filter(name => onPage.includes(name));
+    const labelOf = name => { const chip = chips[onPage.indexOf(name)]; return (chip && chip.textContent.trim()) || name; };
+    const defaultOrder = () => SourceView.by(siteSourceOrder || current, SourceView.order());
+    sourceSetupDialog({
+      title: say(`Sources of ${entryName}`, `Fuentes de ${entryName}`),
+      intro: say("What you change here is for this grammar point only; the others follow what you set in Sources.",
+                 "Lo que cambies aquí vale solo para esta gramática; las demás siguen lo que fijaste en Fuentes."),
+      items: current.map(name => ({name, label: labelOf(name)})), hidden, siteOrder: siteSourceOrder,
+      onSave: ({order, hidden: off, moved}) => {
+        hidden = off;
+        save();
+        if (moved) {
+          const page = SourceView.page(entryKey) || {hide: [], show: []};
+          const same = moved === "site" ? false : order.join("\n") === defaultOrder().filter(name => order.includes(name)).join("\n");
+          SourceView.set(entryKey, {...page, expression: entryName, order: same ? null : order});
+        }
+        refreshView();
+      },
+      extra: [["✓ " + say("Use it on every grammar point", "Usarlo en todas las gramáticas"), ({order, hidden: off}) => {
+        for (const name of onPage) HiddenSources.set(name, off.has(name));
+        SourceView.setOrder([...order, ...SourceView.order().filter(name => !order.includes(name))]);
+        SourceView.set(entryKey, null);
+        refreshView();
+        toast("✓ " + say("Saved as the default, in Sources. Grammar points with their own setup keep it.", "Guardado como ajuste por defecto, en Fuentes. Las gramáticas con ajuste propio lo conservan."), [], 5000);
+      }, say("Make this the default for every grammar point (in Sources)", "Convertirlo en el ajuste por defecto de todas las gramáticas (en Fuentes)")]],
+    });
+  });
+  drawOwn();
   let note = "";
   let unfolded = false;
   const foldButton = element("button", "chip-fold");
   foldButton.type = "button";
-  foldButton.title = spanish ? "Las fuentes que ocultaste, en todas las gramáticas: despliégalas para volver a mostrar alguna"
-                       : "The sources you hid, on every grammar point: unfold them to show one again";
+  foldButton.title = spanish ? "Las fuentes ocultas en esta gramática: despliégalas para volver a mostrar alguna"
+                       : "The sources hidden on this grammar point: unfold them to show one again";
   foldButton.addEventListener("click", () => { unfolded = !unfolded; apply(); });
   (picker.querySelector(".picker-chips") || picker).append(foldButton);
   function apply() {
@@ -1710,9 +1984,75 @@ restorePlace();
     return node;
   };
   const intro = element("p", "sources-manage-help", say(
-    "Hide a source and it starts folded away on every grammar point (you can still open it there). Take it away and it is not shown at all, until you bring it back here.",
-    "Oculta una fuente y aparecerá plegada en todas las gramáticas (allí aún puedes abrirla). Quítala y no se mostrará en ninguna, hasta que la recuperes aquí."));
+    "Hide a source and it starts folded away on every grammar point (you can still open it there, or show it on one grammar point only). Take it away and it is not shown at all, until you bring it back here.",
+    "Oculta una fuente y aparecerá plegada en todas las gramáticas (allí aún puedes abrirla, o mostrarla solo en esa gramática). Quítala y no se mostrará en ninguna, hasta que la recuperes aquí."));
   list.before(intro);
+  // The default for every grammar point: which sources show and in what order. A grammar point
+  // can have its own ("Order and visibility" there); those are listed here, to undo them.
+  const defaults = element("div", "sources-defaults");
+  intro.after(defaults);
+  const builtinNames = () => [...list.querySelectorAll("li[data-source]")].map(item => item.dataset.source);
+  const labelOf = name => {
+    const item = list.querySelector(`li[data-source="${CSS.escape(name)}"]`);
+    return item ? (item.querySelector("h2") || item).textContent.trim() : (Edits.mine()[name] || {}).label || name;
+  };
+  function drawDefaults() {
+    defaults.replaceChildren();
+    const order = SourceView.order();
+    const setup = make("quiz-secondary", "⇅ " + say("Order and visibility", "Orden y visibilidad"),
+                       say("Which sources every grammar point shows, and in what order", "Qué fuentes muestra cada gramática y en qué orden"), () => {
+      const dropped = Dropped.all();
+      const names = [...builtinNames(), ...Object.keys(Edits.mine())].filter(name => !dropped.has(name));
+      const shown = order.length ? SourceView.by(names, order) : names;
+      sourceSetupDialog({
+        title: say("Sources on every grammar point", "Fuentes en todas las gramáticas"),
+        intro: say("The default for every grammar point. Each grammar point shows the sources it has, in this order; one with its own setup keeps it. Untouched, the order is the site's (the most complete sources first, depending on the grammar point).",
+                   "El ajuste por defecto de todas las gramáticas. Cada gramática muestra las fuentes que tiene, en este orden; una con ajuste propio lo conserva. Si no lo cambias, el orden es el del sitio (que depende de cada gramática)."),
+        items: shown.map(name => ({name, label: labelOf(name)})), hidden: HiddenSources.all(),
+        onSave: ({order: next, hidden: off, moved}) => {
+          for (const name of names) HiddenSources.set(name, off.has(name));
+          if (moved === "site") SourceView.setOrder(null); else if (moved) SourceView.setOrder(next);
+          drawBuiltin(); drawMine(); drawDefaults();
+          toast("✓ " + say("Saved for every grammar point.", "Guardado para todas las gramáticas."), [], 3500);
+        },
+      });
+    });
+    defaults.append(setup);
+    defaults.append(element("span", "sources-defaults-text", order.length ? say("Your order", "Tu orden") + ": " + order.filter(name => builtinNames().includes(name) || Edits.mine()[name]).slice(0, 4).map(labelOf).join(" · ") + (order.length > 4 ? " …" : "")
+                                                                         : say("Order: the site's", "Orden: el del sitio")));
+    const pages = Object.entries(SourceView.pages());
+    if (pages.length) {
+      const own = element("details", "sources-own-pages");
+      own.append(element("summary", "", say(`${pages.length} grammar point${pages.length === 1 ? " has its" : "s have their"} own setup`,
+                                            `${pages.length} gramática${pages.length === 1 ? " tiene" : "s tienen"} ajuste propio`)));
+      const where = element("div", "own-source-uses");
+      for (const [key, page] of pages.sort((a, b) => (b[1].updated || 0) - (a[1].updated || 0))) {
+        const chip = element("span", "own-use sources-own-page");
+        const link = element("a", "", page.expression || key);
+        link.lang = "ja";
+        link.href = `${root}${edition}grammar/${key}/`;
+        const parts = [page.hide.length ? say(`${page.hide.length} hidden`, `${page.hide.length} oculta${page.hide.length === 1 ? "" : "s"}`) : "",
+                       page.show.length ? say(`${page.show.length} shown`, `${page.show.length} visible${page.show.length === 1 ? "" : "s"}`) : "",
+                       page.order ? say("own order", "orden propio") : ""].filter(Boolean);
+        chip.title = parts.join(" · ");
+        chip.append(link, make("sb-place-tool", "×", say("Back to the default", "Volver al ajuste por defecto"), () => {
+          SourceView.clear([key]); drawDefaults();
+        }));
+        where.append(chip);
+      }
+      const all = make("quiz-link", say("Back to the default on all of them", "Volver al ajuste por defecto en todas"), "", () => {
+        const before = JSON.parse(JSON.stringify(SourceView.pages()));
+        SourceView.clear();
+        drawDefaults();
+        toast(say("Every grammar point follows the default again.", "Todas las gramáticas vuelven a seguir el ajuste por defecto."),
+              [[say("Undo", "Deshacer"), () => { Object.assign(SourceView.pages(), before); Store.set(VIEW_KEY, SourceView.data, true); drawDefaults(); }]], 8000);
+      });
+      own.append(where, all);
+      defaults.append(own);
+    }
+    // The cards in your order too.
+    if (order.length) for (const name of SourceView.by(builtinNames(), order)) { const item = list.querySelector(`li[data-source="${CSS.escape(name)}"]`); if (item) list.append(item); }
+  }
   function drawBuiltin() {
     const hidden = HiddenSources.all(), dropped = Dropped.all();
     for (const item of list.querySelectorAll("li[data-source]")) {
@@ -1927,8 +2267,8 @@ restorePlace();
     }
     mineBox.append(grid);
   }
-  document.addEventListener("DOMContentLoaded", () => drawMine());
-  document.addEventListener("bees:data-changed", () => { drawBuiltin(); drawMine(); });
+  document.addEventListener("DOMContentLoaded", () => { drawMine(); drawDefaults(); });
+  document.addEventListener("bees:data-changed", () => { drawBuiltin(); drawMine(); drawDefaults(); });
   if (location.hash === "#mine") setTimeout(() => mineBox.scrollIntoView({block: "start"}), 50);
 })();
 
@@ -2068,7 +2408,7 @@ const helpPage = document.querySelector("#help");
 if (helpPage) {
   const groups = {
     library: ["bees-library-filters", "bees-notes-view"],
-    entry: ["bees-hidden-sources", "bees-dropped-sources", "bees-entry-levels"],
+    entry: ["bees-hidden-sources", "bees-dropped-sources", "bees-entry-levels", "bees-entry-view"],
     study: ["bees-notes-filter", "bees-notes-jump", "bees-notes-full", "bees-notes-open"],
     view: ["bees-hide-furigana", "bees-dark", "bees-prefs"],
     practice: ["bees-practice-prefs", "bees-quiz-open", "bees-quiz-filter", "bees-exam-draft"],
@@ -2082,6 +2422,7 @@ if (helpPage) {
       for (const name of groups[node.dataset.reset] || []) { try { localStorage.removeItem(name); } catch { /* ignore */ } }
       if (["view", "all"].includes(node.dataset.reset)) { setFurigana(false); setDark(systemDark.matches, false); }
       if (["study", "all"].includes(node.dataset.reset)) { try { sessionStorage.removeItem("bees-notes-tab"); } catch { /* ignore */ } }
+      if (node.dataset.reset === "entry") { SourceView.data = null; Prefs.set("sourceOrder", null); }
       // The filters of each source's list (kept for this tab).
       if (["library", "all"].includes(node.dataset.reset)) {
         try { for (const name of Object.keys(sessionStorage)) if (name.startsWith("bees-source-filter:")) sessionStorage.removeItem(name); } catch { /* ignore */ }
@@ -2202,10 +2543,24 @@ async function libraryOrder() {
   }
   return list;
 }
+// The list you came from (a search, the library as filtered, your notes) if there is one;
+// otherwise the library in its order and with the filters it remembers.
 async function goToGrammar(delta) {
+  const key = entryPage.dataset.studyKey;
+  const trail = Trail.here(key);
+  if (trail) {
+    const target = trail.keys[trail.keys.indexOf(key) + delta];
+    if (!target) {
+      toast(spanish ? (delta > 0 ? "Es la última de la lista de la que vienes." : "Es la primera de la lista de la que vienes.")
+                    : (delta > 0 ? "This is the last one of the list you came from." : "This is the first one of the list you came from."), [], 3500);
+      return;
+    }
+    Trail.go(trail, target);
+    location.href = `${root}${edition}grammar/${target}/`;
+    return;
+  }
   let list;
   try { list = await libraryOrder(); } catch { return; }
-  const key = entryPage.dataset.studyKey;
   let at = list.findIndex(r => slugOf(r.path) === key);
   if (at < 0) { list = libraryRecords; at = list.findIndex(r => slugOf(r.path) === key); }
   const target = at < 0 ? null : list[at + delta];
@@ -2228,7 +2583,19 @@ if (entryPage) {
   next.title = `${t("In the library's order, with its saved filters")} — Shift+J`;
   previous.addEventListener("click", () => goToGrammar(-1));
   next.addEventListener("click", () => goToGrammar(1));
-  pager.append(previous, next);
+  // Where "next" goes: the list you came from, and where you are in it.
+  const trail = Trail.here(entryPage.dataset.studyKey);
+  const where = element("span", "pager-where");
+  if (trail) {
+    const at = trail.keys.indexOf(entryPage.dataset.studyKey);
+    where.textContent = `${trail.label || (spanish ? "Tu lista" : "Your list")} · ${at + 1} ${spanish ? "de" : "of"} ${trail.keys.length}`;
+    const title = spanish ? `Siguiente y anterior según ${trail.label || "la lista de la que vienes"}` : `Next and previous follow ${trail.label || "the list you came from"}`;
+    previous.title = `${title} — Shift+K`;
+    next.title = `${title} — Shift+J`;
+    previous.disabled = at === 0;
+    next.disabled = at === trail.keys.length - 1;
+  } else where.textContent = spanish ? "La biblioteca, con sus filtros" : "The library, with its filters";
+  pager.append(previous, where, next);
   entryPage.append(pager);
   document.addEventListener("keydown", event => {
     if (!["j", "k", "J", "K"].includes(event.key) || event.ctrlKey || event.metaKey || event.altKey || typing()) return;
@@ -2614,7 +2981,7 @@ if (studyPage) {
     saveNow();
     panel.hidden = true;
     document.body.classList.remove("notes-open", "notes-full");
-    try { localStorage.removeItem("bees-notes-open"); } catch { /* ignore */ }
+    try { localStorage.removeItem("bees-notes-open"); sessionStorage.removeItem("bees-notes-full-once"); } catch { /* ignore */ }
     refresh(false);
   }
   close.addEventListener("click", () => closeByHand());
@@ -2623,11 +2990,13 @@ if (studyPage) {
   // Escape: out of full screen first, then closes (wherever the focus is).
   document.addEventListener("keydown", event => {
     if (event.key !== "Escape" || panel.hidden) return;
-    if (isFull()) setFull(false);
+    // Opened full screen from Notes: Esc goes straight back there.
+    if (isFull() && !(returnTo && fullOnce())) setFull(false);
     else if (!closeByHand()) notesButton.focus();
   });
 
   function isFull() { return panel.classList.contains("full"); }
+  function fullOnce() { try { return !!sessionStorage.getItem("bees-notes-full-once"); } catch { return false; } }
   // "On screen" means nothing when the panel covers the page: full screen offers the other
   // filters and shows all sources; back at the side, the saved choice returns.
   function screenMode() {
@@ -2645,7 +3014,7 @@ if (studyPage) {
     expand.textContent = on ? "⤡" : "⤢";
     expand.title = t(on ? "Back to the side" : "Full screen");
     expand.setAttribute("aria-label", expand.title);
-    try { on ? localStorage.setItem("bees-notes-full", "1") : localStorage.removeItem("bees-notes-full"); } catch { /* ignore */ }
+    try { on ? localStorage.setItem("bees-notes-full", "1") : (localStorage.removeItem("bees-notes-full"), sessionStorage.removeItem("bees-notes-full-once")); } catch { /* ignore */ }
     layout();
     measure(); applyFilter();
   }
@@ -2723,7 +3092,7 @@ if (studyPage) {
   }
   // Another tab of this site changed the notes.
   addEventListener("storage", event => { if (event.key === STUDY_KEY) { Study.load(); refresh(); } });
-  try { if (localStorage.getItem("bees-notes-full")) { panel.classList.add("full"); expand.textContent = "⤡"; expand.title = t("Back to the side"); screenMode(); } } catch { /* ignore */ }
+  try { if (localStorage.getItem("bees-notes-full") || fullOnce()) { panel.classList.add("full"); expand.textContent = "⤡"; expand.title = t("Back to the side"); screenMode(); } } catch { /* ignore */ }
   refresh();
   // The panel stays open from one grammar to the next.
   if (localStorage.getItem("bees-notes-open")) {
@@ -2879,6 +3248,7 @@ if (notesPage) {
       const name = element("a", "notes-card-title", i.expression || key);
       name.href = pathOf(key);
       name.lang = "ja";
+      name.addEventListener("click", () => notesTrail(key));
       top.append(name);
       for (const value of levelsOf(key)) top.append(element("span", "level " + value.toLowerCase(), value));
       if (i.studied) top.append(element("span", "notes-badge studied", "✓ " + t("Studied")));
@@ -2958,12 +3328,17 @@ if (notesPage) {
     }
   }
   // Opening a grammar point in study mode; closing it brings you back here.
+  // Opening a grammar point in study mode, full screen; closing it brings you back here, and
+  // "next grammar" goes through the notes of this list.
   function studyHere(key) {
     try {
       localStorage.setItem("bees-notes-open", "1");
       sessionStorage.setItem("bees-study-return", JSON.stringify({key, url: location.href, at: Date.now()}));
+      sessionStorage.setItem("bees-notes-full-once", "1");
     } catch { /* ignore */ }
+    notesTrail(key);
   }
+  const notesTrail = key => Trail.set(lastShown.includes(key) ? lastShown : [key], spanish ? "Tus notas" : "Your notes", key);
   // Reading the notes one by one, in the order and with the filters of the list now.
   function readNotes(key) {
     const keys = lastShown.includes(key) ? lastShown : [key];
