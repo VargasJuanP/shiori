@@ -374,6 +374,36 @@ const Questions = {
   },
 };
 
+// Material several questions depend on: a reading text, a recording, a picture or a video. How it
+// shows in a practice or exam (show): with each question ("each"), first and then with a way
+// back to it ("back"), or only first ("once"). Its sound and video play `plays` times in all,
+// for all its questions (0: no limit), and can start on their own (autoplay).
+const MATERIALS_KEY = "bees-materials";
+const MATERIAL_SHOWS = ["each", "back", "once"];
+const Materials = {
+  data: {v: 1, materials: {}},
+  load() { const data = Store.get(MATERIALS_KEY); this.data = data && data.materials && typeof data.materials === "object" ? data : {v: 1, materials: {}}; },
+  save() { return Store.set(MATERIALS_KEY, this.data); },
+  all() { return Object.values(this.data.materials).sort((a, b) => (b.updated || 0) - (a.updated || 0)); },
+  get(id) { return id ? this.data.materials[id] || null : null; },
+  put(material) {
+    const now = Date.now();
+    const clean = {id: material.id || newId(), title: String(material.title || "").trim().slice(0, 120), body: String(material.body || ""),
+                   show: MATERIAL_SHOWS.includes(material.show) ? material.show : "each", plays: Math.max(0, Math.min(9, Number(material.plays) || 0)),
+                   autoplay: !!material.autoplay, created: material.created || now, updated: now};
+    this.data.materials[clean.id] = clean;
+    this.save();
+    return clean;
+  },
+  remove(id) { delete this.data.materials[id]; this.save(); },
+  questions(id) { return Questions.all().filter(q => q.material === id).sort((a, b) => (a.created || 0) - (b.created || 0)); },
+  name(material) {
+    if (!material) return spanish ? "Material eliminado" : "Deleted material";
+    return (material.title || "").trim() || Describe.plain(material.body, 60) || (spanish ? "Material sin título" : "Untitled material");
+  },
+};
+Materials.load();
+
 // A bank is yours: a name, a description, a colour, and the questions you put in it, in your
 // order. A question can be in several banks, or in none.
 const BANKS_KEY = "bees-banks";
@@ -738,7 +768,7 @@ const Describe = {
   },
 };
 addEventListener("storage", event => {
-  const store = {[QUESTIONS_KEY]: Questions, [BANKS_KEY]: Banks, [RESULTS_KEY]: Results, [EDITS_KEY]: Edits}[event.key];
+  const store = {[QUESTIONS_KEY]: Questions, [BANKS_KEY]: Banks, [RESULTS_KEY]: Results, [EDITS_KEY]: Edits, [MATERIALS_KEY]: Materials}[event.key];
   if (store) { store.load(); document.dispatchEvent(new Event("bees:data-changed")); }
 });
 
@@ -1148,7 +1178,7 @@ const Backup = {
       try { const data = await Images.dataUrl("img:" + id); if (data) images[id] = data; } catch { /* ignore */ }
     }
     return {app: "shiori", v: 3, exported: new Date().toISOString(), grammars: Study.data.grammars,
-            questions: Questions.data.questions, banks: Banks.data.banks, results: [],
+            questions: Questions.data.questions, materials: Materials.data.materials, banks: Banks.data.banks, results: [],
             edits: Edits.data.pages, mine: Edits.mine(), exams: (Store.get("bees-exams") || {exams: {}}).exams,
             settings: {prefs: Prefs.all(), hiddenSources: [...HiddenSources.all()], droppedSources: [...Dropped.all()], entryView: SourceView.pages()},
             formats: (Store.get("bees-formats") || {formats: {}}).formats, hiddenFormats: (Store.get("bees-formats") || {}).hidden || [],
@@ -1178,6 +1208,8 @@ const Backup = {
     };
     counts.grammars = merge(Study.data.grammars, data.grammars, i => i.updated || 0);
     counts.questions = merge(Questions.data.questions, data.questions, q => q.updated || 0);
+    counts.materials = merge(Materials.data.materials, data.materials && typeof data.materials === "object" ? data.materials : {}, m => m.updated || 0);
+    Materials.save();
     counts.banks = merge(Banks.data.banks, data.banks, b => b.updated || 0);
     const known = new Set(Results.data.sessions.map(s => s.id));
     for (const session of Array.isArray(data.results) ? data.results : []) {
@@ -2444,7 +2476,7 @@ if (helpPage) {
   const remove = keys => { for (const key of keys) Store.remove(key); };
   const WIPES = {
     notes: {keys: ["bees-study"], count: async () => Object.keys(stored("bees-study").grammars || {}).length, unit: say("grammar points", "gramáticas")},
-    questions: {keys: ["bees-questions", "bees-banks", "bees-quiz-filter", "bees-answers", "bees-practice-setup"], count: async () => Object.keys(stored("bees-questions").questions || {}).length, unit: say("questions", "preguntas")},
+    questions: {keys: ["bees-questions", "bees-banks", "bees-quiz-filter", "bees-answers", "bees-practice-setup", "bees-materials"], count: async () => Object.keys(stored("bees-questions").questions || {}).length, unit: say("questions", "preguntas")},
     exams: {keys: ["bees-exams", "bees-results", "bees-exam-progress", "bees-exam-draft"],
             count: async () => Object.keys(stored("bees-exams").exams || {}).length, unit: say("exams", "exámenes")},
     edits: {keys: ["bees-edits", "bees-edit-resume"], count: async () => Object.keys(stored("bees-edits").pages || {}).length, unit: say("pages", "páginas")},
@@ -3248,7 +3280,8 @@ if (notesPage) {
       const name = element("a", "notes-card-title", i.expression || key);
       name.href = pathOf(key);
       name.lang = "ja";
-      name.addEventListener("click", () => notesTrail(key));
+      // From Notes everything opens in study mode, full screen (a new tab: the page as it is).
+      name.addEventListener("click", event => { if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) studyHere(key); else notesTrail(key); });
       top.append(name);
       for (const value of levelsOf(key)) top.append(element("span", "level " + value.toLowerCase(), value));
       if (i.studied) top.append(element("span", "notes-badge studied", "✓ " + t("Studied")));

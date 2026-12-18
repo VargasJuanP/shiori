@@ -31,24 +31,25 @@ function btn(className, text, title, iconOnly = false) {
   if (title && iconOnly) node.setAttribute("aria-label", title);
   return node;
 }
-// Questions on the same reading text stay together, in their order (as in the JLPT).
+// Questions on the same shared material (or the same reading text) stay together, in their order (as in the JLPT).
+const textKey = q => (q.material && Materials.get(q.material) ? "m:" + q.material : "") || (q.passage || "").trim();
 function groupTexts(list) {
   const groups = new Map();
-  list.forEach((q, i) => { const key = (q.passage || "").trim() || "#" + i; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(q); });
+  list.forEach((q, i) => { const key = textKey(q) || "#" + i; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(q); });
   return [...groups.values()].flat();
 }
 function shuffleKeepingTexts(list) {
   const groups = new Map();
-  list.forEach((q, i) => { const key = (q.passage || "").trim() || "#" + i; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(q); });
+  list.forEach((q, i) => { const key = textKey(q) || "#" + i; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(q); });
   return shuffle([...groups.values()]).flat();
 }
 // The first `count` questions, without cutting a reading text's questions in two.
 function takeKeepingTexts(list, count) {
   const out = [];
   for (let i = 0; i < list.length && out.length < count; i++) {
-    const key = (list[i].passage || "").trim();
+    const key = textKey(list[i]);
     out.push(list[i]);
-    while (key && i + 1 < list.length && (list[i + 1].passage || "").trim() === key) out.push(list[++i]);
+    while (key && i + 1 < list.length && textKey(list[i + 1]) === key) out.push(list[++i]);
   }
   return out;
 }
@@ -175,6 +176,30 @@ function mediaButtons(target, {compact = false} = {}) {
   return box;
 }
 // A dialog over the page; Escape or the × closes it.
+// A menu stays inside the window: moved sideways if it would stick out, and opened upwards
+// when there is more room above than below.
+function placeMenu(menu) {
+  const box = menu.querySelector(":scope > .bank-export-menu");
+  const summary = menu.querySelector(":scope > summary");
+  if (!box || !summary) return;
+  Object.assign(box.style, {transform: "", top: "", bottom: "", maxHeight: ""});
+  const width = document.documentElement.clientWidth, height = innerHeight;
+  const r = box.getBoundingClientRect();
+  let dx = 0;
+  if (r.right > width - 8) dx = width - 8 - r.right;
+  if (r.left + dx < 8) dx = 8 - r.left;
+  if (dx) box.style.transform = `translateX(${Math.round(dx)}px)`;
+  const s = summary.getBoundingClientRect();
+  const below = height - s.bottom - 12, above = s.top - 12;
+  if (r.height > below && above > below) Object.assign(box.style, {top: "auto", bottom: "calc(100% + 4px)", maxHeight: Math.round(above) + "px"});
+  else box.style.maxHeight = Math.round(Math.max(180, below)) + "px";
+}
+document.addEventListener("toggle", event => {
+  const menu = event.target;
+  if (menu instanceof HTMLDetailsElement && menu.open && menu.classList.contains("bank-export")) requestAnimationFrame(() => placeMenu(menu));
+}, true);
+addEventListener("resize", () => { for (const menu of document.querySelectorAll("details.bank-export[open]")) placeMenu(menu); });
+
 function modal(title, content, {wide = false, onClose, canClose} = {}) {
   const shade = element("div", "modal-shade");
   const box = element("div", "modal" + (wide ? " wide" : ""));
@@ -412,7 +437,9 @@ const promptText = q => (/^[🖼\s]+$/u.test(plain(q.prompt)) && plain(q.instruc
 
 // --- a question on screen ------------------------------------------------------------------
 // `item` holds the answer and the shuffled order of its options, so both survive a redraw.
-function questionView(item, {locked = false, onChange = () => {}} = {}) {
+// material: how a shared material shows: "inline" (with the question), "back" (folded, to go
+// back to it), "none" (seen once, before its questions) or "details" (folded, outside a practice).
+function questionView(item, {locked = false, onChange = () => {}, material = "details"} = {}) {
   const q = item.q;
   const box = element("div", "qv qv-type-" + q.type);
   if (q.size) box.classList.add("qv-size-" + q.size);
@@ -425,7 +452,19 @@ function questionView(item, {locked = false, onChange = () => {}} = {}) {
     box.append(instruction);
   }
   // A reading text (or a picture, a recording) that several questions share, as in the JLPT.
-  if ((q.passage || "").trim()) {
+  const shared = Materials.get(q.material);
+  if (shared) {
+    if (material !== "none") {
+      const inline = material === "inline";
+      const holder = element(inline ? "div" : "details", "qv-material" + (inline ? "" : " qv-material-back"));
+      const body = renderMarkdown(shared.body || "");
+      body.classList.add("qv-passage");
+      if (inline) { if (shared.title) holder.append(element("p", "qv-material-title", "📄 " + shared.title)); }
+      else holder.append(element("summary", "", "📄 " + (material === "back" ? L("Back to the material", "Volver al material") : L("Material", "Material")) + (shared.title ? ": " + shared.title : "")));
+      holder.append(body);
+      box.append(holder);
+    }
+  } else if ((q.passage || "").trim()) {
     const passage = renderMarkdown(q.passage);
     passage.classList.add("qv-passage");
     box.append(passage);
@@ -715,6 +754,12 @@ function startRunner(options) {
   const deadline = o.resume ? o.resume.deadline : o.limit ? started + o.limit * 1000 : 0;
   let index = o.resume ? Math.min(o.resume.index, items.length - 1) : 0;
   let finished = false;
+  // Shared materials: shown once before their questions (matSeen), and their plays counted
+  // over the whole set, not per question (matPlays, matAuto).
+  const matSeen = (o.resume && o.resume.matSeen) || {};
+  const matPlays = (o.resume && o.resume.matPlays) || {};
+  const matAuto = (o.resume && o.resume.matAuto) || {};
+  let onMaterial = null;
   const before = document.activeElement;
 
   const shade = element("div", "runner");
@@ -753,7 +798,7 @@ function startRunner(options) {
   const save = () => {
     if (!exam || finished || o.kind === "preview") return;
     Store.set(PROGRESS_KEY, {title: o.title, started, deadline, index, limit: o.limit, passing: o.passing,
-                             template: o.template, kind: o.kind, banks: o.banks,
+                             template: o.template, kind: o.kind, banks: o.banks, matSeen, matPlays, matAuto,
                              items: items.map(({q, ...rest}) => rest)}, true);
   };
 
@@ -777,12 +822,48 @@ function startRunner(options) {
   }
   let view = null;
   const stopMedia = () => { for (const media of shade.querySelectorAll("audio, video")) media.pause(); };
+  const materialOf = item => Materials.get(item.q.material);
+  const setSize = m => firstItems().filter(i => i.q.material === m.id).length;
+  // The material first, on its own, when its questions do not show it themselves.
+  function drawMaterial(item, m) {
+    stopMedia();
+    onMaterial = m;
+    const head = element("div", "runner-meta");
+    const n = setSize(m);
+    head.append(element("span", "runner-type", "📄 " + L("Material", "Material")),
+                element("span", "runner-source", L(`${n} question${n === 1 ? "" : "s"} on it`, `${n} pregunta${n === 1 ? "" : "s"} sobre él`)));
+    const holder = element("div", "qv qv-material-intro");
+    if (m.title) holder.append(element("h3", "qv-material-title", m.title));
+    const body = renderMarkdown(m.body || "");
+    body.classList.add("qv-passage");
+    holder.append(body);
+    const rules = [m.show === "once" ? L("You see it only now: the questions do not show it again.", "Solo lo ves ahora: las preguntas no lo vuelven a mostrar.")
+                                     : L("Each question lets you go back to it (📄 Back to the material).", "Desde cada pregunta podrás volver a él (📄 Volver al material).")];
+    if (m.plays) rules.push(L(`Its audio and video play ${m.plays === 1 ? "once" : m.plays + " times"} in the whole set.`,
+                              `Su audio y vídeo se reproducen ${m.plays === 1 ? "una vez" : m.plays + " veces"} en todo el conjunto.`));
+    holder.append(element("p", "qv-material-rule", "ⓘ " + rules.join(" ")));
+    card.replaceChildren(head, holder);
+    mediaRules(holder, item, m);
+    count.textContent = `${Math.min(index + 1, items.length)}/${items.length}`;
+    qtimer.hidden = true;
+    buttons();
+    main.scrollTop = 0;
+  }
+  function startSet() {
+    if (!onMaterial) return;
+    matSeen[onMaterial.id] = true;
+    save();
+    draw();
+  }
   function draw() {
     const item = current();
     const locked = !exam && item.checked;
+    onMaterial = null;
+    const m = materialOf(item);
+    if (m && m.show !== "each" && !matSeen[m.id] && !locked && !item.expired) return drawMaterial(item, m);
     stopMedia();
     card.replaceChildren(meta(item));
-    view = questionView(item, {locked, onChange: buttons});
+    view = questionView(item, {locked, onChange: buttons, material: !m ? "none" : m.show === "each" ? "inline" : m.show === "back" ? "back" : "none"});
     card.append(view);
     // A question whose own time ran out in an exam can be seen, not changed.
     if (exam && item.expired) {
@@ -809,19 +890,30 @@ function startRunner(options) {
     if (!locked) setTimeout(() => (view.focusFirst() || null), 0);
   }
   // Sound and video of a question: played at most `plays` times (as in the JLPT listening
-  // section), and started on their own when `autoplay` is set. Counted per question.
-  async function mediaRules(node, item) {
+  // section), and started on their own when `autoplay` is set. Counted per question; those of
+  // a shared material are counted over all its questions, with the material's own settings.
+  async function mediaRules(node, item, material = null) {
     const q = item.q;
-    const plays = Math.max(0, Number(q.plays) || 0);
-    if (!plays && !q.autoplay) return;
+    const m = material || Materials.get(q.material);
     const boxes = [...node.querySelectorAll(".note-rendered")].filter(box => box.media);
-    const players = (await Promise.all(boxes.map(box => box.media))).flat().filter(media => media.isConnected);
-    if (!players.length || !node.isConnected || current() !== item) return;
+    const lists = await Promise.all(boxes.map(box => box.media));
+    if (!node.isConnected || current() !== item) return;
+    const own = [], shared = [];
+    boxes.forEach((box, k) => (m && (material || box.closest(".qv-material")) ? shared : own).push(...lists[k].filter(media => media.isConnected)));
     item.plays ||= {};
+    limitPlays(own, Math.max(0, Number(q.plays) || 0), item.plays);
+    if (q.autoplay && !item.autoplayed && own.length) { item.autoplayed = true; save(); playFirst(own); }
+    if (m && shared.length) {
+      limitPlays(shared, Math.max(0, Number(m.plays) || 0), matPlays[m.id] ||= {});
+      if (m.autoplay && !matAuto[m.id]) { matAuto[m.id] = true; save(); playFirst(shared); }
+    }
+  }
+  function playFirst(players) { const first = players[0]; if (first.playOnce) first.playOnce(); else first.play().catch(() => {}); }
+  function limitPlays(players, plays, counts) {
+    if (!plays) return;
     players.forEach((media, k) => {
-      if (!plays) return;
       media.controls = false;
-      const used = () => item.plays[k] || 0;
+      const used = () => counts[k] || 0;
       const button = btn("qv-play", "");
       const label = () => {
         const left = plays - used();
@@ -831,10 +923,10 @@ function startRunner(options) {
       };
       media.playOnce = () => {
         if (used() >= plays || !media.paused) return;
-        item.plays[k] = used() + 1;
+        counts[k] = used() + 1;
         save();
         media.currentTime = 0;
-        media.play().catch(() => { item.plays[k] = used() - 1; label(); });
+        media.play().catch(() => { counts[k] = used() - 1; label(); });
         label();
       };
       button.addEventListener("click", media.playOnce);
@@ -842,12 +934,6 @@ function startRunner(options) {
       media.after(button);
       label();
     });
-    if (q.autoplay && !item.autoplayed) {
-      item.autoplayed = true;
-      save();
-      const first = players[0];
-      if (first.playOnce) first.playOnce(); else first.play().catch(() => {});
-    }
   }
   function showHint() {
     const item = current();
@@ -858,7 +944,7 @@ function startRunner(options) {
   }
   // A question's own time limit: counted while it is on screen and still open.
   let lastTick = Date.now();
-  const clockOpen = item => !!item && Number(item.q.seconds) > 0 && !finished &&
+  const clockOpen = item => !!item && Number(item.q.seconds) > 0 && !finished && !onMaterial &&
     (item.q.type === "card" ? !item.revealed : exam ? !item.expired : !item.checked);
   function questionClock() {
     const now = Date.now();
@@ -902,6 +988,12 @@ function startRunner(options) {
     const right = element("div", "runner-actions");
     bottom.append(left, right);
     const add = (where, className, text, action, title) => { const node = btn(className, text, title); node.addEventListener("click", action); where.append(node); return node; };
+    if (onMaterial) {
+      if (exam) add(left, "runner-secondary", "← " + L("Previous", "Anterior"), () => go(-1)).disabled = index === 0;
+      const n = setSize(onMaterial);
+      add(right, "runner-primary", L(`Start the questions (${n}) →`, `Empezar las preguntas (${n}) →`), startSet, "Enter");
+      return;
+    }
     if ((q.hint || "").trim() && !item.hintShown && !(exam ? item.expired : item.checked)) add(left, "runner-secondary", "💡 " + L("Hint", "Pista"), showHint, "H");
     if (exam) {
       add(left, "runner-secondary", "← " + L("Previous", "Anterior"), () => go(-1)).disabled = index === 0;
@@ -1113,6 +1205,7 @@ function startRunner(options) {
     if (event.key === "Enter" && !event.isComposing && event.keyCode !== 229) {
       if (active && active.closest(".runner-bottom, .runner-top, .runner-palette")) return;  // a focused button clicks itself
       event.preventDefault();
+      if (onMaterial) return startSet();
       if (exam) { if (item.q.type === "card" && !item.revealed) reveal(); else if (index < items.length - 1) go(1); else submit(); return; }
       if (item.q.type === "card" && !item.revealed) return reveal();
       if (item.q.type === "card") return;
@@ -1120,6 +1213,7 @@ function startRunner(options) {
       return;
     }
     if (inField || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (onMaterial) { if (exam && event.key === "ArrowLeft") { event.preventDefault(); go(-1); } return; }
     if (event.key === " " && item.q.type === "card" && !item.revealed) { event.preventDefault(); reveal(); return; }
     if (/^[1-9]$/.test(event.key)) {
       const k = Number(event.key) - 1;
@@ -1268,9 +1362,9 @@ const blankQuestion = () => ({
   ...EXTRAS,
 });
 // Optional settings of a question; a setting left as here is not stored.
-const EXTRAS = {passage: "", hint: "", tags: [], points: 1, seconds: 0, size: "", furigana: "", plays: 0, autoplay: false, layout: "list", tolerance: "normal"};
+const EXTRAS = {passage: "", material: "", hint: "", tags: [], points: 1, seconds: 0, size: "", furigana: "", plays: 0, autoplay: false, layout: "list", tolerance: "normal"};
 const COMMON = ["id", "type", "format", "instruction", "grammar", "expression", "levels", "source", "sourceLabel", "entry", "entryLabel", "prompt", "explanation",
-                "passage", "hint", "tags", "points", "seconds", "size", "furigana", "plays", "autoplay", "created", "updated"];
+                "passage", "material", "hint", "tags", "points", "seconds", "size", "furigana", "plays", "autoplay", "created", "updated"];
 const OWN = {choice: ["options", "shuffle", "layout"], truefalse: ["answer"], cloze: ["text", "bank", "distractors", "tolerance"], short: ["answers", "tolerance"],
              order: ["chunks"], match: ["pairs"], card: ["back"], star: ["before", "pieces", "star", "after"]};
 const allTags = () => [...new Set(Questions.all().flatMap(q => q.tags || []))].sort((a, b) => a.localeCompare(b, spanish ? "es" : "en"));
@@ -1285,6 +1379,7 @@ function cleanQuestion(draft) {
   if (q.chunks) q.chunks = q.chunks.map(c => c.trim()).filter(Boolean);
   if (q.pieces) { q.pieces = q.pieces.map(c => String(c).trim()).filter(Boolean); q.star = Math.min(Number(q.star) || 0, Math.max(0, q.pieces.length - 1)); }
   if (q.pairs) q.pairs = q.pairs.filter(p => p.left.trim() && p.right.trim()).map(p => ({left: p.left.trim(), right: p.right.trim()}));
+  if (q.material) delete q.passage;
   return q;
 }
 // More ready-made formats, for media and everyday practice (not JLPT tasks).
@@ -1550,8 +1645,21 @@ function rateNode(q, className = "q-rate") {
 // A bank's filter: every condition you set must hold; within one, any of its values will do.
 // {levels, tags, types, formats, grammars, states: [...], min, max: success rate %, days: not
 // answered for that many days, text: words in the question}.
+// The name of a question's source ("" when it has none), as its questions show it.
+function sourceName(id) {
+  if (!id) return L("No source", "Sin fuente");
+  const q = Questions.all().find(q => q.source === id && q.sourceLabel);
+  return q ? q.sourceLabel : id;
+}
+// Sources used by questions: [[id, name, count]], most used first.
+function usedSources(list) {
+  const counts = new Map();
+  for (const q of list) counts.set(q.source || "", (counts.get(q.source || "") || 0) + 1);
+  return [...counts].map(([id, n]) => [id, sourceName(id), n]).sort((a, b) => (!a[0]) - (!b[0]) || b[2] - a[2] || a[1].localeCompare(b[1]));
+}
 function ruleMatches(q, rule) {
   const any = (wanted, values) => !wanted || !wanted.length || values.some(value => wanted.includes(value));
+  if (!any(rule.sources, [q.source || ""])) return false;
   if (!any(rule.levels, q.levels && q.levels.length ? q.levels : [""])) return false;
   if (!any(rule.tags, q.tags || [])) return false;
   if (!any(rule.types, [q.type])) return false;
@@ -1575,6 +1683,7 @@ function ruleText(rule = {}) {
   names(rule.types, v => (TYPES[v] || {name: v}).name);
   names(rule.formats, v => v ? "◇ " + (Formats.get(v) || {name: v}).name : L("no format", "sin formato"));
   names(rule.grammars, v => v ? (Questions.all().find(q => q.grammar === v) || {}).expression || v : L("no grammar", "sin gramática"));
+  names(rule.sources, v => v ? sourceName(v) : L("no source", "sin fuente"));
   names(rule.states, v => STATES[v].toLowerCase());
   if (rule.min != null && rule.max != null) parts.push(L(`success ${rule.min}–${rule.max} %`, `acierto ${rule.min}–${rule.max} %`));
   else if (rule.max != null) parts.push(L(`success under ${rule.max + 1} %`, `acierto < ${rule.max + 1} %`));
@@ -1680,6 +1789,8 @@ function filterEditor({title, name = "", rule = {}, onSave, saveLabel = L("Save"
     holder.append(find, group);
     box.append(row(L("Grammar point", "Gramática"), holder));
   }
+  const sources = usedSources(all);
+  if (sources.length > 1) box.append(row(L("Source", "Fuente"), pills("sources", sources), L("The source the question was written from; pick one or several.", "La fuente de la que sale la pregunta; elige una o varias.")));
   const text = element("input", "qe-input");
   text.type = "search";
   text.value = r.text || "";
@@ -1709,6 +1820,111 @@ function filterEditor({title, name = "", rule = {}, onSave, saveLabel = L("Save"
   cancel.addEventListener("click", () => close());
   save.addEventListener("click", () => { close(); onSave({name: nameInput.value.trim().slice(0, 80), rule: r}); });
   setTimeout(() => nameInput.focus(), 0);
+}
+
+// --- shared materials -------------------------------------------------------------------------
+// A text, picture, audio or video that several questions depend on, with its own rules: shown
+// with each question, or only before them (with or without going back), and how many times its
+// audio or video can play in the whole set.
+const MATERIAL_MODES = () => ({
+  each: ["📄 " + L("With each question", "Con cada pregunta"), L("It is shown next to every question, like a reading text.", "Se ve junto a cada pregunta, como un texto de lectura.")],
+  back: ["↩ " + L("Before them, can go back", "Antes, y se puede volver"), L("It is shown on its own before its questions; each question can open it again.", "Se muestra solo antes de sus preguntas; desde cada una se puede volver a abrir.")],
+  once: ["1× " + L("Only before them", "Solo antes, sin volver"), L("It is shown once before its questions and does not come back (like JLPT listening).", "Se muestra una vez antes de sus preguntas y no vuelve (como el 聴解 del JLPT).")],
+});
+function materialRules(m) {
+  const parts = [MATERIAL_MODES()[m.show || "each"][0]];
+  parts.push(m.plays ? L(`plays ${m.plays} time${m.plays === 1 ? "" : "s"} in all`, `se reproduce ${m.plays} ${m.plays === 1 ? "vez" : "veces"} en total`) : L("plays without limit", "reproducciones sin límite"));
+  if (m.autoplay) parts.push(L("starts on its own", "empieza solo"));
+  return parts.join(" · ");
+}
+function materialEditor({material = null, onSave = () => {}} = {}) {
+  const m = {title: "", body: "", show: "each", plays: 0, autoplay: false, ...(material || {})};
+  const box = element("div", "pd me-material");
+  const row = (label, content, help) => {
+    const node = element("div", "pd-row");
+    const body = element("div", "fe-body");
+    body.append(content);
+    if (help) body.append(element("p", "qe-help", help));
+    node.append(element("span", "pd-label", label), body);
+    return node;
+  };
+  const title = element("input", "qe-input");
+  title.value = m.title || "";
+  title.placeholder = L("Title (optional): e.g. Station announcement", "Título (opcional): p. ej. Aviso en la estación");
+  title.setAttribute("aria-label", L("Title", "Título"));
+  title.addEventListener("input", () => { m.title = title.value; });
+  box.append(row(L("Title", "Título"), title));
+  const body = element("textarea", "qe-text");
+  body.rows = 6;
+  body.lang = "ja";
+  body.value = m.body || "";
+  body.setAttribute("aria-label", L("The material", "El material"));
+  const preview = element("div", "me-preview");
+  let wait = 0;
+  const drawPreview = () => {
+    preview.replaceChildren();
+    if (!m.body.trim()) { preview.append(element("p", "qe-help", L("The preview shows here.", "Aquí se ve la vista previa."))); return; }
+    const shown = renderMarkdown(m.body);
+    shown.classList.add("qv-passage");
+    preview.append(shown);
+  };
+  body.addEventListener("input", () => { m.body = body.value; clearTimeout(wait); wait = setTimeout(drawPreview, 400); });
+  const holder = element("div", "me-body");
+  holder.append(body, mediaButtons(body));
+  box.append(row(L("Text, picture, audio or video", "Texto, imagen, audio o vídeo"), holder,
+                 L("Write the text, or add a link with 🔗 (a recording, a video, a picture). It can mix several.", "Escribe el texto o añade un enlace con 🔗 (una grabación, un vídeo, una imagen). Puede mezclar varios.")));
+  // How it shows
+  const modes = element("div", "me-modes");
+  const modeHelp = element("p", "qe-help");
+  const modeButtons = Object.entries(MATERIAL_MODES()).map(([value, [label, help]]) => {
+    const pill = btn("pd-pill", label);
+    pill.addEventListener("click", () => { m.show = value; syncModes(); });
+    pill.help = help;
+    pill.value = value;
+    modes.append(pill);
+    return pill;
+  });
+  const syncModes = () => { for (const pill of modeButtons) pill.setAttribute("aria-pressed", String(pill.value === m.show)); modeHelp.textContent = MATERIAL_MODES()[m.show][1]; };
+  const modeBox = element("div", "");
+  modeBox.append(modes, modeHelp);
+  box.append(row(L("How it shows", "Cómo se muestra"), modeBox));
+  // Plays in the whole set
+  const plays = element("div", "pd-pills");
+  const playButtons = [[0, L("No limit", "Sin límite")], [1, "1"], [2, "2"], [3, "3"]].map(([value, label]) => {
+    const pill = btn("pd-pill", label);
+    pill.addEventListener("click", () => { m.plays = value; syncPlays(); });
+    pill.value = value;
+    plays.append(pill);
+    return pill;
+  });
+  const syncPlays = () => { for (const pill of playButtons) pill.setAttribute("aria-pressed", String(pill.value === (m.plays || 0))); };
+  box.append(row(L("Plays", "Reproducciones"), plays, L("How many times its audio or video can play in the whole set of questions, not in each one.", "Cuántas veces puede reproducirse su audio o vídeo en todo el conjunto de preguntas, no en cada una.")));
+  const auto = element("label", "pd-check");
+  const autoBox = element("input");
+  autoBox.type = "checkbox";
+  autoBox.checked = !!m.autoplay;
+  autoBox.addEventListener("change", () => { m.autoplay = autoBox.checked; });
+  auto.append(autoBox, " " + L("Start its audio or video on its own when it appears (once per set)", "Reproducir su audio o vídeo solo al aparecer (una vez por conjunto)"));
+  box.append(row(L("Start", "Inicio"), auto));
+  box.append(row(L("Preview", "Vista previa"), preview));
+  const n = m.id ? Materials.questions(m.id).length : 0;
+  const foot = element("div", "pd-foot fe-foot");
+  const note = element("p", "fe-found-head", m.id ? L(`${questionCount(n)} depend on it.`, `Dependen de él ${questionCount(n)}.`) : "");
+  const cancel = btn("quiz-secondary", L("Cancel", "Cancelar"));
+  const save = btn("quiz-primary", L("Save", "Guardar"));
+  foot.append(note, cancel, save);
+  box.append(foot);
+  syncModes(); syncPlays(); drawPreview();
+  const close = modal(m.id ? L("Edit the material", "Editar el material") : L("New shared material", "Nuevo material compartido"), box, {wide: true});
+  cancel.addEventListener("click", () => close());
+  save.addEventListener("click", () => {
+    if (!m.body.trim()) { toast(L("Write the material or add a link first.", "Escribe el material o añade un enlace primero."), [], 3500); body.focus(); return; }
+    const saved = Materials.put(m);
+    close();
+    onSave(saved);
+    document.dispatchEvent(new Event("bees:data-changed"));
+  });
+  setTimeout(() => (m.id ? title : body).focus(), 0);
 }
 Answers.load();
 
@@ -1868,7 +2084,7 @@ function practiseDialog(pool, {title = L("Practice", "Práctica")} = {}) {
   if (!pool.length) { toast(L("There are no questions here yet.", "Aún no hay preguntas aquí."), [], 3500); return; }
   const saved = Store.get("bees-practice-setup", {}) || {};
   const state = {count: Number.isFinite(saved.count) ? saved.count : 10, pick: saved.pick || "smart", spread: saved.spread !== false,
-                 filters: {rate: new Set(), type: new Set(), format: new Set(), level: new Set(), tag: new Set()}};
+                 filters: {rate: new Set(), type: new Set(), format: new Set(), level: new Set(), tag: new Set(), source: new Set()}};
   const BAND_ORDER = ["new", "low", "mid", "high"];
   const facets = {
     rate: [L("Success rate", "Acierto"), q => [Answers.band(q.id)], v => BANDS[v], (a, b) => BAND_ORDER.indexOf(a) - BAND_ORDER.indexOf(b)],
@@ -1876,6 +2092,7 @@ function practiseDialog(pool, {title = L("Practice", "Práctica")} = {}) {
     format: [L("Format", "Formato"), q => [q.format || ""], v => v ? (Formats.get(v) || {name: v}).name : L("No format", "Sin formato")],
     level: [L("Level", "Nivel"), q => q.levels && q.levels.length ? q.levels : [""], v => v || L("No level", "Sin nivel")],
     tag: [L("Tag", "Etiqueta"), q => q.tags && q.tags.length ? q.tags : [""], v => v ? "#" + v : L("No tag", "Sin etiqueta")],
+    source: [L("Source", "Fuente"), q => [q.source || ""], v => sourceName(v)],
   };
   const passes = q => Object.entries(state.filters).every(([name, set]) => !set.size || facets[name][1](q).some(v => set.has(v)));
   const filtered = () => pool.filter(passes);
@@ -2586,13 +2803,66 @@ function questionEditor(container, {question = null, grammar = null, sources = [
     if (key) grammarSources(key).then(list => { if (sourcesFor === key) setSources(list); });
   };
   if (grammar) setSources(sources); else { onGrammarChange = () => loadSources(true); loadSources(); }
-  // A reading text shared by several questions (JLPT reading, text grammar, listening).
+  // A shared material (a text, picture or recording several questions depend on, with its own
+  // rules), or as before a text written in the question itself.
   const passageBox = element("details", "qe-more qe-passage");
-  passageBox.open = !!(draft.passage || "").trim();
-  passageBox.append(element("summary", "", "📄 " + L("Reading text, picture or recording shared by several questions (optional)", "Texto de lectura, imagen o audio común a varias preguntas (opcional)")));
-  const passage = area(draft.passage, 5, "", value => { draft.passage = value; }, true);
-  passageBox.append(passage, passage.tools, element("p", "qe-help", L("Questions with the same text are kept together, in their order, in practices and exams. To write another question on it, use “Save and add another”: the text stays.",
-                                                                      "Las preguntas con el mismo texto se mantienen juntas y en orden en prácticas y exámenes. Para escribir otra pregunta sobre él, usa «Guardar y crear otra»: el texto se conserva.")));
+  passageBox.open = !!(Materials.get(draft.material) || (draft.passage || "").trim());
+  passageBox.append(element("summary", "", "📄 " + L("Shared material: a text, picture or recording for several questions (optional)", "Material compartido: texto, imagen o audio para varias preguntas (opcional)")));
+  const materialBody = element("div", "qe-material");
+  passageBox.append(materialBody);
+  const drawMaterialPick = () => {
+    materialBody.replaceChildren();
+    const m = Materials.get(draft.material);
+    if (!m) draft.material = "";
+    const pick = element("select", "qe-input qe-material-select");
+    pick.setAttribute("aria-label", L("Shared material", "Material compartido"));
+    pick.append(new Option(L("None", "Ninguno"), ""));
+    for (const x of Materials.all()) pick.append(new Option(`${Materials.name(x)} · ${questionCount(Materials.questions(x.id).length)}`, x.id));
+    pick.append(new Option("＋ " + L("New material…", "Nuevo material…"), "+new"));
+    pick.value = m ? m.id : "";
+    pick.addEventListener("change", () => {
+      if (pick.value === "+new") { pick.value = m ? m.id : ""; materialEditor({material: (draft.passage || "").trim() ? {body: draft.passage} : null, onSave: saved => { draft.material = saved.id; drawMaterialPick(); }}); return; }
+      if (pick.value && (draft.passage || "").trim() && !confirm(L("The text written in this question is replaced by the material. Go on?", "El texto escrito en esta pregunta se sustituye por el material. ¿Seguir?"))) { pick.value = m ? m.id : ""; return; }
+      draft.material = pick.value;
+      drawMaterialPick();
+    });
+    const line = element("div", "qe-material-row");
+    line.append(pick);
+    if (m) {
+      const edit = btn("quiz-secondary", "✎ " + L("Edit the material", "Editar el material"));
+      edit.addEventListener("click", () => materialEditor({material: m, onSave: () => drawMaterialPick()}));
+      line.append(edit);
+    }
+    materialBody.append(line);
+    if (m) {
+      materialBody.append(element("p", "qe-help", materialRules(m) + ". " + L("Its questions always go together, in their order. “Save and add another” keeps it.", "Sus preguntas van siempre juntas y en orden. «Guardar y crear otra» lo conserva.")));
+      const shown = renderMarkdown(m.body || "");
+      shown.classList.add("qv-passage", "qe-material-preview");
+      materialBody.append(shown);
+      return;
+    }
+    // A text of its own, as before: questions with the same text go together too.
+    const passage = area(draft.passage, 4, "", value => { draft.passage = value; convert.hidden = !value.trim(); }, true);
+    passage.setAttribute("aria-label", L("Text of this question", "Texto de esta pregunta"));
+    const convert = btn("quiz-secondary qe-material-convert", "📄 " + L("Turn it into a shared material", "Convertirlo en material compartido"),
+                        L("Questions with this same text are linked to it too", "Las preguntas con este mismo texto también quedan ligadas a él"));
+    convert.hidden = !(draft.passage || "").trim();
+    convert.addEventListener("click", () => {
+      const text = (draft.passage || "").trim();
+      materialEditor({material: {body: draft.passage}, onSave: saved => {
+        let linked = 0;
+        for (const q of Questions.all()) if (q.id !== draft.id && (q.passage || "").trim() === text) { q.material = saved.id; delete q.passage; q.updated = Date.now(); linked++; }
+        if (linked) Questions.save();
+        draft.material = saved.id;
+        draft.passage = "";
+        drawMaterialPick();
+        if (linked) toast("✓ " + L(`${questionCount(linked)} with the same text linked too.`, `También quedan ligadas ${questionCount(linked)} con el mismo texto.`), [], 4000);
+      }});
+    });
+    materialBody.append(element("p", "qe-label-small", L("…or a text only in this question (questions with the same text go together):", "…o un texto solo en esta pregunta (las que tengan el mismo texto van juntas):")),
+                        passage, passage.tools, convert);
+  };
+  drawMaterialPick();
   form.append(passageBox);
   // Prompt
   const promptLabel = element("label", "qe-label");
@@ -2642,7 +2912,7 @@ function questionEditor(container, {question = null, grammar = null, sources = [
   // Hint, tags, points, time, look and sound: folded away until wanted.
   function moreOptions() {
     const box = element("details", "qe-more");
-    box.open = Object.keys(EXTRAS).some(key => !["layout", "tolerance"].includes(key) && JSON.stringify(draft[key] ?? EXTRAS[key]) !== JSON.stringify(EXTRAS[key]));
+    box.open = Object.keys(EXTRAS).some(key => !["layout", "tolerance", "material", "passage"].includes(key) && JSON.stringify(draft[key] ?? EXTRAS[key]) !== JSON.stringify(EXTRAS[key]));
     box.append(element("summary", "", "⚙ " + L("More options: hint, tags, points, time, size, furigana, audio", "Más opciones: pista, etiquetas, puntos, tiempo, tamaño, furigana, audio")));
     const hint = area(draft.hint, 2, "", value => { draft.hint = value; }, true);
     box.append(field(L("Hint (shown only if asked for, with 💡 or H)", "Pista (solo se muestra si la pides, con 💡 o H)"), hint));
@@ -3185,7 +3455,7 @@ if (quizPage) {
     body.append(top, holder);
     editor = questionEditor(holder, {question, grammar, sources: pageSources(), prefill, banks, onDone: (q, again) => {
       if (q) toast("✓ " + L("Question saved", "Pregunta guardada"), [], 2000);
-      if (again) openEditor(null, {type: q.type, source: q.source || "", entry: q.entry || "", passage: q.passage || "", tags: q.tags || []}, Banks.of(q.id).map(b => b.id));
+      if (again) openEditor(null, {type: q.type, source: q.source || "", entry: q.entry || "", passage: q.passage || "", material: q.material || "", tags: q.tags || []}, Banks.of(q.id).map(b => b.id));
       else drawList();
     }});
     back.addEventListener("click", () => { if (!editor.isDirty() || confirm(L("Discard the changes?", "¿Descartar los cambios?"))) drawList(); });
@@ -3401,7 +3671,7 @@ retireResults();
 // Every export is a Shiori copy (the full copy's format, with only some of its parts), so any
 // file can be imported on any page. Deleting asks nothing: the toast offers to undo it.
 const Transfer = {
-  KEYS: [STUDY_KEY, QUESTIONS_KEY, BANKS_KEY, RESULTS_KEY, EDITS_KEY, EXAMS_KEY, PREFS_KEY, HIDDEN_KEY, DROPPED_KEY, FORMATS_KEY, ANSWERS_KEY],
+  KEYS: [STUDY_KEY, QUESTIONS_KEY, BANKS_KEY, RESULTS_KEY, EDITS_KEY, EXAMS_KEY, PREFS_KEY, HIDDEN_KEY, DROPPED_KEY, FORMATS_KEY, ANSWERS_KEY, MATERIALS_KEY],
   // parts: {grammars, questions, banks, pages, exams, mine, formats}: true for all, or a list of ids;
   // `edits` instead of `pages`: edits already cut down to what is exported.
   async pack(parts) {
@@ -3415,6 +3685,8 @@ const Transfer = {
     // The formats of the questions going out (ready-made ones only if you changed them), or all yours.
     const usedFormats = new Set(Object.values(data.questions).map(q => q.format).filter(Boolean));
     data.formats = pick(Formats.data.formats, parts.formats === true ? true : [...usedFormats]);
+    // The shared materials of those questions (or all of them).
+    data.materials = pick(Materials.data.materials, parts.materials === true ? true : [...new Set(Object.values(data.questions).map(q => q.material).filter(Boolean))]);
     const images = {};
     for (const {ref} of Images.refs(JSON.stringify(data).replace(/\\"/g, '"'))) {
       const id = ref.startsWith("img:") ? ref.slice(4) : "";
@@ -3426,7 +3698,8 @@ const Transfer = {
   },
   size(data) {
     return Object.keys(data.grammars).length + Object.keys(data.questions).length + Object.keys(data.banks).length + Object.keys(data.edits).length +
-           Object.keys(data.exams).length + Object.keys(data.mine).length + data.results.length + (data.settings ? 1 : 0) + Object.keys(data.formats || {}).length;
+           Object.keys(data.exams).length + Object.keys(data.mine).length + data.results.length + (data.settings ? 1 : 0) + Object.keys(data.formats || {}).length +
+           Object.keys(data.materials || {}).length;
   },
   async download(name, parts) {
     const data = await this.pack(typeof parts === "function" ? parts() : parts);
@@ -3439,7 +3712,8 @@ const Transfer = {
   async importData(data) {
     if (data && data.app === "shiori-questions") {
       const list = Array.isArray(data.questions) ? data.questions : Object.values(data.questions || {});
-      const copy = {app: "shiori", v: 3, questions: Object.fromEntries(list.filter(q => q && q.id).map(q => [q.id, q])), images: data.images || {}};
+      const copy = {app: "shiori", v: 3, questions: Object.fromEntries(list.filter(q => q && q.id).map(q => [q.id, q])), images: data.images || {},
+                    materials: data.materials && typeof data.materials === "object" ? data.materials : {}};
       if (data.bank) {
         const id = newId();
         copy.banks = {[id]: {id, name: String(data.bank.name || L("Imported bank", "Banco importado")), description: String(data.bank.description || ""), color: data.bank.color || "",
@@ -3466,6 +3740,7 @@ const Transfer = {
     add(changed(mineBefore, mineAfter, Object.keys(data.mine || {})), ["source of yours", "sources of yours"], ["fuente propia", "fuentes propias"]);
     add(changed(examsBefore, examsAfter, Object.keys(data.exams || {})), ["exam template", "exam templates"], ["plantilla de examen", "plantillas de examen"]);
     add(counts.formats || 0, ["format", "formats"], ["formato", "formatos"]);
+    add([].concat(counts.materials || 0).reduce((a, b) => a + b, 0), ["shared material", "shared materials"], ["material compartido", "materiales compartidos"]);
     toast("✓ " + (parts.length ? L("Imported: ", "Importado: ") + parts.join(" · ") : L("Imported: nothing new.", "Importado: nada nuevo.")), [], 5000);
     document.dispatchEvent(new Event("bees:data-changed"));
     return counts;
@@ -3480,24 +3755,36 @@ const Transfer = {
       location.reload();
       return;
     }
-    const reload = () => { Study.load(); Questions.load(); Banks.load(); Results.load(); Edits.load(); Exams.load(); Formats.load(); Answers.load(); document.dispatchEvent(new Event("bees:data-changed")); done(); };
+    const reload = () => { Study.load(); Questions.load(); Banks.load(); Results.load(); Edits.load(); Exams.load(); Formats.load(); Answers.load(); Materials.load(); document.dispatchEvent(new Event("bees:data-changed")); done(); };
     reload();
     toast(message, [[L("Undo", "Deshacer"), () => {
       for (const [key, value] of Object.entries(before)) { try { value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value); } catch { /* ignore */ } }
       reload();
     }]], 10000);
   },
-  // A menu (a <details>) whose items are worked out when it opens: [[text, run, {danger, disabled, title}]].
+  // A menu (a <details>) whose items are worked out when it opens: [[text, run, {danger, disabled, title, help}]];
+  // a string among them is a heading, null a separator. A leading symbol ("🗑 Delete") goes in its own column.
   menu(label, items, className = "") {
     const menu = element("details", "bank-export data-menu " + className);
     menu.append(element("summary", "quiz-secondary", label + " ▾"));
     const box = element("div", "bank-export-menu");
+    box.setAttribute("role", "menu");
     menu.append(box);
     menu.addEventListener("toggle", () => {
       if (!menu.open) return;
       box.replaceChildren();
-      for (const [text, run, options = {}] of items()) {
-        const node = btn("ask-item" + (options.danger ? " danger" : ""), text);
+      for (const entry of items()) {
+        if (entry === null) { box.append(element("div", "ask-menu-sep")); continue; }
+        if (typeof entry === "string") { box.append(element("div", "ask-menu-head", entry)); continue; }
+        const [text, run, options = {}] = entry;
+        const node = btn("ask-item" + (options.danger ? " danger" : ""), "");
+        node.setAttribute("role", "menuitem");
+        const parts = /^(\S{1,3})\s+(.+)$/su.exec(text);
+        const icon = parts && !/[\p{L}\p{N}]/u.test(parts[1]) ? parts[1] : "";
+        const words = element("span", "ai-text");
+        words.append(element("span", "ai-label", icon ? parts[2] : text));
+        if (options.help) words.append(element("span", "ai-help", options.help));
+        node.append(element("span", "ai-icon", icon), words);
         if (options.title) node.title = options.title;
         node.disabled = !!options.disabled;
         node.addEventListener("click", () => { menu.open = false; run(); });
@@ -3615,8 +3902,8 @@ function bankForm(bank, onSave) {
 
 const practicePage = document.querySelector("#practice");
 if (practicePage) {
-  const TABS = [["banks", L("Banks", "Bancos")], ["questions", L("All questions", "Todas las preguntas")], ["formats", L("Formats", "Formatos")],
-                ["exams", L("Exams", "Exámenes")]];
+  const TABS = [["banks", L("Banks", "Bancos")], ["questions", L("All questions", "Todas las preguntas")], ["materials", L("Materials", "Materiales")],
+                ["formats", L("Formats", "Formatos")], ["exams", L("Exams", "Exámenes")]];
   const banner = element("div", "p-banner-holder");
   const nav = element("div", "practice-tabs");
   nav.setAttribute("role", "tablist");
@@ -3658,7 +3945,7 @@ if (practicePage) {
     drawBanner();
     view.replaceChildren();
     if (bank) drawBank(Banks.get(bank));
-    else ({banks: drawBanks, questions: drawQuestions, formats: drawFormats, exams: drawExams})[tab]();
+    else ({banks: drawBanks, questions: drawQuestions, materials: drawMaterials, formats: drawFormats, exams: drawExams})[tab]();
     if (render.same === key) scrollTo(0, scroll);
     render.same = key;
   }
@@ -3697,6 +3984,71 @@ if (practicePage) {
   // Banks: your own collections of questions, in your order.
   // The Import · Export · Delete bar of each tab; imports here also take exams shared with you.
   const dataBar = options => Transfer.bar({importer: data => importQuestions(data), done: () => render(), ...options});
+
+  // Materials: a text, picture, audio or video several questions depend on, with its own rules.
+  const materialState = {q: ""};
+  const MEDIA_LINK = /\.(mp3|m4a|wav|ogg|oga|opus|aac|flac|mp4|webm|mov)(\?|#|\)|$)|youtube\.com|youtu\.be|vimeo\.com/i;
+  function drawMaterials() {
+    const all = Materials.all();
+    const bar = element("div", "p-toolbar");
+    const create = btn("quiz-primary", "＋ " + L("New material", "Nuevo material"));
+    create.addEventListener("click", () => materialEditor({onSave: () => render()}));
+    bar.append(create, searchBox(materialState, L("Search materials…", "Buscar materiales…")));
+    view.append(bar);
+    const intro = element("div", "p-formats-intro");
+    intro.append(element("p", "", L("A material is a text, picture, audio or video that several questions depend on, as in JLPT reading and listening. Its questions always go together, and you choose whether it shows with each question or only before them (with or without going back), and how many times it can play in the whole set.",
+                                    "Un material es un texto, una imagen, un audio o un vídeo del que dependen varias preguntas, como en la comprensión lectora y auditiva del JLPT. Sus preguntas van siempre juntas, y tú eliges si se ve con cada pregunta o solo antes de ellas (pudiendo volver o no) y cuántas veces se puede reproducir en todo el conjunto.")));
+    view.append(intro);
+    const words = fold(materialState.q).split(" ").filter(Boolean);
+    const shown = all.filter(m => words.every(w => fold(`${m.title} ${plain(m.body)}`).includes(w)));
+    if (!all.length) { view.append(element("p", "p-empty", L("No materials yet. Make one here, or from a question (📄 Shared material).", "Aún no hay materiales. Crea uno aquí o desde una pregunta (📄 Material compartido)."))); return; }
+    if (!shown.length) { view.append(element("p", "p-empty", L("No material matches.", "Ningún material coincide."))); return; }
+    const grid = element("div", "format-grid");
+    for (const m of shown) grid.append(materialCard(m));
+    view.append(grid);
+  }
+  function materialCard(m) {
+    const list = Materials.questions(m.id);
+    const card = element("article", "format-card material-card");
+    const head = element("div", "format-head");
+    head.append(element("span", "q-type", MEDIA_LINK.test(m.body || "") ? "🎧" : "📄"), element("h3", "", Materials.name(m)));
+    card.append(head);
+    if ((m.title || "").trim() && plain(m.body).trim()) {
+      const excerpt = element("p", "format-instruction", plain(m.body));
+      excerpt.lang = "ja";
+      card.append(excerpt);
+    }
+    card.append(element("p", "bank-card-meta", materialRules(m) + ` · ${questionCount(list.length)}`));
+    if (list.length) {
+      const fold_ = element("details", "material-questions");
+      fold_.append(element("summary", "", L(`Its questions (${list.length})`, `Sus preguntas (${list.length})`)));
+      const ol = element("ol", "");
+      for (const q of list) {
+        const li = element("li", "");
+        const open = btn("quiz-link", promptText(q).slice(0, 80), L("Edit this question", "Editar esta pregunta"));
+        open.addEventListener("click", () => editInModal(q));
+        li.append(open);
+        ol.append(li);
+      }
+      fold_.append(ol);
+      card.append(fold_);
+    }
+    const tools = element("div", "bank-card-tools");
+    const make = btn("quiz-primary", "＋ " + L("Question", "Pregunta"), L("A new question on this material", "Una pregunta nueva sobre este material"));
+    make.addEventListener("click", () => editInModal(null, null, {...blankQuestion(), material: m.id}));
+    const play = btn("quiz-secondary", "▶ " + L("Practise", "Practicar"));
+    play.disabled = !list.length;
+    play.addEventListener("click", () => startRunner({title: Materials.name(m), questions: list, kind: "practice"}));
+    const edit = btn("quiz-secondary", "✎ " + L("Edit", "Editar"));
+    edit.addEventListener("click", () => materialEditor({material: m, onSave: () => render()}));
+    const drop = btn("quiz-secondary bank-delete", "🗑", L("Delete the material (its questions keep the text, written in each one)", "Eliminar el material (sus preguntas conservan el texto, escrito en cada una)"), true);
+    drop.addEventListener("click", () => Transfer.remove(
+      list.length ? L(`Material deleted; its ${list.length} questions keep the text.`, `Material eliminado; sus ${list.length} preguntas conservan el texto.`) : L("Material deleted.", "Material eliminado."),
+      () => { for (const q of list) { q.passage = m.body; delete q.material; q.updated = Date.now(); } if (list.length) Questions.save(); Materials.remove(m.id); }, () => render()));
+    tools.append(make, play, edit, drop);
+    card.append(tools);
+    return card;
+  }
 
   // Formats: ready-made ones (JLPT and more) and yours; each can be edited, copied or deleted.
   // A question made with one stays linked to it and changes with it.
@@ -3934,13 +4286,15 @@ if (practicePage) {
     const head = element("div", "bank-makeup-head");
     head.append(element("strong", "", L("Contents", "Contenido")));
     const add = Transfer.menu("＋ " + L("Add", "Añadir"), () => [
-      ["☐ " + L("Questions, one by one…", "Preguntas, una a una…"), () => pickQuestions(bank)],
-      ["🗂 " + L("A whole bank…", "Un banco entero…"), () => pickRefs(bank, "bank")],
-      ["📖 " + L("A grammar point's questions…", "Las preguntas de una gramática…"), () => pickRefs(bank, "grammar")],
-      ["◇ " + L("A format's questions…", "Las preguntas de un formato…"), () => pickRefs(bank, "format")],
-      ["# " + L("A tag's questions…", "Las preguntas de una etiqueta…"), () => pickRefs(bank, "tag")],
-      ["▤ " + L("A level's questions…", "Las preguntas de un nivel…"), () => pickRefs(bank, "level")],
-      ["🔎 " + L("A filter: level, tags, success rate, missed…", "Un filtro: nivel, etiquetas, acierto, falladas…"), () => editFilter(bank)],
+      L("Chosen by you", "Elegidas por ti"),
+      ["☐ " + L("Questions, one by one…", "Preguntas, una a una…"), () => pickQuestions(bank), {help: L("Search and tick the ones you want.", "Busca y marca las que quieras.")}],
+      L("Groups that keep up to date", "Grupos que se mantienen al día"),
+      ["🗂 " + L("A whole bank…", "Un banco entero…"), () => pickRefs(bank, "bank"), {help: L("Everything in another bank, now and later.", "Todo lo de otro banco, ahora y lo que añadas después.")}],
+      ["📖 " + L("A grammar point's questions…", "Las preguntas de una gramática…"), () => pickRefs(bank, "grammar"), {help: L("All the questions on one grammar point.", "Todas las preguntas de un punto de gramática.")}],
+      ["◇ " + L("A format's questions…", "Las preguntas de un formato…"), () => pickRefs(bank, "format"), {help: L("Those made with a format, e.g. 文法形式の判断.", "Las hechas con un formato, p. ej. 文法形式の判断.")}],
+      ["# " + L("A tag's questions…", "Las preguntas de una etiqueta…"), () => pickRefs(bank, "tag"), {help: L("Those with a tag of yours.", "Las que llevan una de tus etiquetas.")}],
+      ["▤ " + L("A level's questions…", "Las preguntas de un nivel…"), () => pickRefs(bank, "level"), {help: L("N5 to N1, by the grammar's level.", "De N5 a N1, por el nivel de la gramática.")}],
+      ["🔎 " + L("A filter…", "Un filtro…"), () => editFilter(bank), {help: L("Mix conditions: level, tags, success rate, missed last time…", "Combina condiciones: nivel, etiquetas, acierto, falladas la última vez…")}],
     ], "bank-makeup-add");
     head.append(add);
     box.append(head);
@@ -4088,11 +4442,11 @@ if (practicePage) {
     create.addEventListener("click", () => editInModal(null, [bank.id]));
     const search = searchBox(bankState, L("Search in this bank…", "Buscar en este banco…"));
     const type = typeSelect(bankState);
-    bar.append(create, element("span", "qe-spacer"), search, type, tagSelect(bankState), resultSelect(bankState, questions));
+    bar.append(create, element("span", "qe-spacer"), search, type, tagSelect(bankState), sourceSelect(bankState, questions), resultSelect(bankState, questions));
     view.append(bar);
     const words = fold(bankState.q).split(" ").filter(Boolean);
     const filtered = Boolean(words.length || bankState.type || bankState.tag || bankState.result);
-    const list = questions.filter(q => (!bankState.type || q.type === bankState.type) && tagged(q, bankState) && resulted(q, bankState) && words.every(w => searchText(q).includes(w)));
+    const list = questions.filter(q => (!bankState.type || q.type === bankState.type) && tagged(q, bankState) && sourced(q, bankState) && resulted(q, bankState) && words.every(w => searchText(q).includes(w)));
     const scope = () => (bankState.selected.size ? list.filter(q => bankState.selected.has(q.id)) : list);
     view.append(listView(list, bankState, {bank, filtered,
       empty: questions.length ? L("No question matches.", "Ninguna pregunta coincide.")
@@ -4143,7 +4497,7 @@ if (practicePage) {
     sort.value = listState.sort;
     sort.addEventListener("change", () => { listState.sort = sort.value; render(); });
     bar.append(create, group, searchBox(listState, L("Search questions, answers, grammar…", "Buscar en preguntas, respuestas, gramática…")), typeSelect(listState), sort,
-               tagSelect(listState), formatSelect(listState, all), resultSelect(listState, all), element("span", "qe-spacer"), dataBar({
+               tagSelect(listState), formatSelect(listState, all), sourceSelect(listState, all), resultSelect(listState, all), element("span", "qe-spacer"), dataBar({
       exports: () => [[L("The questions shown", "Las preguntas que se ven") + ` (${list.length})`, () => ({questions: list.map(q => q.id)}), L("questions", "preguntas")],
                       [L("All questions", "Todas las preguntas") + ` (${all.length})`, () => ({questions: true}), L("questions", "preguntas")],
                       [L("The questions shown, as CSV", "Las preguntas que se ven, en CSV"), () => exportQuestions(list, "csv"), "", {run: true}],
@@ -4155,7 +4509,7 @@ if (practicePage) {
     view.append(bar);
     const test = (groups.find(([id]) => id === listState.group) || groups[0])[2];
     const words = fold(listState.q).split(" ").filter(Boolean);
-    const list = all.filter(q => test(q) && (!listState.type || q.type === listState.type) && tagged(q, listState) && formatted(q, listState) && resulted(q, listState) && words.every(w => searchText(q).includes(w)));
+    const list = all.filter(q => test(q) && (!listState.type || q.type === listState.type) && tagged(q, listState) && formatted(q, listState) && sourced(q, listState) && resulted(q, listState) && words.every(w => searchText(q).includes(w)));
     const rateOf = q => { const rate = Answers.rate(q.id); return rate === null ? 101 : rate; };
     const sorts = {
       weak: (a, b) => rateOf(a) - rateOf(b) || (b.created || 0) - (a.created || 0),
@@ -4201,6 +4555,20 @@ if (practicePage) {
     return select;
   }
   const tagged = (q, state) => !state.tag || (q.tags || []).includes(state.tag);
+  // By source: one of them, or those without one ("-").
+  function sourceSelect(state, all) {
+    const used = usedSources(all);
+    if (state.source && !used.some(([id]) => id === (state.source === "-" ? "" : state.source))) state.source = "";
+    if (used.length < 2 && !state.source) return document.createTextNode("");
+    const select = element("select", "bank-select");
+    select.setAttribute("aria-label", L("Source", "Fuente"));
+    select.append(Object.assign(element("option", "", L("All sources", "Todas las fuentes")), {value: ""}));
+    for (const [id, name, n] of used) select.append(Object.assign(element("option", "", `${id ? name : L("No source", "Sin fuente")} (${n})`), {value: id || "-"}));
+    select.value = state.source || "";
+    select.addEventListener("change", () => { state.source = select.value; render(); });
+    return select;
+  }
+  const sourced = (q, state) => !state.source || (state.source === "-" ? !q.source : q.source === state.source);
   // How you did with them: never answered, missed last time, or a band of success rate.
   function resultSelect(state, all) {
     const select = element("select", "bank-select");
@@ -4323,7 +4691,24 @@ if (practicePage) {
     const rows = element("div", "bank-list");
     const shown = state.shown || 60;
     const groups = bank ? (bank.include || []).map(ref => [ref, new Set(Banks.refIds(ref, new Set([bank.id])))]) : [];
+    // In a bank with groups, a heading says where the questions below come from (the list is in
+    // the bank's order: those chosen one by one, then each group's); not repeated on every row.
+    const origin = q => bank.items.includes(q.id) ? "items" : groups.findIndex(([, ids]) => ids.has(q.id));
+    const perOrigin = new Map();
+    if (groups.length) for (const q of list) { const k = origin(q); perOrigin.set(k, (perOrigin.get(k) || 0) + 1); }
+    let lastOrigin = null;
     for (const q of list.slice(0, shown)) {
+      if (groups.length) {
+        const k = origin(q);
+        if (k !== lastOrigin) {
+          lastOrigin = k;
+          const heading = element("div", "bank-origin");
+          heading.append(element("span", "bank-origin-name", k === "items" ? "☐ " + L("Chosen one by one", "Elegidas una a una") : k >= 0 ? refLabel(groups[k][0]) : L("Other", "Otras")),
+                         element("span", "bank-origin-count", questionCount(perOrigin.get(k) || 0)));
+          if (k >= 0) heading.title = L("Brought by this group: they keep up to date with it", "Las trae este grupo: se mantienen al día con él");
+          rows.append(heading);
+        }
+      }
       const holder = element("div", "bank-row" + (state.selected.has(q.id) ? " selected" : ""));
       const pick = element("input");
       pick.type = "checkbox";
@@ -4332,9 +4717,11 @@ if (practicePage) {
       pick.addEventListener("change", () => { pick.checked ? state.selected.add(q.id) : state.selected.delete(q.id); render(); });
       if (bank) holder.append(element("span", "bank-pos", String(Banks.ids(bank).indexOf(q.id) + 1)));
       holder.append(pick, questionRow(q, {onEdit: question => editInModal(question), onChanged: render, bank, list}));
-      if (bank && !bank.items.includes(q.id)) {
-        const from = groups.filter(([, ids]) => ids.has(q.id)).map(([ref]) => refLabel(ref));
-        if (from.length) holder.append(element("span", "bank-why", "↳ " + L("from ", "de ") + from.join(", ")));
+      // Brought by more than one group: the others are named here (the first is the heading).
+      if (bank && groups.length && !bank.items.includes(q.id)) {
+        const k = origin(q);
+        const also = groups.filter(([, ids], i) => i !== k && ids.has(q.id)).map(([ref]) => refLabel(ref));
+        if (also.length) holder.append(element("span", "bank-why", L("also in ", "también en ") + also.join(", ")));
       }
       rows.append(holder);
     }
@@ -4402,7 +4789,7 @@ if (practicePage) {
       if (q) toast("✓ " + L("Question saved", "Pregunta guardada"), [], 2000);
       // Another one like it: same type, grammar, source, reading text and tags.
       if (again) editInModal(null, Banks.of(q.id).map(b => b.id), {type: q.type, grammar: q.grammar || "", expression: q.expression || "", levels: q.levels || [],
-                                                                  source: q.source || "", entry: q.entry || "", passage: q.passage || "", tags: q.tags || []});
+                                                                  source: q.source || "", entry: q.entry || "", passage: q.passage || "", material: q.material || "", tags: q.tags || []});
     }});
   }
 
@@ -4425,12 +4812,14 @@ if (practicePage) {
     const base = bank ? `shiori-${fileName(bank.name)}` : "shiori-questions";
     if (format === "json") {
       const images = {};
-      const text = JSON.stringify(list).replace(/\\"/g, '"');
+      const materials = Object.fromEntries([...new Set(list.map(q => q.material).filter(Boolean))].map(id => [id, Materials.get(id)]).filter(([, m]) => m));
+      const text = JSON.stringify([list, materials]).replace(/\\"/g, '"');
       for (const {ref} of Images.refs(text)) {
         if (!ref.startsWith("img:") || images[ref.slice(4)]) continue;
         try { const data = await Images.dataUrl(ref); if (data) images[ref.slice(4)] = data; } catch { /* ignore */ }
       }
       const data = {app: "shiori-questions", v: 2, questions: list, images};
+      if (Object.keys(materials).length) data.materials = materials;
       if (bank) data.bank = {name: bank.name, description: bank.description || "", color: bank.color, items: list.map(q => q.id)};
       saveFile(`${base}-${today()}.json`, "application/json", JSON.stringify(data, null, 1));
       return;
@@ -4525,11 +4914,13 @@ if (practicePage) {
         const node = btn("exam-chip", label(value));
         if (style) style(node, value);
         node.setAttribute("aria-pressed", String(chosen.includes(value)));
+        // Changed in place, not by drawing the page again: nothing moves under the pointer.
         node.addEventListener("click", () => {
           const at = chosen.indexOf(value);
           at < 0 ? chosen.push(value) : chosen.splice(at, 1);
+          node.setAttribute("aria-pressed", String(at < 0));
           saveDraft();
-          render();
+          update();
         });
         box.append(node);
       }
@@ -4569,13 +4960,14 @@ if (practicePage) {
       bankBox.append(search, bankChips, more);
       setTimeout(apply, 0);
     } else bankBox.append(bankChips);
-    form.append(row(L("Banks", "Bancos"), bankBox, element("span", "qe-help", draft.banks.length ? L(`${draft.banks.length} chosen`, `${draft.banks.length} elegido${draft.banks.length === 1 ? "" : "s"}`) : L("None chosen: all your questions.", "Ninguno elegido: todas tus preguntas."))));
+    const bankHelp = element("span", "qe-help");
+    form.append(row(L("Banks", "Bancos"), bankBox, bankHelp));
     form.append(row(L("Levels", "Niveles"), chips(LEVELS, draft.levels, v => v)));
     form.append(row(L("Types", "Tipos"), chips(Object.keys(TYPES), draft.types, type => `${TYPES[type].icon} ${TYPES[type].name}`)));
     draft.tags = (draft.tags || []).filter(tag => allTags().includes(tag));
-    if (allTags().length) form.append(row(L("Tags", "Etiquetas"), chips(allTags(), draft.tags, tag => "#" + tag),
-                                          element("span", "qe-help", draft.tags.length ? L("Questions with any of them.", "Preguntas con alguna de ellas.") : L("None chosen: any.", "Ninguna elegida: cualquiera."))));
-    const available = examPool(draft).length;
+    const tagHelp = element("span", "qe-help");
+    if (allTags().length) form.append(row(L("Tags", "Etiquetas"), chips(allTags(), draft.tags, tag => "#" + tag), tagHelp));
+    let available = examPool(draft).length;
     const count = element("input", "qe-input exam-number");
     count.type = "number";
     count.min = "1";
@@ -4586,12 +4978,14 @@ if (practicePage) {
     count.addEventListener("input", () => { draft.count = Math.max(1, Number(count.value) || 1); saveDraft(); availableText.textContent = note(); });
     form.append(row(L("How many", "Cuántas"), count, availableText));
     const modes = element("div", "exam-chips");
+    const modeButtons = [];
     for (const [value, label] of [["exam", L("Exam: corrected when you hand it in, with a clock and a pass mark; you can leave it and continue later", "Examen: se corrige al entregarlo, con reloj y nota mínima; puedes dejarlo y continuarlo después")],
                                   ["practice", L("Practice: corrected after each question, no clock; the ones you miss come back at the end", "Práctica: se corrige en cada pregunta, sin reloj; las que fallas vuelven al final")]]) {
       const node = btn("exam-chip", label);
-      node.setAttribute("aria-pressed", String(draft.mode === value));
-      node.addEventListener("click", () => { draft.mode = value; saveDraft(); render(); });
+      node.value = value;
+      node.addEventListener("click", () => { draft.mode = value; saveDraft(); update(); });
       modes.append(node);
+      modeButtons.push(node);
     }
     form.append(row(L("Mode", "Modo"), modes));
     const select = (value, options, onChange) => {
@@ -4601,17 +4995,17 @@ if (practicePage) {
       node.addEventListener("change", () => { onChange(node.value); saveDraft(); });
       return node;
     };
-    if (draft.mode === "exam") {
-      form.append(row(L("Time", "Tiempo"), select(String(draft.minutes), [["0", L("No limit", "Sin límite")], ...[5, 10, 15, 20, 30, 45, 60, 90, 120].map(m => [String(m), `${m} min`])],
-        v => { draft.minutes = Number(v); })));
-      const passing = element("input", "qe-input exam-number");
-      passing.type = "number";
-      passing.min = "0";
-      passing.max = "100";
-      passing.value = String(draft.passing);
-      passing.addEventListener("input", () => { draft.passing = Math.max(0, Math.min(100, Number(passing.value) || 0)); saveDraft(); });
-      form.append(row(L("Pass mark", "Nota para aprobar"), passing, element("span", "qe-help", L("% (0: none)", "% (0: ninguna)"))));
-    }
+    // Time and pass mark: only for an exam (hidden, not removed, for a practice).
+    const timeRow = row(L("Time", "Tiempo"), select(String(draft.minutes), [["0", L("No limit", "Sin límite")], ...[5, 10, 15, 20, 30, 45, 60, 90, 120].map(m => [String(m), `${m} min`])],
+      v => { draft.minutes = Number(v); }));
+    const passing = element("input", "qe-input exam-number");
+    passing.type = "number";
+    passing.min = "0";
+    passing.max = "100";
+    passing.value = String(draft.passing);
+    passing.addEventListener("input", () => { draft.passing = Math.max(0, Math.min(100, Number(passing.value) || 0)); saveDraft(); });
+    const passRow = row(L("Pass mark", "Nota para aprobar"), passing, element("span", "qe-help", L("% (0: none)", "% (0: ninguna)")));
+    form.append(timeRow, passRow);
     const shuffleBox = element("label", "qe-check");
     const shuffleInput = element("input");
     shuffleInput.type = "checkbox";
@@ -4640,6 +5034,17 @@ if (practicePage) {
     });
     foot.append(start, keep, element("span", "qe-spacer"), reset);
     form.append(foot);
+    // What depends on the choices: the counts, the mode's rows and whether it can start.
+    function update() {
+      available = examPool(draft).length;
+      availableText.textContent = note();
+      start.disabled = !available;
+      bankHelp.textContent = draft.banks.length ? L(`${draft.banks.length} chosen`, `${draft.banks.length} elegido${draft.banks.length === 1 ? "" : "s"}`) : L("None chosen: all your questions.", "Ninguno elegido: todas tus preguntas.");
+      tagHelp.textContent = draft.tags.length ? L("Questions with any of them.", "Preguntas con alguna de ellas.") : L("None chosen: any.", "Ninguna elegida: cualquiera.");
+      for (const node of modeButtons) node.setAttribute("aria-pressed", String(draft.mode === node.value));
+      timeRow.hidden = passRow.hidden = draft.mode !== "exam";
+    }
+    update();
     form.addEventListener("submit", event => { event.preventDefault(); if (available) startExam(draft, draft.template || null); });
     view.append(section(draft.template && Exams.data.exams[draft.template] ? L("Edit the exam", "Editar el examen") : L("Build an exam", "Crear un examen"), form));
     // Templates.

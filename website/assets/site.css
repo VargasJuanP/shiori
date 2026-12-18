@@ -1247,3 +1247,50 @@ html.dark .q-rate.mid{background:#3a3020;color:#e6c27a}
 @media(max-width:600px){.fe-foot{flex-wrap:wrap}.fe-foot .fe-found-head{width:100%;white-space:normal}}
 .fe-found{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px}@media(max-width:600px){.fe-found{grid-template-columns:1fr;gap:4px}}
 .fe-foot{bottom:-22px;margin-bottom:-22px;padding-bottom:22px}
+/* Menus: larger, with a column for the symbol, a line of help and headings; placed inside the window by placeMenu() */
+.bank-export-menu{min-width:300px;max-width:calc(100vw - 16px);padding:6px;gap:1px;overflow-y:auto;overscroll-behavior:contain}
+.bank-export-menu .ask-item{font-size:14px;padding:9px 12px;line-height:1.35;border-radius:6px}
+.bank-export-menu .ask-item:has(.ai-text){display:flex;align-items:flex-start;gap:10px}
+.ask-item .ai-icon{flex:0 0 1.5em;text-align:center;font-size:15px;line-height:1.3}
+.ask-item .ai-icon:empty{display:none}
+.ask-item .ai-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ask-item .ai-help{font-size:12.5px;color:var(--muted);line-height:1.35}
+.ask-menu-head{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:9px 12px 3px}
+.ask-menu-head:first-child{padding-top:5px}
+.ask-menu-sep{height:1px;background:var(--line);margin:5px 6px}
+.bank-makeup-add .bank-export-menu{min-width:340px}
+@media(max-width:600px){.data-bar .bank-export-menu,.bank-export-menu{min-width:min(300px,calc(100vw - 16px))}.bank-makeup-add .bank-export-menu{min-width:min(340px,calc(100vw - 16px))}}
+/* Bank list: where the questions come from, once per group */
+.bank-origin{display:flex;align-items:baseline;gap:10px;margin:14px 0 4px;padding:0 4px 5px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;color:var(--strong)}
+.bank-origin:first-child{margin-top:2px}
+.bank-origin-count{font-weight:400;font-size:12px;color:var(--muted)}
+.bank-row .bank-why{font-size:11.5px}
+/* Shared materials */
+.qv-material{margin:0 0 14px}
+.qv-material-title{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 6px}
+.qv-material-back{border:1px dashed var(--line);border-radius:10px;padding:0 12px;background:var(--pale)}
+.qv-material-back>summary{cursor:pointer;padding:9px 0;font-size:13.5px;font-weight:600;color:var(--strong)}
+.qv-material-back[open]{padding-bottom:12px}
+.qv-material-back .qv-passage{margin:0;background:var(--white)}
+.qv-material-intro h3.qv-material-title{font-size:17px;color:var(--strong);margin:4px 0 10px}
+.qv-material-intro .qv-passage{max-height:none}
+.qv-material-rule{font-size:13px;color:var(--muted);margin:10px 0 0}
+.qe-material{display:flex;flex-direction:column;gap:8px;padding:6px 0 4px}
+.qe-material-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qe-material-select{flex:1 1 240px;min-width:0}
+.qe-material-preview{max-height:220px}
+.qe-label-small{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+.qe-material-convert{align-self:flex-start}
+.me-material .pd-row{align-items:flex-start}
+.me-body{display:flex;flex-direction:column;gap:6px}
+.me-modes{display:flex;flex-wrap:wrap;gap:6px}
+.me-preview{min-height:40px}
+.me-preview .qv-passage{margin:0;max-height:300px}
+.material-questions{margin:4px 0 8px;font-size:13px}
+.material-questions summary{cursor:pointer;color:var(--muted)}
+.material-questions ol{margin:6px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:3px}
+.material-questions .quiz-link{text-align:left}
+.material-card .bank-card-tools{flex-wrap:wrap}
+.material-card .format-instruction{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-height:none;white-space:normal}
+.format-card .format-instruction{padding:0 10px;border:8px solid var(--pale);border-left-width:0;border-right-width:0}
+.exam-row[hidden]{display:none}
