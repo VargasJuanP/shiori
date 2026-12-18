@@ -344,8 +344,9 @@ const Questions = {
     const data = Store.get(QUESTIONS_KEY);
     this.data = data && data.questions ? data : {v: 1, questions: {}};
     this.cache = null;
+    this.version = (this.version || 0) + 1;
   },
-  save() { this.cache = null; return Store.set(QUESTIONS_KEY, this.data); },
+  save() { this.cache = null; this.version = (this.version || 0) + 1; return Store.set(QUESTIONS_KEY, this.data); },
   all() { return Object.values(this.data.questions); },
   get(id) { return this.data.questions[id] || null; },
   of(key) { return this.all().filter(q => q.grammar === key).sort((a, b) => (a.created || 0) - (b.created || 0)); },
@@ -377,53 +378,160 @@ const Questions = {
 // order. A question can be in several banks, or in none.
 const BANKS_KEY = "bees-banks";
 const BANK_COLORS = ["#b7791f", "#2f7a48", "#3c6ea6", "#8a4fa3", "#b0402c", "#2b8a8a", "#6b6b6b", "#c2577a"];
+// A bank holds questions chosen one by one (items, in your order) and, if you like, whole groups
+// that keep up to date by themselves (include): other banks, grammar points, formats, tags and
+// levels. What it ends up with is all of that once, less the questions you took out (exclude).
+// A bank inside a bank is followed all the way down; a loop stops where it closes. Deleting a
+// bank takes it out of the banks that included it, and with it the questions only it brought.
+const BANK_KINDS = ["bank", "grammar", "format", "tag", "level"];
 const Banks = {
   data: {v: 1, banks: {}},
+  cache: null,
   load() {
     const data = Store.get(BANKS_KEY);
     this.data = data && data.banks ? data : {v: 1, banks: {}};
+    this.cache = null;
   },
-  save() { return Store.set(BANKS_KEY, this.data); },
+  save() { this.cache = null; return Store.set(BANKS_KEY, this.data); },
   all() { return Object.values(this.data.banks).sort((a, b) => (a.pos || 0) - (b.pos || 0) || (a.created || 0) - (b.created || 0)); },
   get(id) { return this.data.banks[id] || null; },
   create(name, description = "", color = "") {
     const banks = this.all();
-    const bank = {id: newId(), name: name || "", description, color: color || BANK_COLORS[banks.length % BANK_COLORS.length], items: [],
+    const bank = {id: newId(), name: name || "", description, color: color || BANK_COLORS[banks.length % BANK_COLORS.length], items: [], include: [], exclude: [],
                   created: Date.now(), updated: Date.now(), pos: banks.length ? Math.max(...banks.map(b => b.pos || 0)) + 1 : 0};
     this.data.banks[bank.id] = bank;
     this.save();
     return bank;
   },
   touch(bank) { bank.updated = Date.now(); },
-  questions(bank) { return (bank.items || []).map(id => Questions.get(id)).filter(Boolean); },
-  of(questionId) { return this.all().filter(bank => (bank.items || []).includes(questionId)); },
-  add(bankId, ids) {
+  // The question ids a group brings, in order (oldest first).
+  refIds(ref, path = new Set()) {
+    const all = () => Questions.all().slice().sort((a, b) => (a.created || 0) - (b.created || 0));
+    switch (ref.kind) {
+      case "bank": return this.walk(this.get(ref.id), path);
+      case "grammar": return all().filter(q => q.grammar === ref.id).map(q => q.id);
+      case "format": return all().filter(q => q.format === ref.id).map(q => q.id);
+      case "tag": return all().filter(q => (q.tags || []).includes(ref.id)).map(q => q.id);
+      case "level": return all().filter(q => (q.levels || []).includes(ref.id)).map(q => q.id);
+      default: return [];
+    }
+  },
+  walk(bank, path = new Set()) {
+    if (!bank || path.has(bank.id)) return [];
+    const inner = new Set(path).add(bank.id);
+    const out = new Set((bank.items || []).filter(id => Questions.get(id)));
+    for (const ref of bank.include || []) for (const id of this.refIds(ref, inner)) out.add(id);
+    for (const id of bank.exclude || []) out.delete(id);
+    return [...out];
+  },
+  // What each bank ends up with, worked out again only when banks or questions change.
+  ids(bank) {
+    if (!bank) return [];
+    const version = Questions.version || 0;
+    if (!this.cache || this.cache.version !== version) this.cache = {version, ids: new Map(), sets: new Map()};
+    if (!this.cache.ids.has(bank.id)) this.cache.ids.set(bank.id, this.walk(bank));
+    return this.cache.ids.get(bank.id);
+  },
+  has(bank, questionId) {
+    this.ids(bank);
+    if (!this.cache.sets.has(bank.id)) this.cache.sets.set(bank.id, new Set(this.ids(bank)));
+    return this.cache.sets.get(bank.id).has(questionId);
+  },
+  questions(bank) { return this.ids(bank).map(id => Questions.get(id)).filter(Boolean); },
+  of(questionId) { return this.all().filter(bank => this.has(bank, questionId)); },
+  // Why a question is in a bank: chosen by hand ("item") and/or the groups that bring it.
+  why(bank, questionId) {
+    const reasons = (bank.items || []).includes(questionId) ? [{kind: "item"}] : [];
+    for (const ref of bank.include || []) if (this.refIds(ref, new Set([bank.id])).includes(questionId)) reasons.push(ref);
+    return reasons;
+  },
+  // The banks a bank includes, all the way down (itself too).
+  closure(ids) {
+    const out = new Set();
+    const visit = id => { const bank = this.get(id); if (!bank || out.has(id)) return; out.add(id); for (const ref of bank.include || []) if (ref.kind === "bank") visit(ref.id); };
+    [].concat(ids).forEach(visit);
+    return [...out];
+  },
+  // Including a bank that already includes this one would only loop: not allowed.
+  canInclude(bankId, ref) {
+    if (ref.kind !== "bank") return true;
+    return ref.id !== bankId && !this.closure(ref.id).includes(bankId);
+  },
+  include(bankId, refs) {
     const bank = this.get(bankId);
     if (!bank) return;
-    for (const id of [].concat(ids)) if (!bank.items.includes(id)) bank.items.push(id);
+    bank.include ||= [];
+    for (const ref of [].concat(refs)) {
+      if (!BANK_KINDS.includes(ref.kind) || !this.canInclude(bankId, ref)) continue;
+      if (!bank.include.some(r => r.kind === ref.kind && r.id === ref.id)) bank.include.push({kind: ref.kind, id: ref.id});
+    }
     this.touch(bank);
     this.save();
   },
+  uninclude(bankId, ref) {
+    const bank = this.get(bankId);
+    if (!bank) return;
+    bank.include = (bank.include || []).filter(r => !(r.kind === ref.kind && r.id === ref.id));
+    this.touch(bank);
+    this.save();
+  },
+  add(bankId, ids) {
+    const bank = this.get(bankId);
+    if (!bank) return;
+    const list = [].concat(ids);
+    bank.exclude = (bank.exclude || []).filter(id => !list.includes(id));
+    for (const id of list) if (!bank.items.includes(id)) bank.items.push(id);
+    this.touch(bank);
+    this.save();
+  },
+  // Out of the bank: dropped if chosen by hand; kept out if a group brings it.
   take(bankId, ids) {
     const bank = this.get(bankId);
     if (!bank) return;
     const out = new Set([].concat(ids));
     bank.items = bank.items.filter(id => !out.has(id));
+    this.cache = null;
+    bank.exclude ||= [];
+    for (const id of out) if (this.walk(bank).includes(id) && !bank.exclude.includes(id)) bank.exclude.push(id);
+    this.touch(bank);
+    this.save();
+  },
+  // Back in, a question you had taken out.
+  restore(bankId, ids) {
+    const bank = this.get(bankId);
+    if (!bank) return;
+    const back = new Set([].concat(ids));
+    bank.exclude = (bank.exclude || []).filter(id => !back.has(id));
     this.touch(bank);
     this.save();
   },
   // Which banks a question is in: exactly `bankIds`.
   set(questionId, bankIds) {
     for (const bank of this.all()) {
-      const has = bank.items.includes(questionId), want = bankIds.includes(bank.id);
-      if (want && !has) { bank.items.push(questionId); this.touch(bank); }
-      if (!want && has) { bank.items = bank.items.filter(id => id !== questionId); this.touch(bank); }
+      const has = this.has(bank, questionId), want = bankIds.includes(bank.id);
+      if (want && !has) this.add(bank.id, questionId);
+      if (!want && has) this.take(bank.id, questionId);
     }
-    this.save();
   },
   forget(ids) {
     const out = new Set(ids);
-    for (const bank of this.all()) if (bank.items.some(id => out.has(id))) { bank.items = bank.items.filter(id => !out.has(id)); this.touch(bank); }
+    for (const bank of this.all()) {
+      if (!bank.items.some(id => out.has(id)) && !(bank.exclude || []).some(id => out.has(id))) continue;
+      bank.items = bank.items.filter(id => !out.has(id));
+      bank.exclude = (bank.exclude || []).filter(id => !out.has(id));
+      this.touch(bank);
+    }
+    this.save();
+  },
+  // Deleting a bank also takes it out of the banks that included it.
+  remove(ids) {
+    const out = new Set([].concat(ids));
+    for (const id of out) delete this.data.banks[id];
+    for (const bank of this.all()) {
+      const before = (bank.include || []).length;
+      bank.include = (bank.include || []).filter(r => !(r.kind === "bank" && out.has(r.id)));
+      if (bank.include.length !== before) this.touch(bank);
+    }
     this.save();
   },
   move(bankId, questionId, delta) {
@@ -1619,7 +1727,7 @@ restorePlace();
                    make("source-manage-button", "↺ " + say("Bring back", "Recuperar"), say("Show it on every grammar point again", "Volver a mostrarla en todas las gramáticas"), () => { Dropped.set(name, false); drawBuiltin(); }));
       } else {
         box.append(element("span", "source-state", isHidden ? say("Hidden", "Oculta") : say("Shown", "Visible")),
-                   make("source-manage-button", isHidden ? "👁 " + say("Show", "Mostrar") : "🙈 " + say("Hide", "Ocultar"),
+                   make("source-manage-button", isHidden ? "👁 " + say("Show", "Mostrar") : "⊘ " + say("Hide", "Ocultar"),
                         isHidden ? say("Show it on every grammar point", "Mostrarla en todas las gramáticas") : say("Fold it away on every grammar point", "Plegarla en todas las gramáticas"),
                         () => { HiddenSources.set(name, !isHidden); drawBuiltin(); }),
                    make("source-manage-button danger", "✕ " + say("Take away", "Quitar"), say("Do not show it on any grammar point (it can be brought back here)", "No mostrarla en ninguna gramática (se puede recuperar aquí)"), () => {
@@ -1812,7 +1920,7 @@ restorePlace();
             drawMine();
           }));
         }),
-        make("source-manage-button", hidden.has(name) ? "👁 " + say("Show", "Mostrar") : "🙈 " + say("Hide", "Ocultar"), say("Fold it away on every grammar point, or show it again", "Plegarla en todas las gramáticas, o volver a mostrarla"), () => { HiddenSources.set(name, !hidden.has(name)); drawMine(); }),
+        make("source-manage-button", hidden.has(name) ? "👁 " + say("Show", "Mostrar") : "⊘ " + say("Hide", "Ocultar"), say("Fold it away on every grammar point, or show it again", "Plegarla en todas las gramáticas, o volver a mostrarla"), () => { HiddenSources.set(name, !hidden.has(name)); drawMine(); }),
         make("source-manage-button danger", "🗑 " + say("Delete", "Eliminar"), say("Delete this source and all its explanations, on every grammar point", "Eliminar esta fuente y todas sus explicaciones, en todas las gramáticas"), () => removeEverywhere(name)));
       item.append(tools);
       grid.append(item);

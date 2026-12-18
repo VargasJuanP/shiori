@@ -1256,38 +1256,6 @@ const JLPT_FORMATS = [
      prompt: "問題用紙に何もいんさつされていません。まず文を聞いてください。それから、その返事を聞いて、１から３の中から、最もよいものを一つ選んでください。\n\n" + LISTEN},
   ]],
 ];
-// A bank with one example of each format (original sentences), to look at and copy.
-function addJlptSamples() {
-  const choice = (texts, right, extra = {}) => ({type: "choice", options: texts.map((text, i) => ({text, correct: i === right})), shuffle: true, ...extra});
-  const tags = tag => ["JLPT", tag];
-  const reading = "来週の土曜日、駅の前の図書館で子ども向けの読書会があります。時間は午前十時から十一時半までです。参加したい人は、木曜日までに図書館の受付で名前を書いてください。";
-  const story = "わたしは毎朝、公園を散歩します。公園には大きな木がたくさんあって、とても気持ちがいいです。（　１　）、きのうは雨が降っていたので、散歩に行けませんでした。";
-  const replace = L("Example: put your own recording with 🔗 and mark the right number.", "Ejemplo: pon tu propia grabación con 🔗 y marca el número correcto.");
-  const list = [
-    {...choice(["あるいて", "あゆいて", "ふいて", "はいて"], 0), tags: tags("文字・語彙"), prompt: "＿＿＿の言葉の読み方として最もよいものを、１・２・３・４から一つ選びなさい。\n\n毎朝、駅まで++歩いて++います。"},
-    {...choice(["深い", "探い", "浅い", "渋い"], 0), tags: tags("文字・語彙"), prompt: "＿＿＿の言葉を漢字で書くとき、最もよいものを、１・２・３・４から一つ選びなさい。\n\nこの川は++ふかい++ので、気をつけてください。"},
-    {...choice(["さした", "かけた", "はいた", "きた"], 0), tags: tags("文字・語彙"), prompt: "（　　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。\n\n雨が降ってきたので、かさを（　　）。"},
-    {...choice(["ひろくないです", "あかるくないです", "きれいではないです", "しずかではないです"], 0), tags: tags("文字・語彙"), prompt: "＿＿＿に意味が最も近いものを、１・２・３・４から一つ選びなさい。\n\nこの部屋は++せまいです++。"},
-    {...choice(["手紙をもらったので、さっそく返事を書いた。", "あしたはさっそく雨がやむでしょう。", "このパンはさっそくおいしい。", "彼はさっそく背が高い。"], 0), tags: tags("文字・語彙"),
-     prompt: "次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。\n\n**さっそく**"},
-    {...choice(["ながら", "ために", "ばかり", "のに"], 0), tags: tags("文法"), prompt: "次の文の（　　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。\n\n音楽を聞き（　　）、勉強します。"},
-    {type: "star", tags: tags("文法"), prompt: "次の文の ★ に入る最もよいものを、１・２・３・４から一つ選びなさい。", before: "あそこで", pieces: ["新聞を", "読んで", "いる", "人が"], star: 2, after: "田中さんです。",
-     explanation: "あそこで新聞を読んでいる人が田中さんです。"},
-    {...choice(["でも", "だから", "それに", "たとえば"], 0), tags: tags("文法"), passage: story,
-     prompt: "次の文章を読んで、文章全体の内容を考えて、（　１　）の中に入る最もよいものを、１・２・３・４から一つ選びなさい。"},
-    {...choice(["木曜日までに図書館の受付で名前を書く", "土曜日の朝、駅の前に集まる", "電話で図書館に連絡する", "十時半までに受付に行く"], 0), tags: tags("読解"), passage: reading,
-     prompt: "読書会に参加したい人は、どうしなければなりませんか。"},
-    {...choice(["十一時半", "十時", "十一時", "十二時"], 0), tags: tags("読解"), passage: reading, prompt: "読書会は何時に終わりますか。"},
-    {...choice(["1", "2", "3"], 0, {shuffle: false, plays: 1, autoplay: true}), tags: tags("聴解"), explanation: replace,
-     prompt: "問題用紙に何もいんさつされていません。まず文を聞いてください。それから、その返事を聞いて、１から３の中から、最もよいものを一つ選んでください。\n\n" + LISTEN},
-  ];
-  const bank = Banks.create(L("JLPT formats (examples)", "Formatos JLPT (ejemplos)"),
-                            L("One question of each format. Open one with ✎ to see how it is made, or ⧉ to copy it.", "Una pregunta de cada formato. Ábrela con ✎ para ver cómo está hecha, o cópiala con ⧉."), "#3c6ea6");
-  const formats = ["kanji", "hyouki", "context", "paraphrase", "usage", "form", "star", "textgrammar", "reading", "reading", "reply"];
-  list.forEach((q, i) => { const f = Formats.get(formats[i]); if (f) Formats.apply(q, f); });
-  for (const q of list) { Questions.put(q); Banks.add(bank.id, q.id); }
-  return bank;
-}
 
 // --- the question editor -----------------------------------------------------------------------
 const blankQuestion = () => ({
@@ -2705,8 +2673,7 @@ function questionRow(q, {onEdit, onChanged, compact = false, bank = null, list =
       // The copy goes right after the original in each of its banks.
       Banks.add(b.id, twin.id);
       const items = Banks.get(b.id).items;
-      items.splice(items.indexOf(twin.id), 1);
-      items.splice(items.indexOf(q.id) + 1, 0, twin.id);
+      if (items.includes(q.id)) { items.splice(items.indexOf(twin.id), 1); items.splice(items.indexOf(q.id) + 1, 0, twin.id); }
     }
     Banks.save();
     onChanged();
@@ -2714,7 +2681,7 @@ function questionRow(q, {onEdit, onChanged, compact = false, bank = null, list =
   const remove = btn("q-tool danger", "🗑", L("Delete", "Eliminar"), true);
   remove.addEventListener("click", () => deleteQuestions(q.id, onChanged));
   tools.append(look, play, edit, copy);
-  if (bank) {
+  if (bank && bank.items.includes(q.id)) {
     const at = bank.items.indexOf(q.id);
     const up = btn("q-tool", "↑", L("Move up", "Subir"), true);
     up.disabled = at <= 0;
@@ -2722,9 +2689,11 @@ function questionRow(q, {onEdit, onChanged, compact = false, bank = null, list =
     const down = btn("q-tool", "↓", L("Move down", "Bajar"), true);
     down.disabled = at >= bank.items.length - 1;
     down.addEventListener("click", () => { Banks.move(bank.id, q.id, 1); onChanged(); });
+    tools.prepend(up, down);
+  }
+  if (bank) {
     const out = btn("q-tool", "⊖", L("Take out of this bank (the question is kept)", "Sacar de este banco (la pregunta se conserva)"), true);
     out.addEventListener("click", () => { Banks.take(bank.id, q.id); onChanged(); });
-    tools.prepend(up, down);
     tools.append(out);
   }
   tools.append(remove);
@@ -3163,7 +3132,7 @@ const Transfer = {
     const pick = (all, ids) => ids === true ? {...all} : Object.fromEntries([...(ids || [])].filter(id => all[id]).map(id => [id, all[id]]));
     const data = {app: "shiori", v: 3, partial: true, exported: new Date().toISOString(),
       grammars: pick(Study.data.grammars, parts.grammars), questions: pick(Questions.data.questions, parts.questions),
-      banks: pick(Banks.data.banks, parts.banks), edits: parts.edits || pick(Edits.data.pages, parts.pages), exams: pick(Exams.data.exams, parts.exams),
+      banks: pick(Banks.data.banks, parts.banks === true ? true : Banks.closure(parts.banks || [])), edits: parts.edits || pick(Edits.data.pages, parts.pages), exams: pick(Exams.data.exams, parts.exams),
       mine: pick(Edits.mine(), parts.mine),
       results: []};
     if (parts.settings) data.settings = {prefs: Prefs.all(), hiddenSources: [...HiddenSources.all()], droppedSources: [...Dropped.all()]};
@@ -3484,9 +3453,6 @@ if (practicePage) {
     const intro = element("div", "p-formats-intro");
     intro.append(element("p", "", L("A format is a question setup you reuse: its type, an instruction above the question and settings such as plays, time or points. Questions made with a format stay linked: change the format and they all change; unlink one to edit it freely.",
                                     "Un formato es una configuración de pregunta que reutilizas: su tipo, una instrucción encima de la pregunta y ajustes como reproducciones, tiempo o puntos. Las preguntas hechas con un formato quedan vinculadas: si cambias el formato, cambian todas; si desligas una, la editas libremente.")));
-    const samples = btn("quiz-link", L("Add an example question of each JLPT format", "Añadir una pregunta de ejemplo de cada formato JLPT"));
-    samples.addEventListener("click", () => { const bank = addJlptSamples(); location.hash = "bank/" + bank.id; });
-    intro.append(samples);
     view.append(intro);
     const words = fold(formatState.q).split(" ").filter(Boolean);
     const shown = all.filter(f => (!formatState.used || usedBy.has(f.id)) && words.every(w => fold(`${f.name} ${f.group} ${f.instruction} ${(TYPES[f.type] || {}).name || ""}`).includes(w)));
@@ -3548,96 +3514,245 @@ if (practicePage) {
     return card;
   }
 
-  let bankSearch = "";
+  // What a bank brings in besides the questions chosen one by one, as short labels.
+  const grammarName = key => (Questions.all().find(q => q.grammar === key) || {}).expression || key;
+  function refLabel(ref) {
+    switch (ref.kind) {
+      case "bank": { const b = Banks.get(ref.id); return "🗂 " + (b ? b.name || L("Untitled bank", "Banco sin nombre") : L("deleted bank", "banco eliminado")); }
+      case "grammar": return "📖 " + grammarName(ref.id);
+      case "format": { const f = Formats.get(ref.id); return "◇ " + (f ? f.name : L("deleted format", "formato eliminado")); }
+      case "tag": return "#" + ref.id;
+      case "level": return ref.id;
+      default: return "?";
+    }
+  }
+  const KIND_NAMES = {bank: [L("bank", "banco"), L("banks", "bancos")], grammar: [L("grammar point", "gramática"), L("grammar points", "gramáticas")],
+                      format: [L("format", "formato"), L("formats", "formatos")], tag: [L("tag", "etiqueta"), L("tags", "etiquetas")], level: [L("level", "nivel"), L("levels", "niveles")]};
+  function makeup(bank) {
+    const groups = BANK_KINDS.map(kind => [kind, (bank.include || []).filter(r => r.kind === kind).length]).filter(([, n]) => n)
+      .map(([kind, n]) => `${n} ${KIND_NAMES[kind][n === 1 ? 0 : 1]}`);
+    if (!groups.length) return "";
+    const loose = (bank.items || []).filter(id => Questions.get(id)).length;
+    return L("with ", "con ") + [loose ? L(`${loose} chosen one by one`, `${loose} elegida${loose === 1 ? "" : "s"} una a una`) : "", ...groups].filter(Boolean).join(", ");
+  }
+
+  const bankList = {q: "", sort: "own"};
   function drawBanks() {
     const banks = Banks.all();
     const all = Questions.all();
-    const banked = new Set(banks.flatMap(b => b.items));
+    const banked = new Set(banks.flatMap(b => Banks.ids(b)));
     const loose = all.filter(q => !banked.has(q.id)).length;
     const bar = element("div", "p-toolbar");
     const create = btn("quiz-primary", "＋ " + L("New bank", "Nuevo banco"));
     create.addEventListener("click", () => editBank(null));
-    bar.append(create, element("span", "qe-spacer"), dataBar({
+    const search = element("input", "qe-input p-bank-search");
+    search.type = "search";
+    search.placeholder = L("Search banks…", "Buscar bancos…");
+    search.value = bankList.q;
+    const sort = element("select", "bank-select");
+    sort.setAttribute("aria-label", L("Order", "Orden"));
+    for (const [value, label] of [["own", L("Your order", "Tu orden")], ["name", L("By name", "Por nombre")], ["size", L("Most questions", "Más preguntas")], ["recent", L("Changed lately", "Cambiados hace poco")]]) {
+      sort.append(Object.assign(element("option", "", label), {value}));
+    }
+    sort.value = bankList.sort;
+    bar.append(create, search, sort, element("span", "qe-spacer"), dataBar({
       exports: () => [[L("All banks, with their questions", "Todos los bancos, con sus preguntas") + ` (${Banks.all().length})`,
-                       () => ({banks: true, questions: [...new Set(Banks.all().flatMap(bank => bank.items))]}), L("banks", "bancos")]],
+                       () => ({banks: true, questions: [...new Set(Banks.all().flatMap(bank => Banks.ids(bank)))]}), L("banks", "bancos")]],
       deletes: () => [
-        [L("All banks, keeping their questions", "Todos los bancos, sin borrar sus preguntas"), Banks.all().length, () => { Banks.data.banks = {}; Banks.save(); },
+        [L("All banks, keeping their questions", "Todos los bancos, sin borrar sus preguntas"), Banks.all().length, () => { Banks.remove(Banks.all().map(b => b.id)); },
          L("Banks deleted; their questions are still in “All questions”.", "Bancos eliminados; sus preguntas siguen en «Todas las preguntas».")],
         [L("All banks and their questions", "Todos los bancos y sus preguntas"), Banks.all().length,
-         () => { const ids = [...new Set(Banks.all().flatMap(bank => bank.items))]; Banks.data.banks = {}; Banks.save(); Questions.remove(ids); },
+         () => { const ids = [...new Set(Banks.all().flatMap(bank => Banks.ids(bank)))]; Banks.remove(Banks.all().map(b => b.id)); Questions.remove(ids); },
          L("Banks and their questions deleted.", "Bancos y sus preguntas eliminados.")],
       ],
     }));
     view.append(bar);
-    const grid = element("div", "bank-grid");
-    // With many banks, a search box filters the cards.
-    if (banks.length > 9) {
-      const search = element("input", "qe-input p-bank-search");
-      search.type = "search";
-      search.placeholder = L(`Search your ${banks.length} banks…`, `Buscar en tus ${banks.length} bancos…`);
-      search.value = bankSearch;
-      const count = element("span", "qe-help");
-      const apply = () => {
-        bankSearch = search.value;
-        const needle = fold(search.value.trim());
-        let shown = 0;
-        for (const card of grid.querySelectorAll(".bank-card[data-text]")) { card.hidden = !!needle && !card.dataset.text.includes(needle); shown += !card.hidden; }
-        count.textContent = needle ? L(`${shown} of ${banks.length}`, `${shown} de ${banks.length}`) : "";
-      };
-      search.addEventListener("input", apply);
-      const row = element("div", "p-bank-filter");
-      row.append(search, count);
-      view.append(row);
-      setTimeout(apply, 0);
-    }
-    banks.forEach((bank, at) => {
-      const card = element("article", "bank-card");
-      card.dataset.text = fold(`${bank.name || ""} ${bank.description || ""}`);
-      card.style.setProperty("--bank", bank.color);
-      const open = element("a", "bank-card-open");
-      open.href = "#bank/" + encodeURIComponent(bank.id);
-      open.append(element("h3", "", bank.name || L("Untitled bank", "Banco sin nombre")));
-      if (bank.description) open.append(element("p", "bank-card-text", bank.description));
-      const n = Banks.questions(bank).length;
-      open.append(element("p", "bank-card-meta", questionCount(n) + (bank.updated ? ` · ${when(bank.updated)}` : "")));
-      const tools = element("div", "bank-card-tools");
-      const play = btn("quiz-secondary", "▶ " + L("Practise", "Practicar"));
-      play.disabled = !n;
-      play.addEventListener("click", () => practiseDialog(Banks.questions(bank), {title: bank.name}));
-      const before = btn("q-tool", "←", L("Move earlier", "Mover antes"), true);
-      before.disabled = at === 0;
-      before.addEventListener("click", () => { Banks.shift(bank.id, -1); render(); });
-      const after = btn("q-tool", "→", L("Move later", "Mover después"), true);
-      after.disabled = at === banks.length - 1;
-      after.addEventListener("click", () => { Banks.shift(bank.id, 1); render(); });
-      const edit = btn("q-tool", "✎", L("Rename, describe, recolour", "Renombrar, describir, cambiar color"), true);
-      edit.addEventListener("click", () => editBank(bank));
-      tools.append(play, element("span", "qe-spacer"), before, after, edit);
-      card.append(open, tools);
-      grid.append(card);
-    });
+    const rows = element("div", "bank-lines");
+    const count = element("p", "qe-help bank-lines-count");
     const special = (group, title, text, n) => {
-      const card = element("a", "bank-card bank-card-special");
-      card.href = "#questions";
-      card.addEventListener("click", () => { listState.group = group; listState.selected.clear(); });
-      card.append(element("h3", "", title), element("p", "bank-card-text", text), element("p", "bank-card-meta", questionCount(n)));
-      return card;
+      const line = element("a", "bank-line bank-line-special");
+      line.href = "#questions";
+      line.addEventListener("click", () => { listState.group = group; listState.selected.clear(); });
+      const main = element("span", "bank-line-main");
+      main.append(element("strong", "bank-line-name", title), element("span", "bank-line-text", text));
+      line.append(main, element("span", "bank-line-meta", questionCount(n)));
+      return line;
     };
-    if (all.length) {
-      grid.prepend(special("all", L("All questions", "Todas las preguntas"), L("Every question you wrote, in or out of a bank.", "Todas las preguntas que escribiste, estén o no en un banco."), all.length));
-      if (loose) grid.querySelector(".bank-card-special").after(special("loose", L("Not in any bank", "Sin banco"), L("Questions you have not put in a bank yet.", "Preguntas que aún no metiste en ningún banco."), loose));
-    }
-    view.append(grid);
+    const draw = () => {
+      bankList.q = search.value;
+      bankList.sort = sort.value;
+      const words = fold(bankList.q).split(" ").filter(Boolean);
+      let shown = banks.filter(bank => words.every(w => fold(`${bank.name || ""} ${bank.description || ""} ${(bank.include || []).map(refLabel).join(" ")}`).includes(w)));
+      if (bankList.sort === "name") shown = [...shown].sort((a, b) => (a.name || "").localeCompare(b.name || "", spanish ? "es" : "en"));
+      if (bankList.sort === "size") shown = [...shown].sort((a, b) => Banks.ids(b).length - Banks.ids(a).length);
+      if (bankList.sort === "recent") shown = [...shown].sort((a, b) => (b.updated || 0) - (a.updated || 0));
+      const movable = bankList.sort === "own" && !words.length;
+      rows.replaceChildren();
+      if (!words.length && all.length) {
+        rows.append(special("all", L("All questions", "Todas las preguntas"), L("Every question you wrote, in a bank or not", "Todas las que escribiste, estén o no en un banco"), all.length));
+        if (loose) rows.append(special("loose", L("Not in any bank", "Sin banco"), L("Questions you have not put in a bank yet", "Las que aún no están en ningún banco"), loose));
+      }
+      shown.forEach(bank => {
+        const at = banks.indexOf(bank);
+        const line = element("div", "bank-line");
+        line.style.setProperty("--bank", bank.color);
+        const open = element("a", "bank-line-main");
+        open.href = "#bank/" + encodeURIComponent(bank.id);
+        open.append(element("strong", "bank-line-name", bank.name || L("Untitled bank", "Banco sin nombre")));
+        const detail = [bank.description, makeup(bank)].filter(Boolean).join(" · ");
+        if (detail) open.append(element("span", "bank-line-text", detail));
+        const n = Banks.ids(bank).length;
+        const meta = element("span", "bank-line-meta", questionCount(n));
+        if (bank.updated) meta.title = L("Changed ", "Cambiado ") + when(bank.updated);
+        const tools = element("span", "bank-line-tools");
+        const play = btn("q-tool", "▶", L("Practise", "Practicar"), true);
+        play.disabled = !n;
+        play.addEventListener("click", () => practiseDialog(Banks.questions(bank), {title: bank.name}));
+        tools.append(play);
+        if (movable) {
+          const up = btn("q-tool", "↑", L("Move up", "Subir"), true);
+          up.disabled = at === 0;
+          up.addEventListener("click", () => { Banks.shift(bank.id, -1); render(); });
+          const down = btn("q-tool", "↓", L("Move down", "Bajar"), true);
+          down.disabled = at === banks.length - 1;
+          down.addEventListener("click", () => { Banks.shift(bank.id, 1); render(); });
+          tools.append(up, down);
+        }
+        const edit = btn("q-tool", "✎", L("Rename, describe, recolour", "Renombrar, describir, cambiar color"), true);
+        edit.addEventListener("click", () => editBank(bank));
+        tools.append(edit);
+        line.append(open, meta, tools);
+        rows.append(line);
+      });
+      if (banks.length && !shown.length) rows.append(element("p", "notes-none", L("No bank matches.", "Ningún banco coincide.")));
+      count.textContent = words.length ? L(`${shown.length} of ${banks.length} banks`, `${shown.length} de ${banks.length} bancos`) : "";
+    };
+    search.addEventListener("input", draw);
+    sort.addEventListener("change", draw);
+    draw();
+    view.append(count, rows);
     if (!banks.length) {
       const steps = element("ol", "p-steps");
       for (const text of [
         L("Create a bank and give it a name: a topic, a level, a textbook lesson, your mistakes… whatever suits you.", "Crea un banco y ponle nombre: un tema, un nivel, una lección del libro, tus errores… lo que te sirva."),
+        L("Fill it with questions chosen one by one, or with whole groups that keep up to date: other banks, grammar points, formats, tags or levels.", "Llénalo con preguntas elegidas una a una, o con grupos enteros que se mantienen al día: otros bancos, gramáticas, formatos, etiquetas o niveles."),
         L("Write questions here, or in a grammar point: press Q there; the ＋? beside each example makes one in a click.", "Escribe preguntas aquí, o en una gramática: pulsa Q allí; el ＋? junto a cada ejemplo crea una con un clic."),
-        L("Choose their banks in the editor, or add existing questions from a bank's page; order them as you like.", "Elige sus bancos en el editor, o añade preguntas existentes desde la página de un banco; ordénalas como quieras."),
         L("Practise a bank, or build a timed exam from one or several banks.", "Practica un banco o prepara un examen con tiempo a partir de uno o varios bancos."),
       ]) steps.append(element("li", "", text));
       view.append(section(L("How banks work", "Cómo funcionan los bancos"), steps));
     }
+  }
+
+  // What a bank is made of: questions one by one, and groups that keep up to date.
+  function bankMakeup(bank) {
+    const box = element("div", "bank-makeup");
+    const head = element("div", "bank-makeup-head");
+    head.append(element("strong", "", L("Contents", "Contenido")));
+    const add = Transfer.menu("＋ " + L("Add", "Añadir"), () => [
+      ["☐ " + L("Questions, one by one…", "Preguntas, una a una…"), () => pickQuestions(bank)],
+      ["🗂 " + L("A whole bank…", "Un banco entero…"), () => pickRefs(bank, "bank")],
+      ["📖 " + L("A grammar point's questions…", "Las preguntas de una gramática…"), () => pickRefs(bank, "grammar")],
+      ["◇ " + L("A format's questions…", "Las preguntas de un formato…"), () => pickRefs(bank, "format")],
+      ["# " + L("A tag's questions…", "Las preguntas de una etiqueta…"), () => pickRefs(bank, "tag")],
+      ["▤ " + L("A level's questions…", "Las preguntas de un nivel…"), () => pickRefs(bank, "level")],
+    ], "bank-makeup-add");
+    head.append(add);
+    box.append(head);
+    const chips = element("div", "bank-makeup-chips");
+    const loose = (bank.items || []).filter(id => Questions.get(id)).length;
+    chips.append(element("span", "bank-part loose", "☐ " + L(`${loose} chosen one by one`, `${loose} elegida${loose === 1 ? "" : "s"} una a una`)));
+    for (const ref of bank.include || []) {
+      const chip = element("span", "bank-part");
+      const n = Banks.refIds(ref, new Set([bank.id])).length;
+      const label = element("span", "", `${refLabel(ref)} · ${n}`);
+      if (ref.kind === "bank" && Banks.get(ref.id)) {
+        const link = element("a", "", "");
+        link.href = "#bank/" + encodeURIComponent(ref.id);
+        link.append(label);
+        chip.append(link);
+      } else chip.append(label);
+      const x = btn("bank-part-x", "×", L("Stop including it (questions chosen one by one stay)", "Dejar de incluirlo (las elegidas una a una se quedan)"), true);
+      x.addEventListener("click", () => {
+        const before = JSON.parse(JSON.stringify(bank.include));
+        Banks.uninclude(bank.id, ref);
+        render();
+        toast(L(`${refLabel(ref)} no longer included.`, `${refLabel(ref)} ya no se incluye.`), [[L("Undo", "Deshacer"), () => { Banks.get(bank.id).include = before; Banks.save(); render(); }]], 7000);
+      });
+      chip.append(x);
+      chips.append(chip);
+    }
+    box.append(chips);
+    const out = (bank.exclude || []).filter(id => Questions.get(id));
+    if (out.length) {
+      const line = element("p", "qe-help bank-makeup-out");
+      line.append(L(`${out.length} taken out by hand, though a group brings them. `, `${out.length} sacada${out.length === 1 ? "" : "s"} a mano aunque un grupo la${out.length === 1 ? "" : "s"} trae. `));
+      const back = btn("quiz-link", L("Put them back", "Devolverlas"));
+      back.addEventListener("click", () => { Banks.restore(bank.id, out); render(); });
+      line.append(back);
+      box.append(line);
+    }
+    if ((bank.include || []).length) box.append(element("p", "qe-help", L("Groups keep up to date: when they gain or lose questions, so does this bank. Each question counts once.",
+                                                                          "Los grupos se mantienen al día: si ganan o pierden preguntas, este banco también. Cada pregunta cuenta una vez.")));
+    return box;
+  }
+  // Choosing groups to include: banks, grammar points, formats, tags or levels.
+  function pickRefs(bank, kind) {
+    const all = Questions.all();
+    const has = new Set((bank.include || []).filter(r => r.kind === kind).map(r => r.id));
+    let options = [];
+    if (kind === "bank") options = Banks.all().filter(b => b.id !== bank.id).map(b => ({id: b.id, label: b.name || L("Untitled bank", "Banco sin nombre"), n: Banks.ids(b).length,
+      blocked: !Banks.canInclude(bank.id, {kind, id: b.id})}));
+    if (kind === "grammar") {
+      const counts = new Map();
+      for (const q of all) if (q.grammar) counts.set(q.grammar, (counts.get(q.grammar) || 0) + 1);
+      options = [...counts].map(([id, n]) => ({id, label: grammarName(id), n, ja: true})).sort((a, b) => a.label.localeCompare(b.label, "ja"));
+    }
+    if (kind === "format") options = Formats.all().map(f => ({id: f.id, label: f.name, n: all.filter(q => q.format === f.id).length, group: f.group})).filter(o => o.n);
+    if (kind === "tag") {
+      const counts = new Map();
+      for (const q of all) for (const tag of q.tags || []) counts.set(tag, (counts.get(tag) || 0) + 1);
+      options = [...counts].map(([id, n]) => ({id, label: "#" + id, n})).sort((a, b) => b.n - a.n);
+    }
+    if (kind === "level") options = LEVELS.map(id => ({id, label: id, n: all.filter(q => (q.levels || []).includes(id)).length})).filter(o => o.n);
+    const box = element("div", "pick");
+    const search = element("input", "notes-search");
+    search.type = "search";
+    search.placeholder = L("Search…", "Buscar…");
+    const list = element("div", "pick-list");
+    const foot = element("div", "qe-foot");
+    const add = btn("qe-primary", "");
+    foot.append(element("span", "qe-help", L("Included groups keep up to date.", "Los grupos incluidos se mantienen al día.")), element("span", "qe-spacer"), add);
+    box.append(search, list, foot);
+    const chosen = new Set();
+    const count = () => { add.textContent = L(`Include ${chosen.size}`, `Incluir ${chosen.size}`); add.disabled = !chosen.size; };
+    const draw = () => {
+      list.replaceChildren();
+      const needle = fold(search.value.trim());
+      const shown = options.filter(o => !needle || fold(`${o.label} ${o.group || ""}`).includes(needle));
+      for (const o of shown) {
+        const row = element("label", "pick-row" + (has.has(o.id) || o.blocked ? " is-off" : ""));
+        const check = element("input");
+        check.type = "checkbox";
+        check.checked = has.has(o.id) || chosen.has(o.id);
+        check.disabled = has.has(o.id) || !!o.blocked;
+        check.addEventListener("change", () => { check.checked ? chosen.add(o.id) : chosen.delete(o.id); count(); });
+        const text = element("span", "pick-text");
+        const name = element("span", "", o.label);
+        if (o.ja) name.lang = "ja";
+        text.append(name, element("small", "", ` · ${questionCount(o.n)}` + (has.has(o.id) ? " · " + L("already included", "ya incluido") : "") +
+          (o.blocked ? " · " + L("it includes this bank", "incluye este banco") : "")));
+        row.append(check, text);
+        list.append(row);
+      }
+      if (!shown.length) list.append(element("p", "notes-none", options.length ? L("Nothing matches.", "Nada coincide.") : L("Nothing to include yet.", "Aún no hay nada que incluir.")));
+    };
+    search.addEventListener("input", draw);
+    draw();
+    count();
+    const titles = {bank: L("Include banks", "Incluir bancos"), grammar: L("Include grammar points", "Incluir gramáticas"), format: L("Include formats", "Incluir formatos"),
+                    tag: L("Include tags", "Incluir etiquetas"), level: L("Include levels", "Incluir niveles")};
+    const closeModal = modal(`${titles[kind]} · ${bank.name}`, box, {wide: true});
+    add.addEventListener("click", () => { Banks.include(bank.id, [...chosen].map(id => ({kind, id}))); closeModal(); render(); });
   }
 
   // One bank: its questions in your order.
@@ -3667,23 +3782,21 @@ if (practicePage) {
     action("quiz-secondary", "✎", L("Rename, describe, recolour", "Renombrar, describir, cambiar color"), () => editBank(bank));
     action("quiz-secondary", "⧉", L("Duplicate the bank (same questions, not copies)", "Duplicar el banco (las mismas preguntas, no copias)"), () => {
       const twin = Banks.create(`${bank.name} (${L("copy", "copia")})`, bank.description, bank.color);
-      Banks.add(twin.id, bank.items);
+      Object.assign(twin, {items: [...bank.items], include: JSON.parse(JSON.stringify(bank.include || [])), exclude: [...(bank.exclude || [])]});
+      Banks.save();
       location.hash = "bank/" + twin.id;
     });
     actions.append(exportMenu(() => scope(), bank));
     action("quiz-secondary danger", "🗑", L("Delete the bank", "Eliminar el banco"), () => deleteBank(bank));
     head.append(actions);
-    view.append(head);
+    view.append(head, bankMakeup(bank));
 
     const bar = element("div", "p-toolbar");
     const create = btn("quiz-primary", "＋ " + L("New question", "Nueva pregunta"));
     create.addEventListener("click", () => editInModal(null, [bank.id]));
-    const addOld = btn("quiz-secondary", "＋ " + L("Add existing questions", "Añadir preguntas existentes"));
-    addOld.disabled = Questions.all().length === questions.length;
-    addOld.addEventListener("click", () => pickQuestions(bank));
     const search = searchBox(bankState, L("Search in this bank…", "Buscar en este banco…"));
     const type = typeSelect(bankState);
-    bar.append(create, addOld, element("span", "qe-spacer"), search, type, tagSelect(bankState));
+    bar.append(create, element("span", "qe-spacer"), search, type, tagSelect(bankState));
     view.append(bar);
     const words = fold(bankState.q).split(" ").filter(Boolean);
     const filtered = Boolean(words.length || bankState.type || bankState.tag);
@@ -3691,15 +3804,17 @@ if (practicePage) {
     const scope = () => (bankState.selected.size ? list.filter(q => bankState.selected.has(q.id)) : list);
     view.append(listView(list, bankState, {bank, filtered,
       empty: questions.length ? L("No question matches.", "Ninguna pregunta coincide.")
-        : L("This bank is empty. Write a new question or add some you already have.", "Este banco está vacío. Escribe una pregunta nueva o añade alguna que ya tengas.")}));
+        : L("This bank is empty. Write a new question, or use ＋ Add: questions one by one, or a whole bank, grammar point, format, tag or level.",
+            "Este banco está vacío. Escribe una pregunta nueva o usa ＋ Añadir: preguntas una a una, o un banco, una gramática, un formato, una etiqueta o un nivel enteros.")}));
   }
   // Done at once; the message offers to undo it, or to delete too the questions that were only in it.
   function deleteBank(bank) {
-    const kept = JSON.parse(JSON.stringify(bank));
-    const alone = Banks.questions(bank).filter(q => Banks.of(q.id).length === 1).map(q => q.id);
-    delete Banks.data.banks[bank.id];
-    Banks.save();
-    const actions = [[L("Undo", "Deshacer"), () => { Banks.data.banks[kept.id] = kept; Banks.save(); render(); }]];
+    const had = Banks.ids(bank);
+    const before = JSON.parse(JSON.stringify(Banks.data.banks));
+    Banks.remove(bank.id);
+    const alone = had.filter(id => !Banks.of(id).length);
+    const kept = before[bank.id];
+    const actions = [[L("Undo", "Deshacer"), () => { Banks.data.banks = before; Banks.save(); render(); }]];
     if (alone.length) actions.push([L(`Delete its ${alone.length} loose question(s) too`, `Eliminar también sus ${alone.length} pregunta(s) sueltas`),
                                     () => deleteQuestions(alone, () => render()), "toast-button danger"]);
     toast(L(`Bank “${kept.name}” deleted. Its questions are kept in All questions.`, `Banco «${kept.name}» eliminado. Sus preguntas siguen en Todas las preguntas.`), actions, 10000);
@@ -3710,7 +3825,7 @@ if (practicePage) {
   const listState = {group: "all", q: "", type: "", tag: "", format: "", sort: "recent", selected: new Set()};
   function drawQuestions() {
     const all = Questions.all();
-    const banked = new Set(Banks.all().flatMap(b => b.items));
+    const banked = new Set(Banks.all().flatMap(b => Banks.ids(b)));
     const groups = [["all", L("All", "Todas"), () => true], ["loose", L("Not in any bank", "Sin banco"), q => !banked.has(q.id)],
                     ["general", L("Without grammar", "Sin gramática"), q => !q.grammar],
                     ...LEVELS.map(level => ["level:" + level, level, q => (q.levels || []).includes(level)])];
@@ -3893,9 +4008,11 @@ if (practicePage) {
       bulk.append(remove, clear);
     }
     box.append(bulk);
-    if (bank && filtered && list.length) box.append(element("p", "qe-help", L("↑↓ move a question in the whole bank, not only among those shown.", "↑↓ mueven la pregunta en todo el banco, no solo entre las mostradas.")));
+    if (bank && list.length && bank.items.length && (bank.include || []).length) box.append(element("p", "qe-help", L("↑↓ order the questions chosen one by one; those brought by a group follow, in their group's order.", "↑↓ ordenan las elegidas una a una; las que trae un grupo van después, en el orden de su grupo.")));
+    else if (bank && filtered && list.length) box.append(element("p", "qe-help", L("↑↓ move a question in the whole bank, not only among those shown.", "↑↓ mueven la pregunta en todo el banco, no solo entre las mostradas.")));
     const rows = element("div", "bank-list");
     const shown = state.shown || 60;
+    const groups = bank ? (bank.include || []).map(ref => [ref, new Set(Banks.refIds(ref, new Set([bank.id])))]) : [];
     for (const q of list.slice(0, shown)) {
       const holder = element("div", "bank-row" + (state.selected.has(q.id) ? " selected" : ""));
       const pick = element("input");
@@ -3903,8 +4020,12 @@ if (practicePage) {
       pick.checked = state.selected.has(q.id);
       pick.setAttribute("aria-label", L("Select", "Seleccionar"));
       pick.addEventListener("change", () => { pick.checked ? state.selected.add(q.id) : state.selected.delete(q.id); render(); });
-      if (bank) holder.append(element("span", "bank-pos", String(bank.items.indexOf(q.id) + 1)));
+      if (bank) holder.append(element("span", "bank-pos", String(Banks.ids(bank).indexOf(q.id) + 1)));
       holder.append(pick, questionRow(q, {onEdit: question => editInModal(question), onChanged: render, bank, list}));
+      if (bank && !bank.items.includes(q.id)) {
+        const from = groups.filter(([, ids]) => ids.has(q.id)).map(([ref]) => refLabel(ref));
+        if (from.length) holder.append(element("span", "bank-why", "↳ " + L("from ", "de ") + from.join(", ")));
+      }
       rows.append(holder);
     }
     if (!list.length) rows.append(element("p", "notes-none bank-empty", empty));
@@ -3933,8 +4054,8 @@ if (practicePage) {
     const add = btn("qe-primary", "");
     foot.append(element("span", "qe-spacer"), add);
     box.append(search, only, list, foot);
-    const banked = new Set(Banks.all().flatMap(b => b.items));
-    const candidates = Questions.all().filter(q => !bank.items.includes(q.id)).sort((a, b) => (b.created || 0) - (a.created || 0));
+    const banked = new Set(Banks.all().flatMap(b => Banks.ids(b)));
+    const candidates = Questions.all().filter(q => !Banks.has(bank, q.id)).sort((a, b) => (b.created || 0) - (a.created || 0));
     const draw = () => {
       list.replaceChildren();
       const words = fold(search.value).split(" ").filter(Boolean);
@@ -4111,7 +4232,7 @@ if (practicePage) {
     form.append(row(L("Name", "Nombre"), name));
     const banks = Banks.all();
     const bankChips = banks.length
-      ? chips(banks.map(b => b.id), draft.banks, id => `${Banks.get(id).name} (${Banks.get(id).items.length})`, (node, id) => { node.classList.add("bank-tinted"); node.style.setProperty("--bank", Banks.get(id).color); })
+      ? chips(banks.map(b => b.id), draft.banks, id => `${Banks.get(id).name} (${Banks.ids(Banks.get(id)).length})`, (node, id) => { node.classList.add("bank-tinted"); node.style.setProperty("--bank", Banks.get(id).color); })
       : element("span", "qe-help", L("No banks yet: the exam uses all your questions.", "Aún no hay bancos: el examen usa todas tus preguntas."));
     const bankBox = element("div", "exam-banks");
     if (banks.length > 12) {
@@ -4464,7 +4585,7 @@ if (practicePage) {
           if (has([i.expression, text].join(" ")) && has(text)) items.push({kind: L("Your notes", "Tus notas"), label: i.expression || key, ja: true, detail: plain(i.summary).slice(0, 80), href: grammarUrl(key)});
         }
         for (const bank of Banks.all()) if (has(`${bank.name} ${bank.description || ""}`)) {
-          items.push({kind: L("Bank", "Banco"), label: bank.name, detail: questionCountText((bank.items || []).length), href: `${root}${edition}practice/#bank/${encodeURIComponent(bank.id)}`});
+          items.push({kind: L("Bank", "Banco"), label: bank.name, detail: questionCountText(Banks.ids(bank).length), href: `${root}${edition}practice/#bank/${encodeURIComponent(bank.id)}`});
         }
         for (const q of Questions.all().filter(q => has(searchText(q))).slice(0, 8)) {
           items.push({kind: L("Question", "Pregunta"), label: promptText(q).slice(0, 90), detail: [q.expression, whereText(q)].filter(Boolean).join(" · "),
