@@ -17,7 +17,7 @@ DICTIONARY_TITLE = "Bee's Ultimate Grammar Dictionary"
 DICTIONARY_SLUG = "bees-ultimate-grammar-dictionary"
 DICTIONARY_AUTHOR = "VargasJuanP"
 # Shown in Yomitan's dictionary details pane as the source of the dictionary.
-DICTIONARY_URL = "https://github.com/VargasJuanP/bees-diccionario-gramatica-es"
+DICTIONARY_URL = "https://github.com/VargasJuanP/shiori"
 
 # Self-update coordinates. Yomitan's index schema pins `isUpdatable` to
 # `const: true` and makes it depend on BOTH of these, so all three travel together
@@ -31,10 +31,10 @@ DICTIONARY_URL = "https://github.com/VargasJuanP/bees-diccionario-gramatica-es"
 # website; the existing index address remains compatible with managed imports.
 DICTIONARY_INDEX_URL = (
     "https://raw.githubusercontent.com/VargasJuanP/"
-    "bees-diccionario-gramatica-es/main/dist/index.json"
+    "shiori/main/dist/index.json"
 )
 DICTIONARY_DOWNLOAD_URL = (
-    "https://vargasjuanp.github.io/bees-diccionario-gramatica-es/"
+    "https://vargasjuanp.github.io/shiori/"
     "downloads/bees-ultimate-grammar-dictionary.zip"
 )
 

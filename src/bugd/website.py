@@ -26,7 +26,7 @@ from .richtext import html_to_content
 from .site_links import SITE_URL, edition_prefix, grammar_path, grammar_slug
 from .spanish import credit as spanish_credit
 
-REPO_URL = "https://github.com/VargasJuanP/bees-diccionario-gramatica-es"
+REPO_URL = "https://github.com/VargasJuanP/shiori"
 
 #: The Spanish edition's interface. Keys are the English interface text, so the
 #: original and English editions render exactly as before.

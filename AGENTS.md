@@ -9,7 +9,7 @@ algorithm when updating content, styling, generators or hosting.
 
 The permanent base URL is:
 
-`https://vargasjuanp.github.io/bees-diccionario-gramatica-es`
+`https://vargasjuanp.github.io/shiori`
 
 | Edition | Article path below the base URL |
 | --- | --- |
@@ -33,8 +33,20 @@ Preserve both language routes and include all source explanations on their pages
 
 Keep published dictionary download and update-index URLs working too. In
 particular, retain the original edition's update index at
-`https://raw.githubusercontent.com/VargasJuanP/bees-diccionario-gramatica-es/main/dist/index.json`
+`https://raw.githubusercontent.com/VargasJuanP/shiori/main/dist/index.json`
 and the English update index at `/downloads/index.en.json` below the site base.
+
+### The old address (before the rename to `shiori`, December 2026)
+
+The repository was called `bees-diccionario-gramatica-es`, and dictionaries
+installed before the rename still link to
+`https://vargasjuanp.github.io/bees-diccionario-gramatica-es/...` and check
+`https://raw.githubusercontent.com/VargasJuanP/bees-diccionario-gramatica-es/main/dist/index.json`
+and `/downloads/index.en.json` below that old base for updates. The separate
+repository `VargasJuanP/bees-diccionario-gramatica-es` keeps those working: its
+GitHub Pages site sends every old address to the same path below the new base,
+and its update indexes move installed dictionaries to the new download and
+index URLs. Never delete or reuse that repository, and never rename this one again.
 
 ## Verify publications
 

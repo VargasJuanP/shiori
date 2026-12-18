@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-SITE_URL = "https://vargasjuanp.github.io/bees-diccionario-gramatica-es"
+SITE_URL = "https://vargasjuanp.github.io/shiori"
 
 
 def grammar_slug(expression: str) -> str:

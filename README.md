@@ -12,12 +12,12 @@ website changes are added in this repository.
 
 ## Install
 
-1. Download the [dictionary ZIP](https://vargasjuanp.github.io/bees-diccionario-gramatica-es/downloads/bees-ultimate-grammar-dictionary.zip)
+1. Download the [dictionary ZIP](https://vargasjuanp.github.io/shiori/downloads/bees-ultimate-grammar-dictionary.zip)
 2. In Yomitan settings, go to Dictionaries → Import
 3. Select the downloaded ZIP
 
-You can also [browse the grammar library (Shiori)](https://vargasjuanp.github.io/bees-diccionario-gramatica-es/)
-use the [English website](https://vargasjuanp.github.io/bees-diccionario-gramatica-es/en/) or the [Spanish website](https://vargasjuanp.github.io/bees-diccionario-gramatica-es/es/).
+You can also [browse the grammar library (Shiori)](https://vargasjuanp.github.io/shiori/)
+use the [English website](https://vargasjuanp.github.io/shiori/en/) or the [Spanish website](https://vargasjuanp.github.io/shiori/es/).
 Every dictionary entry links to its page, with all contributing explanations and
 examples. Search by grammar, reading or meaning, and filter by JLPT level or source.
 絵でわかる日本語's illustrations and DoJG's diagrams are shown on the website and in
@@ -28,7 +28,7 @@ Grammar notation such as `Nらしい` is indexed under its Japanese text (`ら�
 with kana aliases and conjugation support for known endings. Reference articles
 use Japanese topic names. See [lookup coverage and examples](docs/lookup-coverage.md).
 
-The [English Yomitan edition](https://vargasjuanp.github.io/bees-diccionario-gramatica-es/downloads/bees-ultimate-grammar-dictionary-en.zip)
+The [English Yomitan edition](https://vargasjuanp.github.io/shiori/downloads/bees-ultimate-grammar-dictionary-en.zip)
 is separately installable. Monolingual explanations and untranslated examples are
 translated by a language model and labelled as translations: **Claude Haiku 5.5** for new
 text, **GPT-6 Luna** for text translated before Luna was retired. Source-authored English is
