@@ -1693,7 +1693,8 @@ function ruleText(rule = {}) {
   return parts.join(" · ") || L("every question", "todas las preguntas");
 }
 // Writing or changing a filter: what it looks for, and what it finds now, as you go.
-function filterEditor({title, name = "", rule = {}, onSave, saveLabel = L("Save", "Guardar")}) {
+// mine: offer "★ Save in My filters too" (onSave then gets the saved filter's id as `saved`).
+function filterEditor({title, name = "", rule = {}, onSave, saveLabel = L("Save", "Guardar"), mine = false}) {
   const all = Questions.all();
   const r = JSON.parse(JSON.stringify(rule));
   const box = element("div", "fe-filter pd");
@@ -1803,7 +1804,8 @@ function filterEditor({title, name = "", rule = {}, onSave, saveLabel = L("Save"
   const now = element("p", "fe-found-head");
   const cancel = btn("quiz-secondary", L("Cancel", "Cancelar"));
   const save = btn("quiz-primary", saveLabel);
-  foot.append(now, cancel, save);
+  const keep = btn("quiz-secondary", "★ " + L("Also in My filters", "También en Mis filtros"), L("Save it in My filters too, to use it in other places; this bank follows its changes", "Guardarlo también en Mis filtros, para usarlo en otros sitios; este banco seguirá sus cambios"));
+  foot.append(now, ...(mine ? [keep] : []), cancel, save);
   box.append(found, foot);
   function count() {
     const list = all.filter(q => ruleMatches(q, r));
@@ -1816,6 +1818,226 @@ function filterEditor({title, name = "", rule = {}, onSave, saveLabel = L("Save"
     found.append(some);
   }
   readRates();
+  const close = modal(title, box, {wide: true});
+  cancel.addEventListener("click", () => close());
+  save.addEventListener("click", () => { close(); onSave({name: nameInput.value.trim().slice(0, 80), rule: r}); });
+  keep.addEventListener("click", () => {
+    const named = nameInput.value.trim() || (prompt(L("Name of the filter", "Nombre del filtro"), ruleText(r)) || "").trim();
+    if (!named) return;
+    const saved = SavedFilters.put({kind: "questions", name: named, rule: r});
+    close();
+    onSave({name: named.slice(0, 80), rule: r, saved: saved.id});
+  });
+  setTimeout(() => nameInput.focus(), 0);
+}
+
+// --- "My filters" ------------------------------------------------------------------------------
+// Named filters (questions, grammar points, sources) called up wherever they fit: a ★ menu
+// next to each place's own filters, and one place to make, change or delete them.
+const FILTER_KIND_NAMES = () => ({questions: L("Questions", "Preguntas"), grammars: L("Grammar points", "Gramáticas"), sources: L("Sources", "Fuentes")});
+const STUDY_NAMES = () => ({pending: L("Not studied", "Sin estudiar"), progress: L("In progress", "En progreso"), studied: L("Studied", "Estudiadas"), later: L("To review", "Para repasar")});
+function grammarRuleText(rule = {}) {
+  const parts = [];
+  const names = (list, show) => list && list.length ? parts.push(list.map(show).join(L(" or ", " o "))) : 0;
+  names(rule.levels, v => v || L("no level", "sin nivel"));
+  names(rule.study, v => (STUDY_NAMES()[v] || v).toLowerCase());
+  names(rule.sources, v => SourceNames.label(v));
+  if ((rule.has || []).includes("notes")) parts.push(L("with notes", "con notas"));
+  if ((rule.has || []).includes("questions")) parts.push(L("with questions", "con preguntas"));
+  if (rule.text) parts.push(`«${rule.text}»`);
+  return parts.join(" · ") || L("every grammar point", "todas las gramáticas");
+}
+function sourcesRuleText(rule = {}) {
+  const show = rule.show || [];
+  if (!show.length) return L("every source", "todas las fuentes");
+  return show.slice(0, 4).map(name => SourceNames.label(name)).join(", ") + (show.length > 4 ? L(` and ${show.length - 4} more`, ` y ${show.length - 4} más`) : "");
+}
+const describeFilter = f => f.kind === "grammars" ? grammarRuleText(f.rule) : f.kind === "sources" ? sourcesRuleText(f.rule) : ruleText(f.rule);
+const filterUses = f => f.kind === "questions" ? Banks.all().filter(bank => (bank.include || []).some(ref => ref.kind === "filter" && ref.saved === f.id)) : [];
+// The ★ menu: apply one (apply(filter) / apply(null) to stop), save what is on screen
+// (current(): its rule), and manage them all.
+function savedFilterMenu(kind, {active = () => "", apply = () => {}, current = null} = {}) {
+  const menu = Transfer.menu("★", () => {
+    const list = SavedFilters.all(kind);
+    const on = SavedFilters.get(active());
+    const items = [{questions: L("Your question filters", "Tus filtros de preguntas"), grammars: L("Your grammar filters", "Tus filtros de gramáticas"),
+                    sources: L("Your source sets", "Tus conjuntos de fuentes")}[kind]];
+    if (!list.length) items.push([L("None yet", "Aún no hay ninguno"), () => {}, {disabled: true, help: current ? L("Save what you have on screen, or make one in Manage.", "Guarda lo que tienes en pantalla o crea uno en Gestionar.") : ""}]);
+    for (const f of list) items.push([(on && on.id === f.id ? "✓ " : "★ ") + f.name, () => { apply(f); menu.refresh(); }, {help: describeFilter(f)}]);
+    if (on) items.push(["✕ " + L(`Stop using “${on.name}”`, `Dejar de usar «${on.name}»`), () => { apply(null); menu.refresh(); }]);
+    items.push(null);
+    if (current) items.push(["＋ " + L("Save what is on screen…", "Guardar lo que hay en pantalla…"), () => {
+      const rule = current();
+      const name = (prompt(L("Name of the filter", "Nombre del filtro"), kind === "grammars" ? grammarRuleText(rule) : kind === "sources" ? "" : ruleText(rule)) || "").trim();
+      if (!name) return;
+      SavedFilters.put({kind, name, rule});
+      toast("✓ " + L(`Saved in My filters: “${name}”.`, `Guardado en Mis filtros: «${name}».`), [], 3000);
+    }, {help: L("To call it up here or in other places later", "Para usarlo después aquí o en otros sitios")}]);
+    items.push(["⚙ " + L("Manage my filters…", "Gestionar mis filtros…"), () => filtersManager(kind, {onChange: () => { const now = SavedFilters.get(active()); if (active()) apply(now || null); menu.refresh(); }})]);
+    return items;
+  }, "saved-filters");
+  menu.refresh = () => {
+    const on = SavedFilters.get(active());
+    const summary = menu.querySelector("summary");
+    summary.textContent = "★ " + (on ? on.name : L("My filters", "Mis filtros")) + " ▾";
+    summary.title = on ? describeFilter(on) : L("Filters you saved, to use here and in other places", "Filtros que guardaste, para usarlos aquí y en otros sitios");
+    menu.classList.toggle("is-on", !!on);
+  };
+  menu.refresh();
+  return menu;
+}
+// Making, changing and deleting them, by kind.
+function filtersManager(focus = "questions", {onChange = () => {}} = {}) {
+  let kind = FILTER_KINDS.includes(focus) ? focus : "questions";
+  const box = element("div", "fm");
+  box.append(element("p", "qe-help", L("Filters you name once and use wherever they fit: question filters in All questions, ▶ Practise, banks and exams; grammar filters in the library and Notes; source sets in Order and visibility (Sources and each grammar point). A bank that uses a filter follows its changes.",
+                                       "Filtros que nombras una vez y usas donde encajan: los de preguntas en Todas las preguntas, ▶ Practicar, bancos y exámenes; los de gramáticas en la biblioteca y Notas; los conjuntos de fuentes en Orden y visibilidad (Fuentes y cada gramática). Un banco que usa un filtro sigue sus cambios.")));
+  const tabs = element("div", "pd-pills fm-tabs");
+  const body = element("div", "fm-body");
+  box.append(tabs, body);
+  const changed = () => { draw(); onChange(); document.dispatchEvent(new Event("bees:data-changed")); };
+  function draw() {
+    tabs.replaceChildren();
+    for (const [value, label] of Object.entries(FILTER_KIND_NAMES())) {
+      const pill = btn("pd-pill", `${label} (${SavedFilters.all(value).length})`);
+      pill.setAttribute("aria-pressed", String(kind === value));
+      pill.addEventListener("click", () => { kind = value; draw(); });
+      tabs.append(pill);
+    }
+    body.replaceChildren();
+    const add = btn("quiz-primary", "＋ " + {questions: L("New question filter", "Nuevo filtro de preguntas"), grammars: L("New grammar filter", "Nuevo filtro de gramáticas"), sources: L("New source set", "Nuevo conjunto de fuentes")}[kind]);
+    add.addEventListener("click", () => editSavedFilter({kind}, changed));
+    body.append(add);
+    const list = SavedFilters.all(kind);
+    if (!list.length) body.append(element("p", "p-empty", {questions: L("None yet. You can also save one from All questions, ▶ Practise or a bank's filter.", "Aún no hay ninguno. También puedes guardarlo desde Todas las preguntas, ▶ Practicar o el filtro de un banco."),
+                                                           grammars: L("None yet. You can also save the library's or Notes' filters (★ My filters › Save).", "Aún no hay ninguno. También puedes guardar los filtros de la biblioteca o de Notas (★ Mis filtros › Guardar)."),
+                                                           sources: L("None yet. You can also save one from Order and visibility.", "Aún no hay ninguno. También puedes guardarlo desde Orden y visibilidad.")}[kind]));
+    for (const f of list) {
+      const row = element("div", "fm-row");
+      const text = element("div", "fm-text");
+      text.append(element("strong", "", f.name), element("span", "fm-rule", describeFilter(f)));
+      const uses = filterUses(f);
+      if (uses.length) text.append(element("span", "fm-uses", L(`Used by ${uses.length} bank${uses.length === 1 ? "" : "s"}: `, `Lo usa${uses.length === 1 ? "" : "n"} ${uses.length} banco${uses.length === 1 ? "" : "s"}: `) + uses.map(b => b.name).join(", ")));
+      if (kind === "questions") text.append(element("span", "fm-uses", questionCount(Questions.all().filter(q => ruleMatches(q, f.rule)).length) + " " + L("now", "ahora")));
+      const edit = btn("q-tool", "✎", L("Change", "Cambiar"), true);
+      edit.addEventListener("click", () => editSavedFilter(f, changed));
+      const copy = btn("q-tool", "⧉", L("Duplicate", "Duplicar"), true);
+      copy.addEventListener("click", () => { SavedFilters.put({kind: f.kind, name: L(`${f.name} (copy)`, `${f.name} (copia)`), rule: f.rule}); changed(); });
+      const drop = btn("q-tool", "🗑", L("Delete", "Eliminar"), true);
+      drop.addEventListener("click", () => {
+        const before = [JSON.stringify(SavedFilters.data), JSON.stringify(Banks.data)];
+        // The banks that used it keep its conditions, as a filter of their own.
+        for (const bank of uses) for (const ref of bank.include) if (ref.kind === "filter" && ref.saved === f.id) { ref.rule = JSON.parse(JSON.stringify(f.rule)); ref.name ||= f.name; delete ref.saved; }
+        if (uses.length) Banks.save();
+        SavedFilters.remove(f.id);
+        changed();
+        toast(L(`“${f.name}” deleted`, `«${f.name}» eliminado`) + (uses.length ? L("; its banks keep a copy of it.", "; sus bancos conservan una copia.") : "."),
+              [[L("Undo", "Deshacer"), () => { SavedFilters.data = JSON.parse(before[0]); SavedFilters.save(); Banks.data = JSON.parse(before[1]); Banks.save(); changed(); }]], 8000);
+      });
+      row.append(text, edit, copy, drop);
+      body.append(row);
+    }
+  }
+  draw();
+  modal(L("My filters", "Mis filtros"), box, {wide: true});
+}
+function editSavedFilter(f, done = () => {}) {
+  const title = f.id ? L(`Change “${f.name}”`, `Cambiar «${f.name}»`) : {questions: L("New question filter", "Nuevo filtro de preguntas"), grammars: L("New grammar filter", "Nuevo filtro de gramáticas"), sources: L("New source set", "Nuevo conjunto de fuentes")}[f.kind];
+  const store = ({name, rule}) => { SavedFilters.put({...f, name: name || f.name, rule}); done(); };
+  if (f.kind === "grammars") return grammarFilterEditor({title, name: f.name || "", rule: f.rule || {}, onSave: store});
+  if (f.kind === "sources") {
+    const known = SourceNames.all();
+    for (const [id, source] of Object.entries(Edits.mine())) known[id] ||= source.label || id;
+    const names = Object.keys(known);
+    if (!names.length) return toast(L("Open Sources or the library once, so the site learns the sources' names.", "Abre Fuentes o la biblioteca una vez, para que el sitio conozca los nombres de las fuentes."), [], 5000);
+    const rule = f.rule || {};
+    const ordered = SourceView.by(names.sort((a, b) => known[a].localeCompare(known[b])), rule.order || SourceView.order());
+    const shown = rule.show || [];
+    return sourceSetupDialog({title, intro: L("Tick the sources of this set and put them in order. Applying it (★ in Order and visibility) shows these, in this order.", "Marca las fuentes de este conjunto y ordénalas. Al aplicarlo (★ en Orden y visibilidad) se muestran estas, en este orden."),
+      items: ordered.map(name => ({name, label: known[name]})), hidden: new Set(shown.length ? ordered.filter(name => !shown.includes(name)) : []),
+      onSave: ({order, hidden}) => {
+        const name = (prompt(L("Name of the set", "Nombre del conjunto"), f.name || "") || "").trim();
+        if (!name) return;
+        store({name, rule: {show: order.filter(n => !hidden.has(n)), order}});
+      }});
+  }
+  filterEditor({title, name: f.name || "", rule: f.rule || {}, onSave: store});
+}
+// The grammar points of the search index, for grammar filters (fetched once).
+let searchRecordsCache = null;
+const searchRecords = () => searchRecordsCache ||= fetch(root + edition + "search.json").then(response => response.ok ? response.json() : [])
+  .then(list => list.map(r => ({key: slugOf(r.path), levels: r.levels || [], sources: r.sources || [], text: fold(`${r.terms || ""} ${r.summary || ""}`), expression: r.expression || ""})))
+  .catch(() => []);
+function grammarFilterEditor({title, name = "", rule = {}, onSave}) {
+  const r = JSON.parse(JSON.stringify(rule));
+  const box = element("div", "fe-filter pd");
+  const row = (label, content, help) => {
+    const node = element("div", "pd-row");
+    const body = element("div", "fe-body");
+    body.append(content);
+    if (help) body.append(element("p", "qe-help", help));
+    node.append(element("span", "pd-label", label), body);
+    return node;
+  };
+  const nameInput = element("input", "qe-input");
+  nameInput.value = name;
+  nameInput.placeholder = L("Name: e.g. N3 to review", "Nombre: p. ej. N3 por repasar");
+  nameInput.setAttribute("aria-label", L("Name of the filter", "Nombre del filtro"));
+  box.append(row(L("Name", "Nombre"), nameInput));
+  let records = [];
+  const pills = (field, values) => {
+    const group = element("div", "pd-pills");
+    for (const [value, label] of values) {
+      const pill = btn("pd-pill", label);
+      pill.dataset.value = value;
+      const sync = () => pill.setAttribute("aria-pressed", String((r[field] || []).includes(value)));
+      pill.addEventListener("click", () => { const list = r[field] ||= []; const at = list.indexOf(value); at < 0 ? list.push(value) : list.splice(at, 1); if (!list.length) delete r[field]; sync(); count(); });
+      sync();
+      group.append(pill);
+    }
+    return group;
+  };
+  box.append(row(L("Level", "Nivel"), pills("levels", [...LEVELS.map(v => [v, v]), ["", L("No level", "Sin nivel")]])));
+  box.append(row(L("Your study", "Tu estudio"), pills("study", Object.entries(STUDY_NAMES()))));
+  box.append(row(L("Has", "Tiene"), pills("has", [["notes", "✎ " + L("Notes", "Notas")], ["questions", "? " + L("Questions", "Preguntas")]])));
+  const sourceHolder = element("div", "fe-grammars");
+  box.append(row(L("Source", "Fuente"), sourceHolder, L("Grammar points explained in any of them.", "Gramáticas que explica alguna de ellas.")));
+  const text = element("input", "qe-input");
+  text.type = "search";
+  text.value = r.text || "";
+  text.placeholder = L("Words in the grammar point or its summary", "Palabras de la gramática o su resumen");
+  text.addEventListener("input", () => { if (text.value.trim()) r.text = text.value.trim(); else delete r.text; count(); });
+  box.append(row(L("Contains", "Contiene"), text));
+  const found = element("div", "fe-found");
+  const foot = element("div", "pd-foot fe-foot");
+  const now = element("p", "fe-found-head", "…");
+  const cancel = btn("quiz-secondary", L("Cancel", "Cancelar"));
+  const save = btn("quiz-primary", L("Save", "Guardar"));
+  foot.append(now, cancel, save);
+  box.append(found, foot);
+  function count() {
+    if (!records.length) return;
+    const list = records.filter(record => grammarRuleMatches(r, record));
+    now.replaceChildren(element("strong", "", L(`${list.length} grammar points`, `${list.length} gramáticas`)), " " + L("now", "ahora") + " · " + grammarRuleText(r));
+    found.replaceChildren(element("span", "pd-label", L("Some of them", "Algunas")));
+    const some = element("ul", "fe-found-list");
+    for (const record of list.slice(0, 6)) { const li = element("li", "", record.expression); li.lang = "ja"; some.append(li); }
+    if (list.length > 6) some.append(element("li", "fe-more", L(`…and ${list.length - 6} more`, `…y ${list.length - 6} más`)));
+    found.append(some);
+  }
+  searchRecords().then(list => {
+    records = list;
+    const counts = new Map();
+    for (const record of list) for (const id of record.sources) counts.set(id, (counts.get(id) || 0) + 1);
+    const values = [...counts].sort((a, b) => b[1] - a[1]).map(([id, n]) => [id, `${SourceNames.label(id)} (${n})`]);
+    const find = element("input", "qe-input");
+    find.type = "search";
+    find.placeholder = L("Find a source…", "Buscar una fuente…");
+    const group = pills("sources", values);
+    find.addEventListener("input", () => { const needle = fold(find.value); [...group.children].forEach((pill, i) => { pill.hidden = needle && !fold(values[i][1]).includes(needle); }); });
+    sourceHolder.append(...(values.length > 10 ? [find] : []), group);
+    count();
+  });
   const close = modal(title, box, {wide: true});
   cancel.addEventListener("click", () => close());
   save.addEventListener("click", () => { close(); onSave({name: nameInput.value.trim().slice(0, 80), rule: r}); });
@@ -2094,7 +2316,8 @@ function practiseDialog(pool, {title = L("Practice", "Práctica")} = {}) {
     tag: [L("Tag", "Etiqueta"), q => q.tags && q.tags.length ? q.tags : [""], v => v ? "#" + v : L("No tag", "Sin etiqueta")],
     source: [L("Source", "Fuente"), q => [q.source || ""], v => sourceName(v)],
   };
-  const passes = q => Object.entries(state.filters).every(([name, set]) => !set.size || facets[name][1](q).some(v => set.has(v)));
+  const savedRule = () => (SavedFilters.get(state.saved) || {}).rule;
+  const passes = q => Object.entries(state.filters).every(([name, set]) => !set.size || facets[name][1](q).some(v => set.has(v))) && (!savedRule() || ruleMatches(q, savedRule()));
   const filtered = () => pool.filter(passes);
   const counts = list => {
     const c = {new: 0, missed: 0, shaky: 0, known: 0};
@@ -2145,7 +2368,18 @@ function practiseDialog(pool, {title = L("Practice", "Práctica")} = {}) {
   const row = (label, content) => { const r = element("div", "pd-row"); r.append(element("span", "pd-label", label), content); return r; };
   box.append(summary, row(L("How many", "Cuántas"), howMany), row(L("Which first", "Cuáles"), which), spread, refine, foot);
 
-  // Filters: only those that split this set of questions.
+  // One of "My filters" (those that leave something here), then the filters that split this set.
+  const usable = SavedFilters.all("questions").filter(f => pool.some(q => ruleMatches(q, f.rule)));
+  if (usable.length) {
+    const group = element("div", "pd-pills");
+    for (const f of usable) {
+      const chip = btn("pd-pill pd-saved", "★ " + f.name + ` (${pool.filter(q => ruleMatches(q, f.rule)).length})`, ruleText(f.rule));
+      chip.dataset.saved = f.id;
+      chip.addEventListener("click", () => { state.saved = state.saved === f.id ? "" : f.id; draw(); });
+      group.append(chip);
+    }
+    refineBody.append(row(L("My filters", "Mis filtros"), group));
+  }
   for (const [name, [label, values, show, sort]] of Object.entries(facets)) {
     const all = [...new Set(pool.flatMap(values))];
     if (all.length < 2) continue;
@@ -2198,7 +2432,7 @@ function practiseDialog(pool, {title = L("Practice", "Práctica")} = {}) {
     spread.hidden = grammars < 2;
     spreadBox.checked = state.spread;
     spread.lastChild.textContent = L(`Spread over the ${grammars} grammar points`, `Repartir entre las ${grammars} gramáticas`);
-    for (const chip of refineBody.querySelectorAll(".pd-pill")) chip.setAttribute("aria-pressed", String(state.filters[chip.dataset.facet].has(chip.dataset.value)));
+    for (const chip of refineBody.querySelectorAll(".pd-pill")) chip.setAttribute("aria-pressed", String(chip.dataset.saved ? state.saved === chip.dataset.saved : state.filters[chip.dataset.facet].has(chip.dataset.value)));
     const n = choose().length;
     start.textContent = "▶ " + (n ? L(`Start · ${questionCount(n)}`, `Empezar · ${questionCount(n)}`) : L("No questions", "Ninguna pregunta"));
     start.disabled = !n;
@@ -3671,7 +3905,7 @@ retireResults();
 // Every export is a Shiori copy (the full copy's format, with only some of its parts), so any
 // file can be imported on any page. Deleting asks nothing: the toast offers to undo it.
 const Transfer = {
-  KEYS: [STUDY_KEY, QUESTIONS_KEY, BANKS_KEY, RESULTS_KEY, EDITS_KEY, EXAMS_KEY, PREFS_KEY, HIDDEN_KEY, DROPPED_KEY, FORMATS_KEY, ANSWERS_KEY, MATERIALS_KEY],
+  KEYS: [STUDY_KEY, QUESTIONS_KEY, BANKS_KEY, RESULTS_KEY, EDITS_KEY, EXAMS_KEY, PREFS_KEY, HIDDEN_KEY, DROPPED_KEY, FORMATS_KEY, ANSWERS_KEY, MATERIALS_KEY, FILTERS_KEY_SAVED],
   // parts: {grammars, questions, banks, pages, exams, mine, formats}: true for all, or a list of ids;
   // `edits` instead of `pages`: edits already cut down to what is exported.
   async pack(parts) {
@@ -3687,6 +3921,8 @@ const Transfer = {
     data.formats = pick(Formats.data.formats, parts.formats === true ? true : [...usedFormats]);
     // The shared materials of those questions (or all of them).
     data.materials = pick(Materials.data.materials, parts.materials === true ? true : [...new Set(Object.values(data.questions).map(q => q.material).filter(Boolean))]);
+    // "My filters" the banks going out use (or all of them).
+    data.filters = pick(SavedFilters.data.filters, parts.filters === true ? true : [...new Set(Object.values(data.banks).flatMap(b => (b.include || []).map(ref => ref.saved)).filter(Boolean))]);
     const images = {};
     for (const {ref} of Images.refs(JSON.stringify(data).replace(/\\"/g, '"'))) {
       const id = ref.startsWith("img:") ? ref.slice(4) : "";
@@ -3699,7 +3935,7 @@ const Transfer = {
   size(data) {
     return Object.keys(data.grammars).length + Object.keys(data.questions).length + Object.keys(data.banks).length + Object.keys(data.edits).length +
            Object.keys(data.exams).length + Object.keys(data.mine).length + data.results.length + (data.settings ? 1 : 0) + Object.keys(data.formats || {}).length +
-           Object.keys(data.materials || {}).length;
+           Object.keys(data.materials || {}).length + Object.keys(data.filters || {}).length;
   },
   async download(name, parts) {
     const data = await this.pack(typeof parts === "function" ? parts() : parts);
@@ -3741,6 +3977,7 @@ const Transfer = {
     add(changed(examsBefore, examsAfter, Object.keys(data.exams || {})), ["exam template", "exam templates"], ["plantilla de examen", "plantillas de examen"]);
     add(counts.formats || 0, ["format", "formats"], ["formato", "formatos"]);
     add([].concat(counts.materials || 0).reduce((a, b) => a + b, 0), ["shared material", "shared materials"], ["material compartido", "materiales compartidos"]);
+    add([].concat(counts.filters || 0).reduce((a, b) => a + b, 0), ["saved filter", "saved filters"], ["filtro guardado", "filtros guardados"]);
     toast("✓ " + (parts.length ? L("Imported: ", "Importado: ") + parts.join(" · ") : L("Imported: nothing new.", "Importado: nada nuevo.")), [], 5000);
     document.dispatchEvent(new Event("bees:data-changed"));
     return counts;
@@ -3755,7 +3992,7 @@ const Transfer = {
       location.reload();
       return;
     }
-    const reload = () => { Study.load(); Questions.load(); Banks.load(); Results.load(); Edits.load(); Exams.load(); Formats.load(); Answers.load(); Materials.load(); document.dispatchEvent(new Event("bees:data-changed")); done(); };
+    const reload = () => { Study.load(); Questions.load(); Banks.load(); Results.load(); Edits.load(); Exams.load(); Formats.load(); Answers.load(); Materials.load(); SavedFilters.load(); document.dispatchEvent(new Event("bees:data-changed")); done(); };
     reload();
     toast(message, [[L("Undo", "Deshacer"), () => {
       for (const [key, value] of Object.entries(before)) { try { value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value); } catch { /* ignore */ } }
@@ -3840,7 +4077,9 @@ function examPool(config) {
   const banks = (config.banks || []).map(id => Banks.get(id)).filter(Boolean);
   const seen = new Set();
   const base = banks.length ? banks.flatMap(bank => Banks.questions(bank)).filter(q => !seen.has(q.id) && seen.add(q.id)) : Questions.all();
+  const saved = config.saved && SavedFilters.get(config.saved);
   return base.filter(q => {
+    if (saved && !ruleMatches(q, saved.rule)) return false;
     if ((config.levels || []).length && !(q.levels || []).some(level => config.levels.includes(level))) return false;
     if ((config.types || []).length && !config.types.includes(q.type)) return false;
     if ((config.tags || []).length && !(q.tags || []).some(tag => config.tags.includes(tag))) return false;
@@ -4151,7 +4390,7 @@ if (practicePage) {
       case "format": { const f = Formats.get(ref.id); return "◇ " + (f ? f.name : L("deleted format", "formato eliminado")); }
       case "tag": return "#" + ref.id;
       case "level": return ref.id;
-      case "filter": return "🔎 " + (ref.name || ruleText(ref.rule));
+      case "filter": { const saved = ref.saved && SavedFilters.get(ref.saved); return saved ? "★ " + saved.name : "🔎 " + (ref.name || ruleText(ref.rule)); }
       default: return "?";
     }
   }
@@ -4160,10 +4399,44 @@ if (practicePage) {
                       filter: [L("filter", "filtro"), L("filters", "filtros")]};
   // A filter for a bank: new, or changing one it has.
   function editFilter(bank, ref = null) {
+    // One of "My filters": changing it changes it everywhere it is used.
+    const saved = ref && ref.saved && SavedFilters.get(ref.saved);
+    if (saved) {
+      const uses = filterUses(saved).length;
+      return filterEditor({title: L(`Change “${saved.name}” (My filters)`, `Cambiar «${saved.name}» (Mis filtros)`) + (uses > 1 ? L(` · used by ${uses} banks`, ` · lo usan ${uses} bancos`) : ""),
+                           name: saved.name, rule: saved.rule, onSave: ({name, rule}) => { SavedFilters.put({...saved, name: name || saved.name, rule}); render(); }});
+    }
     filterEditor({title: (ref ? L("Change the filter", "Cambiar el filtro") : L("A filter that keeps up to date", "Un filtro que se mantiene al día")) + " · " + (bank.name || ""),
-                  name: ref ? ref.name || "" : "", rule: ref ? ref.rule || {} : {},
+                  name: ref ? ref.name || "" : "", rule: ref ? ref.rule || {} : {}, mine: true,
                   saveLabel: ref ? L("Save", "Guardar") : L("Include it", "Incluirlo"),
-                  onSave: ({name, rule}) => { if (ref) Banks.setFilter(bank.id, ref.id, {name, rule}); else Banks.include(bank.id, [{kind: "filter", name, rule}]); render(); }});
+                  onSave: ({name, rule, saved: savedId}) => {
+                    if (ref) { Banks.setFilter(bank.id, ref.id, {name, rule}); if (savedId) { ref.saved = savedId; Banks.save(); } }
+                    else Banks.include(bank.id, [{kind: "filter", name, rule, saved: savedId}]);
+                    render();
+                  }});
+  }
+  // One of "My filters" in a bank, linked: the bank follows its changes.
+  function includeSaved(bank) {
+    const box = element("div", "fm");
+    const list = SavedFilters.all("questions");
+    let close = null;
+    if (!list.length) box.append(element("p", "p-empty", L("You have no question filters saved yet.", "Aún no tienes filtros de preguntas guardados.")));
+    for (const f of list) {
+      const row = element("div", "fm-row");
+      const text = element("div", "fm-text");
+      text.append(element("strong", "", f.name), element("span", "fm-rule", ruleText(f.rule) + " · " + questionCount(Questions.all().filter(q => ruleMatches(q, f.rule)).length)));
+      const use = btn("quiz-secondary", L("Include", "Incluir"));
+      const already = (bank.include || []).some(ref => ref.kind === "filter" && ref.saved === f.id);
+      use.disabled = already;
+      if (already) use.textContent = "✓ " + L("Included", "Incluido");
+      use.addEventListener("click", () => { Banks.include(bank.id, [{kind: "filter", name: f.name, rule: f.rule, saved: f.id}]); close(); render(); });
+      row.append(text, use);
+      box.append(row);
+    }
+    const make = btn("quiz-primary", "＋ " + L("New filter in My filters…", "Nuevo filtro en Mis filtros…"));
+    make.addEventListener("click", () => { close(); editSavedFilter({kind: "questions"}, () => { const f = SavedFilters.all("questions").sort((a, b) => b.created - a.created)[0]; if (f) Banks.include(bank.id, [{kind: "filter", name: f.name, rule: f.rule, saved: f.id}]); render(); }); });
+    box.append(make);
+    close = modal(L("One of my filters", "Uno de mis filtros") + " · " + (bank.name || ""), box, {wide: true});
   }
   function makeup(bank) {
     const groups = BANK_KINDS.map(kind => [kind, (bank.include || []).filter(r => r.kind === kind).length]).filter(([, n]) => n)
@@ -4294,7 +4567,8 @@ if (practicePage) {
       ["◇ " + L("A format's questions…", "Las preguntas de un formato…"), () => pickRefs(bank, "format"), {help: L("Those made with a format, e.g. 文法形式の判断.", "Las hechas con un formato, p. ej. 文法形式の判断.")}],
       ["# " + L("A tag's questions…", "Las preguntas de una etiqueta…"), () => pickRefs(bank, "tag"), {help: L("Those with a tag of yours.", "Las que llevan una de tus etiquetas.")}],
       ["▤ " + L("A level's questions…", "Las preguntas de un nivel…"), () => pickRefs(bank, "level"), {help: L("N5 to N1, by the grammar's level.", "De N5 a N1, por el nivel de la gramática.")}],
-      ["🔎 " + L("A filter…", "Un filtro…"), () => editFilter(bank), {help: L("Mix conditions: level, tags, success rate, missed last time…", "Combina condiciones: nivel, etiquetas, acierto, falladas la última vez…")}],
+      ["🔎 " + L("A filter…", "Un filtro…"), () => editFilter(bank), {help: L("Mix conditions: level, tags, source, success rate, missed last time…", "Combina condiciones: nivel, etiquetas, fuente, acierto, falladas la última vez…")}],
+      ["★ " + L("One of my filters…", "Uno de mis filtros…"), () => includeSaved(bank), {help: L("A filter from My filters, linked: change it and the bank follows.", "Un filtro de Mis filtros, ligado: si lo cambias, el banco lo sigue.")}],
     ], "bank-makeup-add");
     head.append(add);
     box.append(head);
@@ -4497,7 +4771,18 @@ if (practicePage) {
     sort.value = listState.sort;
     sort.addEventListener("change", () => { listState.sort = sort.value; render(); });
     bar.append(create, group, searchBox(listState, L("Search questions, answers, grammar…", "Buscar en preguntas, respuestas, gramática…")), typeSelect(listState), sort,
-               tagSelect(listState), formatSelect(listState, all), sourceSelect(listState, all), resultSelect(listState, all), element("span", "qe-spacer"), dataBar({
+               tagSelect(listState), formatSelect(listState, all), sourceSelect(listState, all), resultSelect(listState, all),
+               savedFilterMenu("questions", {active: () => listState.saved || "", apply: f => { listState.saved = f ? f.id : ""; listState.selected.clear(); render(); }, current: () => {
+                 const rule = {};
+                 if (listState.type) rule.types = [listState.type];
+                 if (listState.tag) rule.tags = [listState.tag];
+                 if (listState.format) rule.formats = [listState.format === "-" ? "" : listState.format];
+                 if (listState.source) rule.sources = [listState.source === "-" ? "" : listState.source];
+                 if (["missed", "new"].includes(listState.result)) rule.states = [listState.result];
+                 if (listState.result === "low") rule.max = 49; else if (listState.result === "mid") { rule.min = 50; rule.max = 79; } else if (listState.result === "high") rule.min = 80;
+                 if (listState.q.trim()) rule.text = listState.q.trim();
+                 return rule;
+               }}), element("span", "qe-spacer"), dataBar({
       exports: () => [[L("The questions shown", "Las preguntas que se ven") + ` (${list.length})`, () => ({questions: list.map(q => q.id)}), L("questions", "preguntas")],
                       [L("All questions", "Todas las preguntas") + ` (${all.length})`, () => ({questions: true}), L("questions", "preguntas")],
                       [L("The questions shown, as CSV", "Las preguntas que se ven, en CSV"), () => exportQuestions(list, "csv"), "", {run: true}],
@@ -4509,7 +4794,9 @@ if (practicePage) {
     view.append(bar);
     const test = (groups.find(([id]) => id === listState.group) || groups[0])[2];
     const words = fold(listState.q).split(" ").filter(Boolean);
-    const list = all.filter(q => test(q) && (!listState.type || q.type === listState.type) && tagged(q, listState) && formatted(q, listState) && sourced(q, listState) && resulted(q, listState) && words.every(w => searchText(q).includes(w)));
+    const savedRule = (SavedFilters.get(listState.saved) || {}).rule;
+    const list = all.filter(q => test(q) && (!listState.type || q.type === listState.type) && tagged(q, listState) && formatted(q, listState) && sourced(q, listState) && resulted(q, listState) &&
+                                 (!savedRule || ruleMatches(q, savedRule)) && words.every(w => searchText(q).includes(w)));
     const rateOf = q => { const rate = Answers.rate(q.id); return rate === null ? 101 : rate; };
     const sorts = {
       weak: (a, b) => rateOf(a) - rateOf(b) || (b.created || 0) - (a.created || 0),
@@ -4967,6 +5254,21 @@ if (practicePage) {
     draft.tags = (draft.tags || []).filter(tag => allTags().includes(tag));
     const tagHelp = element("span", "qe-help");
     if (allTags().length) form.append(row(L("Tags", "Etiquetas"), chips(allTags(), draft.tags, tag => "#" + tag), tagHelp));
+    // One of "My filters", on top of the rest.
+    const savedFilters = SavedFilters.all("questions");
+    if (draft.saved && !SavedFilters.get(draft.saved)) draft.saved = "";
+    if (savedFilters.length) {
+      const pick = element("select", "qe-input exam-saved");
+      pick.setAttribute("aria-label", L("One of my filters", "Uno de mis filtros"));
+      pick.append(new Option(L("None", "Ninguno"), ""));
+      for (const f of savedFilters) pick.append(new Option("★ " + f.name, f.id));
+      pick.value = draft.saved || "";
+      const savedHelp = element("span", "qe-help");
+      const sayRule = () => { const f = SavedFilters.get(draft.saved); savedHelp.textContent = f ? ruleText(f.rule) : L("Optional: questions that pass one of your saved filters.", "Opcional: las preguntas que pasan uno de tus filtros guardados."); };
+      pick.addEventListener("change", () => { draft.saved = pick.value; saveDraft(); sayRule(); update(); });
+      sayRule();
+      form.append(row(L("My filter", "Mi filtro"), pick, savedHelp));
+    }
     let available = examPool(draft).length;
     const count = element("input", "qe-input exam-number");
     count.type = "number";
