@@ -409,7 +409,7 @@ Materials.load();
 // questions, words) and sources (which ones show, in what order). A bank can use one linked:
 // change the filter and the bank follows.
 const FILTERS_KEY_SAVED = "bees-filters";
-const FILTER_KINDS = ["questions", "grammars", "sources"];
+const FILTER_KINDS = ["questions", "grammars", "banks", "sources"];
 // The ready-made ones, like the ready-made formats: everyone has them, and they can be changed,
 // deleted (hidden) and brought back. A change is kept under the same id.
 const BASE_FILTERS = (() => {
@@ -429,6 +429,12 @@ const BASE_FILTERS = (() => {
     {id: "base-q-low", kind: "questions", name: say("Under 50 % right", "Menos del 50 % de acierto"), rule: {max: 49}},
     {id: "base-q-mid", kind: "questions", name: say("50–79 % right", "Del 50 al 79 % de acierto"), rule: {min: 50, max: 79}},
     {id: "base-q-high", kind: "questions", name: say("80 % right or more", "80 % de acierto o más"), rule: {min: 80}},
+    {id: "base-q-nobank", kind: "questions", name: say("Not in any bank", "Sin banco"), rule: {banks: [""]}},
+    {id: "base-q-nogrammar", kind: "questions", name: say("Without grammar", "Sin gramática"), rule: {grammars: [""]}},
+    {id: "base-b-filters", kind: "banks", name: say("With filters", "Con filtros"), rule: {kinds: ["filter"]}},
+    {id: "base-b-materials", kind: "banks", name: say("With shared materials", "Con materiales compartidos"), rule: {kinds: ["material"]}},
+    {id: "base-b-empty", kind: "banks", name: say("Empty", "Vacíos"), rule: {sizeMax: 0}},
+    {id: "base-b-recent", kind: "banks", name: say("Changed this week", "Cambiados esta semana"), rule: {recent: 7}},
   ].map(f => ({...f, created: 0, updated: 0, base: true}));
 })();
 const SavedFilters = {
@@ -479,7 +485,7 @@ SavedFilters.load();
 // Several at once. Those that look at the same thing (two levels, say) are alternatives: one of
 // them is enough. Those that look at different things (a level and your study) must all hold.
 const filterIds = value => (Array.isArray(value) ? value : String(value || "").split(",")).filter((id, at, all) => id && all.indexOf(id) === at && SavedFilters.get(id));
-const ruleKey = rule => [...new Set(Object.keys(rule || {}).map(name => name === "min" || name === "max" ? "rate" : name))].sort().join(",");
+const ruleKey = rule => [...new Set(Object.keys(rule || {}).map(name => name === "min" || name === "max" ? "rate" : name === "sizeMin" || name === "sizeMax" ? "size" : name))].sort().join(",");
 function passesFilters(filters, test) {
   const groups = new Map();
   for (const f of filters) { const key = ruleKey(f.rule); if (!groups.has(key)) groups.set(key, []); groups.get(key).push(f); }
@@ -509,6 +515,21 @@ function grammarRuleMatches(rule, info) {
   return true;
 }
 
+// A bank against a saved bank filter: words in its name or description, colour, how many
+// questions it has, what it is made of (kinds of groups, or "items": chosen one by one), changed lately.
+function bankRuleMatches(rule, bank) {
+  if (!bank) return false;
+  if (rule.colors && rule.colors.length && !rule.colors.includes(bank.color)) return false;
+  if (rule.kinds && rule.kinds.length && !rule.kinds.some(kind => kind === "items" ? (bank.items || []).length : (bank.include || []).some(ref => ref.kind === kind))) return false;
+  if (rule.sizeMin != null || rule.sizeMax != null) {
+    const n = Banks.ids(bank).length;
+    if ((rule.sizeMin != null && n < rule.sizeMin) || (rule.sizeMax != null && n > rule.sizeMax)) return false;
+  }
+  if (rule.recent && Date.now() - (bank.updated || bank.created || 0) > rule.recent * 864e5) return false;
+  if (rule.text && !fold(rule.text).split(" ").filter(Boolean).every(word => fold(`${bank.name || ""} ${bank.description || ""}`).includes(word))) return false;
+  return true;
+}
+
 // A bank is yours: a name, a description, a colour, and the questions you put in it, in your
 // order. A question can be in several banks, or in none.
 const BANKS_KEY = "bees-banks";
@@ -520,14 +541,53 @@ const BANK_COLORS = ["#b7791f", "#2f7a48", "#3c6ea6", "#8a4fa3", "#b0402c", "#2b
 // bank takes it out of the banks that included it, and with it the questions only it brought.
 // A "filter" is a search that keeps up to date too: level, tag, type, format, grammar point,
 // how you did (never answered, missed last time…), your success rate, or not seen for a while.
-const BANK_KINDS = ["bank", "grammar", "format", "tag", "level", "material", "filter"];
+// Groups of banks: banks chosen one by one and/or those that pass some bank filters. A bank can
+// include a group ("group"), and exams can take from groups.
+const BANK_KINDS = ["bank", "group", "grammar", "format", "tag", "level", "material", "filter"];
 const Banks = {
-  data: {v: 1, banks: {}},
+  data: {v: 1, banks: {}, groups: {}},
   cache: null,
+  busy: new Set(),
   load() {
     const data = Store.get(BANKS_KEY);
     this.data = data && data.banks ? data : {v: 1, banks: {}};
+    if (!this.data.groups || typeof this.data.groups !== "object") this.data.groups = {};
     this.cache = null;
+  },
+  groups() { return Object.values(this.data.groups).sort((a, b) => (a.pos || 0) - (b.pos || 0) || (a.created || 0) - (b.created || 0)); },
+  group(id) { return this.data.groups[id] || null; },
+  // The banks of a group: those chosen, then those its filters find (several filters: as everywhere).
+  groupBanks(group) {
+    if (!group) return [];
+    const chosen = (group.banks || []).map(id => this.get(id)).filter(Boolean);
+    const filters = filterIds(group.filters).map(id => SavedFilters.get(id)).filter(f => f.kind === "banks");
+    const found = filters.length ? this.all().filter(bank => !chosen.includes(bank) && passesFilters(filters, rule => bankRuleMatches(rule, bank))) : [];
+    return [...chosen, ...found];
+  },
+  groupIds(group, path = new Set()) {
+    const out = new Set();
+    for (const bank of this.groupBanks(group)) for (const id of this.walk(bank, path)) out.add(id);
+    return [...out];
+  },
+  putGroup(values) {
+    const now = Date.now();
+    const old = values.id && this.group(values.id);
+    const groups = this.groups();
+    const group = {id: values.id || newId(), name: String(values.name || "").trim().slice(0, 80), color: values.color || BANK_COLORS[groups.length % BANK_COLORS.length],
+                   banks: [...new Set(values.banks || [])], filters: [...new Set(values.filters || [])], created: old ? old.created : now, updated: now,
+                   pos: old ? old.pos : groups.length ? Math.max(...groups.map(g => g.pos || 0)) + 1 : 0};
+    this.data.groups[group.id] = group;
+    this.save();
+    return group;
+  },
+  removeGroup(id) {
+    delete this.data.groups[id];
+    for (const bank of this.all()) {
+      const before = (bank.include || []).length;
+      bank.include = (bank.include || []).filter(r => !(r.kind === "group" && r.id === id));
+      if (bank.include.length !== before) this.touch(bank);
+    }
+    this.save();
   },
   save() { this.cache = null; return Store.set(BANKS_KEY, this.data); },
   all() { return Object.values(this.data.banks).sort((a, b) => (a.pos || 0) - (b.pos || 0) || (a.created || 0) - (b.created || 0)); },
@@ -546,6 +606,7 @@ const Banks = {
     const all = () => Questions.all().slice().sort((a, b) => (a.created || 0) - (b.created || 0));
     switch (ref.kind) {
       case "bank": return this.walk(this.get(ref.id), path);
+      case "group": return this.groupIds(this.group(ref.id), path);
       case "grammar": return all().filter(q => q.grammar === ref.id).map(q => q.id);
       case "format": return all().filter(q => q.format === ref.id).map(q => q.id);
       case "tag": return all().filter(q => (q.tags || []).includes(ref.id)).map(q => q.id);
@@ -555,7 +616,10 @@ const Banks = {
         // Linked to one of "My filters": its conditions as they are now.
         const saved = ref.saved && SavedFilters.get(ref.saved);
         const rule = saved ? saved.rule : ref.rule || {};
-        return typeof ruleMatches === "function" ? all().filter(q => ruleMatches(q, rule)).map(q => q.id) : [];
+        // "In this bank / in no bank" is worked out along the same path, so a bank never loops on itself.
+        const sets = new Map();
+        const bankSet = id => { if (!sets.has(id)) sets.set(id, new Set(id === "*" ? this.all().flatMap(bank => this.walk(bank, path)) : this.walk(this.get(id), path))); return sets.get(id); };
+        return typeof ruleMatches === "function" ? all().filter(q => ruleMatches(q, rule, bankSet)).map(q => q.id) : [];
       }
       default: return [];
     }
@@ -574,7 +638,12 @@ const Banks = {
     // Filters on how you did change with every answer, so answers count too.
     const version = `${Questions.version || 0}:${typeof Answers !== "undefined" ? Answers.version || 0 : 0}:${SavedFilters.version}`;
     if (!this.cache || this.cache.version !== version) this.cache = {version, ids: new Map(), sets: new Map()};
-    if (!this.cache.ids.has(bank.id)) this.cache.ids.set(bank.id, this.walk(bank));
+    if (!this.cache.ids.has(bank.id)) {
+      // A group's filter that counts this bank's questions, while they are being counted: none yet.
+      if (this.busy.has(bank.id)) return [];
+      this.busy.add(bank.id);
+      try { this.cache.ids.set(bank.id, this.walk(bank)); } finally { this.busy.delete(bank.id); }
+    }
     return this.cache.ids.get(bank.id);
   },
   has(bank, questionId) {
@@ -583,6 +652,14 @@ const Banks = {
     return this.cache.sets.get(bank.id).has(questionId);
   },
   questions(bank) { return this.ids(bank).map(id => Questions.get(id)).filter(Boolean); },
+  // Every question in some bank.
+  banked() {
+    this.ids(null);
+    const version = `${Questions.version || 0}:${typeof Answers !== "undefined" ? Answers.version || 0 : 0}:${SavedFilters.version}`;
+    if (!this.cache || this.cache.version !== version) this.cache = {version, ids: new Map(), sets: new Map()};
+    if (!this.cache.banked) this.cache.banked = new Set(this.all().flatMap(bank => this.ids(bank)));
+    return this.cache.banked;
+  },
   of(questionId) { return this.all().filter(bank => this.has(bank, questionId)); },
   // Why a question is in a bank: chosen by hand ("item") and/or the groups that bring it.
   why(bank, questionId) {
@@ -599,6 +676,7 @@ const Banks = {
   },
   // Including a bank that already includes this one would only loop: not allowed.
   canInclude(bankId, ref) {
+    if (ref.kind === "group") return !this.groupBanks(this.group(ref.id)).some(bank => this.closure(bank.id).includes(bankId));
     if (ref.kind !== "bank") return true;
     return ref.id !== bankId && !this.closure(ref.id).includes(bankId);
   },
@@ -682,6 +760,7 @@ const Banks = {
   remove(ids) {
     const out = new Set([].concat(ids));
     for (const id of out) delete this.data.banks[id];
+    for (const group of this.groups()) group.banks = (group.banks || []).filter(id => !out.has(id));
     for (const bank of this.all()) {
       const before = (bank.include || []).length;
       bank.include = (bank.include || []).filter(r => !(r.kind === "bank" && out.has(r.id)));
@@ -1299,7 +1378,7 @@ const Backup = {
       try { const data = await Images.dataUrl("img:" + id); if (data) images[id] = data; } catch { /* ignore */ }
     }
     return {app: "shiori", v: 3, exported: new Date().toISOString(), grammars: Study.data.grammars,
-            questions: Questions.data.questions, materials: Materials.data.materials, filters: SavedFilters.data.filters, hiddenFilters: SavedFilters.data.hidden, banks: Banks.data.banks, results: [],
+            questions: Questions.data.questions, materials: Materials.data.materials, filters: SavedFilters.data.filters, hiddenFilters: SavedFilters.data.hidden, banks: Banks.data.banks, bankGroups: Banks.data.groups, results: [],
             edits: Edits.data.pages, mine: Edits.mine(), exams: (Store.get("bees-exams") || {exams: {}}).exams,
             settings: {prefs: Prefs.all(), hiddenSources: [...HiddenSources.all()], droppedSources: [...Dropped.all()], entryView: SourceView.pages()},
             formats: (Store.get("bees-formats") || {formats: {}}).formats, hiddenFormats: (Store.get("bees-formats") || {}).hidden || [],
@@ -1337,6 +1416,7 @@ const Backup = {
     for (const id of Array.isArray(data.hiddenFilters) ? data.hiddenFilters : []) if (typeof id === "string" && !SavedFilters.data.hidden.includes(id)) SavedFilters.data.hidden.push(id);
     SavedFilters.save();
     counts.banks = merge(Banks.data.banks, data.banks, b => b.updated || 0);
+    merge(Banks.data.groups, data.bankGroups && typeof data.bankGroups === "object" ? data.bankGroups : {}, g => g.updated || 0);
     const known = new Set(Results.data.sessions.map(s => s.id));
     for (const session of Array.isArray(data.results) ? data.results : []) {
       if (session && session.id && session.kind === "exam" && !known.has(session.id)) { Results.data.sessions.push(session); counts.results++; }
