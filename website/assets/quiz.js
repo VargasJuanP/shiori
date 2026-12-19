@@ -2371,7 +2371,7 @@ function practiseDialog(pool, {title = L("Practice", "Práctica")} = {}) {
   pool = pool.filter(Boolean);
   if (!pool.length) { toast(L("There are no questions here yet.", "Aún no hay preguntas aquí."), [], 3500); return; }
   const saved = Store.get("bees-practice-setup", {}) || {};
-  const state = {count: Number.isFinite(saved.count) ? saved.count : 10, pick: saved.pick || "smart", spread: saved.spread !== false, saved: []};
+  const state = {count: Number.isFinite(saved.count) ? saved.count : 10, pick: saved.pick === "random" ? "random" : "smart", spread: saved.spread !== false, saved: []};
   // Narrowing down is done with "My filters", one or several.
   const passes = q => { const list = state.saved.map(id => SavedFilters.get(id)).filter(Boolean); return !list.length || passesFilters(list, rule => ruleMatches(q, rule)); };
   const filtered = () => pool.filter(passes);
@@ -2386,14 +2386,10 @@ function practiseDialog(pool, {title = L("Practice", "Práctica")} = {}) {
     if (state.pick === "random") return mixed;
     const last = q => (Answers.get(q.id) || {}).last || 0;
     const rate = q => { const value = Answers.rate(q.id); return value === null ? 101 : value; };
-    if (state.pick === "weak") return mixed.sort((a, b) => rate(a) - rate(b) || last(a) - last(b));
     return mixed.sort((a, b) => RANK[Answers.state(a.id)] - RANK[Answers.state(b.id)] || rate(a) - rate(b) || last(a) - last(b));
   };
   const choose = () => {
     let list = filtered();
-    if (state.pick === "missed") list = list.filter(q => Answers.state(q.id) === "missed");
-    if (state.pick === "weak") list = list.filter(q => Answers.rate(q.id) !== null);
-    if (state.pick === "new") list = list.filter(q => Answers.state(q.id) === "new");
     const grammars = new Set(list.map(q => q.grammar || ""));
     let ordered;
     if (state.spread && grammars.size > 1) {
@@ -2407,8 +2403,23 @@ function practiseDialog(pool, {title = L("Practice", "Práctica")} = {}) {
 
   const box = element("div", "pd");
   const summary = element("p", "pd-summary");
-  const howMany = element("div", "pd-pills");
-  const which = element("div", "pd-which");
+  // How many: a number of your own, or all of them.
+  const howMany = element("div", "pd-pills pd-count");
+  const countInput = element("input", "qe-input qe-number pd-count-input");
+  countInput.type = "number";
+  countInput.min = "1";
+  countInput.setAttribute("aria-label", L("How many questions", "Cuántas preguntas"));
+  const allPill = btn("pd-pill", "");
+  countInput.addEventListener("input", () => { const n = Math.round(Number(countInput.value)); if (n >= 1) { state.count = n; draw(true); } });
+  countInput.addEventListener("change", () => draw());
+  allPill.addEventListener("click", () => { state.count = 0; draw(); });
+  howMany.append(countInput, allPill);
+  // Which first, when there are more than you ask for: what you need most, or at random.
+  const random = element("label", "qe-check pd-random");
+  const randomBox = element("input");
+  randomBox.type = "checkbox";
+  randomBox.addEventListener("change", () => { state.pick = randomBox.checked ? "random" : "smart"; draw(); });
+  random.append(randomBox, element("span", "", L("At random (otherwise: missed ones first, then new ones, then the lowest success rate)", "Al azar (si no: primero las falladas, luego las nuevas y luego las de menor acierto)")));
   const spread = element("label", "qe-check pd-spread");
   const spreadBox = element("input");
   spreadBox.type = "checkbox";
@@ -2420,7 +2431,7 @@ function practiseDialog(pool, {title = L("Practice", "Práctica")} = {}) {
   const foot = element("div", "pd-foot");
   foot.append(cancel, start);
   const row = (label, content) => { const r = element("div", "pd-row"); r.append(element("span", "pd-label", label), content); return r; };
-  box.append(summary, row(L("How many", "Cuántas"), howMany), row(L("Which first", "Cuáles"), which), spread, row("★ " + L("My filters", "Mis filtros"), refineBody), foot);
+  box.append(summary, row(L("How many", "Cuántas"), howMany), random, spread, row("★ " + L("My filters", "Mis filtros"), refineBody), foot);
 
   // One of "My filters" (those that leave something here).
   const usable = SavedFilters.all("questions").filter(f => pool.some(q => ruleMatches(q, f.rule)));
@@ -2434,7 +2445,7 @@ function practiseDialog(pool, {title = L("Practice", "Práctica")} = {}) {
   if (!usable.length) refineBody.append(element("span", "qe-help", L("None of your question filters leaves questions here.", "Ninguno de tus filtros de preguntas deja preguntas aquí.")));
   if (manage) { const link = element("a", "notes-link pd-manage", (usable.length ? "" : " ") + L("Make one on the Filters page →", "Crear uno en la página Filtros →")); link.href = manage; refineBody.append(link); }
 
-  const draw = () => {
+  const draw = editing => {
     const list = filtered();
     const c = counts(list);
     const grammars = new Set(list.map(q => q.grammar || "")).size;
@@ -2443,30 +2454,12 @@ function practiseDialog(pool, {title = L("Practice", "Práctica")} = {}) {
       (grammars > 1 ? L(` from ${grammars} grammar points`, ` de ${grammars} gramáticas`) : "") +
       ` · ${c.new} ${L("never answered", c.new === 1 ? "sin hacer" : "sin hacer")} · ${c.missed} ${L("missed last time", c.missed === 1 ? "fallada la última vez" : "falladas la última vez")}` +
       (average === null ? "" : ` · ${L("average success", "acierto medio")} ${average} %`);
-    howMany.replaceChildren();
-    const options = [5, 10, 20, 40].filter(n => n < list.length);
-    if (state.count && !options.includes(state.count) && state.count < list.length) options.push(state.count);
-    for (const n of [...options.sort((a, b) => a - b), 0]) {
-      const pill = btn("pd-pill", n ? String(n) : L(`All (${list.length})`, `Todas (${list.length})`));
-      pill.setAttribute("aria-pressed", String(n === state.count || (!n && (!state.count || state.count >= list.length))));
-      pill.addEventListener("click", () => { state.count = n; draw(); });
-      howMany.append(pill);
-    }
-    which.replaceChildren();
-    for (const [value, label, help, n] of [
-      ["smart", L("What you need most", "Lo que más necesitas"), L("Missed first, then never answered, then the ones not seen for longest", "Primero las falladas, luego las que no has hecho y luego las que hace más que no ves"), null],
-      ["missed", L("Only the missed ones", "Solo las falladas"), L("Wrong the last time you answered them", "Fallaste la última vez que las respondiste"), c.missed],
-      ["new", L("Only new ones", "Solo las nuevas"), L("Never answered", "Nunca respondidas"), c.new],
-      ["weak", L("Lowest success rate first", "Las de menor acierto"), L("Those you answered, from the lowest success rate up", "Las que ya respondiste, de menor a mayor acierto"), list.length - c.new],
-      ["random", L("At random", "Al azar"), "", null],
-    ]) {
-      const pill = btn("pd-pill", label + (n === null ? "" : ` (${n})`), help);
-      pill.setAttribute("aria-pressed", String(state.pick === value));
-      pill.disabled = n === 0;
-      pill.addEventListener("click", () => { state.pick = value; draw(); });
-      which.append(pill);
-    }
-    if (which.querySelector('[aria-pressed="true"]:disabled')) { state.pick = "smart"; return draw(); }
+    countInput.max = String(list.length);
+    const all = !state.count || state.count >= list.length;
+    if (!editing) countInput.value = String(all ? list.length : state.count);
+    allPill.textContent = L(`All (${list.length})`, `Todas (${list.length})`);
+    allPill.setAttribute("aria-pressed", String(all));
+    randomBox.checked = state.pick === "random";
     spread.hidden = grammars < 2;
     spreadBox.checked = state.spread;
     spread.lastChild.textContent = L(`Spread over the ${grammars} grammar points`, `Repartir entre las ${grammars} gramáticas`);

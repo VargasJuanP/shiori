@@ -2196,36 +2196,6 @@ restorePlace();
     defaults.append(setup);
     defaults.append(element("span", "sources-defaults-text", order.length ? say("Your order", "Tu orden") + ": " + order.filter(name => builtinNames().includes(name) || Edits.mine()[name]).slice(0, 4).map(labelOf).join(" · ") + (order.length > 4 ? " …" : "")
                                                                          : say("Order: the site's", "Orden: el del sitio")));
-    const pages = Object.entries(SourceView.pages());
-    if (pages.length) {
-      const own = element("details", "sources-own-pages");
-      own.append(element("summary", "", say(`${pages.length} grammar point${pages.length === 1 ? " has its" : "s have their"} own setup`,
-                                            `${pages.length} gramática${pages.length === 1 ? " tiene" : "s tienen"} ajuste propio`)));
-      const where = element("div", "own-source-uses");
-      for (const [key, page] of pages.sort((a, b) => (b[1].updated || 0) - (a[1].updated || 0))) {
-        const chip = element("span", "own-use sources-own-page");
-        const link = element("a", "", page.expression || key);
-        link.lang = "ja";
-        link.href = `${root}${edition}grammar/${key}/`;
-        const parts = [page.hide.length ? say(`${page.hide.length} hidden`, `${page.hide.length} oculta${page.hide.length === 1 ? "" : "s"}`) : "",
-                       page.show.length ? say(`${page.show.length} shown`, `${page.show.length} visible${page.show.length === 1 ? "" : "s"}`) : "",
-                       page.order ? say("own order", "orden propio") : ""].filter(Boolean);
-        chip.title = parts.join(" · ");
-        chip.append(link, make("sb-place-tool", "×", say("Back to the default", "Volver al ajuste por defecto"), () => {
-          SourceView.clear([key]); drawDefaults();
-        }));
-        where.append(chip);
-      }
-      const all = make("quiz-link", say("Back to the default on all of them", "Volver al ajuste por defecto en todas"), "", () => {
-        const before = JSON.parse(JSON.stringify(SourceView.pages()));
-        SourceView.clear();
-        drawDefaults();
-        toast(say("Every grammar point follows the default again.", "Todas las gramáticas vuelven a seguir el ajuste por defecto."),
-              [[say("Undo", "Deshacer"), () => { Object.assign(SourceView.pages(), before); Store.set(VIEW_KEY, SourceView.data, true); drawDefaults(); }]], 8000);
-      });
-      own.append(where, all);
-      defaults.append(own);
-    }
     // The cards in your order too.
     if (order.length) for (const name of SourceView.by(builtinNames(), order)) { const item = list.querySelector(`li[data-source="${CSS.escape(name)}"]`); if (item) list.append(item); }
   }

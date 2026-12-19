@@ -1341,3 +1341,6 @@ html.dark .q-rate.mid{background:#3a3020;color:#e6c27a}
 .fm-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 .fm-restore{font-size:12.5px}
 .fm-base{margin-left:8px;font-size:11px;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;vertical-align:2px}
+.pd-count { align-items: center; }
+.pd-count-input { width: 6em; }
+.pd-random { display: flex; gap: .5em; align-items: center; margin: .4em 0; }
