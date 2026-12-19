@@ -1308,3 +1308,36 @@ html.dark .q-rate.mid{background:#3a3020;color:#e6c27a}
 .fm-rule{font-size:12.5px;color:var(--ink)}
 .fm-uses{font-size:12px;color:var(--muted)}
 .pd-saved[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--white)}
+/* Restructure: folded filters, one Data menu, the Filters page, exams first */
+.data-all>summary{white-space:nowrap}
+.filters-page{padding-top:50px;padding-bottom:80px}
+.filters-page h1{font:52px/1.05 var(--serif);margin:6px 0 10px;color:var(--strong)}
+@media(max-width:760px){.filters-page h1{font-size:40px}}
+.fm-page{gap:6px;margin-top:8px}
+.fm-jump{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.fm-jump a{text-decoration:none}
+.fm-section{scroll-margin-top:90px}
+.fm-section h2{margin-bottom:4px}
+.fm-where{margin:0 0 12px;max-width:760px}
+.fm-section .fm-body>.quiz-secondary{align-self:flex-start}
+.fm-row{flex-wrap:wrap}
+.fm-use{white-space:nowrap;text-decoration:none;font-size:12.5px}
+@media(max-width:560px){.fm-text{flex-basis:100%}.fm-use{margin-right:auto}}
+.exam-build{margin:8px 0 26px}
+.exam-build>summary{display:inline-flex;list-style:none;cursor:pointer}
+.exam-build>summary::-webkit-details-marker{display:none}
+.exam-build[open]>summary{margin-bottom:6px}
+@media(max-width:760px){.site-header nav>.filters-nav{display:inline-block}}
+/* Library: the levels on one row, the other filters together on the next */
+@media(min-width:761px){
+#library .filters{flex-wrap:wrap;justify-content:flex-start;column-gap:22px;row-gap:12px}
+#library .level-filters{flex:1 0 100%;flex-wrap:nowrap}
+#library .library-saved{align-self:center;margin-left:auto}
+}
+.help-toc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:4px 0 26px}
+.help-toc a{font-size:12.5px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);background:var(--white)}
+.help-toc a:hover{border-color:var(--green);color:var(--green)}
+.help-page h2[id]{scroll-margin-top:90px}
+.fm-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.fm-restore{font-size:12.5px}
+.fm-base{margin-left:8px;font-size:11px;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;vertical-align:2px}

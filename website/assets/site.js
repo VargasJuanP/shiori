@@ -410,25 +410,81 @@ Materials.load();
 // change the filter and the bank follows.
 const FILTERS_KEY_SAVED = "bees-filters";
 const FILTER_KINDS = ["questions", "grammars", "sources"];
+// The ready-made ones, like the ready-made formats: everyone has them, and they can be changed,
+// deleted (hidden) and brought back. A change is kept under the same id.
+const BASE_FILTERS = (() => {
+  const say = (en, es) => spanish ? es : en;
+  const levels = ["N5", "N4", "N3", "N2", "N1"];
+  return [
+    ...levels.map(lv => ({id: "base-g-" + lv.toLowerCase(), kind: "grammars", name: lv, rule: {levels: [lv]}})),
+    {id: "base-g-pending", kind: "grammars", name: say("Not studied", "Sin estudiar"), rule: {study: ["pending"]}},
+    {id: "base-g-progress", kind: "grammars", name: say("In progress", "En progreso"), rule: {study: ["progress"]}},
+    {id: "base-g-studied", kind: "grammars", name: say("Studied", "Estudiadas"), rule: {study: ["studied"]}},
+    {id: "base-g-later", kind: "grammars", name: say("Review later", "Para repasar"), rule: {study: ["later"]}},
+    {id: "base-g-notes", kind: "grammars", name: say("With notes", "Con notas"), rule: {has: ["notes"]}},
+    {id: "base-g-questions", kind: "grammars", name: say("With questions", "Con preguntas"), rule: {has: ["questions"]}},
+    ...levels.map(lv => ({id: "base-q-" + lv.toLowerCase(), kind: "questions", name: say(`${lv} questions`, `Preguntas ${lv}`), rule: {levels: [lv]}})),
+    {id: "base-q-new", kind: "questions", name: say("Never answered", "Sin responder"), rule: {states: ["new"]}},
+    {id: "base-q-missed", kind: "questions", name: say("Missed last time", "Falladas la última vez"), rule: {states: ["missed"]}},
+    {id: "base-q-low", kind: "questions", name: say("Under 50 % right", "Menos del 50 % de acierto"), rule: {max: 49}},
+    {id: "base-q-mid", kind: "questions", name: say("50–79 % right", "Del 50 al 79 % de acierto"), rule: {min: 50, max: 79}},
+    {id: "base-q-high", kind: "questions", name: say("80 % right or more", "80 % de acierto o más"), rule: {min: 80}},
+  ].map(f => ({...f, created: 0, updated: 0, base: true}));
+})();
 const SavedFilters = {
-  data: {v: 1, filters: {}},
+  data: {v: 1, filters: {}, hidden: []},
   version: 0,
-  load() { const data = Store.get(FILTERS_KEY_SAVED); this.data = data && data.filters && typeof data.filters === "object" ? data : {v: 1, filters: {}}; this.version++; },
+  load() {
+    const data = Store.get(FILTERS_KEY_SAVED);
+    this.data = data && data.filters && typeof data.filters === "object" ? data : {v: 1, filters: {}, hidden: []};
+    if (!Array.isArray(this.data.hidden)) this.data.hidden = [];
+    this.version++;
+  },
   save() { this.version++; return Store.set(FILTERS_KEY_SAVED, this.data); },
-  all(kind = null) { return Object.values(this.data.filters).filter(f => !kind || f.kind === kind).sort((a, b) => (a.name || "").localeCompare(b.name || "", spanish ? "es" : "en")); },
-  get(id) { return id ? this.data.filters[id] || null : null; },
+  isBase(id) { return BASE_FILTERS.some(f => f.id === id); },
+  edited(id) { return this.isBase(id) && !!this.data.filters[id]; },
+  // Yours first, by name; then the ready-made ones, in their order.
+  all(kind = null) {
+    const hidden = new Set(this.data.hidden);
+    const mine = Object.values(this.data.filters).filter(f => !this.isBase(f.id)).sort((a, b) => (a.name || "").localeCompare(b.name || "", spanish ? "es" : "en"));
+    const base = BASE_FILTERS.filter(f => !hidden.has(f.id)).map(f => this.data.filters[f.id] ? {...this.data.filters[f.id], base: true} : f);
+    return [...mine, ...base].filter(f => !kind || f.kind === kind);
+  },
+  // Every filter in use by id (the ready-made ones included), e.g. to send with a bank.
+  map() { return Object.fromEntries(this.all().map(f => { const {base, ...rest} = f; return [f.id, rest]; })); },
+  get(id) { return id ? this.all().find(f => f.id === id) || null : null; },
   put(filter) {
     const now = Date.now();
     const clean = {id: filter.id || newId(), kind: FILTER_KINDS.includes(filter.kind) ? filter.kind : "questions", name: String(filter.name || "").trim().slice(0, 80) || (spanish ? "Filtro sin nombre" : "Untitled filter"),
                    rule: Object.fromEntries(Object.entries(JSON.parse(JSON.stringify(filter.rule || {}))).filter(([, v]) => v !== "" && v !== null && !(Array.isArray(v) && !v.length))),
                    created: filter.created || now, updated: now};
     this.data.filters[clean.id] = clean;
+    this.data.hidden = this.data.hidden.filter(id => id !== clean.id);
     this.save();
     return clean;
   },
-  remove(id) { delete this.data.filters[id]; this.save(); },
+  remove(id) {
+    delete this.data.filters[id];
+    if (this.isBase(id) && !this.data.hidden.includes(id)) this.data.hidden.push(id);
+    this.save();
+  },
+  // The ready-made ones deleted or changed, to bring them back as they were.
+  changedBase(kind = null) { return BASE_FILTERS.filter(f => (!kind || f.kind === kind) && (this.data.hidden.includes(f.id) || this.data.filters[f.id])); },
+  restoreBase(kind = null) {
+    for (const f of this.changedBase(kind)) { delete this.data.filters[f.id]; this.data.hidden = this.data.hidden.filter(id => id !== f.id); }
+    this.save();
+  },
 };
 SavedFilters.load();
+// Several at once. Those that look at the same thing (two levels, say) are alternatives: one of
+// them is enough. Those that look at different things (a level and your study) must all hold.
+const filterIds = value => (Array.isArray(value) ? value : String(value || "").split(",")).filter((id, at, all) => id && all.indexOf(id) === at && SavedFilters.get(id));
+const ruleKey = rule => [...new Set(Object.keys(rule || {}).map(name => name === "min" || name === "max" ? "rate" : name))].sort().join(",");
+function passesFilters(filters, test) {
+  const groups = new Map();
+  for (const f of filters) { const key = ruleKey(f.rule); if (!groups.has(key)) groups.set(key, []); groups.get(key).push(f); }
+  return [...groups.values()].every(group => group.some(f => test(f.rule || {})));
+}
 // The names of the sources, learnt from the pages that show them (the library, Sources, a
 // grammar point), so filters can name them anywhere.
 const SourceNames = {
@@ -464,7 +520,7 @@ const BANK_COLORS = ["#b7791f", "#2f7a48", "#3c6ea6", "#8a4fa3", "#b0402c", "#2b
 // bank takes it out of the banks that included it, and with it the questions only it brought.
 // A "filter" is a search that keeps up to date too: level, tag, type, format, grammar point,
 // how you did (never answered, missed last time…), your success rate, or not seen for a while.
-const BANK_KINDS = ["bank", "grammar", "format", "tag", "level", "filter"];
+const BANK_KINDS = ["bank", "grammar", "format", "tag", "level", "material", "filter"];
 const Banks = {
   data: {v: 1, banks: {}},
   cache: null,
@@ -494,6 +550,7 @@ const Banks = {
       case "format": return all().filter(q => q.format === ref.id).map(q => q.id);
       case "tag": return all().filter(q => (q.tags || []).includes(ref.id)).map(q => q.id);
       case "level": return all().filter(q => (q.levels || []).includes(ref.id)).map(q => q.id);
+      case "material": return Materials.questions(ref.id).map(q => q.id);
       case "filter": {
         // Linked to one of "My filters": its conditions as they are now.
         const saved = ref.saved && SavedFilters.get(ref.saved);
@@ -1242,7 +1299,7 @@ const Backup = {
       try { const data = await Images.dataUrl("img:" + id); if (data) images[id] = data; } catch { /* ignore */ }
     }
     return {app: "shiori", v: 3, exported: new Date().toISOString(), grammars: Study.data.grammars,
-            questions: Questions.data.questions, materials: Materials.data.materials, filters: SavedFilters.data.filters, banks: Banks.data.banks, results: [],
+            questions: Questions.data.questions, materials: Materials.data.materials, filters: SavedFilters.data.filters, hiddenFilters: SavedFilters.data.hidden, banks: Banks.data.banks, results: [],
             edits: Edits.data.pages, mine: Edits.mine(), exams: (Store.get("bees-exams") || {exams: {}}).exams,
             settings: {prefs: Prefs.all(), hiddenSources: [...HiddenSources.all()], droppedSources: [...Dropped.all()], entryView: SourceView.pages()},
             formats: (Store.get("bees-formats") || {formats: {}}).formats, hiddenFormats: (Store.get("bees-formats") || {}).hidden || [],
@@ -1274,7 +1331,10 @@ const Backup = {
     counts.questions = merge(Questions.data.questions, data.questions, q => q.updated || 0);
     counts.materials = merge(Materials.data.materials, data.materials && typeof data.materials === "object" ? data.materials : {}, m => m.updated || 0);
     Materials.save();
-    counts.filters = merge(SavedFilters.data.filters, data.filters && typeof data.filters === "object" ? data.filters : {}, f => f.updated || 0);
+    // A ready-made filter sent as it is (never changed) is already here: it is not a change.
+    const incoming = Object.fromEntries(Object.entries(data.filters && typeof data.filters === "object" ? data.filters : {}).filter(([id, f]) => !(SavedFilters.isBase(id) && f && !f.updated)));
+    counts.filters = merge(SavedFilters.data.filters, incoming, f => f.updated || 0);
+    for (const id of Array.isArray(data.hiddenFilters) ? data.hiddenFilters : []) if (typeof id === "string" && !SavedFilters.data.hidden.includes(id)) SavedFilters.data.hidden.push(id);
     SavedFilters.save();
     counts.banks = merge(Banks.data.banks, data.banks, b => b.updated || 0);
     const known = new Set(Results.data.sessions.map(s => s.id));
@@ -1607,7 +1667,7 @@ if (search) {
   let level = params.get("level") || "";
   let records = null;
   // One of "My filters" (grammar points), on top of the others: ?f=<id>.
-  let savedId = SavedFilters.get(params.get("f")) ? params.get("f") : "";
+  let savedIds = filterIds(params.get("f"));
   SourceNames.learn([...source.options].filter(option => option.value).map(option => [option.value, option.textContent.trim()]));
   // Your study: a filter next to the source filter, and your progress by JLPT level.
   const studyFilter = element("select");
@@ -1620,8 +1680,7 @@ if (search) {
   }
   const studyLabel = element("label", "source-filter study-filter", t("Study") + " ");
   studyLabel.append(studyFilter);
-  source.closest("label").after(studyLabel);
-  if ([...studyFilter.options].some(option => option.value === params.get("study"))) studyFilter.value = params.get("study");
+  // Level, source and study are no longer controls of their own: "My filters" does that.
   // Order: the library's (most sources first), your most recent activity, or alphabetical.
   const sortSelect = element("select");
   sortSelect.id = "sort-filter";
@@ -1633,12 +1692,12 @@ if (search) {
   if ([...sortSelect.options].some(option => option.value === params.get("sort"))) sortSelect.value = params.get("sort");
   const sortLabel = element("label", "source-filter study-filter", t("Order") + " ");
   sortLabel.append(sortSelect);
-  studyLabel.after(sortLabel);
+  source.closest("label").after(sortLabel);
   let savedMenu = null;
   document.addEventListener("DOMContentLoaded", () => {
     savedMenu = savedFilterMenu("grammars", {
-      active: () => savedId,
-      apply: f => { savedId = f ? f.id : ""; render(); },
+      active: () => savedIds,
+      apply: list => { savedIds = list.map(f => f.id); render(); },
       current: () => ({levels: level ? [level] : [], sources: source.value ? [source.value] : [], study: studyFilter.value ? [studyFilter.value] : [], text: search.value.trim()}),
     });
     savedMenu.classList.add("library-saved");
@@ -1673,19 +1732,18 @@ if (search) {
     if (card) Trail.set(matches.map(record => slugOf(record.path)), trailLabel, slugOf(card.getAttribute("href")));
   });
   search.value = params.get("q") || "";
-  if ([...source.options].some(option => option.value === params.get("source"))) source.value = params.get("source");
   if (!buttons.some(button => button.dataset.level === level)) level = "";
 
   function render(reset = true) {
     if (!records) return;
     if (reset) shown = 36;
     const words = fold(search.value).split(" ").filter(Boolean);
-    const saved = SavedFilters.get(savedId);
-    if (!saved) savedId = "";
+    savedIds = filterIds(savedIds);
+    const saved = savedIds.map(id => SavedFilters.get(id));
     matches = records.filter(record => (!level || record.levels.includes(level)) &&
       (!source.value || record.sources.includes(source.value)) && studyMatch(record) &&
       words.every(word => record.search.includes(word)) &&
-      (!saved || grammarRuleMatches(saved.rule, {key: slugOf(record.path), levels: record.levels, sources: record.sources, text: record.search})));
+      (!saved.length || passesFilters(saved, rule => grammarRuleMatches(rule, {key: slugOf(record.path), levels: record.levels, sources: record.sources, text: record.search}))));
     if (savedMenu) savedMenu.refresh();
     renderProgress();
     if (words.length && !sortSelect.value) {
@@ -1704,7 +1762,7 @@ if (search) {
     for (const record of matches.slice(0, shown)) fragment.append(grammarCard(record));
     grid.replaceChildren(fragment);
     trailLabel = search.value.trim() ? (spanish ? `Búsqueda «${search.value.trim()}»` : `Search “${search.value.trim()}”`)
-      : saved ? (spanish ? `Filtro «${saved.name}»` : `Filter “${saved.name}”`)
+      : saved.length ? (spanish ? `Filtro «${saved.map(f => f.name).join(" + ")}»` : `Filter “${saved.map(f => f.name).join(" + ")}”`)
       : level || source.value || studyFilter.value ? (spanish ? "La biblioteca, filtrada" : "The library, filtered") : (spanish ? "La biblioteca" : "The library");
     count.textContent = `${matches.length.toLocaleString()} ${t(matches.length === 1 ? "grammar entry" : "grammar entries")}`;
     empty.hidden = matches.length > 0;
@@ -1720,7 +1778,7 @@ if (search) {
     if (source.value) query.set("source", source.value);
     if (studyFilter.value) query.set("study", studyFilter.value);
     if (sortSelect.value) query.set("sort", sortSelect.value);
-    if (savedId) query.set("f", savedId);
+    if (savedIds.length) query.set("f", savedIds.join(","));
     const kept = new URLSearchParams([...query].filter(([name]) => name !== "q"));
     try { localStorage.setItem(FILTERS_KEY, kept.toString()); } catch { /* ignore */ }
     history.replaceState(null, "", location.pathname + (query.size ? "?" + query : "") + location.hash);
@@ -2101,8 +2159,8 @@ restorePlace();
     return node;
   };
   const intro = element("p", "sources-manage-help", say(
-    "Hide a source and it starts folded away on every grammar point (you can still open it there, or show it on one grammar point only). Take it away and it is not shown at all, until you bring it back here.",
-    "Oculta una fuente y aparecerá plegada en todas las gramáticas (allí aún puedes abrirla, o mostrarla solo en esa gramática). Quítala y no se mostrará en ninguna, hasta que la recuperes aquí."));
+    "⊘ Hide folds a source away on every grammar point (it can still be opened there); ✕ Take away removes it from all of them until you bring it back here.",
+    "⊘ Ocultar pliega una fuente en todas las gramáticas (allí se puede abrir igual); ✕ Quitar la saca de todas hasta que la recuperes aquí."));
   list.before(intro);
   // The default for every grammar point: which sources show and in what order. A grammar point
   // can have its own ("Order and visibility" there); those are listed here, to undo them.
@@ -2184,7 +2242,7 @@ restorePlace();
         box.append(element("span", "source-state", say("Taken away", "Quitada")),
                    make("source-manage-button", "↺ " + say("Bring back", "Recuperar"), say("Show it on every grammar point again", "Volver a mostrarla en todas las gramáticas"), () => { Dropped.set(name, false); drawBuiltin(); }));
       } else {
-        box.append(element("span", "source-state", isHidden ? say("Hidden", "Oculta") : say("Shown", "Visible")),
+        box.append(element("span", "source-state", isHidden ? say("Hidden", "Oculta") : ""),
                    make("source-manage-button", isHidden ? "👁 " + say("Show", "Mostrar") : "⊘ " + say("Hide", "Ocultar"),
                         isHidden ? say("Show it on every grammar point", "Mostrarla en todas las gramáticas") : say("Fold it away on every grammar point", "Plegarla en todas las gramáticas"),
                         () => { HiddenSources.set(name, !isHidden); drawBuiltin(); }),
@@ -2508,8 +2566,8 @@ document.addEventListener("keydown", event => {
     deletes: () => [[say("These settings (back to the defaults)", "Estos ajustes (volver a los de siempre)"), Object.keys(Prefs.all()).length,
                      () => Store.set(PREFS_KEY, {}, true), say("Settings reset.", "Ajustes restablecidos.")]],
     done: () => location.reload(),
-  }), say("Every page has its own Import · Export · Delete for what it shows. Any exported file can be imported on any page. To delete everything, see the end of this page.",
-          "Cada página tiene su Importar · Exportar · Eliminar para lo que muestra. Cualquier archivo exportado se puede importar en cualquier página. Para borrarlo todo, ve al final de esta página.")), status));
+  }), say("Every page has its own ⇅ Data menu (import, export, delete) for what it shows. Any exported file can be imported on any page. To delete everything, see the end of this page.",
+          "Cada página tiene su menú ⇅ Datos (importar, exportar, eliminar) para lo que muestra. Cualquier archivo exportado se puede importar en cualquier página. Para borrarlo todo, ve al final de esta página.")), status));
 })();
 
 // "?" opens the shortcuts and settings page of this edition.
@@ -3288,27 +3346,11 @@ if (notesPage) {
   notesPage.append(toolbar, filterBox, summaryRow, list);
   // Filters: your study mark, a JLPT level, and the order.
   const saved = Store.get("bees-notes-view") || {};
-  let filter = ["", "progress", "studied", "later"].includes(saved.filter) ? saved.filter : "";
-  let level = JLPT.includes(saved.level) ? saved.level : "";
-  let savedId = SavedFilters.get(saved.saved) ? saved.saved : "";
-  const remember = () => Store.set("bees-notes-view", {filter, level, sort: sortSelect.value, saved: savedId}, true);
-  const marks = element("div", "notes-filter-group");
-  for (const [value, label] of [["", "All entries"], ["progress", "In progress"], ["studied", "Studied"], ["later", "Review later"]]) {
-    const node = element("button", "pick", value === "studied" && spanish ? "Estudiadas" : t(label));
-    node.type = "button";
-    node.dataset.filter = value;
-    node.addEventListener("click", () => { filter = value; remember(); render(); });
-    marks.append(node);
-  }
-  const levels = element("div", "notes-filter-group");
-  for (const value of JLPT) {
-    const node = element("button", "pick level-pick", value);
-    node.type = "button";
-    node.dataset.level = value;
-    node.title = t("Only this level (click again for all)");
-    node.addEventListener("click", () => { level = level === value ? "" : value; remember(); render(); });
-    levels.append(node);
-  }
+  // The study mark and the level are no longer buttons of their own: "My filters" does that.
+  const filter = "";
+  const level = "";
+  let savedIds = filterIds(saved.saved);
+  const remember = () => Store.set("bees-notes-view", {filter, level, sort: sortSelect.value, saved: savedIds}, true);
   const sortSelect = element("select");
   for (const [value, label] of [["", "Recent activity"], ["alpha", "Alphabetical"], ["level", "By level"]]) {
     const option = element("option", "", t(label));
@@ -3319,13 +3361,13 @@ if (notesPage) {
   sortSelect.addEventListener("change", () => { remember(); render(); });
   const sortLabel = element("label", "notes-sort", t("Order") + " ");
   sortLabel.append(sortSelect);
-  filterBox.append(marks, levels, sortLabel);
+  filterBox.append(sortLabel);
   // One of "My filters" (grammar points), on top of the marks and the level.
   let savedMenu = null;
   document.addEventListener("DOMContentLoaded", () => {
     savedMenu = savedFilterMenu("grammars", {
-      active: () => savedId,
-      apply: f => { savedId = f ? f.id : ""; remember(); render(); },
+      active: () => savedIds,
+      apply: list => { savedIds = list.map(f => f.id); remember(); render(); },
       current: () => ({levels: level ? [level] : [], study: filter ? [filter] : [], text: query.value.trim()}),
     });
     filterBox.append(savedMenu);
@@ -3355,16 +3397,14 @@ if (notesPage) {
     const all = entries.map(([, i]) => i);
     summaryLine.textContent = `${all.filter(i => i.studied).length} ${t("studied")} · ` +
       `${all.filter(i => Study.inProgress(i)).length} ${t("in progress")} · ${all.filter(i => i.later).length} ${t("to review")}`;
-    for (const node of marks.children) node.setAttribute("aria-pressed", String(node.dataset.filter === filter));
-    for (const node of levels.children) node.setAttribute("aria-pressed", String(node.dataset.level === level));
     const words = fold(query.value).split(" ").filter(Boolean);
-    const savedRule = (SavedFilters.get(savedId) || {}).rule;
-    if (!savedRule) savedId = "";
+    savedIds = filterIds(savedIds);
+    const savedList = savedIds.map(id => SavedFilters.get(id));
     if (savedMenu) savedMenu.refresh();
     const shown = entries.filter(([key, i]) => (!filter || (filter === "progress" ? Study.inProgress(i) : i[filter])) &&
       (!level || levelsOf(key).includes(level)) &&
       words.every(word => fold([i.expression, i.summary].join(" ")).includes(word)) &&
-      (!savedRule || grammarRuleMatches(savedRule, {key, levels: levelsOf(key), sources: sourcesOf.get(key) || [], text: [i.expression, i.summary].join(" ")})));
+      (!savedList.length || passesFilters(savedList, rule => grammarRuleMatches(rule, {key, levels: levelsOf(key), sources: sourcesOf.get(key) || [], text: [i.expression, i.summary].join(" ")}))));
     const keys = new Set(shown.map(([key]) => key));
     lastShown = [...keys];
     const asked = Questions.all().filter(q => keys.has(q.grammar));
