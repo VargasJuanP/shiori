@@ -27,21 +27,32 @@ import hashlib
 import json
 import pathlib
 import re
+import unicodedata
 from collections.abc import Iterator
 
-from .english import FIELDS, MONOLINGUAL_SOURCES, SPANISH_SOURCES, same_markup
+from .english import (FIELDS, MONOLINGUAL_SOURCES, SPANISH_SOURCES, _ninjal_entry_fields, needs_translation,
+                      same_markup)
 
 #: The model that translates, the model that screens every translation, and the
 #: model that reviews the translations the screen flags (plus long texts and an
 #: audit sample of the rest).
-TRANSLATOR = "claude-sonnet-5-5"
+TRANSLATOR = "claude-sonnet-5-6"
 TRIAGE = "claude-haiku-5-5"
-REVIEWER = "claude-opus-5-5"
+REVIEWER = "claude-opus-5-6"
+#: Sonnet and Opus 5.5 did this work until 2026-12-25; the cache records each text's models.
+#: A verdict with no recorded model is from that time.
+LEGACY_REVIEWER = "claude-opus-5-5"
 #: Examples a source prints in Japanese only are translated from the Japanese (kind
 #: JA_SENTENCE), by this model, with the English edition's translation as a reference.
 JA_SENTENCE = "ja-sentence"
 JA_TRANSLATOR = "claude-haiku-5-5"
-MODEL_NAMES = {"claude-sonnet-5-5": "Claude Sonnet 5.5", "claude-opus-5-5": "Claude Opus 5.5",
+#: Explanations a source writes in Japanese only, translated from the Japanese by `TRANSLATOR`
+#: (they are long and nuanced). Pages show the Spanish and keep the Japanese in a disclosure.
+JA_DEFINITION = "ja-definition"
+#: Kinds whose source is Japanese. Optional: without a translation the text stays in Japanese.
+JAPANESE_KINDS = frozenset({JA_SENTENCE, JA_DEFINITION})
+MODEL_NAMES = {"claude-sonnet-5-6": "Claude Sonnet 5.6", "claude-opus-5-6": "Claude Opus 5.6",
+               "claude-sonnet-5-5": "Claude Sonnet 5.5", "claude-opus-5-5": "Claude Opus 5.5",
                "claude-haiku-5-5": "Claude Haiku 5.5"}
 #: Part of every cache key, so a new prompt retranslates everything.
 PROMPT_VERSION = 1
@@ -68,7 +79,7 @@ def reviewed_by(entry: dict | None) -> str | None:
         return None
     review = entry.get("review") or {}
     if review.get("verdict") in ACCEPTED:
-        return review.get("model", REVIEWER)
+        return review.get("model", LEGACY_REVIEWER)
     triage = entry.get("triage") or {}
     if not review and triage.get("verdict") == "ok" and triage.get("textHash") == text_hash(entry.get("text")):
         return triage.get("model", TRIAGE)
@@ -93,6 +104,8 @@ _NUMBER = re.compile(r"\d+")
 _ROMAJI_KANA = {"te": "て", "de": "で", "ta": "た", "na": "な", "i": "い", "no": "の", "nai": "ない", "masu": "ます"}
 _ROMAJI_TERM = re.compile(r"\b(te|de|ta|na|i|no|nai|masu)[- ](?:forms?|adjectives?|stems?|verbs?)\b", re.I)
 _MARKS = "○×◯✕①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳"
+_QUOTED = re.compile(r"「([^「」]+)」|『([^『』]+)』|[（(]([^（）()]+)[）)]")
+_NO_MARKS = {ord(mark): " " for mark in _MARKS}  # NFKC would turn ① into a digit
 _LINE = re.compile(r"\n|<br\s*/?>|</(?:div|p|li|tr|td)>", re.I)
 #: English function words. Spanish prose has almost none of them, so several left
 #: in a translation mean untranslated English.
@@ -153,6 +166,14 @@ def request_key(kind: str, text: str, context: str = "") -> str:
     return hashlib.sha256(f"es:{PROMPT_VERSION}:{kind}:{context}\x00{text}".encode("utf-8")).hexdigest()
 
 
+def is_japanese_sentence(text: str) -> bool:
+    """An example with no translation of its own that a Spanish reader needs one for: anything with kana,
+    a sentence in kanji only (以下同文。) or words in English. Lone kanji and the man'yōgana originals of
+    poems stay as they are, and `english_lines` are translated in place as `example-ja`."""
+    return not english_lines(text) and bool(
+        _KANA.search(text) or text.rstrip().endswith("。") or _LATIN_WORD.search(text))
+
+
 def point_requests(point: dict) -> Iterator[tuple[str, str, str, str]]:
     """(field, kind, text, context) for each English text of one source record.
 
@@ -198,9 +219,19 @@ def point_requests(point: dict) -> Iterator[tuple[str, str, str, str]]:
     for index, example in enumerate(point.get("examples", [])):
         japanese = example.get("japanese")
         if (not example.get("english") and not example.get("ai_generated") and isinstance(japanese, str)
-                and _KANA.search(japanese) and not _LATIN.search(japanese)
-                and "→" not in japanese):  # a conversion table (読んでいる → 読んでる) stays in Japanese
+                and is_japanese_sentence(japanese)):
             yield f"example:{index}", JA_SENTENCE, japanese, ""
+
+
+    # Explanations, formulas and NINJAL's structured fields written in Japanese only.
+    monolingual = point["source"] in MONOLINGUAL_SOURCES
+    for field in FIELDS:
+        text = point.get(field)
+        if needs_translation(text, monolingual=monolingual) and not has_english(text, point["source"]):
+            yield field, JA_DEFINITION, text, ""
+    for field, _, text, *_ in _ninjal_entry_fields(point):
+        if not has_english(text, point["source"]):
+            yield field, JA_DEFINITION, text, ""
 
 
 def collect_requests(points: list[dict]) -> dict[str, dict]:
@@ -222,7 +253,13 @@ def _english_share(text: str) -> tuple[int, int]:
 def ja_problems(source: str, spanish: str) -> list[str]:
     """Deterministic reasons a Spanish translation of a Japanese sentence cannot be published."""
     found = []
-    source_kana, left_kana = len(_KANA.findall(source)), len(_KANA.findall(spanish))
+    # Words the source quotes or puts in brackets (「いただきます」といいます) may stay in Japanese.
+    rest = spanish
+    for quoted in sorted({q for groups in _QUOTED.findall(source) for q in groups if q}, key=len, reverse=True):
+        for piece in _JAPANESE.findall(quoted):
+            if len(piece) > 1:
+                rest = rest.replace(piece, "")
+    source_kana, left_kana = len(_KANA.findall(source)), len(_KANA.findall(rest))
     if left_kana > max(3, 0.3 * source_kana):  # a quoted word may stay in Japanese, the sentence may not
         found.append("Japanese left untranslated")
     if source.count("\n") != spanish.count("\n"):
@@ -236,8 +273,49 @@ def ja_problems(source: str, spanish: str) -> list[str]:
     return found
 
 
-def problems(source: str, spanish: object) -> list[str]:
+#: Lines that quote a Japanese sentence and judge it: the Japanese must stay beside its Spanish.
+_JUDGED_LINE = re.compile(r"^[○◯×✕△⭕❌]\ufe0f?\s*(.+)$")
+
+
+def ja_definition_problems(source: str, spanish: object) -> list[str]:
+    """Deterministic reasons a Spanish translation of a Japanese explanation cannot be published."""
+    if not isinstance(spanish, str) or not spanish.strip():
+        return ["empty translation"]
+    found = []
+    if not same_markup(source, spanish):
+        found.append("HTML tags differ from the source")
+    lines, translated = source.strip().split("\n"), spanish.strip().split("\n")
+    if len(lines) != len(translated):
+        found.append(f"line count differs from the source ({len(translated)} instead of {len(lines)})")
+    else:
+        for line, answer in zip(lines, translated):
+            judged = _JUDGED_LINE.match(line.strip())
+            if judged and _KANA.search(line) and "".join(judged[1].split()) not in "".join(answer.split()):
+                found.append(f"judged Japanese sentence missing or changed: {line.strip()[:40]}")
+                break
+            if _KANA.search(line) and line.rstrip().endswith("。") and not _LATIN.search(_TAG.sub("", answer)):
+                found.append(f"Japanese sentence left untranslated: {line.strip()[:40]}")
+                break
+    digits = lambda text: collections.Counter(  # noqa: E731
+        _NUMBER.findall(unicodedata.normalize("NFKC", _TAG.sub("", text).translate(_NO_MARKS))))
+    numbers, written = digits(source), digits(spanish)
+    if set(numbers) - set(written):
+        found.append(f"numbers missing: {', '.join(sorted(set(numbers) - set(written))[:5])}")
+    for mark in _MARKS:
+        if source.count(mark) != spanish.count(mark):
+            found.append(f"count of {mark} differs from the source")
+            break
+    if len(source) > 40 and not 0.8 <= len(spanish) / len(source) <= 7:
+        found.append(f"length is {len(spanish) / len(source):.2f}× the source")
+    return found
+
+
+def problems(source: str, spanish: object, kind: str = "") -> list[str]:
     """Deterministic reasons a Spanish translation of `source` cannot be published."""
+    if kind == JA_DEFINITION:
+        return ja_definition_problems(source, spanish)
+    if kind == JA_SENTENCE and isinstance(spanish, str) and spanish.strip():
+        return ja_problems(source, spanish)
     if not isinstance(spanish, str) or not spanish.strip():
         return ["empty translation"]
     if not _LATIN.search(source) and _KANA.search(source):  # a Japanese sentence (kind JA_SENTENCE)
@@ -301,18 +379,18 @@ def save_cache(cache: dict, path: pathlib.Path = CACHE_PATH) -> None:
     temporary.replace(path)
 
 
-def accepted(entry: dict | None, source: str) -> str | None:
+def accepted(entry: dict | None, source: str, kind: str = "") -> str | None:
     """The publishable Spanish of a cache entry: accepted by the reviewer or the screen, passing the checks."""
     if reviewed_by(entry) is None:
         return None
     text = entry.get("text")
-    return text if not entry_problems(source, entry) else None
+    return text if not entry_problems(source, entry, kind) else None
 
 
-def entry_problems(source: str, entry: dict) -> list[str]:
+def entry_problems(source: str, entry: dict, kind: str = "") -> list[str]:
     """`problems` minus the failures a person read and accepted for this entry (known false positives)."""
     allowed = (entry.get("review") or {}).get("allowedChecks") or ()
-    return [found for found in problems(source, entry.get("text")) if not any(a in found for a in allowed)]
+    return [found for found in problems(source, entry.get("text"), kind) if not any(a in found for a in allowed)]
 
 
 def credit(models: list[str] | tuple[str, ...]) -> str:
@@ -333,19 +411,34 @@ def spanish_corpus(corpus: dict, cache: dict, *, partial: bool = False) -> dict:
     for grammar in result["entries"]:
         for point in grammar["contributions"]:
             originals, translated_examples, reviewers = {}, 0, set()
+            translators = set()
+            japanese_fields = []  # fields whose Japanese the page keeps in a disclosure
+            ninjal_targets = {field: (target, attr, html_attr)
+                              for field, _, _, target, attr, html_attr in _ninjal_entry_fields(point)}
             for field, kind, text, context in list(point_requests(point)):
                 entry = entries.get(request_key(kind, text, context))
-                spanish = accepted(entry, text)
+                spanish = accepted(entry, text, kind)
                 if spanish is not None:
                     reviewers.add(reviewed_by(entry))
-                if spanish is None and kind == JA_SENTENCE:
-                    continue  # Optional: the example stays in Japanese until it is translated.
+                    translators.add(entry.get("translator", "claude-sonnet-5-5"))
+                if spanish is None and kind in JAPANESE_KINDS:
+                    continue  # Optional: the text stays in Japanese until it is translated.
                 if spanish is None:
                     missing += 1
                     if partial:
                         continue
                     raise ValueError(f"Missing reviewed Spanish translation: {point['source']} "
                                      f"{point['expression']} {field}")
+                if kind == JA_DEFINITION and spanish.strip() == text.strip():
+                    continue  # A bare formula: nothing was translated.
+                if kind == JA_DEFINITION:
+                    japanese_fields.append(field)
+                if field in ninjal_targets:
+                    target, attr, html_attr = ninjal_targets[field]
+                    originals[field] = text
+                    target[attr] = spanish
+                    target.pop(html_attr, None)
+                    continue
                 if field == "title":
                     if point["expression"] == grammar["expression"]:
                         grammar.setdefault("spanishTitle", spanish)
@@ -372,8 +465,9 @@ def spanish_corpus(corpus: dict, cache: dict, *, partial: bool = False) -> dict:
                     point[field] = spanish
             if originals or translated_examples:
                 point.setdefault("provenance", {})["spanishTranslation"] = {
-                    "models": [TRANSLATOR], "reviewers": [m for m in (REVIEWER, TRANSLATOR, TRIAGE) if m in reviewers],
-                    "original": originals, "examples": translated_examples}
-    result["spanishModels"] = [TRANSLATOR, TRIAGE, REVIEWER]
+                    "models": sorted(translators), "reviewers": sorted(reviewers),
+                    "original": originals, "examples": translated_examples,
+                    "japaneseFields": japanese_fields}
+    result["spanishModels"] = list(MODEL_NAMES)
     result["spanishMissing"] = missing
     return result

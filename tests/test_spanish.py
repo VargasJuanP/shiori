@@ -11,7 +11,7 @@ from bugd.model import Example, GrammarPoint
 from bugd.pipeline import entry_to_json
 from bugd.site_links import grammar_path
 from bugd.spanish import (
-    ALWAYS_REVIEW_CHARS, REVIEWER, TRANSLATOR, TRIAGE, collect_requests, english_lines, entry_problems, has_english,
+    ALWAYS_REVIEW_CHARS, JA_DEFINITION, REVIEWER, TRANSLATOR, TRIAGE, collect_requests, english_lines, entry_problems, has_english, is_japanese_sentence,
     needs_review,
     problems,
     request_key, reviewed_by, spanish_corpus, text_hash,
@@ -21,6 +21,7 @@ from bugd.website import build_site
 EXPLANATION = 'ながら attaches to the <i>ます</i> stem. 音楽を聞きながら勉強する is a typical use.'
 SPANISH = {
     'while; at the same time': 'mientras; al mismo tiempo',
+    '二つの動作を同時に行う。': 'Se hacen dos acciones a la vez.',
     EXPLANATION: 'ながら se une a la raíz <i>ます</i>. 音楽を聞きながら勉強する es un uso típico.',
 }
 
@@ -35,23 +36,26 @@ def corpus():
             'entries': [entry_to_json(MergedEntry('ながら', contributions=[english, japanese]))]}
 
 
-def reviewed_cache(data, verdict='ok'):
+def reviewed_cache(data, verdict='ok', japanese=False):
     points = [p for entry in data['entries'] for p in entry['contributions']]
     entries = {}
     for key, request in collect_requests(points).items():
+        if request['kind'] == JA_DEFINITION and not japanese:
+            continue  # Optional: the explanation stays in Japanese.
         text = SPANISH.get(request['text'], 'Estudio mientras escucho música.')
         entries[key] = {'text': text, 'translator': TRANSLATOR, 'review': {'model': REVIEWER, 'verdict': verdict}}
     return {'promptVersion': 1, 'entries': entries}
 
 
-def test_only_english_is_sent_and_japanese_explanations_stay():
+def test_english_and_japanese_texts_are_sent_as_their_own_kinds():
     assert has_english('Verb［て］+ Phrase', 'bunpro')
     assert has_english('Noun + しか\nNumber + counter + しか', 'nihongo_net')
     assert not has_english('「HelloとThank youしか知らない」ので、話せる程度はすごくない', 'edewakaru')
     assert not has_english('二つの動作を同時に行う。', 'hjgp')
     requests = collect_requests([p for e in corpus()['entries'] for p in e['contributions']])
     assert {(r['field'], r['kind']) for r in requests.values()} == {
-        ('meaning', 'definition'), ('explanation', 'definition'), ('example:0', 'sentence')}
+        ('meaning', 'definition'), ('explanation', 'definition'), ('example:0', 'sentence'),
+        ('meaning', 'ja-definition')}
     sentence = next(r for r in requests.values() if r['kind'] == 'sentence')
     assert sentence['context'] == '音楽を聞きながら勉強する。'
 
@@ -174,3 +178,58 @@ def test_english_lines_inside_japanese_are_found_but_romaji_is_not():
     assert english_lines(text) == [('The more you clean, the cleaner your room will get.',
                                     '掃除をすればするほど、部屋が綺麗になっていく。')]
     assert english_lines('音楽を聞きながら勉強する。') == []
+
+
+def test_japanese_explanations_show_the_spanish_and_keep_the_japanese(tmp_path):
+    data = corpus()
+    build_site(data, tmp_path, spanish=reviewed_cache(data, japanese=True))
+    page = (tmp_path / grammar_path('ながら', spanish=True) / 'index.html').read_text(encoding='utf-8')
+    shown, original = page.split('Leer el original en japonés')
+    assert 'Se hacen dos acciones a la vez.' in shown and '二つの動作を同時に行う。' not in shown.split('<article')[1]
+    assert '二つの動作を同時に行う。' in original
+    other = (tmp_path / grammar_path('ながら') / 'index.html').read_text(encoding='utf-8')
+    assert 'Se hacen dos acciones' not in other  # the original edition is unchanged
+
+
+def test_checks_of_japanese_explanations():
+    check = lambda source, spanish: problems(source, spanish, JA_DEFINITION)  # noqa: E731
+    assert check('V（ます形）＋ながら', 'V（forma ます）＋ながら') == []
+    assert check('か + い', 'か + い') == []  # a bare formula has nothing to translate
+    assert any('untranslated' in p for p in check('同時に行う。', '同時に行う。'))
+    judged = '違いがある。\n○京都へ行った。\n×壁へもたれた。'
+    assert check(judged, 'Hay una diferencia.\n○京都へ行った。 — Fui a Kioto.\n×壁へもたれた。 — Me apoyé en la pared.') == []
+    assert any('judged' in p for p in check(judged, 'Hay una diferencia.\n○ Fui a Kioto.\n× Me apoyé en la pared.'))
+    assert any('line count' in p for p in check(judged, 'Hay una diferencia.'))
+    assert any('numbers' in p for p in check('意味４（P.27）を見る。', 'Véase el significado 4.'))
+
+
+def test_japanese_a_spanish_reader_is_left_with_goes_back_to_the_translator():
+    import pathlib
+    import sys
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'scripts'))
+    from translate_spanish import unexplained
+    check = lambda field, text, source='意味': unexplained(  # noqa: E731
+        {'kind': JA_DEFINITION, 'field': field, 'text': source}, text)
+    assert check('meaning', '～を手段として') and not check('meaning', 'por medio de 〜')
+    assert check('meaning', '"〜について"\nExpresión para explicar algo.')
+    assert not check('meaning', '→【ものの】2', '→【ものの】2')
+    assert not check('structure', 'Nの折')
+    assert check('explanation', '公式1: Según el caso') and not check('explanation', 'Regla 1: Según el caso')
+    assert check('notes', '「Ａの限り」の形でよく使われる。 — Se usa en la forma 「Ａの限り」.')
+    assert not check('notes', '○この言葉はよく使われる。 — Esta palabra se usa mucho.')
+
+
+def test_japanese_sentences_may_keep_only_the_words_they_quote():
+    source = 'ご飯を食べるとき、「いただきます」といいます。'
+    assert problems(source, 'Antes de comer se dice 「いただきます」.') == []
+    assert problems(source, source) and problems(source, 'ご飯を食べるとき, se dice «itadakimasu».')
+
+
+def test_dialogues_and_paraphrases_are_sentences_but_tables_of_forms_are_not():
+    assert is_japanese_sentence('A：もう映画始まった？\nB：ううん、今から始まるところだよ。')
+    assert is_japanese_sentence('スマホが壊れている\n→スマホが壊れて、今もその状態のままだ')
+    assert is_japanese_sentence('読んでいる → 読んでる')
+    assert is_japanese_sentence('以下同文。')
+    assert not is_japanese_sentence('人部')
+    assert not is_japanese_sentence('久方之 天芳山 此夕 霞霏微 春立下')
+    assert not is_japanese_sentence('What is the meaning of this form and how is it used?')

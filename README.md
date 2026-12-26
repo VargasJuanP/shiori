@@ -36,7 +36,10 @@ retained. The English website includes the original source text for reference.
 
 The Spanish edition is translated from the English by **Claude Sonnet 5.5**, screened by
 **Claude Haiku 5.5** and reviewed by **Claude Sonnet 5.5**, with a few corrections by
-**Claude Opus 5.5**. Sources written in Spanish (みんなの日本語 初級) are shown as printed.
+**Claude Opus 5.5**. Text a source gives only in Japanese is translated directly from the
+Japanese: examples by **Claude Haiku 5.5** and explanations by **Claude Sonnet 5.6** (a few by
+Sonnet 5.5), screened by Claude Haiku 5.5 and reviewed by Claude Sonnet 5.6 where the screen
+found a doubt. The last 92 short or irregular texts were translated by **Claude Opus 5.6**. Sources written in Spanish (みんなの日本語 初級) are shown as printed.
 The site and the dictionaries do not name the models; these credits are kept here.
 
 ## What's included

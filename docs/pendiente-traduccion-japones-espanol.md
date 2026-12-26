@@ -1,6 +1,16 @@
 # Pendiente: traducir al español el texto que solo está en japonés
 
-Estado a 16-12-2026. Está en pausa hasta que el dueño del repositorio diga cuándo seguir.
+Reanudado el 25-12-2026. Desde ese día, donde el plan dice Sonnet 5.5 u Opus 5.5 se usan **Sonnet 5.6** y **Opus 5.6**.
+
+**Terminado el 26-12-2026.** No queda ningún texto pendiente.
+
+- **Ejemplos:** 44.113 de 44.113. Incluye 4.497 diálogos y paráfrasis con «→» que el plan no contaba.
+- **Explicaciones:** 16.235 de 16.235, en `data/translations/es.json`.
+- Los 28 textos que los modelos no lograban pasar y 64 ejemplos cortos (contracciones, frases con inglés
+  intercalado) los tradujo Opus 5.6 a mano. Las comprobaciones que no se les aplican están en `allowedChecks`.
+- Siguen en japonés a propósito los kanji sueltos y los originales en man'yōgana de los poemas.
+
+Lo que sigue es el plan original, del 16-12-2026.
 
 ## El problema
 

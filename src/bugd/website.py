@@ -535,6 +535,16 @@ _NINJAL_LABELS_EN = {
     "contrastingExpression": "Contrasting expressions",
     "connectionType": "Connection",
 }
+_NINJAL_LABELS_ES = {
+    "style": "Estilo",
+    "usageNotes": "Notas de uso",
+    "commonlyUsedWords": "Se usa a menudo con",
+    "orthography": "Ortografía",
+    "alternativeForm": "Otras formas",
+    "similarExpressions": "Expresiones similares",
+    "contrastingExpression": "Expresiones que contrastan",
+    "connectionType": "Conexión",
+}
 _NINJAL_INLINE_FIELDS = (
     ("commonlyUsedWords", False),
     ("orthography", False),
@@ -544,31 +554,33 @@ _NINJAL_INLINE_FIELDS = (
 )
 
 
-def _ninjal_fragment(container: dict, attr: str) -> tuple[str, str]:
+def _ninjal_fragment(container: dict, attr: str, latin: str = "en") -> tuple[str, str]:
     html_val = container.get(f"{attr}Html")
     if isinstance(html_val, str) and html_val.strip():
         rendered = rich_html(html_to_content(html_val)).replace("\n", "<br>")
         return rendered, "ja"
     plain_val = container.get(attr)
     if isinstance(plain_val, str) and plain_val.strip():
-        lang = "en" if re.search(r"[A-Za-z]{3,}", plain_val) else "ja"
+        lang = latin if re.search(r"[A-Za-zÁÉÍÓÚÑáéíóúñ]{3,}", plain_val) else "ja"
         rendered = rich_html(html_to_content(plain_val)).replace("\n", "<br>")
         return rendered, lang
     return "", "ja"
 
 
-def ninjal_html(point: dict, *, english: bool = False) -> str:
+def ninjal_html(point: dict, *, english: bool = False, spanish: bool = False) -> str:
     """Render NINJAL's structured v2 layout for an article page (without repeating flat fields)."""
     entry = point.get("provenance", {}).get("ninjalEntry")
     if not isinstance(entry, dict):
         return ""
     is_en = english and bool(point.get("provenance", {}).get("englishTranslation"))
-    labels = _NINJAL_LABELS_EN if is_en else _NINJAL_LABELS_JA
-    label_lang = "en" if is_en else "ja"
+    is_es = spanish and bool(point.get("provenance", {}).get("spanishTranslation"))
+    labels = _NINJAL_LABELS_ES if is_es else _NINJAL_LABELS_EN if is_en else _NINJAL_LABELS_JA
+    label_lang = "es" if is_es else "en" if is_en else "ja"
+    latin = "es" if is_es else "en"
     examples = point.get("examples") or []
 
     parts: list[str] = ['<div class="ninjal-entry">']
-    title_html, _ = _ninjal_fragment(entry, "title")
+    title_html, _ = _ninjal_fragment(entry, "title", latin)
     reading = entry.get("reading")
     reading_html = f'<span class="ninjal-reading">（{escape(reading)}）</span>' if reading else ""
     if title_html:
@@ -581,7 +593,7 @@ def ninjal_html(point: dict, *, english: bool = False) -> str:
         head_bits: list[str] = []
         if isinstance(sense.get("number"), int):
             head_bits.append(f'<span class="ninjal-sense-num">{sense["number"]}</span>')
-        cat_html, cat_lang = _ninjal_fragment(sense, "category")
+        cat_html, cat_lang = _ninjal_fragment(sense, "category", latin)
         if cat_html:
             head_bits.append(f'<span class="ninjal-category" lang="{cat_lang}">{cat_html}</span>')
         level = sense.get("level")
@@ -591,16 +603,16 @@ def ninjal_html(point: dict, *, english: bool = False) -> str:
             parts.append(f'<div class="ninjal-sense-head">{"".join(head_bits)}</div>')
 
         box_bits: list[str] = []
-        style_html, style_lang = _ninjal_fragment(sense, "style")
+        style_html, style_lang = _ninjal_fragment(sense, "style", latin)
         if style_html:
             box_bits.append(
                 f'<div class="ninjal-row"><span class="ninjal-label" lang="{label_lang}">{escape(labels["style"])}</span>'
                 f'<span class="ninjal-value" lang="{style_lang}">{style_html}</span></div>'
             )
-        usage_html, usage_lang = _ninjal_fragment(sense, "usage")
+        usage_html, usage_lang = _ninjal_fragment(sense, "usage", latin)
         if usage_html:
             box_bits.append(f'<div class="ninjal-usage" lang="{usage_lang}">{usage_html}</div>')
-        notes_html, notes_lang = _ninjal_fragment(sense, "usageNotes")
+        notes_html, notes_lang = _ninjal_fragment(sense, "usageNotes", latin)
         if notes_html:
             box_bits.append(
                 f'<div class="ninjal-notes"><div class="ninjal-notes-head">'
@@ -608,7 +620,7 @@ def ninjal_html(point: dict, *, english: bool = False) -> str:
                 f'<div class="ninjal-notes-body" lang="{notes_lang}">{notes_html}</div></div>'
             )
         for attr, is_xref in _NINJAL_INLINE_FIELDS:
-            val_html, val_lang = _ninjal_fragment(sense, attr)
+            val_html, val_lang = _ninjal_fragment(sense, attr, latin)
             if not val_html:
                 continue
             cls = "ninjal-xref" if is_xref else "ninjal-value"
@@ -623,7 +635,7 @@ def ninjal_html(point: dict, *, english: bool = False) -> str:
             if not isinstance(conn, dict):
                 continue
             conn_bits: list[str] = []
-            ct_html, ct_lang = _ninjal_fragment(conn, "connectionType")
+            ct_html, ct_lang = _ninjal_fragment(conn, "connectionType", latin)
             if ct_html:
                 conn_bits.append(
                     f'<div class="ninjal-conn-head">'
@@ -639,7 +651,7 @@ def ninjal_html(point: dict, *, english: bool = False) -> str:
                     continue
                 ex = examples[idx]
                 item_bits: list[str] = []
-                scene_html, scene_lang = _ninjal_fragment(ex_meta, "sceneDescription")
+                scene_html, scene_lang = _ninjal_fragment(ex_meta, "sceneDescription", latin)
                 if scene_html:
                     item_bits.append(f'<div class="ninjal-scene" lang="{scene_lang}">{scene_html}</div>')
                 ja_src = ex.get("japanese_html") or ex.get("japanese") or ""
@@ -649,8 +661,8 @@ def ninjal_html(point: dict, *, english: bool = False) -> str:
                     f'<span class="ninjal-bullet" aria-hidden="true">●</span>{ja_rendered}</div>'
                 )
                 if ex.get("english"):
-                    item_bits.append(f'<p class="example-english" lang="en">{escape(ex["english"])}</p>')
-                ex_note_html, ex_note_lang = _ninjal_fragment(ex_meta, "exampleNote")
+                    item_bits.append(f'<p class="example-english" lang="{latin}">{escape(ex["english"])}</p>')
+                ex_note_html, ex_note_lang = _ninjal_fragment(ex_meta, "exampleNote", latin)
                 if ex_note_html:
                     item_bits.append(f'<div class="ninjal-ex-note" lang="{ex_note_lang}">{ex_note_html}</div>')
                 ex_bits.append(f'<li class="ninjal-example">{"".join(item_bits)}</li>')
@@ -855,7 +867,7 @@ def point_page(entry: dict, labels: dict, original: dict, *, english: bool, figu
                 level += f'<span class="register">{escape(t(register.strip()))}</span>'
             has_ninjal = source == "ninjal_bunkei" and isinstance(provenance_.get("ninjalEntry"), dict)
             if has_ninjal:
-                explanation, placed = ninjal_html(point, english=english), set()
+                explanation, placed = ninjal_html(point, english=english, spanish=spanish), set()
             else:
                 explanation, placed = inline_figures(fields_html(point, spanish=spanish), point, figures or {}, root, spanish)
             figure = figure_html(point, figures or {}, root, labels, placed, spanish)
@@ -874,7 +886,15 @@ def point_page(entry: dict, labels: dict, original: dict, *, english: bool, figu
                              else fields_html(original_point, spanish=spanish))
             original_disclosure = (f'<details class="original"><summary>{t("Read the original source text")}</summary>'
                                    f'{original_body}{original_examples}</details>'
-                                   ) if text_translated and not spanish else ''  # the Spanish edition omits it (user's choice)
+                                   ) if text_translated and not spanish else ''
+            # The Spanish edition omits it (user's choice) except where the source wrote in Japanese:
+            # there the learner can read the Japanese itself.
+            japanese_fields = (translation or {}).get("japaneseFields") if spanish else None
+            if any(not field.endswith(("structure", "connectionType")) for field in japanese_fields or ()):
+                japanese_body = (ninjal_html(original_point) if has_ninjal else
+                                 fields_html({field: original_point.get(field) for field in japanese_fields}, spanish=spanish))
+                original_disclosure = (f'<details class="original"><summary>Leer el original en japonés</summary>'
+                                       f'{japanese_body}</details>')
             lesson_title = provenance_.get("lessonTitle") if source == "imabi" else None
             title = lesson_title or provenance_.get("sectionTitle")
             heading = (f'<h3 class="sense-heading">{escape(title)}</h3>' if title else
