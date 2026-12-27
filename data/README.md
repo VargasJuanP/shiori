@@ -3,13 +3,16 @@
 Acquired inputs that `make acquire` can download again are ignored except their
 `SOURCE.lock.json` manifests. Inputs with no live public download are committed:
 the complete IMABI acquisition (`pages/*.json`, `index.json`, `PERMISSION.json`,
-`COVERAGE.md`), NINJAL, くらべてわかる, HJGP EN and 日本語NET. The three Anki
+`COVERAGE.md`), NINJAL, くらべてわかる, HJGP EN and 日本語NET. The two Anki
 packages are gone; their sources commit `extracted.json.gz`, pinned by the lock's
 `extraction` entry, which `make extract` uses in place of the package.
 Generated per-source JSONL and merge artifacts remain ignored. The full release
 corpus and cached English translations are committed under `website/data/`;
 `make` builds both complete editions from that snapshot. The layout below is the
 contract between the original-source pipeline stages.
+
+`website/data/retired-headwords.json` lists the headwords that only the removed 文法 deck had,
+each with the entry that explains it now, so their published pages keep working.
 
 `website/data/imabi-lookups.json` is the reviewed IMABI lookup catalog. Extraction
 checks its titles, headings and quoted variant evidence against the locked

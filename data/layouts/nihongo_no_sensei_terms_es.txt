@@ -1,0 +1,181 @@
+# The words of the 接続 of 毎日のんびり日本語教師 in Spanish.
+名詞	Sustantivo
+名詞Ａ	Sustantivo A
+名詞Ｂ	Sustantivo B
+名詞句	Frase nominal
+名詞普通形	Sustantivo (forma simple)
+名詞修飾形	Forma que modifica a un sustantivo
+動作性の名詞	Sustantivo de acción
+動作性、状態性の名詞	Sustantivo de acción o de estado
+動作性	Sustantivo de acción
+状態性の名詞	de estado
+時間名詞	Sustantivo de tiempo
+時間を表す名詞	Sustantivo que expresa tiempo
+時間を表す	Expresión de tiempo
+時間、回数を表す名詞	Sustantivo que expresa tiempo o número de veces
+回数を表す名詞	número de veces
+人物を表す名詞	Sustantivo que designa a una persona
+人名の名詞	Nombre de persona
+人名	Nombre de persona
+人物名	Nombre de persona
+集団名	nombre de grupo
+感情を表す名詞	Sustantivo que expresa un sentimiento
+感情を表すイ形容詞	Adjetivo en い que expresa un sentimiento
+感情を表すナ形容詞	Adjetivo en な que expresa un sentimiento
+動詞	Verbo
+動	Verbo
+動辞形	Verbo (forma de diccionario)
+動辞書形	Verbo (forma de diccionario)
+動詞辞書形	Verbo (forma de diccionario)
+動詞普通形	Verbo (forma simple)
+動普通形	Verbo (forma simple)
+動ます形	Verbo (forma ます)
+動詞ます形	Verbo (forma ます)
+動ます	Verbo (forma ます)
+動ない形	Verbo (forma ない)
+動詞ない形	Verbo (forma ない)
+動て形	Verbo (forma て)
+動て形の「テ」	El て de la forma て del verbo
+動た形	Verbo (forma た)
+動詞た形	Verbo (forma た)
+動ている形	Verbo (forma ている)
+動詞ている形	Verbo (forma ている)
+動ていた形	Verbo (forma ていた)
+動意向形	Verbo (forma volitiva)
+動詞意向形	Verbo (forma volitiva)
+動まい形	Verbo (forma まい)
+動ば形	Verbo (forma ば)
+動詞ば形	Verbo (forma ば)
+動仮定形	Verbo (forma condicional)
+仮定形	Forma condicional
+動可能形	Verbo (forma potencial)
+動詞可能形	Verbo (forma potencial)
+可能形	Forma potencial
+可能否定形	Forma potencial negativa
+動詞可能形の否定形	Verbo (forma potencial negativa)
+動可能形のた形	Verbo (forma た de la potencial)
+可能系動詞のた形	Verbo que expresa posibilidad (forma た)
+動詞受身形	Verbo (forma pasiva)
+動詞受身基本形	Verbo (forma pasiva básica)
+動詞已然形	Verbo (forma 已然形)
+動詞名詞修飾形	Verbo (forma que modifica a un sustantivo)
+他動詞て形	Verbo transitivo (forma て)
+サ変動詞	Verbo en する
+サ変動詞語幹	Raíz de un verbo en する
+五段動詞	Verbo godan
+五段動詞辞書形	Verbo godan (forma de diccionario)
+五段動詞ます形	Verbo godan (forma ます)
+五段動詞のない形	Verbo godan (forma ない)
+五段動詞語尾のエ段	Verbo godan con la terminación en la fila え
+一段動詞	Verbo ichidan
+一段動詞辞書形	Verbo ichidan (forma de diccionario)
+一段動詞ます形	Verbo ichidan (forma ます)
+一段動詞のない形	Verbo ichidan (forma ない)
+一段動詞ない形	Verbo ichidan (forma ない)
+一部の動詞	Algunos verbos
+辞書形	Forma de diccionario
+ない形	Forma ない
+否定形	Forma negativa
+肯定形	Forma afirmativa
+普通形	Forma simple
+形容詞	Adjetivo
+形容	Adjetivo
+い形容詞	Adjetivo en い
+い形容詞普通形	Adjetivo en い (forma simple)
+い形容詞語幹	Raíz del adjetivo en い
+い形容詞辞書形	Adjetivo en い (forma de diccionario)
+い形容詞原形	Adjetivo en い (forma básica)
+い形容詞基本形	Adjetivo en い (forma básica)
+い形容詞て形	Adjetivo en い (forma て)
+い形容詞ない形	Adjetivo en い (forma ない)
+い形容詞名詞修飾形	Adjetivo en い (forma que modifica a un sustantivo)
+い形容詞動詞修飾形	Adjetivo en い (forma que modifica a un verbo)
+い形普通形	Adjetivo en い (forma simple)
+い形辞書形	Adjetivo en い (forma de diccionario)
+い形て形	Adjetivo en い (forma て)
+イ形	Adjetivo en い
+イ形容詞	Adjetivo en い
+イ形容詞普通形	Adjetivo en い (forma simple)
+イ形普通形	Adjetivo en い (forma simple)
+イ形容詞語幹	Raíz del adjetivo en い
+イ形語幹	Raíz del adjetivo en い
+イ形容詞基本形	Adjetivo en い (forma básica)
+イ形容詞辞書形	Adjetivo en い (forma de diccionario)
+イ形辞書形	Adjetivo en い (forma de diccionario)
+イ形ない形	Adjetivo en い (forma ない)
+な形容詞	Adjetivo en な
+な形形容詞	Adjetivo en な
+な形容詞語幹	Raíz del adjetivo en な
+な形語幹	Raíz del adjetivo en な
+な形容詞普通形	Adjetivo en な (forma simple)
+な形普通形	Adjetivo en な (forma simple)
+な形容詞名詞修飾形	Adjetivo en な (forma que modifica a un sustantivo)
+な形容詞動詞修飾形	Adjetivo en な (forma que modifica a un verbo)
+ナ形容詞	Adjetivo en な
+ナ形容詞語幹	Raíz del adjetivo en な
+ナ形語幹	Raíz del adjetivo en な
+ナ形語感	Raíz del adjetivo en な
+ナ形容詞普通形	Adjetivo en な (forma simple)
+ナ形普通形	Adjetivo en な (forma simple)
+副詞	Adverbio
+助詞	partícula
+終助詞	partícula final
+助数詞	contador
+数詞	Número
+数字	Número
+数	Número
+数量	Cantidad
+数量詞	Cuantificador
+疑問詞	Palabra interrogativa
+疑問句	Frase interrogativa
+接続詞	conjunción
+文	Oración
+文の普通形	Oración (forma simple)
+文の普通体	Oración (forma simple)
+文普通形	Oración (forma simple)
+文や単語	Oración o palabra
+発話文	Frase dicha
+会話文	Frase de diálogo
+文末	al final de la frase
+文中	en medio de la frase
+連用	ante verbos y adjetivos
+順接仮定	condición
+逆接仮定	concesión
+後件省略可	la segunda parte se puede omitir
+主語	Sujeto
+与え手	quien da
+受け手	quien recibe
+物	cosa
+物事	Cosa o asunto
+私	yo
+単独	solo
+時間	Sustantivo que expresa tiempo
+動きを表す名詞	Sustantivo que expresa una acción
+動作性名詞	Sustantivo de acción
+動詞マス形	Verbo (forma ます)
+動詞タ形	Verbo (forma た)
+動詞ナイ形	Verbo (forma ない)
+動詞ていた形	Verbo (forma ていた)
+カ変動詞	Verbo irregular 来る
+否定的な表現	Expresión negativa
+述語	Predicado
+金額	Cantidad de dinero
+引用節	Oración citada
+動詞句	Frase verbal
+イ形容詞句	Frase con adjetivo en い
+ナ形容詞句	Frase con adjetivo en な
+人物を指す名詞	Sustantivo que designa a una persona
+人を表す名詞	Sustantivo que designa a una persona
+人物	Sustantivo que designa a una persona
+団体を表す名詞	un grupo
+特定の集団を表す名詞	Sustantivo que designa a un grupo concreto
+知覚系の動詞	Verbo de percepción
+オノマトペの語頭２拍	Las dos primeras sílabas de una onomatopeya
+強調	énfasis
+例	ejemplo
+＜評価＞	＜valoración＞
+＜向かう先＞がいる	hay alguien a quien va dirigida la acción
+＜向かう先＞がいない	no hay nadie a quien vaya dirigida la acción
+動テ形	Verbo (forma て)
+ます形	forma ます
+ナイ形	forma ない

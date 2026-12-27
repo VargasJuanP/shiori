@@ -1,0 +1,448 @@
+# Spanish for 絵でわかる日本語 sentences whose record was translated in pieces (reviewed 2026-12-26).
+# <sentence of the post, without spaces, number or arrow>	<Spanish>
+B：どっちも好きだけど、どちらかというと、うどんかな	B: Me gustan los dos, pero, si tengo que elegir, diría que el udon.
+日本料理が好きだが、寿司が好きかというと、そうでもない	Me gusta la comida japonesa, pero, si me preguntas si me gusta el sushi, la verdad es que no tanto.
+母：なんだか昨日はとても疲れてたみたいで、聞きそびれちゃったの	Madre: Es que ayer parecía muy cansado y al final no llegué a preguntárselo.
+うちの主人は仕事で疲れているだろうに、いつも家事を手伝ってくれるの	Seguro que mi marido vuelve cansado del trabajo y, aun así, siempre me ayuda con las tareas de la casa.
+お母さんは勉強しろだのなんだの、本当にうるさい	Mi madre no para: que si estudia, que si esto, que si lo otro… Es pesadísima.
+B：まだだよ。それはさておき、今日カラオケにいかない？	B: Todavía no. Por cierto, dejando eso a un lado, ¿vamos hoy al karaoke?
+仕事で英語を使うかどうかはさておき、日常会話くらいは話せたほうがいいと思うよ	Dejando a un lado si vas a usar el inglés en el trabajo o no, creo que conviene saber mantener al menos una conversación cotidiana.
+夫：１０円！？ただも同然だな！	Marido: ¡¿10 yenes?! ¡Es prácticamente gratis!
+遊んでばかりいたんだから、０点を取るのも無理はないよ	No hacías más que jugar, así que es normal que saques un cero.
+山田くんが言っていることが、正しいと思わないでもない	No es que no me parezca correcto lo que dice Yamada.
+＝山田くんが言っていることが、正しいと思わなくもない	= En cierto modo, lo que dice Yamada me parece correcto.
+そんなことがあったなんて知らなかったんだ。とはいえ、傷つけるようなことを言ってごめんね	No sabía que hubiera pasado algo así. Aun así, perdona por haber dicho algo que te hizo daño.
+昨日まではすごく寒かった。それにひきかえ、今日はとても暖かいわ	Hasta ayer hacía muchísimo frío. En cambio, hoy hace muy buen tiempo.
+N１合格は、努力あってのことだ	Aprobar el N1 solo es posible gracias al esfuerzo.
+サラリーマンをしながら、（時間がある）週末はサッカーを教えている	Mientras trabaja como asalariado, los fines de semana (cuando tiene tiempo) enseña fútbol.
+日本語教師をしながら、漫画家もしている	Es profesor de japonés y, a la vez, también dibuja manga.
+学校に通いながら、アルバイトをしている	Va a la escuela y, al mismo tiempo, trabaja por horas.
+⭕️彼はケガをものともせずにフルマラソンを走りきった	⭕️ Él corrió el maratón entero sin dejarse vencer por la lesión.
+＝お母さんは台風をものともせず買い物に行った	= Mi madre se fue de compras sin que le importara el tifón.
+去年は寒かった。それにもまして今年は寒い	El año pasado hizo frío. Este año hace todavía más frío que entonces.
+お父さんは、朝出かけたなりまだ帰ってこない	Mi padre salió por la mañana y todavía no ha vuelto.
+＝あのクッキーは食べ始めたが最後、食べ続けてしまうよ…	= Esas galletas, una vez que empiezas a comerlas, ya no puedes parar…
+＝カンニングなんてしたが最後、退学になる	= Si copias en un examen, se acabó: te expulsan.
+カンニングなんてしたら最後だ	Como copies en un examen, se acabó.
+彼にお金を貸したら最後だよ…	Si le prestas dinero, despídete de él…
+B：あきらめてしまったら、それまでだよ	B: Si te rindes, ahí se acaba todo.
+B：そっか。でもやめてしまったらそれまでだよ	B: Ya. Pero, si lo dejas, ahí se acaba todo.
+カンニングなんてするものではない。先生に見つかったらそれまでだ	No hay que copiar en los exámenes. Si te pilla el profesor, se acabó.
+N１は難しいことこの上ない	El N1 es difícil a más no poder.
+＝「おかえり」とばかりに走ってくる	= Viene corriendo como si dijera «¡bienvenido a casa!».
+ケーキが１つ無料ともなると、多くの人が来店するだろう	Si se regala un pastel, seguro que vendrá mucha gente a la tienda.
+＝ケーキが１つ無料となると、多くの人が来店するだろう	= Si un pastel es gratis, seguro que vendrá mucha gente a la tienda.
+＝彼女の生活は、不健康なこと極まりない	= Su vida no puede ser menos saludable.
+＝彼女の生活は、不健康極まる	= Su vida es insana a más no poder.
+部長になったものの、給料が上がらない	Me ascendieron a jefe de departamento, pero no me suben el sueldo.
+彼女はただの友達で、それ以上ではない	Ella es solo una amiga, nada más que eso.
+私はただ手伝っただけで、重要なことはしていません	Yo solo ayudé; no he hecho nada importante.
+そんな話はただのうわさで、重要ではないよ	Eso no es más que un rumor; no tiene importancia.
+今回の事件で逮捕された人たちは氷山の一角にすぎないだろう	Las personas detenidas en este caso no serán más que la punta del iceberg.
+今回の事件で逮捕された人たちはほんの一部で、本当はもっとたくさんいるだろう	Las personas detenidas en este caso son solo una pequeña parte; en realidad habrá muchas más.
+電話してくれたら、持っていってあげたものを	Si me hubieras llamado, te lo habría llevado…
+電話してくれたら持っていってあげたのに、電話をしなかったから持っていってあげられなかったんだ	Si me hubieras llamado, te lo habría llevado, pero no llamaste y no pude llevártelo.
+ちゃんと勉強していたら、合格できたものを	Si hubieras estudiado bien, habrías podido aprobar…
+ちゃんと勉強していたら合格できたのに、しなかったから合格できなかった	Si hubieras estudiado bien, habrías podido aprobar, pero no lo hiciste y no aprobaste.
+できますが、本当はすごく難しいです	Puedo, pero en realidad es dificilísimo.
+お酒をやめられるが、本当はすごくつらくて難しい	Puedo dejar el alcohol, pero en realidad es muy duro y difícil.
+＝N１の難しさといったらありゃしない	= Lo difícil que es el N1 no tiene nombre.
+＝N１の難しさったらありゃしない	= Lo difícil que es el N1 no tiene nombre. (más coloquial)
+⭕️お母さんの料理はおいしいといったらない	⭕️ La comida de mi madre está buenísima.
+⭕️お母さんの料理はおいしいったらない	⭕️ La comida de mi madre está buenísima. (más coloquial)
+❌お母さんの料理はおいしいといったらありはしない	❌ (No se dice así: 「〜といったらありはしない」 se usa con cosas negativas.)
+❌お母さんの料理はおいしいといったらありゃしない	❌ (No se dice así.)
+❌お母さんの料理はおいしいったらありゃしない	❌ (No se dice así.)
+＝北海道の寒さったらない	= El frío que hace en Hokkaido no tiene nombre.
+＝１時間悩んだあげくに、買わなかった	= Después de dudar una hora, al final no lo compré.
+１時間悩んだあげくに、買わなかった	Después de dudar una hora, al final no lo compré.
+１時間悩んだあげくの果てに、買わなかった	Después de pasarme una hora dudando, acabé por no comprarlo.
+完成まであと２日といったところだ	Faltan unos dos días para terminarlo.
+完成まで、一番長くかかっても２日くらいだ（２日以上はかからない）	Para terminarlo, como mucho, faltarán unos dos días (no más de dos).
+あの車は３００万円といったところだ	Ese coche costará unos tres millones de yenes.
+＝完成まであと２日ってとこだ	= Faltan unos dos días para terminarlo. (más coloquial)
+＝あの車は３００万円ってとこだ	= Ese coche costará unos tres millones de yenes. (más coloquial)
+とても簡単な計算なので、電卓を使う必要がない	Es un cálculo muy sencillo, así que no hace falta usar la calculadora.
+カゼをひいただけだから、病院に行くまでもない	Solo es un resfriado, así que no hace falta ir al hospital.
+カゼは大変なことではないので、病院に行く必要がない	Un resfriado no es nada grave, así que no es necesario ir al hospital.
+遅刻をしてはいけないのは当然だ	Es evidente que no se debe llegar tarde.
+＝電卓を使うまでのことはない	= No hace falta llegar a usar la calculadora.
+＝病院に行くまでのことはない	= No hace falta llegar a ir al hospital.
+納豆は、くさいしネバネバしているが、日本でしか食べることのできない特有の食べ物だ	El natto huele mal y es pegajoso, pero es un alimento propio de Japón que solo se puede comer allí.
+トレーニングのかいあって、優勝することができた	Gracias al entrenamiento, pude ganar el campeonato.
+２時間並んだかいあって、おいしいラーメンが食べられた	Mereció la pena hacer dos horas de cola: pude comer un ramen riquísimo.
+２時間並んだかいがあって、おいしいラーメンが食べられた	Mereció la pena hacer dos horas de cola: pude comer un ramen riquísimo.
+このラーメンはおいしい。２時間並んだかいがある	Este ramen está buenísimo. Han merecido la pena las dos horas de cola.
+N１に合格できた！努力したかいがあった！！	¡He aprobado el N1! ¡El esfuerzo ha merecido la pena!
+N１に合格できなかった…努力したかいがなかった…	No he aprobado el N1… El esfuerzo no ha servido de nada…
+子供がやったこととて許せません	No se lo perdono, ni siquiera siendo cosa de niños.
+子供がやったことであっても許せません	Aunque lo haya hecho un niño, no se lo perdono.
+天ぷらを揚げるそばから食べる	Se come la tempura según la va friendo.
+新しい単語を覚えるそばから忘れる	En cuanto aprendo una palabra nueva, se me olvida.
+生きんがために→生きるために	生きんがために → 生きるために (para vivir)
+得んがために→得るために	得んがために → 得るために (para conseguir)
+N１に合格せんがために→合格せんがため	N１に合格せんがために → para aprobar el N1
+レポートを書き上げんがために→書き上げんがため	レポートを書き上げんがために → para terminar de escribir el informe
+❌外に出るが早いか、雨が降りだした（「雨が降る」は自然現象）	❌ En cuanto salió a la calle, empezó a llover. («Llover» es un fenómeno de la naturaleza.)
+❌母の声を聞くが早いか、涙が出てきた（「涙が出る」のは状態の発生）	❌ En cuanto oí la voz de mi madre, se me saltaron las lágrimas. («Saltarse las lágrimas» es la aparición de un estado.)
+❌学校が終わるが早いか、デパートに行くつもりだ	❌ En cuanto termine la clase, pienso ir a los grandes almacenes.
+❌卒業するが早いか、日本に留学したい	❌ En cuanto me gradúe, quiero ir a estudiar a Japón.
+❌私の家は、家賃が高いくせに駅から遠い	❌ Mi casa está lejos de la estación y encima el alquiler es caro.
+⭕️私の家は、家賃が高いのに駅から遠い	⭕️ Mi casa está lejos de la estación, a pesar de que el alquiler es caro.
+❌妻が必死で働いているくせに、夫は毎日遊んでばかりいる	❌ Con lo que se mata a trabajar su mujer, el marido se pasa los días sin hacer nada.
+⭕️妻が必死で働いているのに、夫は毎日遊んでばかりいる	⭕️ Aunque su mujer se mata a trabajar, el marido se pasa los días sin hacer nada.
+＝おばけを見たと言っても、誰も信じまい	= Aunque diga que vi un fantasma, no me creerá nadie.
+いいことずくめ→全ていいことだ	いいことずくめ → todo son cosas buenas
+ごちそうずくめ→ごちそうばかりだ	ごちそうずくめ → todo son platos deliciosos
+想像だにしない→全く想像しない	想像だにしない → no imaginarlo en absoluto
+思いだにしない→全く思わない	思いだにしない → no pensarlo en absoluto
+考えるだに〜→考えるだけで〜	考えるだに〜 → solo de pensarlo, 〜
+ビールは冷たいほうがいい→「冷たい」か「冷たくない」かだと「冷たい」ほうが好き	Es mejor la cerveza fría → entre «fría» y «no fría», me gusta más «fría».
+ビールは冷たいに越したことはない→「冷たい」のがベストだ	La cerveza, cuanto más fría, mejor → lo ideal es que esté «fría».
+N１に満点で合格するとは	¡Mira que aprobar el N1 con la nota máxima!
+息子が私にうそをつくとは	¡Que mi hijo me haya mentido!
+早く乾かしなさい。かぜをひきでもしたら大変よ	Sécate rápido. Como te resfríes, vas a pasarlo mal.
+火事にならなかったからいいようのものの、天ぷらを作っている時はそこから離れてはいけないわよ	Menos mal que no se incendió nada, pero, cuando estás friendo tempura, no puedes alejarte de ahí.
+友達に、留学に際してのアドバイスをもらった	Un amigo me dio consejos para estudiar en el extranjero.
+⭕️私の経験からいうと、留学はしたほうがいいよ	⭕️ Por mi experiencia, es mejor que estudies en el extranjero.
+新年を迎えるにあたっての準備をする	Hago los preparativos para recibir el Año Nuevo.
+＝お母さんは寝不足だとかで、虫の居所が悪い	= Mi madre está de mal humor, por lo visto porque ha dormido poco.
+パトカーと救急車がたくさん来ている。事件か事故があったとみえる	Han venido muchos coches de policía y ambulancias. Parece que ha habido algún incidente o accidente.
+このジュースはおいしいかはどうかは別として、体にいいらしい	Dejando aparte si este zumo está rico o no, dicen que es bueno para la salud.
+＝このジュースはおいしいかおいしくないかは別として、体にいいらしい	= Dejando aparte si este zumo está rico o malo, dicen que es bueno para la salud.
+母：あなたがつけっぱなしにするからよ！エアコンが古いせいにしないの！	Madre: ¡Eso te pasa por dejarlo siempre encendido! ¡No le eches la culpa a que el aire acondicionado es viejo!
+母：お母さんのせいにしないでよ	Madre: No me eches la culpa a mí.
+B：雨が降っていなくても遅れるくせに…雨のせいにしないで！	B: Si llegas tarde aunque no llueva… ¡No le eches la culpa a la lluvia!
+＝自分の経験をもとにして、本を書く	= Escribo un libro a partir de mi propia experiencia.
+彼は、事実に基づいた小説を書いた	Él escribió una novela basada en hechos reales.
+希望のデザインに沿ってバッグを作ってもらった	Me hicieron un bolso según el diseño que yo quería.
+＝空が暗くなってきたかと思うと、雨が降り出した	= En cuanto el cielo empezó a oscurecerse, se puso a llover.
+＝空が暗くなってきたと思ったら、雨が降り出した	= En cuanto el cielo empezó a oscurecerse, se puso a llover.
+＝空が暗くなってきたかと思ったら、雨が降り出した	= En cuanto el cielo empezó a oscurecerse, se puso a llover.
+❌私は家に帰ったと思うと、また出かけた	❌ Nada más volver a casa, volví a salir.
+上司には友達言葉を使わないものだ→一般的に考えて、友達言葉を使わないのが普通だ	A los superiores no se les habla como a un amigo → en general, lo normal es no hacerlo.
+上司には友達言葉を使うものではない→上司には友達言葉を使うべきではない	No hay que hablarles a los superiores como a un amigo → no se les debe hablar así.
+（私は）新しいスマホがほしくてたまらない	(Yo) me muero de ganas de tener un móvil nuevo.
+友達は、新しいスマホがほしくてたまらないようだ	Parece que mi amigo se muere de ganas de tener un móvil nuevo.
+かたいあいさつはやめて、パーティーを始めましょう	Dejemos los saludos formales y empecemos la fiesta.
+お母さんの私に対する態度は厳しい	La actitud de mi madre conmigo es estricta.
+お母さんの私に対しての態度は厳しい	La actitud de mi madre conmigo es estricta.
+お父さんは優しいのに対して、お母さんは厳しい	Mi padre es amable; mi madre, en cambio, es estricta.
+＝お父さんは優しいのに対し、お母さんは厳しい	= Mi padre es amable, mientras que mi madre es estricta.
+N１合格は、すごく努力した末の結果だ	Aprobar el N1 fue el resultado de haberme esforzado muchísimo.
+＝両親の了解のもと、１年間アメリカに留学した	= Con el consentimiento de mis padres, estudié un año en Estados Unidos.
+彼らは、自由の名のもとに戦った	Ellos lucharon en nombre de la libertad.
+＝彼らは、自由という名のもとに戦った	= Ellos lucharon en nombre de la libertad.
+私たち人間は、開発の名のもとに自然を破壊してきた	Los seres humanos hemos ido destruyendo la naturaleza en nombre del desarrollo.
+＝私たち人間は、開発という名のもとに自然を破壊してきた	= Los seres humanos hemos ido destruyendo la naturaleza en nombre del desarrollo.
+❌事故があったからこそ、電車が遅れた	❌ Precisamente porque hubo un accidente, el tren se retrasó.
+⭕️事故があったから、電車が遅れた	⭕️ Como hubo un accidente, el tren se retrasó.
+❌今、日本は朝の１０時だからこそニューヨークは夜の８時だ	❌ Precisamente porque ahora en Japón son las diez de la mañana, en Nueva York son las ocho de la tarde.
+⭕️今、日本は朝の１０時だからニューヨークは夜の８時だ	⭕️ Como ahora en Japón son las diez de la mañana, en Nueva York son las ocho de la tarde.
+＝このおにぎり、見た目はともかくとして味はいいわ	= Este onigiri, dejando aparte el aspecto, está bueno.
+スマホの普及にともなって、いろんなことが便利になった	Con la difusión de los móviles, muchas cosas se han vuelto más cómodas.
+＝スマホの普及にともない、いろんなことが便利になった	= Con la difusión de los móviles, muchas cosas se han vuelto más cómodas.
+＝人口の増加にともない、いろんな問題が起こっている	= Con el aumento de la población, están surgiendo muchos problemas.
+基本的な発音も難しいから、文法や会話などはもちろん難しい	Hasta la pronunciación básica es difícil, así que la gramática, la conversación, etc. lo son por supuesto.
+彼女の話し方も嫌いだから、性格や態度はもちろん嫌いだ	Ni siquiera me gusta su forma de hablar, así que su carácter y su actitud, por supuesto, tampoco.
+B：そっか…うちにいたいだけいていいよ	B: Ya… Pues quédate en mi casa todo el tiempo que quieras.
+山田くんは、文句を言いたいだけ言って帰ってしまった	Yamada se quejó todo lo que quiso y se fue a casa.
+B：たくさん焼いたから、食べたいだけ食べてね	B: He hecho muchos, así que come todos los que quieras.
+りんごをたくさんもらったから、持てるだけ持って帰っていいよ	Me han dado muchas manzanas, así que llévate todas las que puedas.
+持てる限界まで持って帰っていいよ	Puedes llevarte tantas como seas capaz de cargar.
+うん…でも、やれるだけのことはやったから後悔はないわ	Sí… Pero hice todo lo que podía hacer, así que no me arrepiento.
+食べられる限界まで食べていってくださいね	Come todo lo que te quepa, por favor.
+学生のうちに遊べるだけ遊んでおかなきゃ！	¡Mientras sea estudiante, tengo que divertirme todo lo que pueda!
+遊べる限界まで遊んでおかなきゃ	Tengo que divertirme hasta el límite de lo posible.
+ここ１週間ずっと晴れだったのに、明日に限って雨が降るらしい	Ha hecho sol toda la semana y justo mañana dicen que va a llover.
+ここのところ暇だったのに、この１週間に限って忙しかったな…	Últimamente estaba libre, pero justo esta semana he estado muy ocupado…
+❌病気が治りかねない	❌ Existe el peligro de que se cure la enfermedad.
+⭕️病気が治るかもしれない	⭕️ Puede que se cure la enfermedad.
+飲み放題だと、たくさん飲む飲まないにかかわらず１人2000円だよ	Con la barra libre son 2000 yenes por persona, bebas mucho o no.
+たくさん飲む飲まないにかかわらず１人2000円だよ	Bebas mucho o no, son 2000 yenes por persona.
+＝たくさん飲む飲まないにかかわりなく１人2000円だよ	= Bebas mucho o no, son 2000 yenes por persona.
+１５年もアメリカに住んでいるにもかかわらず、あまり英語が話せない	A pesar de llevar nada menos que quince años viviendo en Estados Unidos, no habla mucho inglés.
+あの人は雨が降っているにもかかわらず、傘をささずに歩いている	Esa persona va andando sin paraguas a pesar de que está lloviendo.
+あそこのラーメンはおいしくないにもかかわらず、いつもお客さんがたくさん並んでいる	El ramen de ese sitio no está bueno y, a pesar de ello, siempre hay muchos clientes haciendo cola.
+毎日遊んでいたのに、テストで１００点を取った	Se pasaba los días jugando y, aun así, sacó un 100 en el examen.
+１５年も住んでいるのに、あまり英語が話せない	Lleva nada menos que quince años viviendo allí y, aun así, no habla mucho inglés.
+毎日がんばって勉強したにもかかわらず、試験に合格することができなかった	A pesar de haber estudiado mucho todos los días, no pude aprobar el examen.
+毎日がんばったのに、合格できなかった	Me esforcé todos los días y, aun así, no pude aprobar.
+雨が降っているのに、傘をささずに歩いている	Está lloviendo y, aun así, va andando sin paraguas.
+おいしくないのに、いつもお客さんがたくさん来る	No está bueno y, aun así, siempre van muchos clientes.
+＝彼女は毎日遊んでいた。にもかかわらず、テストで１００点を取った	= Ella se pasaba los días jugando. A pesar de ello, sacó un 100 en el examen.
+B：じゃあ、きっと英語が上手なはずだね	B: Entonces seguro que se le da bien el inglés, ¿no?
+１０年住んでいたから、きっと英語が上手だと思った	Como vivió allí diez años, pensé que seguro que se le daba bien el inglés.
+大きな台風だから、絶対に学校は休みになると思った	Como es un tifón grande, pensé que sin duda no habría clase.
+いつも遅刻するから、今日も絶対に遅れてくると思った	Como siempre llega tarde, pensé que hoy también llegaría tarde sin falta.
+出張だと言っていたから、絶対にパーティーに来ないと判断した	Como dijo que estaba de viaje de trabajo, deduje que seguro que no vendría a la fiesta.
+B：富士山の美しさといったら！	B: ¡Qué bonito es el monte Fuji, no hay palabras!
+（言葉で言えないくらい）すごく心配したのよ！	¡Estaba preocupadísima (tanto que no se puede expresar con palabras)!
+アメリカに留学したからといって、英語がペラペラになれるとは限らない	Que hayas estudiado en Estados Unidos no significa que vayas a hablar inglés con fluidez.
+＝アメリカに留学したからって、英語がペラペラになれるとは限らない	= Que hayas estudiado en Estados Unidos no significa que vayas a hablar inglés con fluidez.
+英語が話せるといっても、あいさつぐらいだ	Aunque digo que hablo inglés, solo sé saludar.
+私は英語が話せます。といっても、あいさつぐらいですけど…	Hablo inglés. Bueno, solo sé saludar…
+留学したことがあります。といっても、２週間だけですけどね	He estudiado en el extranjero. Bueno, solo fueron dos semanas…
+プリンをあげるかわりに買い物に行ってきて	Te doy un flan a cambio de que vayas a hacer la compra.
+先週おごってもらったかわりに、今日は私がおごるわ	Como la semana pasada me invitaste tú, hoy invito yo.
+昨日ドタキャンしたかわりに、ケーキをごちそうするね	Como ayer cancelé a última hora, te invito a un pastel.
+日本語を教えるかわりに、英語を教えてもらった	A cambio de enseñarle japonés, me enseñó inglés.
+昨日ドタキャンしたから、おわびとしてケーキをごちそうするね	Como ayer cancelé a última hora, te invito a un pastel para disculparme.
+英語を教えて〜。かわりに私が日本語を教えたげる	Enséñame inglés. A cambio, yo te enseño japonés.
+今日は私がおごるわ。そのかわりに今度はあなたがおごってね	Hoy invito yo. A cambio, la próxima vez invitas tú, ¿eh?
+ダイエットしているから本当は全部食べてはいけないのに食べてしまうかもしれない	Estoy a dieta y en realidad no debería comérmelo todo, pero quizá acabe comiéndomelo.
+禁酒しているからお酒を飲んではいけないのに、お酒を飲んでしまうかもしれない	He dejado el alcohol y no debo beber, pero quizá acabe bebiendo.
+彼女のことを好きにはなりたくないのに、好きになってしまうかもしれない	No quiero enamorarme de ella, pero quizá acabe enamorándome.
+⭕️あの映画はとてもつまらない	⭕️ Esa película es muy aburrida.
+⭕️あの本はとてもおもしろい	⭕️ Ese libro es muy interesante.
+ちゃんと「好きじゃない」と言えばよかったが、言わなかった	Tendría que haber dicho claramente «no me gusta», pero no lo dije.
+学生の時はアルバイトを続けるが、卒業したらやめるかもしれない	Mientras sea estudiante seguiré con el trabajo por horas, pero quizá lo deje cuando me gradúe.
+留学が終わるまではしっかりと勉強しなければいけない	Hasta que termine la estancia en el extranjero, tengo que estudiar en serio.
+お母さんが「OK」と言わない間は、留学はできないが、「OK」と言ったら留学できる	Mientras mi madre no diga que sí, no puedo ir a estudiar al extranjero; cuando diga que sí, podré ir.
+反対する人がいる期間はイベントを開催できないが、反対する人がいなくなったら開催できる	Mientras haya quien se oponga, no se puede celebrar el evento; cuando ya no haya nadie en contra, se podrá.
+娘がやっと寝た！今のうちにブログを書いちゃおう	¡Por fin se ha dormido mi hija! Voy a aprovechar ahora para escribir el blog.
+謝るなら、今の機会に謝ったほうがいいよ	Si vas a pedir perdón, es mejor que lo hagas ahora, aprovechando la ocasión.
+お腹も空いたことですし、ラーメンでも食べませんか？	Además, ya tenemos hambre, así que ¿comemos un ramen o algo?
+彼女は英語がペラペラだ。のみならず、中国語もペラペラだ	Ella habla inglés con fluidez. Y no solo eso: también habla chino con fluidez.
+今日は寒い。冷蔵庫の中にいるかのようだ	Hoy hace frío. Parece que estuviéramos dentro de una nevera.
+今日は冷蔵庫の中にいるかのように寒い【「寒い」は形容詞】	Hoy hace tanto frío como si estuviéramos dentro de una nevera. 【「寒い」 es un adjetivo】
+今日は冷蔵庫の中にいるかのような寒さだ【「寒さ」は名詞】	Hoy hace un frío como de estar dentro de una nevera. 【「寒さ」 es un sustantivo】
+今日は寒い。まるで冷蔵庫の中にいるかのようだ	Hoy hace frío. Es exactamente como si estuviéramos dentro de una nevera.
+今日は寒い。あたかも冷蔵庫の中にいるかのようだ	Hoy hace frío. Es como si estuviéramos dentro de una nevera.
+今日は寒い。さも冷蔵庫の中にいるかのようだ	Hoy hace frío. Parece de verdad que estuviéramos dentro de una nevera.
+フルーツが嫌いなわけではない（＝フルーツは嫌いです）	No es que no me guste la fruta (= la fruta no me gusta).
+今日は無理なわけではないんですが…（＝今日は無理です）	No es que hoy me sea imposible… (= hoy no puedo)
+アメリカは日本に比べて大きい	Estados Unidos es grande en comparación con Japón.
+「アメリカ・イギリス」→英語	«Estados Unidos y Reino Unido» → inglés
+「ベトナム」→ベトナム語	«Vietnam» → vietnamita
+「ブラジル」→ポルトガル語	«Brasil» → portugués
+母：わかったったら！	Madre: ¡Que sí, que ya lo he entendido!
+ゲームばかりする・ゲームばかりしている	No hacer más que jugar a videojuegos
+天気予報で聞いたところによると、明日は雨だそうだ	Según he oído en el pronóstico del tiempo, mañana llueve.
+ラジオを聞いたところによると東京で地震があったらしい	Según he oído en la radio, parece que ha habido un terremoto en Tokio.
+⭕️お母さんはいつも優しい反面、（お母さんは）怒るとこわい	⭕️ Mi madre siempre es amable, pero, por otro lado, (mi madre) da miedo cuando se enfada.
+（優しい→お母さんこわい→お母さん）	(amable → mi madre; da miedo → mi madre)
+（優しい→お母さんこわい→お父さん）	(amable → mi madre; da miedo → mi padre)
+お母さんは優しい。その反面怒るとこわい	Mi madre es amable. Por otro lado, da miedo cuando se enfada.
+彼女とは、ケンカをしたっきり会っていない	No la he vuelto a ver desde que nos peleamos.
+日本には５年前に旅行に行きましたが、それっきり行っていません	Fui de viaje a Japón hace cinco años y no he vuelto desde entonces.
+地震による津波の恐れはないということです（「〜ということだ」（伝聞））	Dicen que no hay peligro de tsunami por el terremoto. (「〜ということだ」, información oída)
+クーラーが強すぎて涼しいというより、むしろ寒い	El aire acondicionado está tan fuerte que, más que fresco, hace frío.
+日本の少子化問題は更に進むと見られている	Se cree que el problema de la baja natalidad en Japón seguirá avanzando.
+多くの人が、日本の少子化問題は更に進むと考えている	Mucha gente piensa que el problema de la baja natalidad en Japón seguirá avanzando.
+あの事件は事故ではなく、殺人である可能性が高いと見られている	Se cree que es muy probable que aquel caso no fuera un accidente, sino un asesinato.
+あの事件は事故ではなく、殺人である可能性が高いとみんなが考えている	Todos piensan que es muy probable que aquel caso no fuera un accidente, sino un asesinato.
+［〜わけがない］あなたにできるわけがない→絶対できない	［〜わけがない］ Es imposible que tú puedas → no puedes de ninguna manera
+［〜ないわけがない］あなたにできないわけがない→絶対できる	［〜ないわけがない］ Es imposible que tú no puedas → seguro que puedes
+［〜たものだ］昔、この公園で遊んだものだ→この公園でよく遊んだなぁ…なつかしい思い出だ	［〜たものだ］ Antes solía jugar en este parque → cuánto jugué en este parque… Qué buenos recuerdos.
+［〜たことがある］昔、この公園で遊んだことがある→この公園で遊んだ経験がある	［〜たことがある］ Hace tiempo jugué en este parque → tengo la experiencia de haber jugado en él
+学生：先生、すみませんがこの文法を教えてくださいませんか？	Estudiante: Profesor, disculpe, ¿podría explicarme esta gramática?
+部下：部長、申し訳ありませんが、一緒に来ていただけませんか？	Subordinado: Jefe, disculpe la molestia, ¿podría venir conmigo?
+❌学生：先生、こっちに来てください	❌ Estudiante: Profesor, venga aquí.
+❌部下：社長、ここに座ってください	❌ Subordinado: Señor presidente, siéntese aquí.
+この漢字は、きっとテストに出るでしょう（⤵︎）	Seguro que este kanji sale en el examen (⤵︎).
+お父さんは、もうすぐ帰ってくるでしょう（⤵︎）	Mi padre volverá pronto a casa (⤵︎).
+野菜を小さく切って、小さな子供でも食べられるようにした	Corté las verduras en trozos pequeños para que hasta un niño pequeño pudiera comerlas.
+野菜を小さく切って、小さな子供でも食べられる状態にした	Corté las verduras en trozos pequeños y así las dejé en un estado en que hasta un niño pequeño puede comerlas.
+お金を貯めるために、アルバイトをしている	Trabajo por horas para ahorrar dinero.
+（私は）旅行に行くために、貯金している	(Yo) estoy ahorrando para ir de viaje.
+ダイエットをするために、運動をする【目的】	Hago ejercicio para adelgazar. 【Finalidad】
+ダイエットをしたために、病気になってしまった【原因】	Me puse enfermo por hacer dieta. 【Causa】
+２歳になったので、１人でごはんが食べられるようになった	Ya ha cumplido dos años y ha aprendido a comer solo.
+１人暮らしを始めたので、１人でごはんを食べるようになった	Como empecé a vivir solo, ahora como solo.
+上手になることを期待して勉強を続けているのに、全然上手にならない	Sigo estudiando con la esperanza de mejorar, pero no mejoro nada.
+熱が下がることを期待して薬を飲み続けているのに、全然下がらない	Sigo tomando la medicina con la esperanza de que baje la fiebre, pero no baja nada.
+A：それは料理のうちに入らないよ…	A: Eso no cuenta como cocinar…
+父：ちゃんと勉強しろと言ったんだが…（していない…ちゃんと勉強すると思ったのに…）	Padre: Mira que le dije que estudiara en serio… (no lo ha hecho… y yo que pensaba que estudiaría…)
+⭕️遅刻をしてはダメだと言ったんだがな	⭕️ Mira que te dije que no se puede llegar tarde…
+❌遅刻をしてはダメですと言ったんだがな	❌ (No se dice así con 「です」.)
+ちょっと手伝ってくれると助かるんだがな	Me vendría bien que me echaras una mano…
+ちょっと手伝ってくれると助かるんだけれど…	Me ayudaría que me echaras una mano, pero…
+暑からず寒からず→暑くなく寒くなく	暑からず寒からず → ni calor ni frío
+飲まず食わず→全く飲んだり食べたりしないこと	飲まず食わず → sin beber ni comer absolutamente nada
+負けず劣らず→優劣がつけられない・どちらも同じくらい〜だ	負けず劣らず → no se puede decir quién es mejor; los dos son igual de 〜
+つかず離れず→近すぎず、ちょうどいい関係	つかず離れず → una relación en su justa medida, sin demasiada cercanía
+死んだつもりでがんばれば、できないことなんてないと思うよ	Si te esfuerzas como si te fuera la vida en ello, creo que no hay nada que no puedas hacer.
+死んだつもりで働いたら、借金なんて返せるよ！	¡Si trabajas como si te fuera la vida en ello, las deudas las pagas seguro!
+母：そんなことを言ったつもりはないわ	Madre: Yo no pretendía decir eso.
+B：え！？怒らせたつもりはないんだけどなぁ…	B: ¡¿Eh?! No pretendía hacerte enfadar…
+お母さん：学校に行きたくないですって？どうして？	Madre: ¿Que no quieres ir a la escuela? ¿Por qué?
+あそこのコーヒーは苦くて飲めたもんじゃない	El café de ese sitio es tan amargo que no hay quien se lo beba.
+こんな辛いカレー、食べられたもんじゃない	Un curry tan picante no hay quien se lo coma.
+古本なんて汚くて読めたもんじゃない	Los libros viejos están tan sucios que no hay quien los lea.
+誰かが信じてくれるだろうか？いや、たぶん信じてくれる人はいないだろう	¿Me creerá alguien? No, seguramente no me creerá nadie.
+存在するだろうか？いや、たぶん存在しないだろう	¿Existirán? No, seguramente no existen.
+信じてもいいだろうか？いや、たぶん信じないほうがいいだろう	¿Puedo creerlo? No, seguramente es mejor no creerlo.
+いるだろうか？いや、たぶんいないだろう	¿Lo habrá? No, seguramente no lo hay.
+一生懸命働いて稼いだお金を捨てる人がいるだろうか？いや、どこにもいないだろう	¿Habrá alguien que tire el dinero que ha ganado trabajando duro? No, no lo hay en ninguna parte.
+名前を書き忘れたというだけで、０点にされてしまった	Me pusieron un cero solo porque se me olvidó escribir el nombre.
+＝名前を書き忘れたというだけの理由で、０点にされてしまった	= Me pusieron un cero por la única razón de que se me olvidó escribir el nombre.
+今お金がない…というのも、給料日前だからだ	Ahora no tengo dinero… y es que todavía no he cobrado.
+＝給料日前だから、今お金がないの	= Como todavía no he cobrado, ahora no tengo dinero.
+＝かぜをひいたから、昨日は病院へ行きました	= Como me resfrié, ayer fui al hospital.
+今日は水曜日だとばかり思っていました	Estaba convencido de que hoy era miércoles.
+＝今日は水曜日だとばかり思ってました	= Estaba convencido de que hoy era miércoles.
+B：へえ。お酒は体によくないとばかりは言えないようね	B: Vaya. Entonces no siempre se puede decir que el alcohol sea malo para la salud.
+１年前までは料理はまるでダメだったが、今では何でも作れるまでになった	Hasta hace un año la cocina se me daba fatal, pero ahora he llegado a saber preparar de todo.
+日本語を始めて１年で、日本語の新聞が読めるまでになった	Un año después de empezar con el japonés, he llegado a poder leer periódicos en japonés.
+がんばって勉強したかいあって、辞書を使わずに英語の小説が読めるまでになった	Gracias a haber estudiado mucho, he llegado a poder leer novelas en inglés sin diccionario.
+あの犬は死にかけていたが、今では元気に散歩に行けるまでになった	Aquel perro estaba a punto de morir, pero ahora ha llegado a salir a pasear lleno de energía.
+がんばって練習したので、今では何でも作れるという状態になった	Practiqué mucho y ahora he alcanzado un nivel en el que puedo preparar de todo.
+がんばって勉強したので、日本語の新聞が読める状態になった	Estudié mucho y he alcanzado un nivel en el que puedo leer periódicos en japonés.
+辞書を使わずに小説が読める状態になった	He alcanzado un nivel en el que puedo leer novelas sin diccionario.
+元気に散歩に行ける状態になった	Ha llegado a un estado en el que puede salir a pasear lleno de energía.
+今では全国２０か所にお店を出せるまでになった	Ahora ha llegado a tener tiendas en veinte lugares de todo el país.
+がんばって働いたので、全国にお店を出せるという状態になった	Trabajó mucho y ha llegado a una situación en la que puede tener tiendas en todo el país.
+がんばってトレーニングしたので、ジョギングに行ける状態に回復した	Entrené mucho y me he recuperado hasta poder salir a correr.
+B：５杯も飲んだから、もういいわ	B: Ya me he bebido cinco, así que no quiero más.
+５杯も飲んだから、これ以上いらないわ	Ya me he bebido cinco, así que no necesito más.
+学生：なぜかというと、日本のアニメが大好きだからです	Estudiante: Pues porque me encanta el anime japonés.
+時代に即した考え方をするべきだ	Hay que tener una forma de pensar acorde con los tiempos.
+ここのは味はさておき安いからよく食べに来るんだ〜	Lo de aquí, dejando aparte el sabor, es barato, así que vengo a comer a menudo.
+ダイエットと健康維持をかねて、毎日運動している	Hago ejercicio todos los días, tanto para adelgazar como para mantener la salud.
+子育てをしながら、時間がある時にブログを書いている	Mientras cría a sus hijos, escribe un blog cuando tiene tiempo.
+学生をしながら、モデルもしている	Es estudiante y, a la vez, también trabaja como modelo.
+田中先生のもとで日本語を勉強しています	Estudio japonés con el profesor Tanaka.
+❌私はケガをものともせずにフルマラソンを走りきった	❌ Yo corrí el maratón entero sin dejarme vencer por la lesión.
+下を向いたまま泣き続けた	Siguió llorando con la cabeza gacha.
+彼女は下を向くなり、泣き出した	Nada más bajar la cabeza, rompió a llorar.
+下を向くとすぐに泣き出した	En cuanto bajó la cabeza, rompió a llorar.
+⭕️娘は家に帰るなりゲームをした（「娘」は三人称）	⭕️ Mi hija se puso a jugar nada más llegar a casa. (「娘」 es tercera persona)
+❌私は家に帰るなりゲームをした（「私」は一人称）	❌ Me puse a jugar nada más llegar a casa. (「私」 es primera persona)
+❌あなたは家に帰るなりゲームをした（「あなた」は二人称）	❌ Te pusiste a jugar nada más llegar a casa. (「あなた」 es segunda persona)
+＝N１はこの上なく難しい	= El N1 es sumamente difícil.
+嬉しいことこの上ない	No podría estar más contento.
+＝この上なく嬉しい	= Estoy sumamente contento.
+まずいと言わんばかりの顔をしている	Pone una cara como si dijera «qué malo está».
+＝まずいとばかりの顔をしている	= Pone una cara como diciendo «qué malo está».
+【予想されること】欲しかったバッグだから、毎日使っている	【Lo que se esperaría】 Como es el bolso que quería, lo uso todos los días.
+【予想されること】高いから、人気がない	【Lo que se esperaría】 Como es caro, no es popular.
+【予想されること】部長になったから、給料が上がる	【Lo que se esperaría】 Como me han ascendido a jefe de departamento, me suben el sueldo.
+私は社長や部長ではなく、ただの社員ですのでわかりません	No soy el presidente ni un jefe de departamento, sino un simple empleado, así que no lo sé.
+［例文］声を限りに叫んだ	［Ejemplo］ Grité a voz en cuello.
+あの車は一番高くても３００万円くらいだ（３００万円以上はしない）	Ese coche cuesta, como mucho, unos tres millones de yenes (no más de tres millones).
+満足するに足る成績がとれた【動詞接続】	Saqué unas notas dignas de estar satisfecho. 【con verbo】
+＝満足に足る成績がとれた【名詞接続】	= Saqué unas notas satisfactorias. 【con sustantivo】
+最初のライブ地→大阪	Lugar del primer concierto → Osaka
+最初の分校→東京	Primera sucursal → Tokio
+「反対」を始めた人→彼	Quien empezó a oponerse → él
+同類行為→「彼」と同じようにAさんもBさんもCさんも反対し始めた	Actos del mismo tipo → igual que «él», A, B y C también empezaron a oponerse
+電卓を使うまでもない	No hace falta llegar a usar la calculadora.
+病院に行くまでもない	No hace falta llegar a ir al hospital.
+慣れぬこととて失敗してしまいました	Cometí un error porque no estaba acostumbrado. (más formal)
+覚えるそばから忘れる＝覚えたそばから忘れる	Se me olvida nada más aprenderlo. (las dos formas significan lo mismo)
+期待してやまないなど	期待してやまない (esperar con toda el alma), etc.
+【慣用表現】夢にだに思わない→全く思わない	【Expresión hecha】 夢にだに思わない (ni en sueños se me ocurre) → no se me ocurre en absoluto
+【慣用表現】微動だにしない→全く動かない	【Expresión hecha】 微動だにしない (no moverse ni un ápice) → no se mueve en absoluto
+【慣用表現】一顧だにしない→全く振り返らない	【Expresión hecha】 一顧だにしない (no dignarse a volver la vista) → no hace el menor caso
+【慣用表現】一べつだにしない→全く見ない	【Expresión hecha】 一べつだにしない (no dignarse a echar una mirada) → no mira en absoluto
+クーラーをつけたままにする→クーラーがついている状態が続いているという説明	クーラーをつけたままにする (dejar encendido el aire acondicionado) → explica que el aire acondicionado continúa encendido
+クーラーをつけっぱなしにする→クーラーを切らなければいけないのにつけたままの状態にしている	クーラーをつけっぱなしにする (dejarse encendido el aire acondicionado) → hay que apagarlo y, sin embargo, se deja encendido
+１時間立ったままだった→１時間立っている状態が続いたという説明	１時間立ったままだった (estuve una hora de pie) → explica que el estado de estar de pie continuó durante una hora
+１時間立ちっぱなしだった→１時間もずっと立っていたから、とても疲れた	１時間立ちっぱなしだった (me pasé una hora entera de pie) → estuve de pie nada menos que una hora, así que acabé muy cansado
+明日、寝坊でもしたら試験が受けられなくなっちゃうわよ	Como mañana te quedes dormido, ¡no podrás hacer el examen!
+娘：すごいでしょう〜？（⤴︎）	Hija: ¿A que es genial? (⤴︎)
+父：お土産だよ！それ、欲しかったんだろう？（⤴︎）	Padre: ¡Un regalo! Lo querías, ¿verdad? (⤴︎)
+A：明日のイベントに参加するだろう？（⤴︎）	A: Vas a participar en el evento de mañana, ¿no? (⤴︎)
+A：今日の飲み会に来るでしょう？（⤴︎）	A: Vienes a la quedada de hoy, ¿no? (⤴︎)
+兄：お母さんが新しい靴を買ってくれたんだ〜いいだろう？（⤴︎）	Hermano mayor: Mamá me ha comprado unos zapatos nuevos. ¿A que molan? (⤴︎)
+娘：急いだとしても、もう間に合わない〜	Hija: Aunque me dé prisa, ya no llego a tiempo.
+自分の経験をもとに、本を書く	Escribo un libro a partir de mi propia experiencia.
+彼は、事実に基づく小説を書いた	Él escribió una novela basada en hechos reales.
+＝希望に沿ったデザインのバッグを作ってもらった	= Me hicieron un bolso con un diseño acorde con lo que yo quería.
+＝希望に沿うデザインのバッグを作ってもらった	= Me hicieron un bolso con un diseño acorde con lo que yo quería.
+眠くてたまらない	Tengo un sueño que no puedo con él.
+眠くて眠くてたまらない	Tengo muchísimo, muchísimo sueño.
+難しい話は除いて、楽しめばいいんじゃない？	Deja aparte los temas complicados y simplemente disfruta, ¿no?
+部下：私などにきちんとできるかわかりませんが、がんばります	Subordinado: No sé si alguien como yo podrá hacerlo bien, pero me esforzaré.
+水１杯でも高いから、料理やデザートはもちろん高い	Hasta un vaso de agua es caro, así que la comida y los postres lo son por supuesto.
+においだけでもおいしそうだと感じるから、食べたらもちろんおいしいだろう	Solo con el olor ya se nota que está rico, así que, si lo comes, por supuesto que estará bueno.
+あいさつもちゃんとできないから、仕事はもちろんちゃんとできない	Ni siquiera sabe saludar como es debido, así que, por supuesto, tampoco sabe trabajar bien.
+３連休は遊びたいだけ遊んだから、明日からまた仕事をがんばれそうだ	Estos tres días de fiesta me he divertido todo lo que he querido, así que creo que mañana podré volver a esforzarme en el trabajo.
+どうぞ、食べられるだけ食べていってくださいね	Adelante, coma todo lo que le apetezca, por favor.
+絶対にN１に合格すると思う	Creo que aprobarás el N1 sin ninguna duda.
+＝春といえば桜だ	= Si hablamos de primavera, los cerezos.
+＝春というと桜だ	= Si hablamos de primavera, los cerezos.
+夜から明日の朝のある間に雨が降り続ける	Seguirá lloviendo en algún momento entre la noche y mañana por la mañana.
+３月から５月の間のある時に咲き続ける	Siguen floreciendo en algún momento entre marzo y mayo.
+＝安かったからって、買いすぎはよくないよ	= Que fuera barato no quiere decir que sea bueno comprar de más.
+【伝聞情報】お母さんに聞いた情報	【Información oída】 Es lo que me ha dicho mi madre.
+以前：休み	Antes: día libre
+現在：休みではない	Ahora: no es día libre
+以前：辞書を使ってはダメ	Antes: no se podía usar el diccionario
+現在：辞書を使ってもいい	Ahora: se puede usar el diccionario
+以前：車で行ってもいい	Antes: se podía ir en coche
+現在：車で行ってはいけない	Ahora: no se puede ir en coche
+【変化】日本語が話せなかった→日本語が話せる	【Cambio】 no sabía hablar japonés → sé hablar japonés
+【変化】納豆が嫌い→今はおいしいと思う	【Cambio】 no me gustaba el natto → ahora me parece rico
+【変化】体重４５kg→体重５０kg	【Cambio】 45 kg de peso → 50 kg de peso
+謝るなら、今のうちだよ！	Si vas a pedir perdón, ¡hazlo ahora que estás a tiempo!
+・生み出すなど	生み出す (crear, producir), etc.
+日本に比べてアメリカは大きい	En comparación con Japón, Estados Unidos es grande.
+今年は去年に比べて暑い	Este año hace más calor que el año pasado.
+去年に比べて今年は暑い	En comparación con el año pasado, este año hace calor.
+＝大雨により、電車が遅れた	= Debido a las fuertes lluvias, el tren se retrasó.
+＝事故により、１０人もケガをした	= Debido al accidente, resultaron heridas nada menos que diez personas.
+「春」→いちご	«Primavera» → fresas
+「夏」→スイカ	«Verano» → sandía
+「秋」→ぶどう	«Otoño» → uvas
+「冬」→みかん	«Invierno» → mandarinas
+「日本」→日本語	«Japón» → japonés
+「韓国」→韓国語	«Corea» → coreano
+❌よく山田くんに会うことがある	❌ (No se dice así: 「〜ことがある」 no va con 「よく」.)
+娘：やったったら！！	Hija: ¡Que sí, que ya lo he hecho!
+【同時進行動作】新聞を読みながらコーヒーを飲む（読む→動作性の動詞）	【Acciones simultáneas】 Tomo café mientras leo el periódico. (読む → verbo de acción)
+【逆接】残念ながら不採用だった（残念→形容詞）	【Contraste】 Lamentablemente, no me contrataron. (残念 → adjetivo)
+【逆接】女ながら力が強い（女→名詞）	【Contraste】 Aunque es mujer, tiene mucha fuerza. (女 → sustantivo)
+［原形］食べるわけにはいかない→食べることができない	［Forma de diccionario］ 食べるわけにはいかない → no puedo comerlo
+［ない形］食べないわけにはいかない→食べなければならない	［Forma ない］ 食べないわけにはいかない → tengo que comerlo
+男っぽい女（N３）	una mujer masculina (N3)
+男らしい男（N４）	un hombre muy varonil (N4)
+男のような女（N４）	una mujer que parece un hombre (N4)
+B：うん、そのつもりだよ〜	B: Sí, esa es mi intención.
+例：きれいだそうだ学生だそうだ	Ejemplo: Dicen que es bonito. / Dicen que es estudiante.
+旅行に行くために、貯金している	Ahorro para ir de viaje.
+［目的・目標］旅行	［Finalidad, meta］ el viaje
+［意志動作］貯金する	［Acción voluntaria］ ahorrar
+［目的・目標］お金を貯める	［Finalidad, meta］ reunir dinero
+［意志動作］アルバイトをする	［Acción voluntaria］ trabajar por horas
+［目的・目標］アルバイト	［Finalidad, meta］ el trabajo por horas
+［意志動作］毎日５時に起きる	［Acción voluntaria］ levantarse todos los días a las cinco
+彼女は留学のために、がんばって勉強している	Ella estudia mucho para poder ir a estudiar al extranjero.
+［期待していること］英語が上手になること	［Lo que se espera］ mejorar en inglés
+［続けていること］勉強	［Lo que se sigue haciendo］ estudiar
+［期待していること］熱が下がること	［Lo que se espera］ que baje la fiebre
+［続けていること］薬を飲むこと	［Lo que se sigue haciendo］ tomar la medicina
+・一向に構わん（復習：口語形「〜ん」）	no me importa en absoluto (Repaso: 口語形「〜ん」)
+何が食べたいの？→普通の疑問文	¿Qué quieres comer? → pregunta normal
+いったい何が食べたいの？→「何が食べたいの」よりも疑問の気持ちを強調	¿Pero qué quieres comer? → recalca la duda más que «¿qué quieres comer?»
+いったい何が食べたいの？→「何が食べたいの」よりも疑問の気持ちが強い	¿Pero qué quieres comer? → expresa una duda más fuerte que «¿qué quieres comer?»
+いったい全体何が食べたいの？→「いったい何が食べたいの」よりも疑問の気持ちが強い	¿Pero se puede saber qué quieres comer? → expresa una duda más fuerte que «¿pero qué quieres comer?»
+ケーキ、アイス、シュークリームのうちから、食べたいのを選んでね	Elige lo que quieras comer entre pastel, helado y profiteroles.
+これは何だい？→これは何ですか？【疑問詞→何】	¿Qué es esto? → これは何ですか？ 【interrogativo → 何】
+ここ３日間、雨が降っている【過去→現在】	Lleva tres días lloviendo. 【pasado → presente】
+ここ３日間、雨が降るだろう【現在→未来】	Los próximos tres días seguramente lloverá. 【presente → futuro】
+ここ数年、体重が増える一方だ【過去→現在】	Estos últimos años no hago más que engordar. 【pasado → presente】
+ここ３週間、全然休んでいない【過去→現在】	Llevo tres semanas sin descansar nada. 【pasado → presente】
+ここ数日間は買い物に行かなくてもいいね【現在→未来】	Estos próximos días no hace falta ir a la compra, ¿no? 【presente → futuro】
+この料理、おいしいことはおいしいが高すぎるね（おいしい→プラス高すぎる→マイナス）	Este plato rico está, pero es demasiado caro. (rico → positivo; demasiado caro → negativo)
+この料理、おいしくないことはおいしくないが安いね（おいしくない→マイナス安い→プラス）	Este plato muy rico no está, pero es barato. (no está rico → negativo; barato → positivo)
+プリンを買ったげる→買ってあげる（普通形・現在）	Te compro un flan → 買ってあげる (forma simple, presente)
+プリンを買ったげます→買ってあげます（丁寧形・現在）	Te compro un flan → 買ってあげます (forma cortés, presente)
+プリンを買ったげない→買ってあげない（普通形・現在否定形）	No te compro un flan → 買ってあげない (forma simple, presente negativo)
+プリンを買ったげません→買ってあげません（丁寧形・現在否定形）	No te compro un flan → 買ってあげません (forma cortés, presente negativo)
+プリンを買ったげた→買ってあげた（普通形・過去）	Te compré un flan → 買ってあげた (forma simple, pasado)
+プリンを買ったげました→買ってあげました（丁寧形・過去）	Te compré un flan → 買ってあげました (forma cortés, pasado)
+プリンを買ったげなかった→買ってあげなかった（普通形・過去否定形）	No te compré un flan → 買ってあげなかった (forma simple, pasado negativo)
+プリンを買ったげませんでした→買ってあげませんでした（丁寧形・過去否定形）	No te compré un flan → 買ってあげませんでした (forma cortés, pasado negativo)
+プリンを買ったげよう→買ってあげよう（意向形）	Voy a comprarte un flan → 買ってあげよう (forma volitiva)
+・掃除中など	en plena limpieza, etc.
+雨が降りそうだ【推量・可能性】	Parece que va a llover. 【conjetura, posibilidad】
+雨が降るそうだ【伝聞】	Dicen que va a llover. 【información oída】
+＝嫌いだと思ったもんだから食べちゃったのよ	= Es que pensé que no te gustaba y me lo comí.
+ジュースを買っとけ＝ジュースを買っておけ（命令形）＊「〜とけ」は男性が使用します	Compra zumo y déjalo listo. (forma imperativa) * 「〜とけ」 lo usan los hombres
+＝雨が降るとばかり思ってた	= Estaba convencido de que iba a llover.
+てっきり雨が降るとばかり思っていた	Estaba completamente convencido de que iba a llover.
+てっきり今日は水曜日だとばかり思っていました	Estaba completamente convencido de que hoy era miércoles.
+B：そうとばかりは言えないみたいだよ	B: Pues parece que no siempre se puede decir eso.
+絶対に１万円で足りると思っていたが、違っていた	Pensaba que con 10 000 yenes bastaría seguro, pero no fue así.

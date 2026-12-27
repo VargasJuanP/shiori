@@ -1,0 +1,964 @@
+# Spanish for how each pattern of 日本語NET attaches: the line of the site, a tab, the Spanish line.
+N1 + あってのN2	Sustantivo 1 + あっての + sustantivo 2
+N（の） + いかんでは / いかんによっては	Sustantivo （の） + いかんでは / いかんによっては
+N（の） + いかんにかかわらず / いかんによらず / いかんをとわず	Sustantivo （の） + いかんにかかわらず / いかんによらず / いかんをとわず
+N + かたがた	Sustantivo + かたがた
+V（辞書形）+かたわら	Verbo (forma de diccionario) + かたわら
+N + のかたわら	Sustantivo + のかたわら
+V（普通形）+ かと思いきや	Verbo (forma simple) + かと思いきや
+イA（普通形）+ かと思いきや	Adjetivo en い (forma simple) + かと思いきや
+ナA（普通形）+ かと思いきや	Adjetivo en な (forma simple) + かと思いきや
+N（普通形）+ かと思いきや	Sustantivo (forma simple) + かと思いきや
+N + からある	Sustantivo + からある
+Nは数量を表す言葉	Nota: el sustantivo es una palabra que expresa cantidad
+いAかれ + いAかれ	Adjetivo en い (〜かれ) + adjetivo en い (〜かれ)
+V（ます形）~~ます~~ + がてら	Verbo (forma ます) ~~ます~~ + がてら
+する動詞のN + がてら	Sustantivo de los que forman verbo con する + がてら
+V（辞書形）+ がはやいか	Verbo (forma de diccionario) + がはやいか
+N + きっての	Sustantivo + きっての
+V（辞/ない）+ きらいがある	Verbo (forma de diccionario / forma ない) + きらいがある
+N + のきらいがある	Sustantivo + のきらいがある
+V（普通形）＋こととて	Verbo (forma simple) + こととて
+イA（普通形）＋こととて	Adjetivo en い (forma simple) + こととて
+ナA（普通形）な＋こととて	Adjetivo en な (forma simple) + な + こととて
+名詞の＋こととて	Sustantivo + の + こととて
+V（辞書形/タ形） + かのごとき + N	Verbo (forma de diccionario / forma た) + かのごとき + sustantivo
+V（辞書形/タ形） + かのごとき（文中）	Verbo (forma de diccionario / forma た) + かのごとき (en medio de la frase)
+V（辞書形/タ形） + かのごとし（文末）	Verbo (forma de diccionario / forma た) + かのごとし (al final de la frase)
+Nの + ごとき + N	Sustantivo + の + ごとき + sustantivo
+Nの + ごとく（文中）	Sustantivo + の + ごとく (en medio de la frase)
+Nの + ごとし（文末）	Sustantivo + の + ごとし (al final de la frase)
+N + すら	Sustantivo + すら
+N + ずくめ	Sustantivo + ずくめ
+V（ナイ形）~~ない~~ + ずにはおかない　※「する」は「せずにはおかない」となる。	Verbo (forma ない) ~~ない~~ + ずにはおかない. Nota: con する se dice せずにはおかない.
+V（ナイ形）+ ではおかない	Verbo (forma ない) + ではおかない
+V（ナイ形）~~ない~~ + ずにはすまない　※「する」は「せずにはすまない」となる。	Verbo (forma ない) ~~ない~~ + ずにはすまない. Nota: con する se dice せずにはすまない.
+V（ナイ形）+ ではすまない	Verbo (forma ない) + ではすまない
+V（辞書形 / タ形）+ そばから	Verbo (forma de diccionario / forma た) + そばから
+V（タ形）+ ためしがない	Verbo (forma た) + ためしがない
+ただ + V（辞書形） + のみ	ただ + verbo (forma de diccionario) + のみ
+ただ + イAい + のみ	ただ + adjetivo en い + のみ
+ただ + ナである + のみ	ただ + ナである + のみ
+ただ + N + のみ	ただ + sustantivo + のみ
+V（タ形）+ ところで	Verbo (forma た) + ところで
+V（タ形）	Verbo (forma た)
+V（タ形）+ ら ＋ V（タ形） ＋ で	Verbo (forma た) + ら + verbo (forma た) + で
+イAけかったら ＋ イAかった ＋ で	Adjetivo en い (〜けかったら) + adjetivo en い (〜かった) + で
+ナAなら ＋ ナA~~な~~　＋ で	Adjetivo en な + なら + adjetivo en な ~~な~~ + で
+Nなら ＋ N ＋ で	Sustantivo + なら + sustantivo + で
+V（タ形）+ たら最後	Verbo (forma た) + たら最後
+V（タ形）+ たが最後	Verbo (forma た) + たが最後
+1 + 助数詞 + たりとも	1 + contador + たりとも
+N + たる	Sustantivo + たる
+V（タ形）+ 分だけ	Verbo (forma た) + 分だけ
+V（辞書形） + だに	Verbo (forma de diccionario) + だに
+N + だに	Sustantivo + だに
+V（普通形） + だの	Verbo (forma simple) + だの
+イA（普通形） + だの	Adjetivo en い (forma simple) + だの
+ナA+ だの	Adjetivo en な + だの
+N+ だの	Sustantivo + だの
+V（ます形）+ つ、V（ます形） + つ	Verbo 1 (forma ます) + つ, verbo 2 (forma ます) + つ
+V（ます形）~~ます~~ + つくす	Verbo (forma ます) ~~ます~~ + つくす
+V（て形）+ からというもの	Verbo (forma て) + からというもの
+V（テ形）+ やまない	Verbo (forma て) + やまない
+N1 + であれ + N2 + であれ	Sustantivo 1 + であれ + sustantivo 2 + であれ
+N +　ではあるまいし	Sustantivo + ではあるまいし
+V（普通形）+ とあれば	Verbo (forma simple) + とあれば
+イA（普通形）+ とあれば	Adjetivo en い (forma simple) + とあれば
+ナA + とあれば	Adjetivo en な + とあれば
+N + とあれば	Sustantivo + とあれば
+N1 + といい + N2 + といい	Sustantivo 1 + といい + sustantivo 2 + といい
+N + というもの	Sustantivo + というもの
+Nの前に「ここ」や「この」が来ることが多い。	Nota: delante del sustantivo suele ir ここ o この.
+V（普通形）+ といえども	Verbo (forma simple) + といえども
+イA（普通形）+ といえども	Adjetivo en い (forma simple) + といえども
+ナA（普通形）+ といえども	Adjetivo en な (forma simple) + といえども
+N（普通形） + といえども	Sustantivo (forma simple) + といえども
+N + ときたら	Sustantivo + ときたら
+普通形 + ところ（を）	Forma simple + ところ（を）
+V（普通形）+ とはいえ	Verbo (forma simple) + とはいえ
+イA（普通形） + とはいえ	Adjetivo en い (forma simple) + とはいえ
+ナA（普通形）+ とはいえ	Adjetivo en な (forma simple) + とはいえ
+N（普通形）+ とはいえ	Sustantivo (forma simple) + とはいえ
+N + ともあろう	Sustantivo + ともあろう
+① V（辞書形）+ ともなく / ともなしに	① Verbo (forma de diccionario) + ともなく / ともなしに
+② 疑問詞 + ともなく / ともなしに	② Interrogativo + ともなく / ともなしに
+V（辞書形） + ともなると / ともなれば	Verbo (forma de diccionario) + ともなると / ともなれば
+N + ともなると / ともなれば	Sustantivo + ともなると / ともなれば
+N + と相まって	Sustantivo + と相まって
+V（ナイ形）+ までも	Verbo (forma ない) + までも
+V（ます形）~~ます~~ + ながら	Verbo (forma ます) ~~ます~~ + ながら
+N + ながら	Sustantivo + ながら
+V（辞書形）こと + なくしては	Verbo (forma de diccionario) + こと + なくしては
+N + なくしては	Sustantivo + なくしては
+V（ナイ形）な~~い~~ + くもない	Verbo (forma ない) + な~~い~~ + くもない
+イA + くもない	Adjetivo en い + くもない
+ナA +でなくもない	Adjetivo en な + でなくもない
+N + でなくもない	Sustantivo + でなくもない
+V（辞書形）+ ことなしに	Verbo (forma de diccionario) + ことなしに
+N + なしに	Sustantivo + なしに
+N + ならでは	Sustantivo + ならでは
+V（辞書形）+ なり	Verbo (forma de diccionario) + なり
+V1（辞書形）+ なり + V2（辞書形）+ なり	Verbo 1 (forma de diccionario) + なり + verbo 2 (forma de diccionario) + なり
+N1 + なり + N2 + なり	Sustantivo 1 + なり + sustantivo 2 + なり
+N + なりとも	Sustantivo + なりとも
+V（普通形）+ なりに	Verbo (forma simple) + なりに
+イA（普通形） + なりに	Adjetivo en い (forma simple) + なりに
+ナA~~だ~~ + なりに	Adjetivo en な ~~だ~~ + なりに
+N~~だ~~ + なりに	Sustantivo ~~だ~~ + なりに
+Nに + Nを + 重ねて	Sustantivo + に + sustantivo + を + 重ねて
+N + にあって	Sustantivo + にあって
+N + にかかっては / 〜にかかったら / 〜にかかると / 〜かかれば	Sustantivo + にかかっては / 〜にかかったら / 〜にかかると / 〜かかれば
+N + にかこつけて	Sustantivo + にかこつけて
+V（辞書形）+ にかたくない	Verbo (forma de diccionario) + にかたくない
+N + にかたくない	Sustantivo + にかたくない
+N + にかまけて	Sustantivo + にかまけて
+N + にして	Sustantivo + にして
+V（普通形） + にとどまらず	Verbo (forma simple) + にとどまらず
+いA + だけにとどまらず	Adjetivo en い + だけにとどまらず
+ナAである +　にとどまらず	Adjetivo en な + である + にとどまらず
+N（である） + にとどまらず	Sustantivo （である） + にとどまらず
+V（辞書形）+ にはあたらない	Verbo (forma de diccionario) + にはあたらない
+N + にはあたらない	Sustantivo + にはあたらない
+V（辞書形）+ には及ばない	Verbo (forma de diccionario) + には及ばない
+N + には及ばない	Sustantivo + には及ばない
+V（辞書形）＋ には無理がある	Verbo (forma de diccionario) + には無理がある
+N + には無理がある	Sustantivo + には無理がある
+V（普通形）+ のにひきかえ	Verbo (forma simple) + のにひきかえ
+イAい + のにひきかえ	Adjetivo en い + のにひきかえ
+ナAな + のにひきかえ	Adjetivo en な + な + のにひきかえ
+N + にひきかえ	Sustantivo + にひきかえ
+V（辞書形 / ナイ形） + にもほどがある	Verbo (forma de diccionario / forma ない) + にもほどがある
+イAい + にもほどがある	Adjetivo en い + にもほどがある
+ナA + にもほどがある	Adjetivo en な + にもほどがある
+N + にもほどがある	Sustantivo + にもほどがある
+N + にもまして	Sustantivo + にもまして
+疑問詞（何・だれ・いつ・どこ） + にもまして	Interrogativo (何, だれ, いつ, どこ) + にもまして
+N + に則って	Sustantivo + に則って
+N + に即して	Sustantivo + に即して
+N + に則して	Sustantivo + に則して
+V（辞書形）+ に堪える	Verbo (forma de diccionario) + に堪える
+N + に堪える ※Nはする動詞のN	Sustantivo + に堪える. Nota: el sustantivo es de los que forman verbo con する
+V（辞書形）+ に堪えない	Verbo (forma de diccionario) + に堪えない
+N + に堪えない ※Nはする動詞のN	Sustantivo + に堪えない. Nota: el sustantivo es de los que forman verbo con する
+V（辞書形）+ に忍びない	Verbo (forma de diccionario) + に忍びない
+V（辞書形）+ に至る	Verbo (forma de diccionario) + に至る
+N + に至る	Sustantivo + に至る
+N + に至るまで	Sustantivo + に至るまで
+N + に言わせれば	Sustantivo + に言わせれば
+V（辞書形）+ に足る	Verbo (forma de diccionario) + に足る
+N + に足る ※Nはする動詞のN	Sustantivo + に足る. Nota: el sustantivo es de los que forman verbo con する
+N + にかかわる	Sustantivo + にかかわる
+N + に限ったことではない	Sustantivo + に限ったことではない
+V（ナイ形）~~ない~~ + ねばならない	Verbo (forma ない) ~~ない~~ + ねばならない
+V（普通形） + のやら	Verbo (forma simple) + のやら
+イA（普通形）+ のやら	Adjetivo en い (forma simple) + のやら
+ナAな + のやら	Adjetivo en な + な + のやら
+Nな + のやら	Sustantivo + な + のやら
+N + の極み	Sustantivo + の極み
+Nの + 至り	Sustantivo + の + 至り
+V（辞書形）+　のはおろか	Verbo (forma de diccionario) + のはおろか
+N + はおろか	Sustantivo + はおろか
+V（バ形）+ それまでだ	Verbo (forma ば) + それまでだ
+V（タ形）ら + それまでだ	Verbo (forma た) + ら + それまでだ
+N + びる	Sustantivo + びる
+イA + びる	Adjetivo en い + びる
+V（辞書形）+ べからず	Verbo (forma de diccionario) + べからず
+V（辞書形）+ べく	Verbo (forma de diccionario) + べく
+V（辞書形）+ ほどのことではない	Verbo (forma de diccionario) + ほどのことではない
+V（辞書形）+ まじき	Verbo (forma de diccionario) + まじき
+V（辞書形）+ までだ / までのことだ	Verbo (forma de diccionario) + までだ / までのことだ
+これ / それ + までだ	これ / それ + までだ
+V（辞書形） + までもない	Verbo (forma de diccionario) + までもない
+V（辞書形） + までもなく〜	Verbo (forma de diccionario) + までもなく〜
+N + まみれ	Sustantivo + まみれ
+N + めく	Sustantivo + めく
+N + もさることながら	Sustantivo + もさることながら
+N + もそこそこに	Sustantivo + もそこそこに
+V（普通形）+ ものを	Verbo (forma simple) + ものを
+イA（普通形）+ ものを	Adjetivo en い (forma simple) + ものを
+ナA（普通形）+ ものを （ナAな + ものを）	Adjetivo en な (forma simple) + ものを (adjetivo en な + な + ものを)
+V（タ形 / ナイ形）+ も同然	Verbo (forma た / forma ない) + も同然
+N + (も)同然だ	Sustantivo + (も)同然だ
+V（辞書形） + やいなや	Verbo (forma de diccionario) + やいなや
+普通形 + ゆえに	Forma simple + ゆえに
+V（意向形）+ が	Verbo (forma volitiva) + が
+イA~~い~~ + かろうが	Adjetivo en い ~~い~~ + かろうが
+ナAだろう+ が	Adjetivo en な + だろう + が
+Nだろう + が	Sustantivo + だろう + が
+V（意向形） + にも + V（ナイ形）ない	Verbo (forma volitiva) + にも + verbo (forma ない) + ない
+N + より	Sustantivo + より
+V（普通形）＋わ＋V（普通形）＋わで	Verbo (forma simple) + わ + verbo (forma simple) + わで
+イA（普通形）＋わ＋イA（普通形）＋わで	Adjetivo en い (forma simple) + わ + adjetivo en い (forma simple) + わで
+ナA（普通形）＋わ＋ナA（普通形）＋わで	Adjetivo en な (forma simple) + わ + adjetivo en な (forma simple) + わで
+Nを + おいて	Sustantivo + を + おいて
+Nを + もって	Sustantivo + を + もって
+N + をものともせず	Sustantivo + をものともせず
+N + をよそに	Sustantivo + をよそに
+Nを + 余儀なくされる	Sustantivo + を + 余儀なくされる
+N + を兼ねて	Sustantivo + を兼ねて
+N + を境に	Sustantivo + を境に
+N + を押して / を押し切って	Sustantivo + を押して / を押し切って
+N + を皮切りにして	Sustantivo + を皮切りにして
+Nを + 禁じ得ない	Sustantivo + を + 禁じ得ない
+N + を経て	Sustantivo + を経て
+N + を踏まえて	Sustantivo + を踏まえて
+Nを + 限りに	Sustantivo + を + 限りに
+N + を顧みず / も顧みず	Sustantivo + を顧みず / も顧みず
+Nには危険な単語がくる。	Nota: el sustantivo es una palabra que expresa peligro.
+V（ナイ形）~~ない~~ + んがた目に	Verbo (forma ない) ~~ない~~ + んがた目に
+V（ナイ形）~~ない~~ + んばかりに	Verbo (forma ない) ~~ない~~ + んばかりに
+V（辞書形）+ （という）始末だ	Verbo (forma de diccionario) + （という）始末だ
+V（タ形）+ 弾みに	Verbo (forma た) + 弾みに
+V（タ形）+ 拍子に	Verbo (forma た) + 拍子に
+V（辞書形 / タ形 / テイル形） てまえ	Verbo (forma de diccionario / forma た / forma ている) + てまえ
+Nの + てまえ	Sustantivo + の + てまえ
+Nは人に関する単語が来る	Nota: el sustantivo es una palabra relacionada con personas
+ナA~~な~~ + 極まる	Adjetivo en な ~~な~~ + 極まる
+ナA~~な~~ + 極まりない	Adjetivo en な ~~な~~ + 極まりない
+ナAなこと + 極まりない	Adjetivo en な + なこと + 極まりない
+V（辞書形）＋ 術がない	Verbo (forma de diccionario) + 術がない
+N + をもとにして	Sustantivo + をもとにして
+V（タ形） + あげく	Verbo (forma た) + あげく
+Nの + あげく　※Nはする動詞のN	Sustantivo + の + あげく. Nota: el sustantivo es de los que forman verbo con する
+V（普通形 - 肯定形） + あまり	Verbo (forma simple, afirmativa) + あまり
+イA（普通形 - 肯定形） + あまり	Adjetivo en い (forma simple, afirmativa) + あまり
+ナAな + あまり	Adjetivo en な + な + あまり
+Nの + あまり	Sustantivo + の + あまり
+あまりの + Nに	あまりの + sustantivo + に
+あまりの + Nで	あまりの + sustantivo + で
+V（辞書形 / タ形） + か + V（ナイ形） + かのうちに	Verbo (forma de diccionario / forma た) + か + verbo (forma ない) + かのうちに
+V（辞書形 / タ形） + かいがあって	Verbo (forma de diccionario / forma た) + かいがあって
+V（ます形）~~ます~~ + がいがある	Verbo (forma ます) ~~ます~~ + がいがある
+V（タ形） + かと思うと	Verbo (forma た) + かと思うと
+V（ます形）~~ます~~ + かねない	Verbo (forma ます) ~~ます~~ + かねない
+V（ます形）~~ます~~ + かねる	Verbo (forma ます) ~~ます~~ + かねる
+V（普通形）+ かのようだ	Verbo (forma simple) + かのようだ
+イA（普通形）+ かのようだ	Adjetivo en い (forma simple) + かのようだ
+ナA（普通形）+ かのようだ	Adjetivo en な (forma simple) + かのようだ
+N（普通形）+ かのようだ	Sustantivo (forma simple) + かのようだ
+N + からいうと	Sustantivo + からいうと
+N + からして	Sustantivo + からして
+N + からすると	Sustantivo + からすると
+普通形 + からといって	Forma simple + からといって
+V~~ます~~+ がたい	Verbo (forma ます) ~~ます~~ + がたい
+V（た形） + きり	Verbo (forma た) + きり
+N + きり	Sustantivo + きり
+V（辞書形） + くせに	Verbo (forma de diccionario) + くせに
+ナAな + くせに	Adjetivo en な + な + くせに
+Nの + くせに	Sustantivo + の + くせに
+V（辞書形） + くらいなら	Verbo (forma de diccionario) + くらいなら
+イA~~い~~ + げ	Adjetivo en い ~~い~~ + げ
+ナA~~だ~~ + げ	Adjetivo en な ~~だ~~ + げ
+V（普通形）＋ことだし	Verbo (forma simple) + ことだし
+ナA（普通形）＋ことだし	Adjetivo en な (forma simple) + ことだし
+Nの＋ことだし	Sustantivo + の + ことだし
+普通形 + ことだろう	Forma simple + ことだろう
+V（辞書形 / ナイ形） + ことだ	Verbo (forma de diccionario / forma ない) + ことだ
+V（辞書形）+ことなく	Verbo (forma de diccionario) + ことなく
+V（タ形）＋ことに	Verbo (forma た) + ことに
+イAい + ことに	Adjetivo en い + ことに
+ナAな ＋ ことに	Adjetivo en な + な + ことに
+N + のことになると	Sustantivo + のことになると
+V（辞）+ことになると	Verbo (forma de diccionario) + ことになると
+V（ナイ形） + ざるを得ない	Verbo (forma ない) + ざるを得ない
+V（ナイ形）~~ない~~ + ずじまい	Verbo (forma ない) ~~ない~~ + ずじまい
+V~~ない~~ + ずにはいられない（＊しない→せずにはいられない）	Verbo ~~ない~~ + ずにはいられない (nota: しない → せずにはいられない)
+V (ます形)~~ます~~ + そうにない	Verbo (forma ます)~~ます~~ + そうにない
+V (可能形)られ~~る~~ + そうにない	Verbo (forma potencial)られ~~る~~ + そうにない
+V（ます形）~~ます~~ + たて	Verbo (forma ます) ~~ます~~ + たて
+V（タ形） + ものではない	Verbo (forma た) + ものではない
+V（普通形） + だけあって	Verbo (forma simple) + だけあって
+イA（普通形） + だけあって	Adjetivo en い (forma simple) + だけあって
+ナA（普通形） + だけあって	Adjetivo en な (forma simple) + だけあって
+N + だけあって	Sustantivo + だけあって
+V（普通形） + だけに	Verbo (forma simple) + だけに
+イA（普通形） + だけに	Adjetivo en い (forma simple) + だけに
+ナAな/である/ だった + だけに	Adjetivo en な + な / である / だった + だけに
+N（な / である）/ だった + だけに	Sustantivo （な / である） / だった + だけに
+V（普通形）+ だけまし	Verbo (forma simple) + だけまし
+イA（普通形）+ だけまし	Adjetivo en い (forma simple) + だけまし
+ナA（普通形）+ だけまし	Adjetivo en な (forma simple) + だけまし
+Nである + だけまし	Sustantivo + である + だけまし
+V（ます形）~~ます~~ + っこない	Verbo (forma ます) ~~ます~~ + っこない
+V（ます形）~~ます~~ + っぱなし	Verbo (forma ます) ~~ます~~ + っぱなし
+N + っぽい	Sustantivo + っぽい
+いA~~い~~ + っぽい （例：やすい + っぽい →　やすっぽい）	Adjetivo en い ~~い~~ + っぽい (por ejemplo: やすい + っぽい → やすっぽい)
+V~~ます~~ + っぽい	Verbo ~~ます~~ + っぽい
+V（ます形）~~ます~~ + つつ	Verbo (forma ます) ~~ます~~ + つつ
+V（ます形）~~ます~~ +つつある	Verbo (forma ます) ~~ます~~ + つつある
+V（て形） + このかた	Verbo (forma て) + このかた
+N + このかた	Sustantivo + このかた
+V（テ形） + でも	Verbo (forma て) + でも
+V（て形）+ ならない	Verbo (forma て) + ならない
+イAくて + ならない	Adjetivo en い (〜くて) + ならない
+ナAで + ならない	Adjetivo en な + で + ならない
+V（テ形）+ はいられない	Verbo (forma て) + はいられない
+V（テ形） + まで	Verbo (forma て) + まで
+N + までして	Sustantivo + までして
+V（テ形） + みせる	Verbo (forma て) + みせる
+普通形 + というものではない	Forma simple + というものではない
+Na・Nだ + というものではない	Adjetivo en な / sustantivo + だ + というものではない
+N + といった	Sustantivo + といった
+N + といったら	Sustantivo + といったら
+V（普通形）+とか	Verbo (forma simple) + とか
+イA +とか	Adjetivo en い + とか
+ナAだ + とか	Adjetivo en な + だ + とか
+Nだ + とか	Sustantivo + だ + とか
+V（辞書形 / ナイ形） + ところだった	Verbo (forma de diccionario / forma ない) + ところだった
+1＋助数詞 + として〜ない	1 + contador + として〜ない
+V(辞) + とともに	Verbo (forma de diccionario) + とともに
+N + とともに	Sustantivo + とともに
+V（普通形） + となると	Verbo (forma simple) + となると
+イA（普通形） + となると	Adjetivo en い (forma simple) + となると
+ナA~~だ~~ + となると	Adjetivo en な ~~だ~~ + となると
+N~~だ~~ + となると	Sustantivo ~~だ~~ + となると
+N + とは	Sustantivo + とは
+普通形 + どころか	Forma simple + どころか
+V（辞書形）+ どころではない	Verbo (forma de diccionario) + どころではない
+N + どころではない	Sustantivo + どころではない
+V（ナイ形） + ないことには～ない	Verbo (forma ない) + ないことには～ない
+イAく + ないことには～ない	Adjetivo en い (〜く) + ないことには～ない
+ナAで + ないことには～ない	Adjetivo en な + で + ないことには～ない
+Nで + ないことには～ない	Sustantivo + で + ないことには～ない
+V（ナイ形） + ことはない	Verbo (forma ない) + ことはない
+イAく + ないことはない	Adjetivo en い (〜く) + ないことはない
+ナAで + ないことはない	Adjetivo en な + で + ないことはない
+Nで +　ないことはない	Sustantivo + で + ないことはない
+V（ナイ形） + ものでもない	Verbo (forma ない) + ものでもない
+イAくない + ものでもない	Adjetivo en い (〜くない) + ものでもない
+ナAでない + ものでもない	Adjetivo en な + でない + ものでもない
+Nでない + ものでもない	Sustantivo + でない + ものでもない
+V（ナイ形） + で済む	Verbo (forma ない) + で済む
+V（ナイ形）~~ない~~ +ずに済む	Verbo (forma ない) ~~ない~~ + ずに済む
+V（ナイ形） + とも限らない	Verbo (forma ない) + とも限らない
+N + じゃないとも限らない	Sustantivo + じゃないとも限らない
+Vます + ながら	Verbo (forma ます) + ながら
+イAい + ながら	Adjetivo en い + ながら
+ナA + ながら	Adjetivo en な + ながら
+普通形 + なんて	Forma simple + なんて
+V （辞書形）+あたり	Verbo (forma de diccionario) + あたり
+N + にあたり	Sustantivo + にあたり
+N + に限り	Sustantivo + に限り
+N + にしたら /　にすれば / にしてみたら / にしてみれば	Sustantivo + にしたら / にすれば / にしてみたら / にしてみれば
+V(普) + にしては	Verbo (forma simple) + にしては
+N + にしては	Sustantivo + にしては
+V普 + にすぎない	Verbo (forma simple) + にすぎない
+A普 + にすぎない	Adjetivo (forma simple) + にすぎない
+Na(である) + にすぎない	Adjetivo en な (である) + にすぎない
+N(である) + にすぎない	Sustantivo (である) + にすぎない
+N + につき	Sustantivo + につき
+V（辞書形） + につけて	Verbo (forma de diccionario) + につけて
+N + にて	Sustantivo + にて
+V(辞) + にともなって	Verbo (forma de diccionario) + にともなって
+N + にともなって	Sustantivo + にともなって
+N + にほかならない	Sustantivo + にほかならない
+ほかならぬ + N	ほかならぬ + sustantivo
+普通形 + にもかかわらず	Forma simple + にもかかわらず
+V（辞書形） + に先立って	Verbo (forma de diccionario) + に先立って
+N + に先立って	Sustantivo + に先立って
+Nに + 加えて	Sustantivo + に + 加えて
+N + に基づいて	Sustantivo + に基づいて
+N +に応えて	Sustantivo + に応えて
+N + に応じて	Sustantivo + に応じて
+N + にそって	Sustantivo + にそって
+V（普通形）＋ に相違ない	Verbo (forma simple) + に相違ない
+イA（普通形＋ に相違ない	Adjetivo en い (forma simple) + に相違ない
+ナA ＋ に相違ない	Adjetivo en な + に相違ない
+N ＋ に相違ない	Sustantivo + に相違ない
+V（普通形）＋ に越したことはない	Verbo (forma simple) + に越したことはない
+イAい ＋ に越したことはない	Adjetivo en い + に越したことはない
+ナAである ＋ に越したことはない	Adjetivo en な + である + に越したことはない
+Nである + に越したことはない	Sustantivo + である + に越したことはない
+N + に限って	Sustantivo + に限って
+N + に限らず	Sustantivo + に限らず
+V（辞書形） + に際して	Verbo (forma de diccionario) + に際して
+N（する動詞） + に際して	Sustantivo (verbos en する) + に際して
+V（ナイ形）~~ない~~+ ぬ	Verbo (forma ない) ~~ない~~ + ぬ
+N + は抜きにして	Sustantivo + は抜きにして
+V（ます形）~~ます~~ + ぬく	Verbo (forma ます) ~~ます~~ + ぬく
+Nの +ことだから	Sustantivo + の + ことだから
+普通形 + のだから / んだから	Forma simple + のだから / んだから
+普通形 + のみならず	Forma simple + のみならず
+Nの + もとで	Sustantivo + の + もとで
+N + はさておき	Sustantivo + はさておき
+N + はともかく（として）	Sustantivo + はともかく（として）
+Nは + まだしも	Sustantivo + は + まだしも
+Nなら + まだしも	Sustantivo + なら + まだしも
+N + はもとより	Sustantivo + はもとより
+V（普通形）+ ばかりか	Verbo (forma simple) + ばかりか
+イA（普通形）+ ばかりか	Adjetivo en い (forma simple) + ばかりか
+ナAな/である + ばかりか	Adjetivo en な + な / である + ばかりか
+Nである + ばかりか	Sustantivo + である + ばかりか
+V（辞書形） + ばかりだ	Verbo (forma de diccionario) + ばかりだ
+V（普通形）+ ばかりに	Verbo (forma simple) + ばかりに
+イA（普通形）+ ばかりに	Adjetivo en い (forma simple) + ばかりに
+ナAな/である/だった + ばかりに	Adjetivo en な + な / である / だった + ばかりに
+Nである/だった + ばかりに	Sustantivo + である / だった + ばかりに
+イA~~い~~ + ぶる	Adjetivo en い ~~い~~ + ぶる
+ナA + ぶる	Adjetivo en な + ぶる
+N + ぶる	Sustantivo + ぶる
+V（普） + まい	Verbo (forma simple) + まい
+イAく + あるまい	Adjetivo en い (〜く) + あるまい
+ナAでは + あるまい	Adjetivo en な + では + あるまい
+Nでは + あるまい	Sustantivo + では + あるまい
+まだ + V（テ形） + いません	まだ + verbo (forma て) + いません
+V（辞書形 / 〜られる） + （が）まま（に）	Verbo (forma de diccionario / 〜られる) + （が）まま（に）
+V（普通形） + のもかまわず	Verbo (forma simple) + のもかまわず
+イA（普通形）+ のもかまわず	Adjetivo en い (forma simple) + のもかまわず
+ナAな / である + もかまわず	Adjetivo en な + な / である + もかまわず
+N + もかわらず	Sustantivo + もかわらず
+V（ます形）~~ます~~ + もしない	Verbo (forma ます) ~~ます~~ + もしない
+V（普） + もん	Verbo (forma simple) + もん
+ナAな + んだもん	Adjetivo en な + な + んだもん
+Nな + んだもん	Sustantivo + な + んだもん
+V（辞書形）+ ものか	Verbo (forma de diccionario) + ものか
+イAい + ものか	Adjetivo en い + ものか
+ナAな + ものか	Adjetivo en な + な + ものか
+Nな + ものか	Sustantivo + な + ものか
+V（辞書形） + ものがある	Verbo (forma de diccionario) + ものがある
+イAい + ものがある	Adjetivo en い + ものがある
+ナAな + ものがある	Adjetivo en な + な + ものがある
+V（普） + ものだから	Verbo (forma simple) + ものだから
+イA（普） + ものだから	Adjetivo en い (forma simple) + ものだから
+ナAな + ものだから	Adjetivo en な + な + ものだから
+Nな + ものだから	Sustantivo + な + ものだから
+V（辞書形 / ナイ形）+ ものだ	Verbo (forma de diccionario / forma ない) + ものだ
+イA + ものだ	Adjetivo en い + ものだ
+ナAな + ものだ	Adjetivo en な + な + ものだ
+V（普）+　ものだ	Verbo (forma simple) + ものだ
+イAい + ものだ	Adjetivo en い + ものだ
+V（可能形） + ものなら	Verbo (forma potencial) + ものなら
+V（普通形） + ものの	Verbo (forma simple) + ものの
+イA（普通形） + ものの	Adjetivo en い (forma simple) + ものの
+ナAである + ものの	Adjetivo en な + である + ものの
+Nである + ものの	Sustantivo + である + ものの
+V（辞）+ やら	Verbo (forma de diccionario) + やら
+イAい + やら	Adjetivo en い + やら
+N + やら	Sustantivo + やら
+V（意向形） + としている	Verbo (forma volitiva) + としている
+V（意向形） + ものなら	Verbo (forma volitiva) + ものなら
+V(普通形) + わけがない	Verbo (forma simple) + わけがない
+イA（普通形） + わけがない	Adjetivo en い (forma simple) + わけがない
+ナAな/である + わけがない	Adjetivo en な + な / である + わけがない
+Nの/である + わけがない	Sustantivo + の / である + わけがない
+N + をはじめ	Sustantivo + をはじめ
+N + をめぐって	Sustantivo + をめぐって
+N + を問わず	Sustantivo + を問わず
+N + を契機に	Sustantivo + を契機に
+N + を除いて / を除き / を除けば	Sustantivo + を除いて / を除き / を除けば
+Nを + 頼りに	Sustantivo + を + 頼りに
+Nを + 頼りとして	Sustantivo + を + 頼りとして
+Nを+ 頼りにして	Sustantivo + を + 頼りにして
+普通形 + 一方で	Forma simple + 一方で
+V（タ形） + 上で	Verbo (forma た) + 上で
+N + の上で	Sustantivo + の上で
+V（辞書形） + 上で	Verbo (forma de diccionario) + 上で
+Nの + 上で	Sustantivo + の + 上で
+V（辞書形 / タ形） + 上は	Verbo (forma de diccionario / forma た) + 上は
+V（普通形） + 以上（は）	Verbo (forma simple) + 以上（は）
+ナAである + 以上（は）	Adjetivo en な + である + 以上（は）
+Nである + 以上（は）	Sustantivo + である + 以上（は）
+V（て形） + 以来	Verbo (forma て) + 以来
+N + 以来	Sustantivo + 以来
+普通形 + 反面	Forma simple + 反面
+V（ます形）~~ます~~ + 得る / 得ない	Verbo (forma ます) ~~ます~~ + 得る / 得ない
+V（辞書形 / タ形）+ 折りに	Verbo (forma de diccionario / forma た) + 折りに
+Nの + 折りに	Sustantivo + の + 折りに
+V（タ形） + 末に	Verbo (forma た) + 末に
+Nの + 末に　※Nはする動詞のN	Sustantivo + の + 末に. Nota: el sustantivo es de los que forman verbo con する
+N + 次第だ / 次第で	Sustantivo + 次第だ / 次第で
+V（普通形）+ 次第だ	Verbo (forma simple) + 次第だ
+イA（普通形）+ 次第だ	Adjetivo en い (forma simple) + 次第だ
+ナAである + 次第だ	Adjetivo en な + である + 次第だ
+Nである + 次第だ	Sustantivo + である + 次第だ
+Vます + 次第	Verbo (forma ます) + 次第
+V（ます形）~~ます~~ + 気味	Verbo (forma ます) ~~ます~~ + 気味
+N + 気味	Sustantivo + 気味
+普通形の現在形 + 限り	Forma simple (presente) + 限り
+V（辞書形） + かぎり	Verbo (forma de diccionario) + かぎり
+Nの + かぎり	Sustantivo + の + かぎり
+N + にとって（Nは主に人や組織などを表す名詞）	Sustantivo + にとって (el sustantivo suele designar a una persona o una organización)
+V（タ形）+ ところ	Verbo (forma た) + ところ
+V（テ形）+ も	Verbo (forma て) + も
+イAくて + も	Adjetivo en い (〜くて) + も
+ナAで + も	Adjetivo en な + で + も
+Nで + も	Sustantivo + で + も
+お+ V（ます形）~~ます~~+ だ	お + verbo (forma ます) ~~ます~~ + だ
+V（普通形） + おかげで	Verbo (forma simple) + おかげで
+イA（普通形）+おかげで	Adjetivo en い (forma simple) + おかげで
+ナAな + おかげで	Adjetivo en な + な + おかげで
+Nの + おかげで	Sustantivo + の + おかげで
+N + おきに	Sustantivo + おきに
+V（普通形） + おそれがある	Verbo (forma simple) + おそれがある
+Nの + おそれがある	Sustantivo + の + おそれがある
+V（ます形）~~ます~~ + かける	Verbo (forma ます) ~~ます~~ + かける
+V（ます形）~~ます~~ + かけのN	Verbo (forma ます) ~~ます~~ + かけの + sustantivo
+普通形 + かな（あ）	Forma simple + かな（あ）
+N1 + から + N2 + にかけて	Sustantivo 1 + から + sustantivo 2 + にかけて
+V（普通形） + からには	Verbo (forma simple) + からには
+イA（普通形）+ からには	Adjetivo en い (forma simple) + からには
+ナAである + からには	Adjetivo en な + である + からには
+Nである + からには	Sustantivo + である + からには
+V（辞書形）+ かわりに	Verbo (forma de diccionario) + かわりに
+N + のかわりに	Sustantivo + のかわりに
+V（タ形）+ ことがきっかけで	Verbo (forma た) + ことがきっかけで
+N + がきっかけで / をきっかけにして	Sustantivo + がきっかけで / をきっかけにして
+V（ます形）~~ます~~ + がち	Verbo (forma ます) ~~ます~~ + がち
+N + がち	Sustantivo + がち
+V（ます形）~~ます~~ + きる	Verbo (forma ます) ~~ます~~ + きる
+V（普）+くらい / ぐらい	Verbo (forma simple) + くらい / ぐらい
+イA（普） + くらい / ぐらい	Adjetivo en い (forma simple) + くらい / ぐらい
+ナAな + くらい / ぐらい	Adjetivo en な + な + くらい / ぐらい
+N + くらい /ぐらい	Sustantivo + くらい / ぐらい
+N + こそ	Sustantivo + こそ
+V（辞）+ ことこそ	Verbo (forma de diccionario) + ことこそ
+普通形 + からこそ	Forma simple + からこそ
+V（辞 / ナイ） + こと	Verbo (forma de diccionario / forma ない) + こと
+Nの + こと	Sustantivo + の + こと
+V（普通形）+ ことから	Verbo (forma simple) + ことから
+イA（普通形）+ ことから	Adjetivo en い (forma simple) + ことから
+ナAな / である / だった +　ことから	Adjetivo en な + な / である / だった + ことから
+Nである / だった + ことから	Sustantivo + である / だった + ことから
+V（辞書形 / ナイ形）+ ことになっている	Verbo (forma de diccionario / forma ない) + ことになっている
+V（辞書形）+ことはない	Verbo (forma de diccionario) + ことはない
+V（辞書形）+ ごとに	Verbo (forma de diccionario) + ごとに
+N + ごとに	Sustantivo + ごとに
+V（ます形）~~ます~~ + さえ	Verbo (forma ます) ~~ます~~ + さえ
+N + さえ	Sustantivo + さえ
+V（ます形）~~ます~~ + さえあれば	Verbo (forma ます) ~~ます~~ + さえあれば
+イAく + さえあれば	Adjetivo en い (〜く) + さえあれば
+ナAで + さえあれば	Adjetivo en な + で + さえあれば
+N + さえあれば	Sustantivo + さえあれば
+V(辞) + しかない	Verbo (forma de diccionario) + しかない
+V(辞) + （より）ほか（しかたが）ない	Verbo (forma de diccionario) + （より）ほか（しかたが）ない
+V(ない形)~~ない~~ + ずに	Verbo (forma ない) ~~ない~~ + ずに
+V（普通形） + せいで	Verbo (forma simple) + せいで
+イA（普通形）+せいで	Adjetivo en い (forma simple) + せいで
+ナA（普通形） + せいで	Adjetivo en な (forma simple) + せいで
+N（普通形）+ せいで	Sustantivo (forma simple) + せいで
+V（ます形）~~ます~~ + たがる	Verbo (forma ます) ~~ます~~ + たがる
+V（テ形）も	Verbo (forma て) + も
+イAくても	Adjetivo en い (〜くても)
+ナAでも	Adjetivo en な + でも
+Nでも / Nであっても	Sustantivo + でも / sustantivo + であっても
+V（タ形） + とたん	Verbo (forma た) + とたん
+V（辞書形）+ たびに	Verbo (forma de diccionario) + たびに
+Nの + たびに	Sustantivo + の + たびに
+V（普通形） + ために	Verbo (forma simple) + ために
+イA（普通形） + ために	Adjetivo en い (forma simple) + ために
+ナAな + ために	Adjetivo en な + な + ために
+Nの + ために	Sustantivo + の + ために
+この / その + ために	この / その + ために
+V（タ形） + ものだ	Verbo (forma た) + ものだ
+普通形（肯定形）＋ だけ	Forma simple (forma afirmativa) + だけ
+V（普通形） + だけでなく	Verbo (forma simple) + だけでなく
+イA（普通形） + だけでなく	Adjetivo en い (forma simple) + だけでなく
+ナAな / である+ だけでなく	Adjetivo en な + な / である + だけでなく
+N（である） + だけでなく	Sustantivo （である） + だけでなく
+N + だらけ	Sustantivo + だらけ
+V（普通形）+ だろう	Verbo (forma simple) + だろう
+ナA~~だ~~　+ だろう	Adjetivo en な ~~だ~~ + だろう
+N~~だ~~ + だろう	Sustantivo ~~だ~~ + だろう
+V（普通形） + っけ	Verbo (forma simple) + っけ
+イA（普通形） + っけ	Adjetivo en い (forma simple) + っけ
+ナA（普通形） + っけ	Adjetivo en な (forma simple) + っけ
+N（普通形） + っけ	Sustantivo (forma simple) + っけ
+ついV（テ形） + しまう	つい + verbo (forma て) + しまう
+V(辞書形 / タ形) + ついでに	Verbo (forma de diccionario / forma た) + ついでに
+N + のついでに	Sustantivo + のついでに
+V（タ形 / ている形）+ つもりだ	Verbo (forma た / forma ている) + つもりだ
+イAい + つもりだ	Adjetivo en い + つもりだ
+ナAな + つもりだ	Adjetivo en な + な + つもりだ
+Nの + つもりだ	Sustantivo + の + つもりだ
+V（テ形）+ いる場合じゃない	Verbo (forma て) + いる場合じゃない
+V（て形） + てからでないと	Verbo (forma て) + てからでないと
+V（て形） + しかたがない	Verbo (forma て) + しかたがない
+イAくて + しかたがない	Adjetivo en い (〜くて) + しかたがない
+ナAで + しかたがない	Adjetivo en な + で + しかたがない
+V（て形） + たまらない	Verbo (forma て) + たまらない
+イAくて + たまらない	Adjetivo en い (〜くて) + たまらない
+ナAで + たまらない	Adjetivo en な + で + たまらない
+Ｖ（テ）＋てはいけない	Verbo (forma て) + てはいけない
+Ｖ（辞）＋といけない	Verbo (forma de diccionario) + といけない
+Vて + はじめて	Verbo + て + はじめて
+V（テ形）も + しかたがない / しょうがない	Verbo (forma て) + も + しかたがない / しょうがない
+イくても + しかたがない / しょうがない	Adjetivo en い (〜くても) + しかたがない / しょうがない
+ナAでも + しかたがない / しょうがない	Adjetivo en な + でも + しかたがない / しょうがない
+V（テ形）も + 始まらない	Verbo (forma て) + も + 始まらない
+イくても + 始まらない	Adjetivo en い (〜くても) + 始まらない
+ナAでも + 始まらない	Adjetivo en な + でも + 始まらない
+V（て形）+ も構わない	Verbo (forma て) + も構わない
+イAくて + も構わない	Adjetivo en い (〜くて) + も構わない
+ナAで + も構わない	Adjetivo en な + で + も構わない
+Nで + も構わない	Sustantivo + で + も構わない
+V（テ形） + 済む	Verbo (forma て) + 済む
+イAくて + 済む	Adjetivo en い (〜くて) + 済む
+Nで + 済む	Sustantivo + で + 済む
+普通形 + ということだ	Forma simple + ということだ
+V（普）+ というより	Verbo (forma simple) + というより
+イA（普）+ というより	Adjetivo en い (forma simple) + というより
+ナA（普）+ というより	Adjetivo en な (forma simple) + というより
+N（普）+ というより	Sustantivo (forma simple) + というより
+N + といえば	Sustantivo + といえば
+V（普通形）+ といっても	Verbo (forma simple) + といっても
+イA（普通形）+ といっても	Adjetivo en い (forma simple) + といっても
+ナA（普通形）+ といっても	Adjetivo en な (forma simple) + といっても
+Nだ + といっても	Sustantivo + だ + といっても
+V（辞書形 / タ形）+ とおりに	Verbo (forma de diccionario / forma た) + とおりに
+N + のとおりに	Sustantivo + のとおりに
+N + どおりに	Sustantivo + どおりに
+V（普通形） + とか	Verbo (forma simple) + とか
+イA（普通形） + とか	Adjetivo en い (forma simple) + とか
+ナA（普通形）+ とか	Adjetivo en な (forma simple) + とか
+N（普通形）+ とか	Sustantivo (forma simple) + とか
+V（普通形）+ としたら	Verbo (forma simple) + としたら
+イA（普通形） + としたら	Adjetivo en い (forma simple) + としたら
+ナA（普通形） + としたら	Adjetivo en な (forma simple) + としたら
+N（普通形） + としたら	Sustantivo (forma simple) + としたら
+N + として	Sustantivo + として
+V（普通形）+ としても / としたって	Verbo (forma simple) + としても / としたって
+イA（普通形） + としても / としたって	Adjetivo en い (forma simple) + としても / としたって
+ナA（普通形） + としても / としたって	Adjetivo en な (forma simple) + としても / としたって
+N（普通形） + としても / としたって	Sustantivo (forma simple) + としても / としたって
+普通形 + とのことだ	Forma simple + とのことだ
+V（普通形） + とは限らない	Verbo (forma simple) + とは限らない
+イA（普通形） + とは限らない	Adjetivo en い (forma simple) + とは限らない
+ナA（普通形） + とは限らない	Adjetivo en な (forma simple) + とは限らない
+N（普通形） + とは限らない	Sustantivo (forma simple) + とは限らない
+V（普通形） + とみえる	Verbo (forma simple) + とみえる
+イA（普通形）+ とみえる	Adjetivo en い (forma simple) + とみえる
+ナA（普通形）+ とみえる	Adjetivo en な (forma simple) + とみえる
+N（普通形）+ とみえる	Sustantivo (forma simple) + とみえる
+V（普通形） ＋ なあ	Verbo (forma simple) + なあ
+イA（普通形） + なあ	Adjetivo en い (forma simple) + なあ
+ナA（普通形）+ なあ	Adjetivo en な (forma simple) + なあ
+N + など	Sustantivo + など
+N + において	Sustantivo + において
+N + における + N	Sustantivo + における + sustantivo
+V（辞書形）こと+ にかけては	Verbo (forma de diccionario) + こと + にかけては
+N + にかけては	Sustantivo + にかけては
+V（辞書形） + にしたがって	Verbo (forma de diccionario) + にしたがって
+N + にしたがって	Sustantivo + にしたがって
+V（辞書形） + にしても + V（辞書形）+ にしても	Verbo (forma de diccionario) + にしても + verbo (forma de diccionario) + にしても
+N + にしても + N + にしても	Sustantivo + にしても + sustantivo + にしても
+N + について	Sustantivo + について
+V(辞) + につれて	Verbo (forma de diccionario) + につれて
+V（辞書形）+ には	Verbo (forma de diccionario) + には
+N + によっては	Sustantivo + によっては
+N + によって	Sustantivo + によって
+N + によると / によれば	Sustantivo + によると / によれば
+N + にわたって	Sustantivo + にわたって
+N + にかわって	Sustantivo + にかわって
+N + に反して	Sustantivo + に反して
+N1 + に反する + N2	Sustantivo 1 + に反する + sustantivo 2
+N + に対して	Sustantivo + に対して
+N + であるのに対して	Sustantivo + であるのに対して
+N + なのに対して	Sustantivo + なのに対して
+なA + であるのに対してい	Adjetivo en な + であるのに対してい
+なA + なのに対して	Adjetivo en な + なのに対して
+N + に比べて	Sustantivo + に比べて
+V（普通形）+ に決まっている	Verbo (forma simple) + に決まっている
+イA（普通形） + に決まっている	Adjetivo en い (forma simple) + に決まっている
+ナA （普通形）+ に決まっている　※ナA~~だ~~ + に決まっている	Adjetivo en な (forma simple) + に決まっている. Nota: adjetivo en な ~~だ~~ + に決まっている
+N （普通形）+ に決まっている　※N~~だ~~ + に決まっている	Sustantivo (forma simple) + に決まっている. Nota: sustantivo ~~だ~~ + に決まっている
+V（普通形） + に違いない	Verbo (forma simple) + に違いない
+イA（普通形） + に違いない	Adjetivo en い (forma simple) + に違いない
+ナA（である） + に違いない	Adjetivo en な （である） + に違いない
+N（である） + に違いない	Sustantivo （である） + に違いない
+N + に関して	Sustantivo + に関して
+V（辞書形 / ナイ形）+ に限る	Verbo (forma de diccionario / forma ない) + に限る
+N + に限る	Sustantivo + に限る
+普通形 + のでしょうか	Forma simple + のでしょうか
+V（普通形）+ はずがない	Verbo (forma simple) + はずがない
+イA（普通形） + はずがない	Adjetivo en い (forma simple) + はずがない
+ナAな/である + はずがない	Adjetivo en な + な / である + はずがない
+Nの/である + はずがない	Sustantivo + の / である + はずがない
+N + はもちろん	Sustantivo + はもちろん
+V（普通形）＋かどうかは別にして	Verbo (forma simple) + かどうかは別にして
+イA（普通形）＋かどうかは別にして	Adjetivo en い (forma simple) + かどうかは別にして
+ナA（普通形）＋かどうかは別にして	Adjetivo en な (forma simple) + かどうかは別にして
+N + は別として	Sustantivo + は別として
+V（ば形） + V（辞書形） + ほど	Verbo (forma ば) + verbo (forma de diccionario) + ほど
+イAければ + イAい + ほど	Adjetivo en い (〜ければ) + adjetivo en い + ほど
+ナAなら + ナAな + ほど / ナAであれば + ナAであるほど	Adjetivo en な + なら + adjetivo en な + な + ほど / adjetivo en な + であれば + adjetivo en な + であるほど
+普通形 + ばかりでなく	Forma simple + ばかりでなく
+V（普） + ばかりでなく	Verbo (forma simple) + ばかりでなく
+イA + ばかりでなく	Adjetivo en い + ばかりでなく
+ナA な + ばかりでなく	Adjetivo en な な + ばかりでなく
+ナAである + ばかりでなく	Adjetivo en な + である + ばかりでなく
+N + ばかりでなく	Sustantivo + ばかりでなく
+V（条件形） + 〜のに	Verbo (forma condicional) + 〜のに
+イAければ + 〜のに	Adjetivo en い (〜ければ) + 〜のに
+ナAなら + 〜のに	Adjetivo en な + なら + 〜のに
+Nなら + 〜のに	Sustantivo + なら + 〜のに
+V（普通形）+ ふりをする	Verbo (forma simple) + ふりをする
+イA（普通形）+ ふりをする	Adjetivo en い (forma simple) + ふりをする
+ナAな + ふりをする	Adjetivo en な + な + ふりをする
+Nの + ふりをする	Sustantivo + の + ふりをする
+V（マス形）~~ます~~ + ぶり	Verbo (forma ます) ~~ます~~ + ぶり
+N + ぶり（〜っぷり）	Sustantivo + ぶり（〜っぷり）
+V（辞書形）+ べきだ	Verbo (forma de diccionario) + べきだ
+V（辞書形）こと + ほど・・・はない	Verbo (forma de diccionario) + こと + ほど・・・はない
+N + ほど・・・はない	Sustantivo + ほど・・・はない
+V（普通形 / ナイ形） + ほど	Verbo (forma simple / forma ない) + ほど
+イA（普通形） + ほど	Adjetivo en い (forma simple) + ほど
+N + ほど	Sustantivo + ほど
+まるで + N + みたいだ	まるで + sustantivo + みたいだ
+まるで + N1 + みたいな + N2	まるで + sustantivo 1 + みたいな + sustantivo 2
+まるで + N + みたいに + V / イA	まるで + sustantivo + みたいに + verbo / adjetivo en い
+まるで + N + のようだ	まるで + sustantivo + のようだ
+まるで + N1 + のような + N2	まるで + sustantivo 1 + のような + sustantivo 2
+まるで + N + のように + V / イA	まるで + sustantivo + のように + verbo / adjetivo en い
+N + むきに	Sustantivo + むきに
+N + むけに	Sustantivo + むけに
+後ろに名詞が来るときは「〜向けのN」となる	Nota: cuando detrás va un sustantivo, se dice 〜向けのN
+Nも + V（バ形）/ イAければ / ナAなら / Nなら + Nも	Sustantivo + も + verbo (forma ば) / adjetivo en い (〜ければ) / adjetivo en な + なら / sustantivo + なら + sustantivo + も
+V（ます形）~~ます~~ + ようがない / ようもない	Verbo (forma ます) ~~ます~~ + ようがない / ようもない
+V（意向形）+ ようとする	Verbo (forma volitiva) + ようとする
+普通形 + わけだ	Forma simple + わけだ
+普通形 + わけではない	Forma simple + わけではない
+名詞の接続は「Nなわけではない」と「Nのわけではない」の２通りある。	Nota: con los sustantivos hay dos formas: Nなわけではない y Nのわけではない.
+①V（辞書形） + わけにはいかない	① Verbo (forma de diccionario) + わけにはいかない
+②V（ナイ形） + わけにはいかない	② Verbo (forma ない) + わけにはいかない
+V(普通形) + わりに	Verbo (forma simple) + わりに
+イA（普通形） + わりに	Adjetivo en い (forma simple) + わりに
+ナA（普通形） + わりに　※ナAなわりに	Adjetivo en な (forma simple) + わりに. Nota: adjetivo en な + な + わりに
+N + のわりに　※Nのわりに	Sustantivo + のわりに. Nota: sustantivo + の + わりに
+N + を中心に / を中心において	Sustantivo + を中心に / を中心において
+N + を込めて	Sustantivo + を込めて
+N（物・人）+　を通して / を通じて	Sustantivo (cosa o persona) + を通して / を通じて
+N（期間）+　を通して / を通じて	Sustantivo (periodo) + を通して / を通じて
+V（辞書形） + 一方だ	Verbo (forma de diccionario) + 一方だ
+Nの + 一方だ	Sustantivo + の + 一方だ
+普通形 + 上に	Forma simple + 上に
+V（普）+上に	Verbo (forma simple) + 上に
+イA（普） + 上に	Adjetivo en い (forma simple) + 上に
+ナAな + 上に	Adjetivo en な + な + 上に
+ナAである + 上に	Adjetivo en な + である + 上に
+Nの + 上に	Sustantivo + の + 上に
+Nである + 上に	Sustantivo + である + 上に
+V（ます形）~~ます~~ + 合う	Verbo (forma ます) ~~ます~~ + 合う
+V（普通形）+ 場合	Verbo (forma simple) + 場合
+イA（普通形）+ 場合	Adjetivo en い (forma simple) + 場合
+ナA（普通形） + 場合　※ナAな ＋ 場合	Adjetivo en な (forma simple) + 場合. Nota: adjetivo en な + な + 場合
+N（普通形） + 場合　※Nの + 場合	Sustantivo (forma simple) + 場合. Nota: sustantivo + の + 場合
+数量 + は	Cantidad + は
+Vている + 最中に	Verbo + ている + 最中に
+Nの + 最中に	Sustantivo + の + 最中に
+V（ます形）~~ます~~ + 直す	Verbo (forma ます) ~~ます~~ + 直す
+Vている	Verbo + ている
+V（た形） + 結果	Verbo (forma た) + 結果
+Nの + 結果	Sustantivo + の + 結果
+V（ます形）~~ます~~ + 込む	Verbo (forma ます) ~~ます~~ + 込む
+V（辞書形）+ 途中に / 途中で	Verbo (forma de diccionario) + 途中に / 途中で
+N + の途中に / の途中で	Sustantivo + の途中に / の途中で
+V（ます形）~~ます~~ + 通す	Verbo (forma ます) ~~ます~~ + 通す
+V(ます形)~~ます~~	Verbo (forma ます) ~~ます~~
+イAく	Adjetivo en い (〜く)
+ナAで / であり	Adjetivo en な + で / であり
+Nで / であり	Sustantivo + で / であり
+V（辞書形 / タ形） + 際に	Verbo (forma de diccionario / forma た) + 際に
+N + の際に	Sustantivo + の際に
+普通形 + だろう	Forma simple + だろう
+N + らしい	Sustantivo + らしい
+N + らしく	Sustantivo + らしく
+疑問詞 + V（タ）+ らいいですか。	Interrogativo + verbo (forma た) + らいいですか。
+V（て形） + くる	Verbo (forma て) + くる
+V（普通形）かどうか、〜	Verbo (forma simple) + かどうか、〜
+イA（普通形）かどうか、〜	Adjetivo en い (forma simple) + かどうか、〜
+ナA（普通形）~~だ~~かどうか、〜 　 ※ナA~~だ~~	Adjetivo en な (forma simple) ~~だ~~かどうか、〜. Nota: adjetivo en な ~~だ~~
+N（普通形）~~だ~~かどうか、〜　　※N~~だ~~	Sustantivo (forma simple) ~~だ~~かどうか、〜. Nota: sustantivo ~~だ~~
+V（普通形） + かもしれない	Verbo (forma simple) + かもしれない
+イA（普通形）+かもしれない	Adjetivo en い (forma simple) + かもしれない
+ナA（普通形）~~だ~~ + かもしれない	Adjetivo en な (forma simple) ~~だ~~ + かもしれない
+N（普通形）~~だ~~ + かもしれない	Sustantivo (forma simple) ~~だ~~ + かもしれない
+N + がします	Sustantivo + がします
+V（辞書形 / ナイ形）+ ことがある / 〜こともある	Verbo (forma de diccionario / forma ない) + ことがある / 〜こともある
+V（辞書形 / ナイ形）+ことにする	Verbo (forma de diccionario / forma ない) + ことにする
+V（辞書形）+ことになる	Verbo (forma de diccionario) + ことになる
+V（ナイ形）+ことになる	Verbo (forma ない) + ことになる
+V（使役形のて形） + ください	Verbo (forma て del causativo) + ください
+V（普通形）+ し	Verbo (forma simple) + し
+イA（普通形） +　し	Adjetivo en い (forma simple) + し
+ナA（普通形） +　し	Adjetivo en な (forma simple) + し
+N（普通形） +　し	Sustantivo (forma simple) + し
+Noun + しか	Sustantivo + しか
+Number + counter + しか	Número + contador + しか
+V（ます形）~~ます~~ + すぎる	Verbo (forma ます) ~~ます~~ + すぎる
+イA~~い~~ + すぎる	Adjetivo en い ~~い~~ + すぎる
+ナA + すぎる	Adjetivo en な + すぎる
+普通形 + そうです	Forma simple + そうです
+イA + そうです	Adjetivo en い + そうです
+イA + くなさそうです	Adjetivo en い + くなさそうです
+ナA + そうです	Adjetivo en な + そうです
+ナA + じゃなさそう	Adjetivo en な + じゃなさそう
+V（ます形）~~ます~~ + そうです	Verbo (forma ます) ~~ます~~ + そうです
+V（タ形） + ばかり	Verbo (forma た) + ばかり
+V（辞書形） + ために	Verbo (forma de diccionario) + ために
+V（タ形）+ らどうですか。	Verbo (forma た) + らどうですか。
+N + って	Sustantivo + って
+V（ます形）~~ます~~ + つづける	Verbo (forma ます) ~~ます~~ + つづける
+V（辞書形 / ナイ形） + つもりだ	Verbo (forma de diccionario / forma ない) + つもりだ
+V（て形） + ある	Verbo (forma て) + ある
+V（て形） + いく	Verbo (forma て) + いく
+V（て形） + いただけませんか	Verbo (forma て) + いただけませんか
+V（て形） + おく	Verbo (forma て) + おく
+Vて + くる	Verbo + て + くる
+V（て形） + しまう	Verbo (forma て) + しまう
+V（て形）+ みる	Verbo (forma て) + みる
+V（て形） + も	Verbo (forma て) + も
+イA + くても	Adjetivo en い + くても
+なA + でも	Adjetivo en な + でも
+N + でも	Sustantivo + でも
+V（て形）	Verbo (forma て)
+イAくて	Adjetivo en い (〜くて)
+ナAで	Adjetivo en な + で
+Nで （Nは地震や台風、火事などのよくない単語が来る）	Sustantivo + で (el sustantivo es algo malo, como 地震 (terremoto), 台風 (tifón) o 火事 (incendio))
+V（普通形） + でしょう	Verbo (forma simple) + でしょう
+イA（普通形） + でしょう	Adjetivo en い (forma simple) + でしょう
+ナA（普通形）+ でしょう　※ナA~~な~~ + でしょう	Adjetivo en な (forma simple) + でしょう. Nota: adjetivo en な ~~な~~ + でしょう
+N（普通形）+ でしょう　※N~~だ~~ + でしょう	Sustantivo (forma simple) + でしょう. Nota: sustantivo ~~だ~~ + でしょう
+V（辞書形 / ナイ形）+ と	Verbo (forma de diccionario / forma ない) + と
+イAい + と	Adjetivo en い + と
+ナAだ + と	Adjetivo en な + だ + と
+Nだ + と	Sustantivo + だ + と
+N1 + という + N2	Sustantivo 1 + という + sustantivo 2
+① V（辞書形）+ところだ。	① Verbo (forma de diccionario) + ところだ。
+② V（て形）いる + ところだ。	② Verbo (forma て) + いる + ところだ。
+③ V（た形）+ ところだ。	③ Verbo (forma た) + ところだ。
+なかなか + V（否定形）	なかなか + verbo (forma negativa)
+V（ます形）~~ます~~ + なさい	Verbo (forma ます) ~~ます~~ + なさい
+ex. たべる → たべ(ます) + なさい = たべなさい	Por ejemplo: たべる → たべ (forma ます) + なさい = たべなさい
+① 普通形 + なら	① Forma simple + なら
+② N + なら	② Sustantivo + なら
+③ N + なら	③ Sustantivo + なら
+V（ます形）~~ます~~ + にくい	Verbo (forma ます) ~~ます~~ + にくい
+N + にする	Sustantivo + にする
+普通形 + ので	Forma simple + ので
+V（普通形） + のに	Verbo (forma simple) + のに
+イAい + のに	Adjetivo en い + のに
+ナA + のに	Adjetivo en な + のに
+N +　なのに	Sustantivo + なのに
+V（辞書形） + のに	Verbo (forma de diccionario) + のに
+N + に	Sustantivo + に
+V(普通形) +　のは	Verbo (forma simple) + のは
+N + なのは	Sustantivo + なのは
+イA + のは	Adjetivo en い + のは
+ナAな + のは	Adjetivo en な + な + のは
+(**事実**) +のは + (**説明、理由、強調したいこと**) です。	(**Hecho**) + のは + (**explicación, motivo o lo que se quiere recalcar**) + です。
+V（ます形）~~ます~~ + 始める	Verbo (forma ます) ~~ます~~ + 始める
+V（普通形）+ はずだ	Verbo (forma simple) + はずだ
+イA（普通形）+ はずだ	Adjetivo en い (forma simple) + はずだ
+ナA（普通形） + はずだ　※ ナAな + はずだ / ナAである + はずだ	Adjetivo en な (forma simple) + はずだ. Nota: adjetivo en な + な + はずだ / adjetivo en な + である + はずだ
+N（普通形）+はずだ　※ Nの + はずだ / Nである + はずだ	Sustantivo (forma simple) + はずだ. Nota: sustantivo + の + はずだ / sustantivo + である + はずだ
+V（ba form）	Verbo (forma ば)
+イA + ければ / イA + なければ	Adjetivo en い + ければ / adjetivo en い + なければ
+ナA + ならば / ナA + でなければ	Adjetivo en な + ならば / adjetivo en な + でなければ
+N + ならば / N ＋でなければ	Sustantivo + ならば / sustantivo + でなければ
+V（て形） + ばかり	Verbo (forma て) + ばかり
+N + ばかり	Sustantivo + ばかり
+N + ほど〜ない	Sustantivo + ほど〜ない
+V（辞書形）+ までに	Verbo (forma de diccionario) + までに
+N（時間 / 日付）+ までに	Sustantivo (hora o fecha) + までに
+V（タ形 / ナイ形） + まま	Verbo (forma た / forma ない) + まま
+イAい + まま	Adjetivo en い + まま
+ナAな + まま	Adjetivo en な + な + まま
+Nの + まま	Sustantivo + の + まま
+V（普通形） + みたいだ	Verbo (forma simple) + みたいだ
+イA（普通形）+ みたいだ	Adjetivo en い (forma simple) + みたいだ
+ナA + みたいだ	Adjetivo en な + みたいだ
+N + みたいだ	Sustantivo + みたいだ
+V（普通形） + みたいな / みたいに	Verbo (forma simple) + みたいな / みたいに
+N + みたいな / みたいに	Sustantivo + みたいな / みたいに
+V（ます形）~~ます~~ + やすい	Verbo (forma ます) ~~ます~~ + やすい
+V（普通形） + ようです	Verbo (forma simple) + ようです
+イA（普通形）+ ようです	Adjetivo en い (forma simple) + ようです
+ナA（普通形）+ ようです　※ナAな + ようです	Adjetivo en な (forma simple) + ようです. Nota: adjetivo en な + な + ようです
+N（普通形）+ ようです ※Nの + ようです	Sustantivo (forma simple) + ようです. Nota: sustantivo + の + ようです
+V（意向形） + と思う	Verbo (forma volitiva) + と思う
+V（意向形） + と思っています	Verbo (forma volitiva) + と思っています
+V（普通形） + ような / ように	Verbo (forma simple) + ような / ように
+Nの + ような / ように	Sustantivo + の + ような / ように
+V（辞書形 / ナイ形）+ ようにしている	Verbo (forma de diccionario / forma ない) + ようにしている
+V（辞書形）+ ようにする	Verbo (forma de diccionario) + ようにする
+V（ない形）+ ようにする	Verbo (forma ない) + ようにする
+V（辞書形）+ ようになる	Verbo (forma de diccionario) + ようになる
+V（ない形）なくなる	Verbo (forma ない) + なくなる
+V（辞書形） + ように	Verbo (forma de diccionario) + ように
+V（ナイ形）+ ように	Verbo (forma ない) + ように
+**Vは無意志動詞（見える、聞こえる、わかる、なおる、可能動詞など）**	**Nota: el verbo no es de voluntad (見える, 聞こえる, わかる, なおる, verbos en forma potencial, etc.)**
+V（普通形）＋らしい	Verbo (forma simple) + らしい
+イA（普通形）＋らしい	Adjetivo en い (forma simple) + らしい
+ナA（普通形）＋らしい　※ナA~~だ~~ + らしい	Adjetivo en な (forma simple) + らしい. Nota: adjetivo en な ~~だ~~ + らしい
+N（普通形）+ らしい ※N~~だ~~ + らしい	Sustantivo (forma simple) + らしい. Nota: sustantivo ~~だ~~ + らしい
+V（辞書形） + 予定だ	Verbo (forma de diccionario) + 予定だ
+N + の予定だ	Sustantivo + の予定だ
+V（ます形）~~ます~~ + 出す	Verbo (forma ます) ~~ます~~ + 出す
+V（辞書形）+ 必要がある	Verbo (forma de diccionario) + 必要がある
+数字 + 助数詞 + も	Número + contador + も
+V（た形） + ほうがいい	Verbo (forma た) + ほうがいい
+V（ナイ形） + ほうがいい	Verbo (forma ない) + ほうがいい
+V（自動詞のテ形）+ いる	Verbo (forma て de un verbo intransitivo) + いる
+V（ます形）~~ます~~ + 終わる	Verbo (forma ます) ~~ます~~ + 終わる
+V（普通形） + 間	Verbo (forma simple) + 間
+イAい + 間	Adjetivo en い + 間
+ナAな + 間	Adjetivo en な + な + 間
+Nの + 間	Sustantivo + の + 間
+普通形 + 間に	Forma simple + 間に
+イAく +　する	Adjetivo en い (〜く) + する
+ナAに +　する	Adjetivo en な + に + する
+疑問詞 + V（普通形）か、〜	Interrogativo + verbo (forma simple) + か、〜
+疑問詞 + イA（普通形）か、〜	Interrogativo + adjetivo en い (forma simple) + か、〜
+疑問詞 + ナA（普通形）~~だ~~か、〜 　 ※ナA~~だ~~	Interrogativo + adjetivo en な (forma simple) ~~だ~~か、〜. Nota: adjetivo en な ~~だ~~
+疑問詞 + N（普通形）~~だ~~か、〜　　※N~~だ~~	Interrogativo + sustantivo (forma simple) ~~だ~~か、〜. Nota: sustantivo ~~だ~~
+V~~マス~~ + ながら	Verbo ~~マス~~ + ながら
+Vには原則、瞬間動詞が使えない。	Nota: en principio, no se pueden usar verbos de acción instantánea.
+V（タ形) + あとで	Verbo (forma た) + あとで
+N + のあとで	Sustantivo + のあとで
+あまり + V（否定形）	あまり + verbo (forma negativa)
+あまり + イA（否定形）	あまり + adjetivo en い (forma negativa)
+あまり + ナA（否定形）	あまり + adjetivo en な (forma negativa)
+文１ + から + 文２	Frase 1 + から + frase 2
+N + がいちばん	Sustantivo + がいちばん
+N + が欲しい	Sustantivo + が欲しい
+V(ます形)~~ます~~ + たい	Verbo (forma ます) ~~ます~~ + たい
+V1（タ形）+ り + V2 （タ形）+ り	Verbo 1 (forma た) + り + verbo 2 (forma た) + り
+N + だけ	Sustantivo + だけ
+数字 + 助数詞 + だけ	Número + contador + だけ
+V（て形）+ から	Verbo (forma て) + から
+V(て形) + はいけない。	Verbo (forma て) + はいけない。
+V(て形) + てもいいですか	Verbo (forma て) + てもいいですか
+V（普通形）+ でしょう	Verbo (forma simple) + でしょう
+イA（普通形）+でしょう	Adjetivo en い (forma simple) + でしょう
+ナA（普通形）+ でしょう 　※ナA~~な~~ + でしょう	Adjetivo en な (forma simple) + でしょう. Nota: adjetivo en な ~~な~~ + でしょう
+N（普通形） + でしょう　※N~~だ~~ + でしょう	Sustantivo (forma simple) + でしょう. Nota: sustantivo ~~だ~~ + でしょう
+V（普） + とき	Verbo (forma simple) + とき
+イAい + とき	Adjetivo en い + とき
+ナAな + とき	Adjetivo en な + な + とき
+N + のとき	Sustantivo + のとき
+V（普通形） + と思う	Verbo (forma simple) + と思う
+イA（普通形） + と思う	Adjetivo en い (forma simple) + と思う
+ナA（普通形） + と思う	Adjetivo en な (forma simple) + と思う
+N（普通形） + と思う	Sustantivo (forma simple) + と思う
+どんな + N	どんな + sustantivo
+V(ない形) + ないで	Verbo (forma ない) + ないで
+V(ない形) + ないでください	Verbo (forma ない) + ないでください
+V（ナイ形）な~~い~~ + くてもいい	Verbo (forma ない) + な~~い~~ + くてもいい
+V（ナイ形)な~~い~~ + ければならない	Verbo (forma ない) + な~~い~~ + ければならない
+イAく ＋ なる	Adjetivo en い (〜く) + なる
+ナAに + なる	Adjetivo en な + に + なる
+Nに + なる	Sustantivo + に + なる
+N1は　N2より　Adjectiveです	Sustantivo 1 + は + sustantivo 2 + より + adjetivo + です
+N + はどうですか	Sustantivo + はどうですか
+V（ます形）ま~~す~~ + しょう	Verbo (forma ます) + ま~~す~~ + しょう
+V(ます形)ま~~す~~ + しょうか	Verbo (forma ます) + ま~~す~~ + しょうか
+V(ます形)ま~~す~~ + せんか	Verbo (forma ます) + ま~~す~~ + せんか
+V（肯定形 + 過去形）	Verbo (forma afirmativa + pasado)
+N + をください	Sustantivo + をください
+V（辞書形）+ 前に	Verbo (forma de diccionario) + 前に
+N + の前に	Sustantivo + の前に
+N（期間） + 前に	Sustantivo (periodo) + 前に
+V(ます形)~~ます~~ + 方	Verbo (forma ます) ~~ます~~ + 方
+N（場所）へ + V（ます形）~~ます~~　+ に行きます / 来ます / 帰ります	Sustantivo (lugar) + へ + verbo (forma ます) ~~ます~~ + に行きます / 来ます / 帰ります
+N1（場所）へ + N2　+ に行きます / 来ます / 帰ります ※N2はする動詞のN	Sustantivo 1 (lugar) + へ + sustantivo 2 + に行きます / 来ます / 帰ります. Nota: el sustantivo 2 es de los que forman verbo con する

@@ -268,7 +268,6 @@ def test_an_english_line_inside_a_japanese_field_is_still_subordinated():
 @pytest.mark.parametrize(
     "source",
     [
-        "bunpou",
         "bunpro",
         "dojg",
         "donna_toki",

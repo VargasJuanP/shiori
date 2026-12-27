@@ -26,6 +26,7 @@ from bugd.headword_readings import CATALOG as READING_CATALOG, apply_catalog, lo
 from bugd.imabi_lookup import DEFAULT_CATALOG, apply_lookups, load_catalog, restore_lessons
 from bugd.pipeline import entry_to_json
 from bugd.popup_lookup import DEFAULT_OVERRIDES, apply_popup_lookups, load_overrides
+from bugd.retired_headwords import CATALOG as RETIRED_CATALOG, keep_retired, load_catalog as load_retired
 from bugd.sources import get_extractor, source_names
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -63,6 +64,7 @@ def main() -> int:
     indexed = apply_lookups(indexed, load_catalog())
     indexed = apply_popup_lookups(indexed, load_overrides())
     indexed = apply_catalog(indexed, load_reading_catalog())
+    indexed = keep_retired(indexed, load_retired())
     english = english_corpus(indexed, cache)  # Completeness gate, before writing any files.
     requests = collect_requests([p for e in indexed["entries"] for p in e["contributions"]])
     cache = cache_to_json({"promptVersion": cache["promptVersion"],
@@ -77,7 +79,7 @@ def main() -> int:
         (args.output / name).write_bytes(raw)
         manifest["files"][name] = {"sha256": hashlib.sha256(raw).hexdigest(), "byteCount": len(raw)}
     for path in (DEFAULT_CATALOG, DEFAULT_OVERRIDES, DEFAULT_CATALOG.with_name("published-headwords.json"),
-                 READING_CATALOG):
+                 READING_CATALOG, RETIRED_CATALOG):
         raw = path.read_bytes()
         if path.parent.resolve() != args.output.resolve():
             (args.output / path.name).write_bytes(raw)

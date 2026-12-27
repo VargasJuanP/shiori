@@ -23,6 +23,7 @@ from bugd.headword_readings import apply_catalog, load_catalog as load_reading_c
 from bugd.imabi_lookup import apply_lookups, load_catalog, restore_lessons
 from bugd.popup_lookup import apply_popup_lookups, load_overrides
 from bugd.pipeline import run_build
+from bugd.retired_headwords import keep_retired, load_catalog as load_retired
 from bugd.website import build_site
 from bugd.site_links import SITE_URL
 
@@ -33,7 +34,7 @@ def read_json(path: pathlib.Path) -> dict:
 
 
 def project(corpus: dict, directory: pathlib.Path, manifest: dict) -> dict:
-    """Apply the committed IMABI, popup and reading catalogs, in publication order."""
+    """Apply the committed IMABI, popup, reading and retired-headword catalogs, in publication order."""
     corpus = restore_lessons(corpus, directory.parents[1] / "data/sources/imabi",
                              manifest.get("restoredImabiLessons", []))
     if "imabi-lookups.json" in manifest["files"]:
@@ -42,6 +43,8 @@ def project(corpus: dict, directory: pathlib.Path, manifest: dict) -> dict:
         corpus = apply_popup_lookups(corpus, load_overrides(directory / "popup-overrides.json"))
     if "headword-readings.json" in manifest["files"]:
         corpus = apply_catalog(corpus, load_reading_catalog(directory / "headword-readings.json"))
+    if "retired-headwords.json" in manifest["files"]:
+        corpus = keep_retired(corpus, load_retired(directory / "retired-headwords.json"))
     return corpus
 
 

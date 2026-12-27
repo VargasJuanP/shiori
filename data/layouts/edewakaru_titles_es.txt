@@ -1,0 +1,187 @@
+# What the title of a 絵でわかる日本語 post says about the use, in Spanish. Notes that are patterns (Nの手前) stay as they are.
+疑問詞＋かというと	palabra interrogativa＋かというと
+残念	lástima
+同情・批判	compasión o crítica
+勝てない	no poder superar
+不必要	no hace falta
+状況	situación
+話題転換	cambio de tema
+様子	aspecto o manera
+当然	lo natural
+非難	reproche
+並列	enumeración
+慣用的表現	expresiones fijas
+段階	etapa
+否定意志	intención negativa
+時間	tiempo
+お詫び・感謝	disculpa o agradecimiento
+無意識	sin darse cuenta
+不確か	sin certeza
+尚更	aún más
+決意	determinación
+手段	medio
+期限	plazo
+人＋ごとき	persona＋ごとき
+自然に〜	de forma natural
+逆接	contraste
+様態	aspecto o estado
+否定推量	conjetura negativa
+上級編	nivel avanzado
+誘いかけ	invitación
+伝聞	información de oídas
+切断	cortar
+極限状態	estado extremo
+確認	confirmación
+信念	convicción
+反事実	contrario a la realidad
+内部移動	movimiento hacia dentro
+長時間	durante mucho tiempo
+はっきりしない	falta de claridad
+例	ejemplo
+目的	objetivo
+数量＋は	cantidad＋は
+理由	motivo
+方法	método
+強調	énfasis
+標準との比較	comparación con lo normal
+立場・観点	posición o punto de vista
+立場	posición
+判断	juicio
+基準	criterio
+並行	en paralelo
+変化	cambio
+同時	simultaneidad
+指示	instrucción
+程度	grado
+限定	límite
+軽視	menosprecio
+一般的考え方	idea general
+典型	lo típico
+一番	lo mejor
+直前	justo antes
+過去の回想	recuerdo del pasado
+説明文	explicación
+謙遜	modestia
+軽視・軽蔑	menosprecio o desprecio
+期間	periodo
+いい結果	buen resultado
+悪い結果	mal resultado
+対象	destinatario u objeto
+対比	contraposición
+付随	acompañamiento
+手段・仲介	medio o intermediario
+例示	ejemplo ilustrativo
+いつもと違う	distinto de lo habitual
+悪いことの発生	cuando ocurre algo malo
+全面否定	negación total
+扱い	dar por hecho
+予定	plan
+範囲	alcance
+限界	límite máximo
+連想	asociación de ideas
+直前・意志動詞	justo antes, verbo volitivo
+試み	intento
+直前・無意志動詞	justo antes, verbo no volitivo
+命令	orden
+準備完了	listo para hacerse
+比率	proporción
+手本	demostración
+比況	comparación
+五感推量	conjetura por los sentidos
+交換条件	a cambio de algo
+反面	la otra cara
+代用	sustitución
+推量	conjetura
+想起	recordar algo
+後悔	arrepentimiento
+状態継続時	mientras dura un estado
+受身文の動作主	agente de la pasiva
+単位	unidad
+一緒	juntos
+納得	caer en la cuenta
+原因・理由	causa o motivo
+区別・場合	distinción o caso
+途中	a medias
+同時進行動作	acciones simultáneas
+完了	acción completada
+決定	decisión
+確認・質問	confirmación o pregunta
+中級編	nivel intermedio
+実質名詞	sustantivo con significado propio
+本来の性質	naturaleza propia
+感慨	emoción
+数量詞＋くらい	cantidad＋くらい
+勧め	recomendación
+依頼	petición
+形容詞＋にする	adjetivo＋にする
+意志・計画	intención o plan
+数量詞＋する	cantidad＋する
+対の動作	par de acciones
+放置	dejar tal cual
+原因	causa
+手伝う	ayudar
+自責	culparse a uno mismo
+感情の原因	causa de una emoción
+許可・放任	permiso o dejar hacer
+強制・指示	obligación o instrucción
+遠ざかる移動	movimiento que se aleja
+移動時の状態	estado al desplazarse
+近づく移動	movimiento que se acerca
+評価	valoración
+必要	necesidad
+用途	uso
+順序	orden de las acciones
+可能	posibilidad
+能力	capacidad
+数量詞＋ばかり	cantidad＋ばかり
+継続	continuación
+関係	relación
+第三者の行為	acción de un tercero
+可能性	posibilidad de que ocurra
+名詞化	como sustantivo
+残念・後悔	lástima o arrepentimiento
+いつもの状態	estado habitual
+進行中	en curso
+経験	experiencia
+結果の状態	estado resultante
+繰り返し	repetición
+外見	apariencia
+数量詞＋目	cantidad＋目
+装身	lo que se lleva puesto
+出現	aparición
+継起	acciones sucesivas
+変化の進行	avance de un cambio
+消滅	desaparición
+名前	nombre
+職業	profesión
+発生・開始	surgimiento o comienzo
+文法	gramática
+形容詞・名詞	adjetivos y sustantivos
+動詞	verbos
+同意	acuerdo
+半信半疑	entre creer y dudar
+数量	cantidad
+大部分	la mayor parte
+感嘆	exclamación
+反語	pregunta retórica
+呼びかけ	para llamar la atención
+引用	cita
+主題・定義	tema o definición
+説明	explicación
+場面	escena o momento
+絶対	pase lo que pase
+否定	negación
+なん＋助数詞＋となく	なん＋contador＋となく
+意志動詞	verbo volitivo
+無意志動詞	verbo no volitivo
+比喩	comparación figurada
+興味を失う	perder el interés
+独立	independizarse
+制限なし	sin límite
+もう＋否定的表現	もう＋expresión negativa
+肯定的用法	uso positivo
+否定的用法	uso negativo
+不満	descontento
+不注意・失敗	descuido o error
+不注意・生理現象	descuido o reacción del cuerpo
+感情	emoción

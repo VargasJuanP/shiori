@@ -1,0 +1,237 @@
+# English word or phrase of the formulas and details of Bunpro, and its Spanish
+Verb	Verbo
+Verbs	Verbos
+Noun	Sustantivo
+Adjective	Adjetivo
+Adj	Adjetivo
+Phrase	Frase
+stem	raíz
+Examples	Ejemplos
+Exceptions	Excepciones
+Exception	Excepción
+Number	Número
+Counter	Contador
+Number/counter	Número o contador
+Giver	Quien da
+Object	Objeto
+Recipient	Quien recibe
+Particle	Partícula
+Particles	Partículas
+Negative	Negativo
+WH-Word	Interrogativo
+Antonym	Antónimo
+Less common patterns	Combinaciones menos frecuentes
+More common patterns	Combinaciones más frecuentes
+Most common pattern	La combinación más frecuente
+Verbs like	Verbos como
+Politeness Levels	Niveles de cortesía
+Levels of politeness	Niveles de cortesía
+Result	Resultado
+Demonstrative	Demostrativo
+Demonstrative noun	Pronombre demostrativo
+Recipient and Object are Nouns	Quien recibe y el objeto son sustantivos
+Adverb	Adverbio
+Desired Outcome	Resultado deseado
+limited to	limitado a
+Negative Result	Resultado negativo
+Place	Lugar
+place	lugar
+Polite	Cortés
+Question	Pregunta
+Any	Cualquiera
+Transitive	Transitivo
+Intransitive	Intransitivo
+Amount	Cantidad
+Number/Amount	Número o cantidad
+Conjugations	Conjugaciones
+Question Word	Palabra interrogativa
+causative	causativo
+Reason	Motivo
+Task	Tarea
+Target	Destinatario
+Sentence	Oración
+Action	Acción
+Sentence topic	Tema de la oración
+Quotation	Cita
+Quote	Cita
+Past	Pasado
+Past Tense	Pasado
+Set Expressions	Expresiones hechas
+Set expression	Expresión hecha
+or	o
+and	y
+casual	informal
+To intend not to	Tener la intención de no hacer algo
+To have no intention of	No tener ninguna intención de hacer algo
+To drop	Dejar caer
+To fall	Caer
+To attach	Poner
+To be attached	Estar puesto
+To find	Encontrar
+To be found	Encontrarse
+To lower	Bajar algo
+To be lowered	Bajar
+Wishing for others	Un deseo para otras personas
+Wishing for oneself	Un deseo para uno mismo
+Price	Precio
+Category	Categoría
+Mostly found in literary/written language	Sobre todo en lengua literaria o escrita
+Mostly found in spoken language	Sobre todo en lengua hablada
+New Topic	Tema nuevo
+The same Adjective	El mismo adjetivo
+Reason for	Motivo de
+Chapter	Capítulo
+Comment	Comentario
+The same Verb has to be repeated	Hay que repetir el mismo verbo
+The same verb has to be repeated	Hay que repetir el mismo verbo
+Less common	Menos frecuente
+Option	Opción
+Chinese Origin	De origen chino
+Western Origin	De origen occidental
+Can't help but want to	No poder evitar querer
+Very	Muy
+Extremely	Extremadamente
+Negative Situation	Situación negativa
+Time-Related Expression	Expresión de tiempo
+Time Expression	Expresión de tiempo
+Season	Estación
+More common pairings	Combinaciones más frecuentes
+Less common pairings	Combinaciones menos frecuentes
+Pronounced	Se pronuncia
+Non-Past Form	Forma de no pasado
+Non-Past Negative Form	Forma negativa de no pasado
+Past Form	Forma de pasado
+Past Negative Form	Forma negativa de pasado
+Polite Non-Past Form	Forma cortés de no pasado
+Polite Non-Past Negative Form	Forma cortés negativa de no pasado
+Polite Past Form	Forma cortés de pasado
+Polite Past Negative Form	Forma cortés negativa de pasado
+Subject	Sujeto
+Previously mentioned	Ya mencionado
+Tentative	Suposición
+Starting Point	Punto de partida
+Ending Point	Punto final
+Note	Nota
+Set of Elements	Conjunto de elementos
+Suggestion	Sugerencia
+Pronoun	Pronombre
+Timeframe	Periodo
+Number of Times	Número de veces
+Negative Forms	Formas negativas
+Decade of age	Década de edad
+Decade	Década
+Degree	Grado
+Potential	Potencial
+Additional Information	Información adicional
+and so on	etc.
+Expectation	Expectativa
+Unexpected Result	Resultado inesperado
+Verb or Noun has to be repeated	Hay que repetir el verbo o el sustantivo
+Definition	Definición
+Toward	Hacia
+In regard to	Respecto a
+In contrast to	En contraste con
+Situation	Situación
+Solution	Solución
+Preferred Choice	Opción preferida
+Summary	Resumen
+Little by little	Poco a poco
+Some	Algunos
+every	cada
+Section	Apartado
+Act as if	Actuar como si
+pretend	fingir
+be convinced	estar convencido
+Cause	Causa
+possession	posesión
+Outcome	Resultado
+Topic	Tema
+Method	Método
+or Noun	o sustantivo
+or Verb	o verbo
+Even if	Aunque
+No matter what	Pase lo que pase
+Whether or not	Tanto si… como si no
+going back and forth	ir y venir
+rising and falling	subir y bajar
+bobbing	flotar subiendo y bajando
+coming in and out of sight	aparecer y desaparecer de la vista
+from	de
+struggling with	forcejear
+neck-and-neck	muy igualados
+give-and-take	ayuda mutua
+pull and be pulled	tirar y ser tirado
+lead changing many times	ir adelantándose una y otra vez
+sooner or later	tarde o temprano
+more or less	más o menos
+to a greater or lesser extent	en mayor o menor medida
+good or bad	bueno o malo
+for better or worse	para bien o para mal
+Common	Frecuente
+Generally not used in modern language	Por lo general no se usa en la lengua actual
+Less formal	Menos formal
+volitional	volitiva
+Non-past	No pasado
+Part of Speech	Categoría
+Word Type	Tipo de palabra
+Register	Registro
+Rare Kanji	Kanji poco usado
+Standard	Estándar
+Formal	Formal
+Casual	Informal
+Expression	Expresión
+Case Marking Particle	Partícula de caso
+Auxiliary Verb	Verbo auxiliar
+Independent Word	Palabra independiente
+Dependent Word	Palabra dependiente
+Sentence Ending Particle	Partícula final
+Conjunctive Particle	Partícula conjuntiva
+Adjectival Noun	Adjetivo nominal
+Adverbial Particle	Partícula adverbial
+Fixed Adjective	Adjetivo invariable
+Ordinary	Común
+Linking Particle	Partícula de enlace
+Dictionary Form	Forma de diccionario
+Adverb Phrase	Locución adverbial
+Informal Speech	Habla informal
+Adjective + Conjunctions	Adjetivo + conjunciones
+Particle / Auxiliary Verb	Partícula / verbo auxiliar
+# Whole lines
+Demonstrative noun (located away from *both* the speaker and the listener)	Pronombre demostrativo (algo lejos *tanto* de quien habla *como* de quien escucha)
+**Place** separated from *both* the speaker and the listener	**Lugar** alejado *tanto* de quien habla *como* de quien escucha
+**Place** near the speaker	**Lugar** cerca de quien habla
+**Place** near the listener, Previously mentioned **place**	**Lugar** cerca de quien escucha, **lugar** ya mencionado
+(\*) Verbs like {言|い}う、{聞|き}く、{思|おも}う、{考|かんが}える、{仮定|かてい}する and the like are used	(\*) Se usan verbos como {言|い}う, {聞|き}く, {思|おも}う, {考|かんが}える, {仮定|かてい}する, etc.
+(\*) Only verbs in short (plain) form can modify nouns. Do not use polite-ます.	(\*) Solo los verbos en forma corta (simple) pueden modificar a un sustantivo. No uses la forma cortés en ます.
+Noun + **の** + (previously mentioned noun)	Sustantivo + **の** + (sustantivo ya mencionado)
+Note: The previously mentioned noun is dropped.	Nota: se omite el sustantivo ya mencionado.
+(\*) The い can be omitted in casual language.	(\*) En el habla informal se puede omitir la い.
+(\*) column in the kana chart	(\*) columna de la tabla de kana
+(\*\*) H sound becomes P sound	(\*\*) el sonido H pasa a P
+(\*) Used when Verb［て］ends with で	(\*) Se usa cuando la forma en て del verbo termina en で
+*Could you not*	*¿Podrías no…?*
+¹ お, limited to ［する］Verbs like: {電話|でんわ}する、{勉強|べんきょう}する、{散歩|さんぽ}する	¹ お solo con algunos verbos en する, como {電話|でんわ}する, {勉強|べんきょう}する, {散歩|さんぽ}する
+There are multiple levels of politeness for the て-form of なさる	La forma en て de なさる tiene varios niveles de cortesía
+¹ {見|み}れる、ら{抜|ぬ}き{言葉|ことば} (casual). Some may consider it not grammatical.	¹ {見|み}れる, ら{抜|ぬ}き{言葉|ことば} (informal). Hay quien la considera incorrecta.
+¹ {見|み}れます、ら{抜|ぬ}き{言葉|ことば} (casual). Some may consider it not grammatical.	¹ {見|み}れます, ら{抜|ぬ}き{言葉|ことば} (informal). Hay quien la considera incorrecta.
+1. Number + Counter + **ずつ** *(Per/Each/At time)*	1. Número + Contador + **ずつ** *(por / cada uno / cada vez)*
+**せっかく** + の + Noun (of Event)	**せっかく** + の + Sustantivo (de un acontecimiento)
+(\*) For negative, past and negative past forms, only conjugations of える are used	(\*) En las formas negativa, de pasado y negativa de pasado solo se usan las conjugaciones de える
+¹ For polite forms, only conjugations of える are used	¹ En las formas corteses solo se usan las conjugaciones de える
+¹ However if you really have to be polite, then it is better to not use っこない.	¹ Aun así, si de verdad tienes que ser cortés, es mejor no usar っこない.
+と**つ**おい**つ** (from {取|と}り**つ**{置|お}き**つ**) - wavering between	と**つ**おい**つ** (de {取|と}り**つ**{置|お}き**つ**) - dudar entre varias opciones
+{矯|た}め**つ**{眇|すが}め**つ** - taking a good look	{矯|た}め**つ**{眇|すが}め**つ** - mirar algo con detalle desde todos los ángulos
+{差|さ}し**つ**{差|さ}され**つ** - taking turns filling cups	{差|さ}し**つ**{差|さ}され**つ** - servirse la bebida el uno al otro
+¹ Particles を and が cannot be used in this case	¹ En este caso no se pueden usar las partículas を y が
+which is generally limited to	que por lo general se limita a
+(\*) Verb has to be volitional (can be controlled by the will of a doer)	(\*) El verbo tiene que ser de voluntad (algo que quien actúa puede controlar)
+Used with a limited set of expressions	Se usa con un conjunto limitado de expresiones
+・Generally not used in modern language	・Por lo general no se usan en la lengua actual
+where A and B can be Noun, い [Adjective], な [Adjective] or Verb	donde A y B pueden ser un sustantivo, un adjetivo en い, un adjetivo en な o un verbo
+Anyone	Cualquiera
+だれ**でも** - **Any**one	だれ**でも** - **Cualquier** persona
+どこ**でも** - **Any**where	どこ**でも** - **Cualquier** lugar
+Near The Speaker	Cerca de quien habla
+thing	cosa
+time	tiempo
+Uncommon/sometimes used in literary language	Poco común; a veces se usa en el lenguaje literario

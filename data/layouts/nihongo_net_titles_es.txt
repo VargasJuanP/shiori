@@ -1,0 +1,52 @@
+# What the titles of the 日本語NET posts say in brackets about the use, in Spanish.
+期限・手段・基準	plazo, medio, criterio
+助言・忠告	consejo, advertencia
+相関関係	cambio paralelo
+定義	definición
+逆接	contraste
+理由	causa
+当然 / 忠告・義務	lo natural, consejo, deber
+当然	lo natural
+忠告・義務	consejo, deber
+感慨	emoción
+目的	finalidad
+条件の範囲	alcance de la condición
+限界	límite
+手段・方法	medio, manera
+代理・代用	sustitución
+軽視	quitar importancia
+原因	causa
+実際とは異なる	distinto de la realidad
+いっしょに	junto con
+比率	proporción
+原因・理由	causa, motivo
+対応	según el caso
+対象・対比	destinatario, contraste
+対象	destinatario
+対比	contraste
+反実仮想	situación irreal
+程度	grado
+比喩	comparación
+手段・媒介	medio
+期間	periodo
+典型	lo típico
+変化・移動	cambio, movimiento
+伝聞・結論	lo que se ha oído, conclusión
+伝聞	lo que se ha oído
+結論	conclusión
+様態	apariencia
+直前	a punto de ocurrir
+行って戻る	ir y volver
+理由・原因	motivo, causa
+推量	suposición
+比較	comparación
+例示	ejemplo
+目標・期待	objetivo, deseo
+確認・同意	confirmación, acuerdo
+同時進行	simultaneidad
+驚き	sorpresa
+否定の意志	voluntad negativa
+否定の推量	suposición negativa
+予想外	algo inesperado
+用途	uso
+評価	valoración

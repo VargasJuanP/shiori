@@ -101,7 +101,6 @@ _SOURCE_EXPLANATION_LANG: dict[str, str] = {
     "minna_chukyu": "en",
     "minna_shokyu": "es",
     "yokubi": "en",
-    "bunpou": "ja",
     "edewakaru": "ja",
     "hjgp": "ja",
     "kurabete": "ja",

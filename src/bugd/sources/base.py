@@ -73,7 +73,7 @@ class ExtractResult:
 
     Recorded per-source data corrections are applied here for the same reason.
     They used to run inside `CommunityBankExtractor.extract`, which is a funnel
-    for the five Yomitan-term-bank sources only -- so `bunpou`, `bunpro`, `imabi`,
+    for the five Yomitan-term-bank sources only -- so `bunpro`, `imabi`,
     `ninjal_bunkei` and `yokubi` silently bypassed the correction table entirely.
     Applying them at this constructor makes the gate genuinely unbypassable.
     """
@@ -225,7 +225,7 @@ def read_committed_extraction(input_dir: pathlib.Path) -> bytes | None:
     """The committed extraction a source's lock pins, or None if it pins none.
 
     A source whose raw input cannot be downloaded and is no longer available
-    (the three Anki packages) ships its extraction instead: a gzip file named by
+    (the two Anki packages) ships its extraction instead: a gzip file named by
     the lock's `extraction` entry, whose `sha256` and `byteCount` are those of
     the decompressed JSON, i.e. of `data/extracted/<source>.json`. Fails closed
     when the file is missing or its content does not match.

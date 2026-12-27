@@ -1,9 +1,8 @@
 {
-  "revision": "2026.12.15.1",
+  "revision": "2026.12.27",
   "sources": [
     "aiueo",
     "all_about_particles",
-    "bunpou",
     "bunpro",
     "dojg",
     "donna_toki",
@@ -23,11 +22,10 @@
     "tobira",
     "yokubi"
   ],
-  "entries": 8164,
+  "entries": 8163,
   "japaneseLookupRecords": {
     "aiueo": 761,
     "all_about_particles": 69,
-    "bunpou": 534,
     "bunpro": 964,
     "dojg": 750,
     "donna_toki": 660,
@@ -69,23 +67,23 @@
   },
   "assets": {
     "bees-ultimate-grammar-dictionary.zip": {
-      "sha256": "b1fada3464ec08d41416a0a595e655126753ee38dd60074a26af0bbd597e3450",
-      "byteCount": 36017779
+      "sha256": "a9f79041395d4b7ee3b1e0d94c872dd7be8d524b52069b7c9a814190aa3d4aa6",
+      "byteCount": 36001878
     },
     "bees-ultimate-grammar-dictionary-en.zip": {
-      "sha256": "272274a6ea4841e4e5bb8f40b838bee44e05129606044386bbf23d28ca8381d4",
-      "byteCount": 37407557
+      "sha256": "f33a686f876651c55d2ddda73c48fffbda8ce50af0f39c2a8593b0e456bfe83f",
+      "byteCount": 37327013
     },
     "index.json": {
-      "sha256": "29f645d450eb1b62f12cc175c6a6ece2943896dadc8ee3d218ae41f03bfa4291",
-      "byteCount": 1392
+      "sha256": "73a723f880efbb560840c42d5524835ef8c97c77377bd2770327fb9c4e707044",
+      "byteCount": 1382
     },
     "index.en.json": {
-      "sha256": "189fb5357d16e05e722ee2759c12a34f278c3b9e4fbc6cbe80d77b7769253784",
-      "byteCount": 1426
+      "sha256": "567833c1cb5b947bfab68a58139ceeeba82ec9a5e56d2687e1c7717809da0d76",
+      "byteCount": 1416
     },
     "SHA256SUMS": {
-      "sha256": "7cde628114a1b5db3c4ca4bb92f8cf3bae2c78b36d3b416597e4ba528d5c9228",
+      "sha256": "1a0e0bac7e49735ec24baa4eddab7bdbb7d72aa1fded21e0a1b1e5b2fa2c79b6",
       "byteCount": 209
     }
   }

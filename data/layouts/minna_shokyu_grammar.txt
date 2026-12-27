@@ -1,0 +1,255 @@
+# The library entries each entry of みんなの日本語 初級 explains (reviewed 2026-12-27); `-` when it explains none.
+# entry: grammar | grammar < its records in data/sources/minna_shokyu  # its title
+1:です < 1  # 第1課-1 S₁ は S₂ です
+2:ではありません < 2  # 第1課-2 S₁ は S₂ じゃ(では) ありません
+3:ですか < 3  # 第1課-3 S₁ は S₂ ですか (Oración interrogativa)
+4:も < 4  # 第1課-4 S も
+5:の < 5  # 第1課-5 S₁ の S₂
+6:さん < 6  # 第1課-6 ~さん
+7:これ < 7  # 第2課-1 これ／それ／あれ
+8:この < 8  # 第2課-2 この S／その S／あの S
+9:そうです < 9  # 第2課-3 そうです
+10:か～か < 10  # 第2課-4 ~か、~か
+11:の < 11  # 第2課-5 S₁ の S₂
+12:の < 12  # 第2課-6 の como sustituto del sustantivo
+13:お < 13  # 第2課-7 お~
+14:-  # 第2課-8 そうですか
+15:ここ | こちら < 14  # 第3課-1 ここ／そこ／あそこ／こちら／そちら／あちら
+16:です < 15  # 第3課-2 S は lugar です
+17:どこ | どちら < 16  # 第3課-3 どこ／どちら
+18:の < 17  # 第3課-4 S₁ の S₂
+19:これ | この | ここ | こちら  # 第3課-5 Tabla de términos demostrativos こ／そ／あ／ど
+20:お < 18  # 第3課-6 お~
+21:時刻  # 第4課-1 今 一時一分です
+22:ます < 19  # 第4課-2 V ます／V ません／V ました／V ませんでした
+23:に < 20  # 第4課-3 S(tiempo)に V
+24:まで | から | から〜まで < 21  # 第4課-4 S₁ から S₂ まで
+25:と < 22  # 第4課-5 S₁ と S₂
+26:ね < 23  # 第4課-6 ~ね
+27:へ行きます < 24  # 第5課-1 S(lugar)へ 行きます／来ます／帰ります
+28:どこも < 25  # 第5課-2 どこ[へ]も 行きません／行きませんでした
+29:で < 26  # 第5課-3 S(vehículo)で 行きます／来ます／帰ります
+30:と < 27  # 第5課-4 S(persona/animal)と V
+31:いつ < 28  # 第5課-5 いつ
+32:よ < 29  # 第5課-6 ~よ
+33:-  # 第5課-7 そうですね
+34:を < 30  # 第6課-1 S を V(transitivo)
+35:をする < 31  # 第6課-2 S を します
+36:なに < 32  # 第6課-3 何を しますか
+37:なに < 33  # 第6課-4 なん y なに
+38:で < 34  # 第6課-5 S(lugar)で V
+39:ませんか < 35  # 第6課-6 V ませんか
+40:ましょう < 36  # 第6課-7 V ましょう
+41:か < 37  # 第6課-8 ~か
+42:で < 38  # 第7課-1 S(instrumento/medio)で V
+43:語で何ですか < 39  # 第7課-2 "Palabra/oración" は ~語で 何ですか
+44:あげる < 40  # 第7課-3 S₁(persona)に S₂ を あげます, etc.
+45:もらう < 41  # 第7課-4 S₁(persona)に S₂ を もらいます, etc.
+46:もう < 42  # 第7課-5 もう V ました
+47:助詞の省略 < 43  # 第7課-6 Omisión de partículas
+48:い形容詞 | な形容詞  # 第8課-1 Adjetivos
+49:い形容詞 | な形容詞 < 44  # 第8課-2 S は A-な[な]です / S は A-い(~い)です
+50:い形容詞 | な形容詞 < 45  # 第8課-3 A-な[な] S / A-い(~い) S
+51:が < 46  # 第8課-4 ~が、~
+52:とても < 47  # 第8課-5 とても／あまり
+53:どう < 48  # 第8課-6 S は どうですか
+54:どんな < 49  # 第8課-7 S₁ は どんな S₂ ですか
+55:-  # 第8課-8 そうですね
+56:が < 50  # 第9課-1 S が あります／わかります / S が 好きです／嫌いです／上手です／下手です
+57:どんな < 51  # 第9課-2 どんな S
+58:よく | だいたい | たくさん | 少し | あまり〜ない | 全然 < 52  # 第9課-3 よく／だいたい／たくさん／少し／あまり／全然
+59:から < 53  # 第9課-4 ~から、~
+60:どうして < 54  # 第9課-5 どうして
+61:がある < 55  # 第10課-1 S が あります／います
+62:がある < 56  # 第10課-2 Lugar に S が あります／います
+63:にあります < 57  # 第10課-3 S は lugar に あります／います
+64:の < 58  # 第10課-4 S₁(objeto/persona/lugar)の S₂(localización)
+65:や < 59  # 第10課-5 S₁ や S₂
+66:-  # 第10課-6 アジアストアですか
+67:助数詞  # 第11課-1 Numerales
+68:助数詞  # 第11課-2 Uso del cuantificador
+69:回 < 60  # 第11課-3 Cuantificador(período)に 一回 V
+70:だけ < 61  # 第11課-4 Cuantificador だけ／S だけ
+71:でした < 62  # 第12課-1 Tiempos verbales, formas afirmativa y negativa de oraciones nominales y oraciones adjetivas-な
+72:い形容詞 < 63  # 第12課-2 Tiempos verbales, formas afirmativa y negativa de oraciones adjetivas-い
+73:より < 64  # 第12課-3 S₁ は S₂ より A です
+74:どちら | ほうが < 65  # 第12課-4 S₁ と S₂ と どちらが A ですか / ……S₁／S₂ の ほうが A です
+75:いちばん < 66  # 第12課-5 S₁[の 中]で {何／どこ／だれ／いつ} が いちばん A ですか / ……S₂ が いちばん A です
+76:の < 67  # 第12課-6 A の (の como sustituto del sustantivo)
+77:がほしい < 68  # 第13課-1 S が 欲しいです
+78:たい < 69  # 第13課-2 V(forma-ます)たいです
+79:に行く < 70  # 第13課-3 S(lugar)へ {V(forma-ます) / S} に 行きます／来ます／帰ります
+80:どこか | 何か < 71  # 第13課-4 どこか／何か
+81:ご < 72  # 第13課-5 ご~
+82:五段動詞 | 一段動詞  # 第14課-1 Grupos de verbos
+83:て形 < 73  # 第14課-2 V forma-て
+84:てください < 74  # 第14課-3 V forma-て ください
+85:ている < 75  # 第14課-4 V forma-て います
+86:ましょうか < 76  # 第14課-5 V(forma-ます)ましょうか
+87:が < 77  # 第14課-6 S が V
+88:が  # 第14課-7 すみませんが
+89:てもいい < 78  # 第15課-1 V forma-ても いいですか
+90:てはいけない < 79  # 第15課-2 V forma-ては いけません
+91:ている < 80  # 第15課-3 V forma-て います
+92:に < 81  # 第15課-4 S に V
+93:に < 82  # 第15課-5 S₁ に S₂ を V
+94:て < 83  # 第16課-1 Modo de conectar dos o más oraciones
+95:てから < 84  # 第16課-2 V₁ forma-てから、V₂
+96:が | は | は〜が < 85  # 第16課-3 S₁ は S₂ が A
+97:を < 86  # 第16課-4 S を V
+98:どうやって < 87  # 第16課-5 どうやって
+99:どれ | どの < 88  # 第16課-6 どれ／どの S
+100:ない形 < 89  # 第17課-1 V forma-ない
+101:ないでください < 90  # 第17課-2 V(forma-ない)ないで ください
+102:なければならない < 91  # 第17課-3 V(forma-ない)なければ なりません
+103:なくてもいい < 92  # 第17課-4 V(forma-ない)なくても いいです
+104:は < 93  # 第17課-5 Transformación del objeto en elemento principal
+105:までに < 94  # 第17課-6 S(tiempo)までに V
+106:辞書形 < 95  # 第18課-1 V forma de diccionario
+107:ことができる < 96  # 第18課-2 S / V forma de diccionario こと + が できます
+108:こと < 97  # 第18課-3 わたしの 趣味は {S / V forma de diccionario こと} です
+109:まえに < 98  # 第18課-4 {V₁ forma de diccionario / S の / Cuantificador(período de tiempo)} まえに、V₂
+110:なかなか < 99  # 第18課-5 なかなか
+111:ぜひ < 100  # 第18課-6 ぜひ
+112:た形 < 101  # 第19課-1 V forma-た
+113:たことがある < 102  # 第19課-2 V forma-た ことが あります
+114:たり < 103  # 第19課-3 V₁ forma-たり、V₂ forma-たり します
+115:になる | くなる < 104  # 第19課-4 {A-い(~い) → ~く / A-な[な] → ~に / S に} なります
+116:普通形 < 105  # 第20課-1 Estilo cortés y estilo informal
+117:普通形 < 106  # 第20課-2 Uso de los estilos cortés e informal
+118:普通体の会話 < 107  # 第20課-3 Conversación de estilo informal
+119:と思う < 108  # 第21課-1 Forma informal と 思います
+120:という < 109  # 第21課-2 "Oración" / Forma informal + と 言います
+121:でしょう < 110  # 第21課-3 {V / A-い / A-な} forma informal + でしょう？
+122:がある < 111  # 第21課-4 S₁(lugar)で S₂ が あります
+123:で < 112  # 第21課-5 S(situación)で
+124:でも < 113  # 第21課-6 S でも V
+125:ないと < 114  # 第21課-7 V(forma-ない)ないと……
+126:名詞修飾 < 115  # 第22課-1 Sentencia modificadora del sustantivo
+127:時間 < 116  # 第22課-2 V forma de diccionario + {時間／約束／用事}
+128:ましょうか < 117  # 第22課-3 V(forma-ます)ましょうか
+129:とき < 118  # 第23課-1 {V forma de diccionario / V(forma-ない)ない / A-い(~い) / A-な[な] / S の} とき、~(sentencia principal)
+130:とき < 119  # 第23課-2 {V forma de diccionario / V forma-た} とき、~(sentencia principal)
+131:と < 120  # 第23課-3 V forma de diccionario と、~(sentencia principal)
+132:が < 121  # 第23課-4 S が A
+133:を < 122  # 第23課-5 S を V(que indica movimiento)
+134:くれる < 123  # 第24課-1 くれます
+135:てあげる | てもらう | てくれる < 124  # 第24課-2 V forma-て + {あげます／もらいます／くれます}
+136:は〜が < 125  # 第24課-3 S₁ は S₂ が V
+137:たら < 126  # 第25課-1 Pretérito de la forma informal ら、~(sentencia principal)
+138:たら < 127  # 第25課-2 V forma-たら、~(sentencia principal)
+139:ても < 128  # 第25課-3 {V forma-て / V(forma-ない)なくて / A-い(~い) → ~くて / A-な[な] → ~で / S で} も、~(sentencia principal)
+140:もし < 129  # 第25課-4 もし
+141:が < 130  # 第25課-5 Sujeto de la sentencia subordinada
+142:のだ < 131  # 第26課-1 ~んです
+143:ていただけませんか < 132  # 第26課-2 V forma-ていただけませんか
+144:たらいいですか < 133  # 第26課-3 Término interrogativo + V forma-たらいいですか
+145:は < 134  # 第26課-4 S (objeto)は 好きです/嫌いです、上手です/下手です、あります, etc.
+146:可能形 < 135  # 第27課-1 Verbos potenciales
+147:可能形 < 136  # 第27課-2 Oraciones con verbos potenciales
+148:見える < 137  # 第27課-3 見えます y 聞こえます
+149:できる < 138  # 第27課-4 できます
+150:しか < 139  # 第27課-5 しか
+151:は < 140  # 第27課-6 Sは (comparación)
+152:には < 141  # 第27課-7 は destaca palabras acompañadas de partículas
+153:ながら < 142  # 第28課-1 V₁ (forma-ます)ながら V₂
+154:ている < 143  # 第28課-2 V forma-ています
+155:し < 144  # 第28課-3 Forma informal し、forma informal し、~
+156:それで < 145  # 第28課-4 それで
+157:ときに < 146  # 第28課-5 ~とき + partícula
+158:ている < 147  # 第29課-1 V forma-ています
+159:てしまう < 148  # 第29課-2 V forma-てしまいました/しまいます
+160:に < 149  # 第29課-3 S(lugar)に行きます/来ます/帰ります
+161:それ < 150  # 第29課-4 それ/その/そう
+162:た < 151  # 第29課-5 ありました
+163:どこか < 152  # 第29課-6 どこかで/どこかに
+164:てある < 153  # 第30課-1 V forma-てあります
+165:ておく < 154  # 第30課-2 V forma-ておきます
+166:まだ < 155  # 第30課-3 まだ + afirmativo
+167:とか < 156  # 第30課-4 とか
+168:にも < 157  # 第30課-5 Partícula indicadora de caso + も
+169:意向形 < 158  # 第31課-1 Forma volitiva
+170:意向形 < 159  # 第31課-2 Uso de la forma volitiva
+171:つもり < 160  # 第31課-3 V forma de diccionario / V(forma-ない)ない + つもりです
+172:予定 < 161  # 第31課-4 V forma de diccionario / S の + 予定です
+173:まだ～ていません < 162  # 第31課-5 まだ V forma-ていません
+174:連用形名詞 < 163  # 第31課-6 帰ります — 帰り
+175:ほうがいい < 164  # 第32課-1 V forma-た / V(forma-ない)ない + ほうがいいです
+176:でしょう < 165  # 第32課-2 V / A-い / A-な (forma informal, ~だ) + でしょう
+177:かもしれない < 166  # 第32課-3 V / A-い / A-な (forma informal, ~だ) + かもしれません
+178:ましょう < 167  # 第32課-4 V (forma-ます)ましょう
+179:で < 168  # 第32課-5 Cuantificador + で
+180:何か < 169  # 第32課-6 何か心配なこと
+181:命令形 < 170  # 第33課-1 Formas imperativa y prohibitiva
+182:命令形 < 171  # 第33課-2 Uso de las formas imperativa y prohibitiva
+183:と書いてあります < 172  # 第33課-3 ~と書いてあります/~と読みます
+184:という意味 < 173  # 第33課-4 Xは Yという意味です
+185:と言っていました < 174  # 第33課-5 "Oración" forma informal + と言っていました
+186:と伝えていただけませんか < 175  # 第33課-6 "Oración" forma informal + と伝えていただけませんか
+187:とおり < 176  # 第34課-1 V₁ forma-た / S の + とおりに、V₂
+188:あとで < 177  # 第34課-2 V₁ forma-た / S の + あとで、V₂
+189:ないで < 178  # 第34課-3 V₁ forma-て / V₁ (forma-ない)ないで + V₂
+190:ば < 179  # 第35課-1 Construcción de la forma condicional (véase la práctica A1 de la lección 35 del Texto Principal)
+191:ば < 180  # 第35課-2 Forma condicional、~
+192:ばいいですか < 181  # 第35課-3 Interrogativo + V forma condicional いいですか
+193:なら < 182  # 第35課-4 S なら、~
+194:はありませんか < 183  # 第35課-5 ~はありませんか (oración interrogativa negativa)
+195:ように < 184  # 第36課-1 V₁ forma de diccionario / V₁(forma-ない)ない + ように、V₂
+196:ようになる < 185  # 第36課-2 V forma de diccionario + ようになります
+197:ようにする < 186  # 第36課-3 V forma de diccionario / V(forma-ない)ない + ようにします
+198:く < 187  # 第36課-4 早い→早く　上手な→上手に
+199:られる < 188  # 第37課-1 Verbos pasivos
+200:られる < 189  # 第37課-2 S₁ (persona₁)は S₂ (persona₂)に V pasivo
+201:られる < 190  # 第37課-3 S₁ (persona₁)は S₂ (persona₂)に S₃を V pasivo
+202:られる < 191  # 第37課-4 S (objeto/hecho)が/は V pasivo
+203:からできる < 192  # 第37課-5 Sから/Sで つくります
+204:の < 193  # 第37課-6 S₁の S₂
+205:この < 194  # 第37課-7 この/その/あの S (posición)
+206:の < 195  # 第38課-1 Sustantivación con la partícula の
+207:のは < 196  # 第38課-2 V forma de diccionario のは A です
+208:のが < 197  # 第38課-3 V forma de diccionario のが A です
+209:の < 198  # 第38課-4 V forma de diccionario のを忘れました
+210:の < 199  # 第38課-5 V forma informal のを知っていますか
+211:のは...だ < 200  # 第38課-6 V / A-い / A-な (forma informal, ~だ→~な) / S (forma informal, ~だ→~な) + のは S₂です
+212:て < 201  # 第39課-1 ~て(で)、~
+213:ので < 202  # 第39課-2 V / A-い / A-な (forma informal, ~だ→~な) / S (forma informal, ~だ→~な) + ので、~
+214:途中に < 203  # 第39課-3 途中で
+215:か < 204  # 第40課-1 V / A-い / A-な (forma informal, ~だ) + か、~
+216:かどうか < 205  # 第40課-2 V / A-い / A-な (forma informal, ~だ) + かどうか、~
+217:てみる < 206  # 第40課-3 V forma-て みます
+218:さ < 207  # 第40課-4 A-い(~い)→~さ
+219:でしょう < 208  # 第40課-5 ~でしょうか
+220:いただく | くださる | やる < 209  # 第41課-1 Expresiones referentes a dar y recibir
+221:ていただく | てくださる | てやる < 210  # 第41課-2 Dar y recibir acciones
+222:てくださいませんか < 211  # 第41課-3 V forma-て くださいませんか
+223:に < 212  # 第41課-4 S に V
+224:ため < 213  # 第42課-1 V forma de diccionario / S の + ために、~
+225:のに < 214  # 第42課-2 V forma de diccionario / S の + に ~
+226:は | も < 215  # 第42課-3 Cuantificador + は/も
+227:によって < 216  # 第42課-4 ~によって
+228:そうだ < 217  # 第43課-1 ~そうです
+229:てくる < 218  # 第43課-2 V forma-て 来ます
+230:てくれませんか < 219  # 第43課-3 V forma-て くれませんか
+231:すぎる < 220  # 第44課-1 V forma-ます / A-い(~く) / A-な[な] + すぎます
+232:やすい | にくい < 221  # 第44課-2 V forma-ます + やすいです/にくいです
+233:にする | くする < 222  # 第44課-3 S₁を A-い(~く) / A-な[な](~に) + します
+234:にする < 223  # 第44課-4 S に します
+235:場合 < 224  # 第45課-1 V forma de diccionario / V(forma-ない)ない / V forma-た / A-い(~い) / A-な[な] / S の + 場合は、~
+236:のに < 225  # 第45課-2 V / A-い / A-な (forma informal, ~だ→~な) / S (forma informal, ~だ→~な) + のに、~
+237:ところだ < 226  # 第46課-1 V forma de diccionario / V forma-ている / V forma-た + ところです
+238:たばかり < 227  # 第46課-2 V forma-た ばかりです
+239:はずだ < 228  # 第46課-3 V forma de diccionario / V(forma-ない)ない / A-い(~い) / A-な[な] / S の + はずです
+240:そうだ < 229  # 第47課-1 Forma informal + そうです
+241:ようだ < 230  # 第47課-2 V / A-い / A-な (forma informal, ~だ→~な) / S (forma informal, ~だ→~の) + ようです
+242:がする < 231  # 第47課-3 声/音/におい/味が します
+243:させる < 232  # 第48課-1 Verbos causativos
+244:させる < 233  # 第48課-2 Oraciones con verbos causativos
+245:させる < 234  # 第48課-3 Uso de los verbos causativos
+246:させていただけませんか < 235  # 第48課-4 V causativo forma-て いただけませんか
+247:敬語 < 236  # 第49課-1 敬語 (Expresiones honoríficas)
+248:尊敬語 < 237  # 第49課-2 尊敬語 (Expresiones respetuosas)
+249:敬語 < 238  # 第49課-3 Expresiones honoríficas y estilo de la oración
+250:て < 239  # 第49課-4 ~まして
+251:ますので < 240  # 第49課-5 ~ますので
+252:謙譲語 < 241  # 第50課-1 謙譲語 I (Expresiones humildes del tipo I - verbos)
+253:謙譲語 < 242  # 第50課-2 謙譲語 II (Expresiones humildes del tipo II - verbos)

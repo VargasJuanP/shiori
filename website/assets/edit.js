@@ -50,6 +50,8 @@ const SenseEditor = (() => {
         model.badges = node.innerHTML.trim();
         continue;
       }
+      const laid = node.matches(".definition-field") && !node.querySelector(":scope > h4") && node.querySelector(":scope > .source-prose > .source-layout:only-child");
+      if (laid) { model.blocks.push(...LayoutBlocks.parse(laid, laid.parentElement.getAttribute("lang") || "")); continue; }
       if (node.matches(".definition-field")) {
         const label = node.querySelector(":scope > h4");
         const prose = node.querySelector(":scope > .source-prose");
@@ -64,7 +66,8 @@ const SenseEditor = (() => {
         const items = [...node.querySelectorAll(":scope > ol > li, :scope > ul > li")].map(li => {
           const ja = li.querySelector(".example-japanese");
           const translation = li.querySelector(".example-english");
-          return {ja: ja ? ja.innerHTML : li.innerHTML, tr: translation ? translation.textContent.trim() : "", lang: translation ? translation.getAttribute("lang") || "" : ""};
+          return {ja: ja ? ja.innerHTML : li.innerHTML, tr: translation ? translation.textContent.trim() : "", lang: translation ? translation.getAttribute("lang") || "" : "",
+                  see: LayoutBlocks.links(li.querySelector(":scope > .example-see"))};
         });
         model.blocks.push({type: "examples", label, items});
         continue;
@@ -90,17 +93,23 @@ const SenseEditor = (() => {
     const level = LEVEL_NAMES.includes(model.level) ? `<span class="level ${model.level.toLowerCase()}">${model.level}</span>` : "";
     const register = model.register.trim() ? `<span class="register">${esc(model.register.trim())}</span>` : "";
     html += `<div class="sense-meta">${level}${register}${model.badges || ""}</div>`;
-    for (const block of model.blocks) {
-      if (block.type === "field") {
+    for (let at = 0; at < model.blocks.length; at++) {
+      const block = model.blocks[at];
+      if (LayoutBlocks.is(block)) {   // the ones that follow it are part of the same text
+        const run = [block];
+        while (at + 1 < model.blocks.length && LayoutBlocks.is(model.blocks[at + 1])) run.push(model.blocks[++at]);
+        html += LayoutBlocks.render(run);
+      } else if (block.type === "field") {
         if (!textOf(block.html) && !/<img\b/i.test(block.html)) continue;
         html += `<div class="definition-field">${block.label.trim() ? `<h4>${esc(block.label.trim())}</h4>` : ""}` +
                 `<div class="source-prose"${block.lang ? ` lang="${esc(block.lang)}"` : ""}>${block.html}</div></div>`;
       } else if (block.type === "examples") {
         const items = block.items.filter(item => textOf(item.ja) || item.tr.trim());
         if (!items.length) continue;
-        html += `<div class="examples"><h4>${esc(block.label.trim() || say("In context", "En contexto"))} <span>${items.length} ${say("examples", "ejemplos")}</span></h4><ol>` +
+        html += `<div class="examples"><h4>${esc(block.label.trim() || say("In context", "Ejemplos"))} <span>${items.length}${say(" examples", "")}</span></h4><ol>` +
           items.map(item => `<li><div class="example-japanese" lang="ja">${item.ja}</div>` +
-            (item.tr.trim() ? `<p class="example-english" lang="${esc(item.lang || (spanish ? "es" : "en"))}">${esc(item.tr.trim())}</p>` : "") + "</li>").join("") +
+            (item.tr.trim() ? `<p class="example-english" lang="${esc(item.lang || (spanish ? "es" : "en"))}">${esc(item.tr.trim())}</p>` : "") +
+            (item.see?.length ? `<p class="example-see">${LayoutBlocks.seeHtml(item.see, "")}</p>` : "") + "</li>").join("") +
           "</ol></div>";
       } else if (block.type === "image") {
         if (!block.src) continue;
@@ -112,7 +121,7 @@ const SenseEditor = (() => {
     return cleanHtml(html);
   }
   const blank = () => ({title: "", links: "", level: "", register: "", badges: "",
-                        blocks: [{type: "field", label: say("Explanation", "Explicación"), lang: spanish ? "es" : "en", html: ""}]});
+                        blocks: [{...LayoutBlocks.create("l-text", spanish ? "es" : "en"), head: LayoutBlocks.newHead(say("Explanation", "Explicación"), spanish ? "es" : "en")}]});
   const isEmpty = model => {
     const body = render({...model, title: "", level: "", register: "", badges: "", links: ""}).replace('<div class="sense-meta"></div>', "");
     return !model.title.trim() && !textOf(body) && !/<img\b/i.test(body);
@@ -148,6 +157,7 @@ const SenseEditor = (() => {
       element("span", "se-sep"),
       tool("ふ", say("Furigana: select a word and give its reading (on a word that has it: change or remove it)", "Furigana: selecciona una palabra y escribe su lectura (sobre una que ya la tiene: cambiarla o quitarla)"), furigana, "ruby"),
       tool("🔗", say("Link (on a link: change or remove it)", "Enlace (sobre un enlace: cambiarlo o quitarlo)"), link),
+      tool("📖", say("Link to a grammar point of Shiori", "Enlace a una gramática de Shiori"), grammarLink),
       tool("⌫", say("Clear formatting", "Quitar formato"), command("removeFormat")),
       element("span", "se-sep"),
       tool("↶", say("Undo (Ctrl+Z)", "Deshacer (Ctrl+Z)"), command("undo")),
@@ -208,7 +218,7 @@ const SenseEditor = (() => {
       for (const img of copy.querySelectorAll("img[data-ref]")) { img.setAttribute("src", img.dataset.ref); img.removeAttribute("data-ref"); }
       return copy.innerHTML;
     };
-    const rich = (html, onInput, {lang = "", line = false, placeholder = ""} = {}) => {
+    const rich = (html, onInput, {lang = "", line = false, breaks = false, placeholder = ""} = {}) => {
       const node = element("div", "se-rich" + (line ? " line" : ""));
       node.contentEditable = "true";
       node.spellcheck = false;
@@ -225,6 +235,8 @@ const SenseEditor = (() => {
         document.execCommand("insertText", false, line ? text.replace(/\s*\n\s*/g, " ") : text);
       });
       node.addEventListener("drop", event => event.preventDefault());
+      // In a sentence or an item, Enter starts a new line of it, not a paragraph.
+      if (breaks) node.addEventListener("keydown", event => { if (event.key === "Enter" && !event.isComposing && !event.ctrlKey && !event.metaKey) { event.preventDefault(); document.execCommand("insertLineBreak"); } });
       if (line) node.addEventListener("keydown", event => { if (event.key === "Enter" && !event.isComposing && !event.ctrlKey && !event.metaKey) event.preventDefault(); });
       return node;
     };
@@ -240,16 +252,29 @@ const SenseEditor = (() => {
     const blocks = element("div", "se-blocks");
     main.append(blocks);
 
+    const ui = {button, rich, changed: () => drawPreview()};
+    // The kinds of block that can be added, at a place among the others.
+    function addRow(place, after = () => {}) {
+      const row = element("div", "se-adds");
+      const put = block => { const at = place(); model.blocks.splice(at, 0, block); after(); drawBlocks(at); drawPreview(); };
+      const lang = () => model.blocks.find(LayoutBlocks.is)?.lang || (spanish ? "es" : "en");
+      row.append(...LayoutBlocks.ADD.map(({type, name, help}) => button("se-add", "＋ " + name, help, () => put(LayoutBlocks.create(type, lang(), model.blocks)))),
+                 button("se-add", "＋ " + say("Picture", "Imagen"), say("A picture from the web, by its address", "Una imagen de la web, por su dirección"),
+                        () => put({type: "image", src: "", alt: "", caption: "", className: "illustration", width: "", height: ""})));
+      return row;
+    }
     function drawBlocks(focus = -1) {
       blocks.replaceChildren();
       model.blocks.forEach((block, at) => {
         const card = element("div", "se-block se-" + block.type);
         const top = element("div", "se-block-head");
-        const kind = {field: say("Text", "Texto"), examples: say("Examples", "Ejemplos"), image: say("Picture", "Imagen")}[block.type] || block.name || say("Block", "Bloque");
+        const laid = LayoutBlocks.is(block);
+        const kind = laid ? LayoutBlocks.KINDS[block.type] : {field: say("Text", "Texto"), examples: say("Examples", "Ejemplos"), image: say("Picture", "Imagen")}[block.type] || block.name || say("Block", "Bloque");
         top.append(element("span", "se-kind", kind));
-        if (block.type === "field" || block.type === "examples") {
+        if (laid && block.type !== "l-raw") top.append(...LayoutBlocks.headControls(ui, block, input));
+        else if (block.type === "field" || block.type === "examples") {
           const label = input(block.label, value => { block.label = value; },
-            block.type === "field" ? say("Heading (optional), e.g. Meaning", "Encabezado (opcional), p. ej. Significado") : say("In context", "En contexto"));
+            block.type === "field" ? say("Heading (optional), e.g. Meaning", "Encabezado (opcional), p. ej. Significado") : say("In context", "Ejemplos"));
           label.classList.add("se-block-label");
           label.setAttribute("aria-label", say("Heading", "Encabezado"));
           top.append(label);
@@ -259,13 +284,19 @@ const SenseEditor = (() => {
         const down = button("se-tool", "↓", say("Move down", "Bajar"), () => { model.blocks.splice(at + 1, 0, model.blocks.splice(at, 1)[0]); drawBlocks(at + 1); });
         down.disabled = at === model.blocks.length - 1;
         const remove = button("se-tool danger", "🗑", say("Remove this block", "Quitar este bloque"), () => {
-          if (block.type !== "field" || textOf(block.html)) { if (!confirm(say("Remove this block?", "¿Quitar este bloque?"))) return; }
+          if (laid ? !LayoutBlocks.isBlank(block) : block.type !== "field" || textOf(block.html)) { if (!confirm(say("Remove this block?", "¿Quitar este bloque?"))) return; }
           model.blocks.splice(at, 1);
           drawBlocks(Math.min(at, model.blocks.length - 1));
         });
-        top.append(up, down, remove);
+        let row = null;
+        const insert = button("se-tool", "＋", say("Add a block after this one", "Añadir un bloque después de este"), () => {
+          if (row) { row.remove(); row = null; } else { row = addRow(() => at + 1); card.after(row); }
+          insert.setAttribute("aria-expanded", String(!!row));
+        });
+        top.append(up, down, insert, remove);
         card.append(top);
-        if (block.type === "field") {
+        if (laid) card.append(...LayoutBlocks.controls(ui, block));
+        else if (block.type === "field") {
           card.append(rich(block.html, html => { block.html = html; }, {lang: block.lang, placeholder: say("Write here…", "Escribe aquí…")}));
         } else if (block.type === "examples") {
           const list = element("ol", "se-examples");
@@ -285,14 +316,14 @@ const SenseEditor = (() => {
               const out = button("se-tool danger", "×", say("Remove this example", "Quitar este ejemplo"), () => { block.items.splice(k, 1); drawItems(Math.min(k, block.items.length - 1)); });
               side.append(up_, down_, out);
               const texts = element("div", "se-example-texts");
-              texts.append(ja, tr);
+              texts.append(ja, tr, LayoutBlocks.seeRow(ui, item.see ||= []));
               li.append(texts, side);
               list.append(li);
               if (k === focusItem) setTimeout(() => ja.focus(), 0);
             });
           };
           drawItems();
-          const more = button("se-add", "＋ " + say("Example", "Ejemplo"), "", () => { block.items.push({ja: "", tr: "", lang: spanish ? "es" : "en"}); drawItems(block.items.length - 1); });
+          const more = button("se-add", "＋ " + say("Example", "Ejemplo"), "", () => { block.items.push({ja: "", tr: "", lang: spanish ? "es" : "en", see: []}); drawItems(block.items.length - 1); });
           card.append(list, more);
         } else if (block.type === "image") {
           const preview = element("div", "se-image-preview");
@@ -318,13 +349,7 @@ const SenseEditor = (() => {
       if (!model.blocks.length) blocks.append(element("p", "qe-help", say("No blocks: add a text, examples or a picture.", "Sin bloques: añade un texto, ejemplos o una imagen.")));
     }
     drawBlocks();
-    const adds = element("div", "se-adds");
-    adds.append(
-      button("se-add", "＋ " + say("Text", "Texto"), say("A block of text with an optional heading", "Un bloque de texto con encabezado opcional"), () => { model.blocks.push({type: "field", label: "", lang: spanish ? "es" : "en", html: ""}); drawBlocks(model.blocks.length - 1); }),
-      button("se-add", "＋ " + say("Examples", "Ejemplos"), say("Example sentences with their translations", "Frases de ejemplo con su traducción"), () => { model.blocks.push({type: "examples", label: "", items: [{ja: "", tr: "", lang: spanish ? "es" : "en"}]}); drawBlocks(model.blocks.length - 1); }),
-      button("se-add", "＋ " + say("Picture", "Imagen"), say("A picture from the web, by its address", "Una imagen de la web, por su dirección"), () => { model.blocks.push({type: "image", src: "", alt: "", caption: "", className: "illustration", width: "", height: ""}); drawBlocks(model.blocks.length - 1); }),
-    );
-    main.append(adds);
+    main.append(addRow(() => model.blocks.length));
     const foot = element("div", "se-foot");
     if (!fresh && original) foot.append(button("notes-link", "↺ " + say("Start again from the original", "Volver a empezar desde el original"), "", () => {
       if (!confirm(say("Replace what is in the editor with the original text?", "¿Reemplazar lo que hay en el editor por el texto original?"))) return;
@@ -399,14 +424,29 @@ const SenseEditor = (() => {
       const anchor = start && lastRich.contains(start) ? start.closest("a") : null;
       const url = prompt(say("Link address (https://…). Empty: remove the link.", "Dirección del enlace (https://…). Vacía: quitar el enlace."), anchor ? anchor.getAttribute("href") || "" : "https://");
       if (url === null) return;
-      const value = url.trim();
+      const value = siteLink(url) || url.trim();
       if (!value || value === "https://") { if (anchor) { anchor.replaceWith(...anchor.childNodes); lastRich.dispatchEvent(new Event("input")); } return; }
-      if (!/^https?:\/\/\S+$/i.test(value)) return toast(say("Only web addresses (https://…).", "Solo direcciones web (https://…)."), [], 3000);
+      if (!siteLink(value) && !/^https?:\/\/\S+$/i.test(value)) return toast(say("Only web addresses (https://…).", "Solo direcciones web (https://…)."), [], 3000);
       if (anchor) { anchor.setAttribute("href", value); lastRich.dispatchEvent(new Event("input")); return; }
       lastRich.focus();
       if (range) { selection.removeAllRanges(); selection.addRange(range); }
       if (!range || range.collapsed) document.execCommand("insertHTML", false, `<a href="${esc(value)}">${esc(value)}</a>`);
       else document.execCommand("createLink", false, value);
+    }
+    // The same, choosing the grammar point: on the selected text, or with its name.
+    function grammarLink() {
+      const box = lastRich, selection = getSelection();
+      const range = selection.rangeCount && box.contains(selection.anchorNode) ? selection.getRangeAt(0).cloneRange() : null;
+      form.querySelector(".se-link-picker")?.remove();
+      const finder = LayoutBlocks.picker(target => {
+        finder.remove();
+        box.focus();
+        if (range) { selection.removeAllRanges(); selection.addRange(range); }
+        if (range && !range.collapsed) document.execCommand("createLink", false, target.href);
+        else document.execCommand("insertHTML", false, `<a href="${esc(target.href)}">${target.html}</a>`);
+      }, () => { finder.remove(); box.focus(); });
+      finder.classList.add("se-link-picker");
+      bar.after(finder);
     }
     return {form, dirty: () => JSON.stringify(model) !== initial};
   }

@@ -1,0 +1,3313 @@
+=== 0 | La anatomía de las oraciones japonesas
+
+Cuando empiezas a estudiar un idioma nuevo, sobre todo uno como el japonés, que no usa espacios para separar las palabras, tu mayor fuente de confusión será cómo separar correctamente las partes de cada oración para digerirlas y entenderlas más fácilmente. A esa actividad la llamamos **«analizar»** (*parsing*).
+
+Pase lo que pase, si no puedes «analizar» una oración, no entenderás su significado. Y si no entiendes su significado, no puedes adquirir el idioma que se usa en ella. Esta lección te da un resumen muy breve y rápido de lo que puedes esperar para lograr un «análisis» básico.
+
+## El orden de las palabras
+
+El japonés es un idioma **SOV** (sujeto-objeto-verbo), a diferencia del inglés, que es **SVO** (sujeto-verbo-objeto).
+
+>
+Inglés: Yo como (una) manzana\\Japonés: Yo manzana como
+
+Al principio puede parecer raro, pero te acostumbrarás a esta estructura «al revés» en muy poco tiempo, a medida que te expongas a más y más idioma. Además, hay muchas excepciones: este orden no es una regla, sino una recomendación general.
+
+## Dos formaciones generales
+
+El japonés tiene dos formaciones generales. Casi todas las oraciones tendrán una de estas formas:
+
+- **«A es B»** o, siguiendo el orden japonés, «A B es».
+- **«A hace B»** o, siguiendo el orden japonés, «A B hace».
+
+En la próxima lección veremos cómo formar oraciones del tipo «A B es», y más adelante aprenderemos también las de «A B hace». Después aprenderemos a conectarlas y encadenarlas.
+
+## Lo que se sobrentiende se omite
+
+Otro aspecto propio del japonés es que es un idioma *pro-drop*. Esto significa que todo lo que se pueda sobrentender por el contexto puede omitirse. Por ejemplo, si es obvio quién es el sujeto, no hace falta volver a decirlo. «Manzana como» es una oración perfectamente válida, siempre que sepamos que el sujeto es «yo».
+
+## Un idioma guiado por el tema
+
+Esto se debe a que el japonés es un idioma guiado por el **«tema»**. La mayoría de las conversaciones en japonés empiezan preparando el escenario de aquello de lo que se habla, y luego añaden más detalles con cada nueva afirmación que se relaciona con el tema. Cuando el foco cambia, cambiamos de tema planteando uno nuevo. Poder identificar el tema y seguir cómo cambia es fundamental para «analizar» bien una oración.
+
+>
+Inglés: «Comí una manzana y luego bebí agua. ¿Qué hiciste tú?»\\Japonés: «**Sobre mí**, manzana comí. Después, agua bebí. ¿**Sobre ti**?»
+
+Suena como el habla de un cavernícola al revés, pero eso es solo porque representar la estructura del japonés en inglés es increíblemente ridículo. Este es el único ejemplo de toda la guía en el que escribiremos en un inglés poco natural para compararlo con el japonés. No deberías pensar así en el japonés.
+
+! Necesitas pensar en el japonés en japonés, porque el japonés no es inglés.
+
+=== 1 | Estado de ser con だ y です
+
+## Oraciones «A es B»
+
+Empecemos por las oraciones con la forma **«A es B»**. El japonés tiene dos palabras básicas para «ser». El término gramatical para estas palabras es **cópula**: tienen un nombre propio porque son elementos especiales, parecidos a los verbos.
+
+Las dos cópulas del japonés son だ y です.
+
+- です es más cortés que だ.
+- Aunque ambas son cópulas, su uso puede ser flexible y a veces opcional: puedes omitirlas por completo y la oración sigue implicando una relación del tipo «A es B».
+- だ, sobre todo, suele omitirse al final de las oraciones de conversación en el japonés moderno.
+
+## Dónde se colocan
+
+A diferencia del inglés, la palabra que expresa el estado de ser va **después** de la palabra con la que describes algo, no antes. Veremos que esto se aplica a la mayoría de las palabras modificadoras del japonés: se aplican a la palabra que está a su **izquierda**.
+
+>
+Es un bolígrafo.
+Es un gato.
+
+## Diferencia entre だ y です
+
+La diferencia es, en general, una cuestión de cortesía y formalidad.
+
+! Aunque です es la versión cortés de だ, **no siempre son intercambiables** y tienen muchos usos distintos: no siempre puedes reemplazar libremente だ por です, ni al revés. Aprenderás algunos de esos usos en lecciones posteriores.
+
+Más adelante verás también です en lugares donde el inglés no permitiría «is». Esto se debe a que incluso puede actuar como una palabra de relleno, sin significado añadido.
+
+## Negación: «no es»
+
+Para decir que algo *no* es, だ y です cambian así:
+
+||Negación|En el habla (más común)|
+|だ|ではない|じゃない|
+|です|ではありません|じゃありません|
+
+En el habla, では se contrae en じゃ; por eso じゃない y じゃありません son más comunes. Veremos qué hace este では en una lección posterior.
+
+Hay una alternativa a ではありません: añadir です después de ではない o じゃない. El significado es el mismo.
+
+>
+No es una persona.
+No es un libro. | cortés
+
+## Los dos tiempos: simple y pasado
+
+El japonés tiene dos tiempos básicos: el **tiempo simple** y el **tiempo pasado**. Como los diccionarios enumeran los verbos en su tiempo simple, a veces también se le llama **forma de diccionario**. En este contexto, «forma» y «tiempo» son intercambiables.
+
+||Simple|Pasado|
+|Informal|だ|だった|
+|Cortés|です|でした|
+
+>
+¡Fui yo! | informal
+Así era. | cortés
+
+## Por qué se llama «no pasado»
+
+La forma de diccionario suele llamarse **tiempo presente** o **tiempo no pasado**. Es importante recordar que puede usarse en muchas situaciones.
+
+! «Presente» y «no pasado» son nombres razonables, pero no trates los nombres como reglas: a veces confunden. Esta guía los usará de forma intercambiable.
+
+La forma simple y el tiempo pasado suelen corresponderse con el presente y el pasado del inglés, pero no se usan en todos los mismos casos. Solo recuerda que el inglés y el japonés a menudo usan los tiempos de maneras muy distintas.
+
+En japonés, las afirmaciones ordinarias sobre el **futuro** usan la forma simple la mayoría de las veces. De ahí viene el nombre «no pasado».
+
+A veces el tiempo pasado también puede usarse para cosas que ya están **completadas**, como «se ha vuelto», aunque sean hipotéticas y todavía no hayan ocurrido. También podrías oírlo llamar «tiempo completado» o «forma completada».
+
+=== 2 | Sustantivos y pronombres
+
+El japonés tiene sustantivos (名詞) y pronombres (代名詞), igual que el inglés. Los pronombres son menos especiales que en inglés y casi siempre se comportan como sustantivos normales.
+
+La mayoría de las veces, el japonés no distingue entre singular y plural. Los sustantivos y los verbos no tienen que concordar en número, persona ni género. El japonés puede referirse explícitamente a un grupo añadiendo ciertos sufijos a los sustantivos, pero ninguno es un verdadero plural. Suelen usarse para transmitir información extra que los plurales normales no tienen.
+
+## Pronombres personales
+
+El japonés tiene montones de pronombres personales (yo, tú, ellos) que el inglés no tiene, pero el sistema de pronombres demostrativos (este, ese, estos, esos) es mucho menos irregular. Además, los pronombres japoneses nunca cambian de forma según el caso, como sí hacen los ingleses («he» frente a «him»). Basta con ponerles sufijos.
+
+Aquí tienes algunos ejemplos. No te molestes en memorizar estas listas de palabras: aprende vocabulario fuera de esta guía.
+
+>
+yo (normal; un poco formal cuando lo usan los hombres)
+yo (informal, femenino)
+yo (informal, masculino)
+yo (informal o cortés, masculino)
+él
+ella
+tú
+
+## Dejar claro que son varios: 達
+
+Como ya se dijo, el japonés no necesita distinguir entre singular y plural. Si no añades explícitamente palabras pluralizadoras especiales, solo el contexto te dirá si algo es singular o plural. A veces, sin embargo, quizá quieras dejar claro que hablas de un plural. En ese caso puedes usar sufijos especiales. Uno de ellos es 達: se puede aplicar a pronombres y sustantivos, y se refiere a todo el grupo al que pertenece ese sustantivo o pronombre.
+
+>
+nosotros
+Jim y compañía
+el bolígrafo y demás
+
+達 suele usarse para seres vivos, y el uso con «pen» de arriba se considera coloquial o, como mínimo, informal. Simplemente aparece lo suficiente como para que valga la pena mencionarlo.
+
+## Palabras compuestas
+
+El japonés tiene palabras compuestas que funcionan igual que en inglés.
+
+>
+pueblo, barrio
+interior, medio
+el centro, en medio de la ciudad
+
+## Prefijos y sufijos
+
+El japonés tiene prefijos y sufijos, igual que el inglés. Se diferencian de las palabras compuestas en que no pueden existir como palabras independientes: tienen que ir unidos a algo.
+
+>
+investigación
+investigador, investigadora
+
+者, pronunciado aquí しゃ, es un sufijo. Puede actuar como una pieza de una palabra compuesta, pero no puede ir solo como palabra propia. Cuando 者 aparece solo en una oración, es otra palabra y no se pronuncia しゃ. *Gracias, kanji*.
+
+## Una palabra, varias lecturas
+
+Algunas palabras pueden leerse de varias maneras. 明日, que significa «mañana», normalmente se lee あした, pero también puede leerse あす (formal, no es raro) o みょうにち (aún más formal, mucho más raro).
+
+! Ten cuidado con la variación de lecturas cuando empieces a leer, o te confundirás muchísimo.
+
+=== 3 | Las partículas y el caso gramatical
+
+Veamos oraciones más complejas del tipo «A hace B». Presentaremos los verbos y las conjugaciones en una lección posterior, así que toma las oraciones de ejemplo de aquí solo como orientación general; no intentes desmenuzarlas.
+
+Para entender las oraciones «A hace B», primero tenemos que presentar las **«partículas»** y la idea de un orden de palabras flexible.
+
+## Qué son las partículas
+
+El japonés usa «partículas» (助詞), algo parecido a las preposiciones, para definir la relación que tienen las palabras con otras partes de la oración. Las partículas japonesas van **después** de la frase o palabra que modifican, en lugar de antes. Decimos que las partículas «se unen» a la palabra que está a su izquierda. En la lección anterior ya vimos algo parecido a las partículas: la cópula だ.
+
+En inglés usamos el orden de las palabras para entender qué papel tiene cada una en la oración: sujeto, verbo, objeto.
+
+Esos papeles se llaman **«casos»**, y cada papel es un «caso» concreto. El japonés usa partículas para indicar estos papeles; por eso suelen llamarse «partículas que marcan el caso». Decimos que una partícula «marca» un papel cuando queremos decir que la palabra a la que va unida asume ese papel en la oración.
+
+Existe un orden de palabras por defecto, y a veces las partículas pueden incluso omitirse si el significado se deduce del contexto, pero en general las partículas son la norma. Algunas palabras también pueden existir «libremente» en una oración sin partículas; las veremos en una lección posterior.
+
+! Recuerda: estas traducciones son solo una demostración. Las oraciones y sus traducciones están aquí para ilustrar, no para instruir. Como el japonés no es explícito con los plurales, muchas de estas oraciones pueden aplicarse a una o a varias cosas, como se explica en la [lección 2](lesson:2).
+
+## が marca el sujeto y を el objeto
+
+>
+Un gato come un pescado.
+
+Aquí, が marca ネコ como el sujeto. を marca サカナ como el objeto directo. Luego, el verbo va al final de la oración. El sujeto de un verbo como «comer» es quien come. El objeto es lo que se come.
+
+## は marca el tema
+
+Como se presentó en la [lección 0](lesson:0), es más común introducir primero un **«tema»** que marcar explícitamente un sujeto o un objeto. Para ello, el japonés usa la partícula de «tema» は, que literalmente solo dice «esto es de lo que estoy hablando».
+
+La mayoría de los recursos de gramática comparan は con が. Lo hacen porque a veces usar が no es natural y hay que usar は en su lugar, o dejar el sujeto sin decir. Pero no te dejes engañar: は es más general que una simple alternativa a が. A veces reemplaza a が porque introduce el sujeto como tema, pero otras veces puede marcar el objeto como tema. En esos casos, lo que se reemplaza es la marca de を. Lo vemos en los siguientes ejemplos.
+
+>
+El pescado se lo come un gato.
+El gato come un pescado.
+
+## が también puede enfocar
+
+Lo que se espera por defecto es introducir primero un tema y luego describirlo con el resto de la oración. Por eso, cuando elegimos a propósito usar partículas que no son de tema (como が) donde se esperaría un tema, acabamos poniendo un **foco adicional** en esa parte de la oración. Ese «foco» es **además** del comportamiento de が como marcador de sujeto, no en su lugar. Es común que が tenga este matiz, pero no todos los が son marcadores de foco: a veces son solo sujetos neutros y el tema es otra cosa.
+
+Compara lo siguiente:
+
+>
+Son los gatos los que comen pescado.
+Los gatos comen pescado.
+
+El inglés usa artículos y construcciones curiosas para este tipo de foco, pero el japonés tiene que apoyarse en las partículas, porque el orden no importa gramaticalmente.
+
+## Lo ya conocido y lo general
+
+Otra diferencia es que a menudo se da por hecho que el tema は es algo que ya se ha introducido en la conversación (parecido a «el» frente a «un»), o algo que se entiende universalmente como una afirmación general.
+
+Por ejemplo, las siguientes traducciones son todas válidas. El contexto dejará claro cuál es la más apropiada.
+
+>
+Los gatos comen pescado (los gatos en general).\\El gato come pescado (el gato del que hablábamos).
+Un gato come pescado (un gato cualquiera).\\El gato es el que come pescado (un gato concreto dentro de un grupo).
+
+! Esta lección apenas rasca la superficie de los distintos papeles que pueden asumir は y が. No intentes memorizarlos como verdades universales: solo ten presente la sensación y el significado general que estas oraciones pueden transmitir cuando las veas en contexto.
+
+=== 4 | Los verbos
+
+El japonés tiene verbos (動詞) regulares e irregulares. Sin embargo, a diferencia del inglés y su plétora de conjugaciones irregulares («read» → «read», «speak» → «spoke», etc.), la mayoría de los verbos japoneses son regulares y siguen un conjunto de reglas muy estricto.
+
+## Ichidan y godan
+
+El japonés tiene dos categorías principales de verbos regulares, que se conjugan de forma distinta:
+
+- **ichidan** (一段), que significa «una fila»;
+- **godan** (五段), que significa «cinco filas».
+
+Es importante entender esta terminología para saber cómo se conjugan. Las «filas» se refieren a la tabla del silabario kana (五十音図), pero no necesitas memorizarla.
+
+Aquí tienes un ejemplo con la forma ます (cortés), que aprenderemos como es debido en la [lección 17](lesson:17). No te molestes en memorizar esta lista.
+
+>
+verbo ichidan
+verbo godan, terminado en る
+verbo godan, terminado en う
+verbo godan, terminado en ぬ
+
+## Los verbos ichidan tienen una sola forma
+
+Los verbos ichidan siempre terminan en る, y al conjugarse simplemente pierden el る. Lo que va antes de ese る es la identidad básica del verbo y no cambia. Puedes llamarlo la **«raíz»** del verbo. El verbo en sí, aparte de la conjugación, tiene solo «una forma».
+
+## Los verbos godan tienen cinco
+
+Los verbos godan pueden terminar en una de varias sílabas, no solo る. En la forma de diccionario, esa sílaba siempre termina en una vocal que suena a «u», y las distintas conjugaciones pueden cambiarla a cualquiera de las otras cuatro vocales. Es decir, puede tener cualquiera de cinco vocales distintas al final. En otras palabras, «cinco formas» o raíces.
+
+Los verbos godan en la forma de diccionario pueden terminar en una de varias sílabas distintas, pero siempre en la vocal (en romaji) «u». Los siguientes verbos de ejemplo son todos godan.
+
+||
+|切る|殺す|死ぬ|選ぶ|読む|買う|動く|急ぐ|持つ|
+
+Los verbos ichidan siempre terminan en る.
+
+||
+|食べる|負ける|変える|
+
+## Conjugaciones encadenadas
+
+A la conjugación verbal del japonés le gusta amontonar palabras, y acabas con largas cadenas de verbos como 見られたくなかった. En futuras lecciones empezaremos a aprender la lógica que hay detrás de estos montones de conjugaciones. Cuanto más tiempo te expongas al idioma, más y más fácil será desmenuzarlos, así que no te preocupes.
+
+Esta lección solo establece lo básico para entender lo que veremos en lecciones posteriores.
+
+=== 5 | Posesión y atributos con の
+
+の es una partícula. Marca la **posesión** y también el **atributo**. «Atributo» significa aquí que algo es una característica de otra cosa, como un atributo en un videojuego, como «llama» en «espada de llamas». La relación siempre es sencilla.
+
+>
+mi gato
+tu X
+delante del gato
+niño (en sentido metafórico, «hijo varón»)
+
+## Como «de», pero al revés
+
+Si te pierdes, la forma más fácil de recordar の es: es como «de», pero se aplica al revés.
+
+>
+persona de la noche
+
+A veces «de» confunde, y tienes que recordar la idea de «atributo».
+
+>
+el mar nocturno
+la noche en el mar (NO «la noche del mar»)
+
+! の es, literalmente, la palabra más común de todo el japonés, así que asegúrate de recordarla bien.
+
+>
+Es el nombre de su hijo (de ella).
+
+=== 6 | Las partículas に, へ y から
+
+Estas partículas tratan sobre todo de la ubicación.
+
+- から indica el **punto de partida** de una acción.
+- へ y に indican el **punto final** o la **dirección** de una acción.
+
+## から: «desde»
+
+から es el mismo «desde» o «de» general que ves en inglés («from»), incluso cuando es abstracto.
+
+>
+Alguien llamó a mi puerta desde fuera.
+
+La traducción ni siquiera marca todos los sustantivos. Las partículas facilitan las cosas, al menos para quien aprende el idioma.
+
+! El sujeto puede omitirse en japonés si se entiende o no es importante. Muchas oraciones de ejemplo no tendrán un pronombre claro, así que nuestras traducciones añadirán uno cualquiera para que se puedan leer. Recuerda: que una traducción diga «él» en vez de «ella» no significa que eso esté claro en japonés.
+
+## へ: «hacia»
+
+へ se traduce bien como «a» o «hacia» en la mayoría de las situaciones, incluidas las abstractas. En el ejemplo anterior también funciona como «en». Las traducciones pueden ser bastante libres.
+
+>
+Ir **hacia** Tokio / Salir **rumbo a** Tokio
+
+En muchas oraciones, へ y に pueden ser intercambiables con una diferencia mínima de significado. へ a veces suena un poco más formal o literario.
+
+## に: ubicación, destino y momento
+
+に puede marcar un lugar de existencia o el destino de una dirección. Este último uso se solapa un poco con へ, pero a へ le importa más el movimiento y el «ir hacia», y a に le importa más el objetivo final. También puede marcar el momento en que ocurre una acción.
+
+>
+Vivir **en** Tokio | lugar de existencia
+Venir **a** la escuela | destino
+Me desperté **a** las 5 de la mañana. | momento
+
+! Ten en cuenta que todo esto son reglas flexibles. En realidad, qué partícula es la más apropiada depende del verbo concreto de la oración. Las reglas o explicaciones generales pueden ayudarte a recordar estas situaciones, pero la única forma real de saberlo con certeza es la experiencia. Tendrás que recordar qué verbo va con qué partícula, porque a menudo parecerá bastante arbitrario.
+
+## に: objeto indirecto
+
+に también tiene muchos otros usos que no marcan ubicación, dirección ni tiempo. Puede actuar como objeto indirecto o destinatario de una acción. Un objeto indirecto es algo relevante para un verbo o afectado por él, pero que no forma parte de su significado central.
+
+>
+convertirse en investigador
+Le di la carta (a él).
+
+A veces に también puede reemplazar al objeto directo en verbos que en inglés se consideran transitivos, pero en japonés no.
+
+>
+subir al tren
+
+Todas las partículas de esta lección pueden usarse también de muchas otras maneras. Apréndelas a medida que las encuentres, porque no las enumeraremos todas.
+
+## Las partículas también se unen a frases
+
+Es un buen momento para notar que las partículas pueden unirse a frases, no solo a palabras. Esto se aplica a todas las partículas que hemos aprendido hasta ahora.
+
+>
+Viene **de** mi casa.
+
+Aquí から se une a 私の家, que puede considerarse una sola frase («mi casa»).
+
+=== 7 | Los verbos en negativo
+
+Cuando quieres convertir un verbo ichidan en negativo, simplemente quitas el る del final del tiempo simple y añades ない.
+
+En los verbos godan, cambias el sonido final «u» por «a», con una excepción.
+
+! Estos ejemplos son ilustrativos. No los memorices: entiéndelos por ahora y sigue adelante.
+
+## Ichidan: quita る y añade ない
+
+|Simple|Negativo|
+|見る|見ない|
+|食べる|食べない|
+
+## Godan: cambia «u» por «a» y añade ない
+
+|Simple|Negativo|
+|殺**す**|殺**さ**ない|
+|切**る**|切**ら**ない|
+|書**く**|書**か**ない|
+|買**う**|買**わ**ない|
+
+En los verbos godan terminados en う, el negativo usa わない, no あない. Esta es la única excepción mencionada antes.
+
+=== 8 | Los adjetivos い
+
+El japonés tiene dos categorías principales de adjetivos. No te preocupes: no son tan complicadas como las de los verbos. En realidad, es bastante sencillo.
+
+Estas dos categorías son los **adjetivos い** (形容詞) y los **adjetivos な** (形容動詞).
+
+- Los adjetivos い se comportan de forma parecida a los verbos y pueden conjugarse.
+- Los adjetivos な, en cambio, se comportan como sustantivos (y a menudo también pueden usarse como sustantivos). Los veremos más adelante.
+
+Este es un ejemplo de un adjetivo い en uso.
+
+>
+fuego rojo
+
+## «A es B» con un adjetivo い
+
+La razón por la que los adjetivos い se parecen a los verbos es que pueden conjugarse.
+
+Para decir que un sustantivo es o tiene cierta cualidad con adjetivos い, basta con hacer una oración del tipo «A es B» directamente con el adjetivo:
+
+>
+El fuego es rojo.
+
+! **No debes** añadir だ después.
+
+>
+-
+
+Esto está **muy** mal y no merece una traducción.
+
+## です solo añade cortesía
+
+Sin embargo, aquí sí se puede añadir です, pero en este uso no tiene el papel de cópula. Solo añade cortesía y no aporta ningún significado. Esta es la primera diferencia importante entre だ y です. Cuando no va unido a un sustantivo, です es solo un marcador de cortesía.
+
+>
+El fuego es rojo.
+El fuego es rojo. | cortés
+
+Además de です, puede haber otras construcciones que ponen だ después de un adjetivo い, pero son expresiones hechas concretas. No te sorprendas si las ves, pero no te preocupes por ellas ahora.
+
+## Pasado y negación
+
+Como los verbos, los adjetivos い también se conjugan. Puedes reemplazar い por かった o くない para formar el pasado o el negativo:
+
+>
+El fuego **era** rojo.
+El fuego **no** es rojo.
+El fuego **no era** rojo.
+
+! El adjetivo いい es una excepción y se convierte en よい → よかった / よくない.
+
+Como el ない de los verbos también se comporta como un adjetivo い, puedes conjugarlo como tal y continuar la cadena de conjugaciones. Así se construyen las largas cadenas de verbos que mencionamos antes.
+
+>
+ver (forma simple, ichidan)
+no ver (negativo)
+no vio (negativo, pasado)
+
+## Convertirlos en sustantivos con さ
+
+Los adjetivos pueden convertirse en sustantivos abstractos reemplazando い por さ. Hay más maneras de hacerlo, pero さ es, con diferencia, la más común.
+
+>
+grande (adjetivo)
+tamaño, grandeza (sustantivo)
+
+=== 9 | Los verbos en pasado
+
+El pasado de un verbo se forma añadiendo た o だ a una **«raíz»** concreta.
+
+## Las raíces de los verbos godan
+
+Las raíces son importantes en los verbos godan porque estos tienen muchas y a menudo presentan irregularidades.
+
+El 90 % de las veces solo usas tres raíces. Aquí tienes un ejemplo:
+
+|Forma simple|Forma «a»|Forma «i»|
+|殺す|殺さ|殺し|
+|死ぬ|死な|死に/死ん|
+|書く|書か|書き/書い|
+
+! «Forma a» y «forma i» no son términos reales; solo son un ejemplo para mostrar la vocal en la que terminan estas raíces. Por ahora no necesitamos saber sus nombres lingüísticos en japonés, pero puedes buscarlos si quieres.
+
+Este es un ejemplo de estas raíces en uso:
+
+>
+(Él) mata.
+(Él) no mata.
+(Él) mató.
+
+Así es. Cosas básicas como el tiempo y la negación usan solo tres raíces. Hay más, pero aparecen con menos frecuencia. Las veremos más adelante.
+
+## La terminación た de los verbos godan
+
+Con eso aclarado, podemos presentar el pasado como es debido. Ya hemos visto las formas de pasado de だ y です, que son だった y でした. También vimos 殺した en el ejemplo de raíces de arriba.
+
+Tendrías razón al suponer que た es lo que lo convierte en pasado. Lo difícil es que la raíz del pasado de los verbos godan no es tan regular como la del negativo. Depende de la sílaba final original de la forma simple. Estas son todas las posibilidades:
+
+||
+|切**る**|切**った**|
+|殺**す**|殺**した**|
+|死**ぬ**|死**んだ**|
+|選**ぶ**|選**んだ**|
+|読**む**|読**んだ**|
+|買**う**|買**った**|
+|動**く**|動**いた**|
+|急**ぐ**|急**いだ**|
+|持**つ**|持**った**|
+
+No memorices esta tabla. Hay algunas reglas según la fila de kana a la que pertenece el verbo:
+
+- う, つ o る se convierten en った
+- す se convierte en した
+- ぶ, む o ぬ se convierten en んだ
+- く y ぐ se convierten, respectivamente, en いた e いだ
+
+También hay un par de verbos con una curiosa conjugación irregular; por ejemplo, 問う se convierte en 問うた. Solo unos pocos se comportan así (乞う → 乞うた es otro). No hace falta memorizarlos: solo ten presente que existen; no son muy comunes.
+
+! Los hablantes de japonés no pasan por este proceso mental cada vez que conjugan algo: es algo natural para ellos. Como mínimo, si lees y escuchas un poco de japonés, podrás reconocer el pasado de un vistazo. La exposición es más poderosa que la memorización.
+
+## El pasado de los verbos ichidan
+
+El pasado de los verbos ichidan es fácil. Solo reemplaza る por た.
+
+|No pasado|Pasado|
+|見**る**|見**た**|
+|食べ**る**|食べ**た**|
+
+Aprenderemos otro uso de esta raíz en la [lección 12](lesson:12).
+
+Las reglas de conjugación de los verbos son más complicadas que esto, pero ve paso a paso.
+
+=== 10 | La forma て
+
+! No te preocupes si esta lección parece difícil. Solo estamos viendo los fundamentos; no se espera que interiorices ya estas ideas.
+
+Hay una forma verbal que termina en て. Se usa principalmente de dos maneras:
+
+- para encadenar acciones o afirmaciones;
+- para dar un matiz adicional a una acción o afirmación.
+
+## Cómo se forma
+
+La forma て se hace reemplazando el た del pasado por て. Ten en cuenta que no es una especie de segundo pasado: la forma て no lleva en sí ninguna noción de «tiempo». No nos dice si la oración está en pasado o en presente.
+
+>
+-
+
+! El verbo godan 行く es una excepción: su forma て es 行って y **no** 行いて.
+
+Los adjetivos también pueden tener una forma て. Se hace convirtiendo い en くて.
+
+||
+|赤**い**|赤**くて**|
+|怖**い**|怖**くて**|
+|面白**い**|面白**くて**|
+|い**い**|よ**くて**|
+
+! El adjetivo いい es una excepción y se convierte en よくて.
+
+Esto también funciona con las conjugaciones negativas, y es así como se aplica la forma て a los verbos en negativo.
+
+||
+|赤くな**い**|赤くな**くて**|
+|食べな**い**|食べな**くて**|
+
+## Unir afirmaciones: secuencia o causa
+
+Hemos visto oraciones del tipo «A es B» y «A hace B». Con la forma て veremos nuestro primer ejemplo de oraciones del tipo «A hace B, y luego D hace C». En el nivel más básico de la sintaxis, **AてB** significa «ocurre A, y luego B». Puede marcar una **secuencia temporal** o una relación de **causa → consecuencia**. Nos permite hacer oraciones más largas con varios verbos seguidos. Fíjate en que el sujeto de ambos lados no tiene por qué ser el mismo.
+
+>
+Es un alivio que tengas buena intuición. (lit.: tienes buena intuición y eso me ayuda)
+
+! No importa si usas o no una coma después de て. En general, las comas no tienen función gramatical en japonés, pero pueden facilitar el análisis.
+
+Después de la afirmación 察しがよくて viene la afirmación 助かる. 助かる no modifica a よくて; es la primera afirmación la que prepara el contexto de la segunda. En japonés es común construir una afirmación inicial, seguida de una conjugación て, y luego otra afirmación que describe tu sentimiento o emoción subjetiva sobre la primera. Sientes alivio (助かる) porque la otra persona tiene la cualidad de 察しがいい.
+
+>
+Siento llegar tarde. (lit.: «llego tarde y lo siento»)
+
+En la combinación habitual 〜てすみません, la parte anterior a て muestra la causa de la disculpa.
+
+>
+La miré a los ojos **y** asentí.
+
+En este ejemplo, て solo une las afirmaciones como una simple secuencia de acciones. Como dijimos, la forma て no aporta ninguna noción de pasado o presente. El tiempo lo da el último verbo de la secuencia. 頷いた está en pasado, así que podemos suponer que toda la afirmación está en pasado.
+
+## て como tema
+
+A veces la forma て permite que un verbo actúe como tema. En ese sentido puede parecer un sustantivo. No lo es realmente; solo lo parece en situaciones así. En este uso suele ir seguida de la partícula は.
+
+>
+Es imposible ir a la guerra con hambre.
+
+## なくて: «no hice X, así que Y»
+
+La forma て de ない, なくて, a menudo lleva el matiz de «no hice X, así que Y». Pero es solo un matiz: uno de sus posibles usos.
+
+>
+No me levanté temprano y llegué tarde al trabajo. | razón
+
+=== 11 | La forma て como auxiliar y los verbos de dar
+
+Además de conectar dos afirmaciones en una sola oración, la forma て también puede actuar como **auxiliar**. Cuando <verbo1>て<verbo2> se usa así, el segundo verbo modifica el significado central del primero. Normalmente el segundo verbo tiene un significado abstracto y a menudo puramente gramatical.
+
+## てあげる: hacer un favor
+
+>
+Te haré el favor de matarte.
+
+En este ejemplo, el verbo あげる se une a la forma て de 殺す. あげる tiene varios significados; dos de ellos son «levantar (algo)» y «dar (algo a alguien)». Como se usa en este patrón, asume el significado de «dar» la acción 殺す a otra persona. Puede tener el matiz de hacerlo como una especie de favor, a veces con ironía o sarcasmo (como en el ejemplo de arriba).
+
+## てもらう: recibir un favor
+
+>
+Recibir ayuda (dirigida a ti).
+
+Aquí, la palabra de «recibir», もらう, se une a 助ける. Añadir てもらう puede dar un matiz de gratitud, porque el sujeto recibe una especie de favor. Sin embargo, no es lo único que ocurre aquí.
+
+- La frase 私が助ける significa que el sujeto 私 es quien realiza la acción de «salvar/ayudar» (a otra persona).
+- En cambio, la frase 私が助けてもらう marca al sujeto 私 como quien recibe la acción de ser ayudado.
+
+El patrón **XてY** no solo une el verbo Y a una afirmación anterior: puede crear una frase verbal totalmente nueva, con otra gramática y otro significado.
+
+! Este uso de て como auxiliar puede ser muy potente, y está en el centro de lo que hace que algunas de estas estructuras sean tan típicamente japonesas y a menudo difíciles de traducir al inglés.
+
+## てくれる cierra el círculo
+
+Además de てあげる y てもらう hay un tercer verbo, てくれる, que completa el «círculo» de dar y recibir:
+
+>
+Tú o alguien hace el favor de <verbo> a otra persona.
+Tú recibes de otra persona el favor de <verbo>.
+Otra persona te hace a ti el favor de <verbo>.
+
+Es importante tener presente la diferencia entre el grupo de «fuera» y el grupo de «dentro», pero es demasiado complicado para explicarlo ahora. Solo recuerda:
+
+- てもらう se usa casi siempre **contigo** como sujeto: tú recibes un favor de **otra persona**.
+- てくれる, en la dirección opuesta, tiene a **otra persona** como sujeto, que te hace un favor **a ti**, el destinatario.
+
+Fíjate en las partículas de estos ejemplos:
+
+>
+(Yo) aprendí de mi padre. (lit.: recibí la enseñanza **de** mi padre)
+Mi padre (me) enseñó.
+
+Las partes entre paréntesis suelen omitirse, porque con solo usar てくれる y てもらう el japonés ya puede dar a entender una «dirección» del verbo que deja claro si la acción va hacia ti o no. En inglés decimos «He taught **me**», pero en japonés decimos «彼が教えてくれた». La parte de «a mí» va implícita en てくれる.
+
+Más adelante veremos otros usos del auxiliar て que añaden un sentido de dirección a las frases, como ていく y てくる.
+
+## ないで: la forma て «auxiliar» del negativo
+
+Para los verbos y adjetivos en la forma ない hay otra versión de la forma て que suele usarse con matiz «auxiliar». En esta forma, en vez de なくて, se convierte en ないで.
+
+>
+Esperar sin comer.
+
+Aquí, 食べないで es el auxiliar て de 食べない y puede usarse para describir el verbo siguiente (待つ). Actúa de forma más o menos adverbial, añadiendo significado y contexto al último verbo de la cadena. Veremos más ejemplos de ないで en lecciones posteriores; por ahora, solo ten presente que existe.
+
+=== 12 | Peticiones suaves con てください y la forma imperativa
+
+## てください y て
+
+La forma て también puede usarse para dar una orden o un mandato simple. Cuando añadimos ください después de la forma て, le pedimos cortésmente a alguien que haga algo (por nosotros), lo que en la práctica es darle una orden. Este uso es tan común que la parte ください puede omitirse por completo sin perder el sentido imperativo. Omitir ください lo hace más informal y puede sonar más directo (potencialmente grosero).
+
+>
+Por favor, cómete las verduras.
+Come, muchacho.
+¡Mira!
+
+## ないでください: pedir que no se haga
+
+También puede usarse con verbos en negativo, en la forma ないでください, para expresar una prohibición suave o una petición negativa.
+
+>
+No digas tonterías, por favor.
+No comas, por favor.
+
+## ください por sí solo
+
+ください también puede usarse como verbo independiente, en lugar de auxiliar. En ese caso significa «por favor, deme». Puedes usarlo para pedir cosas en las tiendas.
+
+>
+Deme un *nikuman*, por favor.
+
+## La forma imperativa
+
+Vale la pena señalar que en japonés hay otras maneras de dar órdenes y mandatos. La forma て(ください) es una orden bastante débil y suave. Se acerca más a una petición cortés que a una orden directa.
+
+Esto nos lleva a la cuarta raíz verbal común, la **forma imperativa**. Este es un imperativo «de verdad», más que la simple petición que se hace solo con てください.
+
+! Ten en cuenta que la forma imperativa a menudo suena grosera.
+
+El imperativo de los verbos ichidan se forma con ろ, y el de los verbos godan, reemplazando el sonido «u» por el sonido «e».
+
+>
+¡Mira!
+¡Mata!
+¡Corta!
+¡Compra!
+
+También hay un imperativo alternativo para los verbos ichidan, pero por ahora puedes ignorarlo. Suena arcaico y pomposo. Solo recuerda que existe:
+
+>
+¡Come!
+
+=== 13 | La partícula で, では y じゃ
+
+## で: medio, circunstancia o lugar
+
+Normalmente, で marca la «circunstancia» o el «medio» de una acción, o el «lugar» donde ocurre.
+
+>
+Lo mató **con** una katana.
+Vine **en** autobús.
+Trabajar **en** una escuela.
+Está hecho **de** metal.
+
+En su origen, で viene de contraer la partícula compuesta にて. Todavía puedes ver にて en textos o anuncios formales o anticuados.
+
+## で como forma て de だ
+
+で puede funcionar como una forma て de だ: actúa sobre los sustantivos como て sobre los verbos. En este uso asume la función habitual de conjunción de la forma て, igual que con verbos o adjetivos.
+
+>
+Ser estudiante de secundaria **y** vivir solo no es posible.
+
+A veces no está claro cómo distinguir la partícula で que marca el caso (lugar, medio, etc.) de la conjunción で que es la forma て de だ. Lo que importa, sin embargo, es que el significado de la oración siga siendo claro. No deberías preocuparte por precisar la definición exacta de diccionario de cada partícula que veas en una oración. Si entiendes el significado, es suficiente.
+
+## では
+
+Esto nos lleva a la partícula compuesta では. El は de aquí puede considerarse el marcador de tema, pero el significado conjunto de では es más que la suma de sus partes. Este uso concreto de では destaca que la afirmación que va después se aplica al contexto y las circunstancias del sustantivo marcado por では.
+
+>
+**En** el parque se vende helado.
+
+Esto se extiende también al estado de ser, como ya vimos en la [lección 1](lesson:1).
+
+>
+No soy estudiante.
+
+## じゃ
+
+Como recordatorio, では suele contraerse en じゃ. Algunos dialectos pueden usar cópulas distintas de だ. Son ejemplos や (usada a menudo en el dialecto de Kansai) y じゃ (usada a menudo por ancianos en la ficción para sonar anticuados). Este じゃ es la contracción de algo distinto de では. El では habitual no es una cópula.
+
+>
+He aquí un bolígrafo. (es un bolígrafo)
+
+=== 14 | Dar más detalles con las oraciones de relativo
+
+! En gramática, una **«cláusula»** es una frase que contiene una sola afirmación. «Ya se acabó» es una cláusula. El «llego tarde» de «siento que llego tarde» es una cláusula. Las oraciones compuestas, como «llego tarde porque había mucho tráfico», contienen varias cláusulas.
+
+Las **oraciones de relativo** son afirmaciones incrustadas dentro de otras afirmaciones. Si tomamos una estructura como «A es B», una oración de relativo nos permite ampliarla tanto como queramos, con algo como «A es (B que es C)» y luego «A es (B que es (C que hace D))». En inglés puede parecer pesado, pero en japonés es muy común.
+
+En esta lección veremos las oraciones de relativo que modifican sustantivos. Son cosas como «en la que vivía» en la oración «Esa es la casa __en la que vivía__».
+
+## El verbo va justo antes del sustantivo
+
+Para que un verbo modifique directamente a un sustantivo, basta con poner el verbo justo antes del sustantivo. Esto significa que los verbos japoneses pueden, básicamente, actuar como adjetivos.
+
+>
+persona que come
+gente que me da
+
+## だ no puede; だった sí
+
+El tiempo simple de だ no puede formar una oración de relativo, porque no puede ir directamente a la izquierda de un sustantivo; pero su pasado sí puede.
+
+>
+(agramatical)
+comida que me gustaba
+
+! En raras circunstancias esa regla puede romperse, pero es una regla de verdad, no una falsa. No hagas oraciones de relativo que terminen en だ.
+
+## の en lugar de が
+
+En las oraciones de relativo cortas, puede usarse の para reemplazar la partícula が que marca el sujeto. Este の en lugar de が **solo** puede darse en oraciones de relativo, y siempre que en esa misma cláusula no se use la partícula を.
+
+>
+el lugar del que viniste
+el ramen que comí
+el restaurante en el que comí ramen
+
+En el último ejemplo, の no puede reemplazar a が, porque 私のラーメンを食べたレストラン asumiría un significado muy distinto, casi sin sentido («el restaurante que se comió mi ramen»).
+
+=== 15 | Los adjetivos な
+
+Veamos ahora los **adjetivos な**, llamados así por el な que va después de ellos. Los adjetivos な son palabras simples que parecen sustantivos, pero que pueden usarse de forma atributiva para describir otros sustantivos, conectándose a ellos con la «partícula» な.
+
+>
+niño tonto
+persona muy querida
+
+Ahora que sabemos qué son las oraciones de relativo, conviene saber que «de forma atributiva» significa, básicamente, «como una oración de relativo».
+
+## Al final de la oración
+
+Al final de las oraciones, los adjetivos な pueden parecer sustantivos y, como ellos, pueden terminar la oración con だ.
+
+>
+Esta habitación es tranquila.
+
+! Recordatorio: en el japonés coloquial normal, las oraciones que terminan en sustantivo o en adjetivo な no necesitan terminar en だ, a pesar de que es lo que se enseña tradicionalmente. この部屋は静か ya es una oración completa, independiente y válida.
+
+## な y の
+
+El «sufijo» な es básicamente lo que permite que los adjetivos な funcionen de forma atributiva en una oración. Quizá hayas notado que esta estructura <adj>な<sustantivo> se parece mucho a la estructura <sustantivo>の<sustantivo> que ya vimos en la [lección 5](lesson:5). な puede incluso usarse así con algunos sustantivos normales, no solo con adjetivos な, pero es un uso algo excepcional, con un matiz concreto del que no necesitamos preocuparnos ahora.
+
+>
+mundo de magia
+mundo como mágico
+
+魔法 es un sustantivo (magia) y normalmente no lleva な de esta manera, pero algunos autores podrían escribir algo así para darle un aire especial.
+
+## No todos son también sustantivos
+
+Volviendo a los adjetivos な normales: deben considerarse aparte de los sustantivos, y los diccionarios los mantienen así. Distinguen claramente los sustantivos (名詞) y los adjetivos な (形容動詞) como categorías distintas. Aunque muchos adjetivos な, si no la mayoría, son también sustantivos, algunos no lo son y no pueden usarse así. Por ejemplo, no se les pueden añadir directamente partículas que marcan el caso.
+
+>
+una persona con energía
+sentirse con energía (lit.: sale energía)
+una persona tranquila
+(fragmento de oración agramatical)
+
+En el ejemplo de arriba, 元気 funciona como adjetivo な y como sustantivo, pero 静か solo puede funcionar como adjetivo な.
+
+## Los llamados «adjetivos の»
+
+Algunos recursos reconocen también los llamados **adjetivos の**, que son simplemente sustantivos un poco especiales, porque pueden adquirir un significado parecido al de un adjetivo usando の en lugar de な.
+
+>
+libros en inglés (NO «libros de los ingleses»)
+una persona normal
+
+=== 16 | Los verbos irregulares y los verbos con する
+
+Ahora que hemos visto las raíces verbales más comunes, podemos ver los verbos irregulares. El japonés solo tiene dos verbos irregulares principales, pero son muy comunes. Sus conjugaciones son completamente irregulares. Ten en cuenta que hay otras excepciones y casos particulares en algunos otros verbos (ya vimos 問うた), pero estos dos son completamente distintos y forman una clase propia.
+
+>
+hacer
+venir
+
+Sus conjugaciones son estas:
+
+||
+|する|hacer|
+|した|hizo|
+|しない|no hacer|
+|せよ o しろ|¡haz!|
+|くる|venir|
+|きた|vino|
+|こない|no venir|
+|こい|¡ven!|
+
+## Sustantivo + する
+
+Con する podemos presentar una nueva clase de verbos: los **verbos する**. En japonés puedes convertir muchos sustantivos en verbos simplemente añadiendo する después. No se permite con todos los sustantivos, pero una gran parte de las palabras aparecerá en el diccionario también como «verbo する». Es especialmente común en palabras de dos kanji que provienen del chino.
+
+>
+cocina
+cocinar (lit.: «hacer cocina»)
+
+En general significan lo mismo que su construcción no verbal, pero gramaticalmente el sustantivo se convierte, a todos los efectos, en un verbo de verdad.
+
+Fíjate en estas oraciones:
+
+>
+estudiar japonés
+estudiar japonés (lit.: «hacer el estudio del japonés»)
+(sinsentido agramatical)
+
+- La primera trata 勉強 como un verbo, y 日本語を como su objeto.
+- La segunda considera 勉強 un sustantivo (modificado por 日本語), que es el objeto del verbo する por sí solo.
+- La tercera es agramatical, porque intenta forzar dos objetos inconexos y simplemente no funciona.
+
+Aunque podemos traducir la primera y la segunda de dos maneras ligeramente distintas para acentuar la diferencia entre 勉強する y 勉強をする, en realidad el significado es prácticamente el mismo.
+
+=== 17 | Cortesía básica y la forma ます
+
+Hablemos ahora de la **cortesía**. En japonés, el tono cortés del idioma se presenta como un rasgo gramatical concreto. Esto significa que, cuando hablas con cortesía, la forma de construir las oraciones, las conjugaciones e incluso las palabras que eliges serán distintas de cuando hablas de manera informal. Hay varios grados de cortesía y aquí solo veremos lo básico.
+
+## Cómo se forma ます
+
+Los verbos corteses básicos se construyen con el verbo auxiliar ます unido a una raíz (a menudo llamada «raíz ます»).
+
+- En los verbos **ichidan**, ます se une a la parte del verbo sin る.
+- En los verbos **godan**, cambia la «u» por «i» y añade ます.
+
+|Informal|Cortés|Significado|
+|食べ**る**|食べ**ます**|comer|
+|行**く**|行**きます**|ir|
+|切**る**|切**ります**|cortar|
+|歌**う**|歌**います**|cantar|
+
+! No añadas ます después de です: no funciona. Quizá lo veas en algunas obras, en personajes que hablan japonés incorrecto a propósito. No los imites.
+
+## ます frente al pasado
+
+En la [lección 9](lesson:9) mencionamos que el pasado de los verbos godan viene de la raíz en «i». Aunque en algunos verbos (死ぬ → 死んだ) esta raíz muestra una excepción en el pasado, eso no ocurre con ます.
+
+Esta es una comparación entre el pasado y la forma ます de cada tipo de verbo godan. No la memorices.
+
+|Informal|Cortés|Pasado|
+|切**る**|切**ります**|切**った**|
+|殺**す**|殺**します**|殺**した**|
+|死**ぬ**|死**にます**|死**んだ**|
+|選**ぶ**|選**びます**|選**んだ**|
+|読**む**|読**みます**|読**んだ**|
+|買**う**|買**います**|買**った**|
+|動**く**|動**きます**|動**いた**|
+|急**ぐ**|急**ぎます**|急**いだ**|
+|持**つ**|持**ちます**|持**った**|
+
+## ます también se conjuga
+
+Como ます es en sí un verbo auxiliar que termina como cualquier otro verbo, también puede conjugarse para expresar tiempo, negación, etc. Ten en cuenta, eso sí, que la forma negativa se conjuga de forma irregular.
+
+||
+|死にます|morir|
+|死にました|murió|
+|死にません|no morir|
+|死にませんでした|no murió|
+
+ません no tiene un pasado propio. Para usar el pasado con ません, se añade でした, el pasado de です.
+
+## Otra forma cortés: なかったです y ないです
+
+En el japonés moderno hay otra manera de formar el pasado negativo cortés de los verbos: simplemente añadir です después del pasado negativo no cortés.
+
+|Informal|Cortés|
+|死ななかった|死ななかったです|
+|no murió|no murió|
+
+Este uso de です en vez de ます puede verse como un poco menos cortés, pero se ha vuelto cada vez más común, hasta el punto de que es completamente normal, y la distinción entre ambos es tan increíblemente sutil que es imposible de explicar. Puedes considerarlos iguales.
+
+Lo mismo se aplica a ないです frente a ません, como en 食べないです frente a 食べません.
+
+## っす
+
+Por último, llegamos a っす, una versión contraída de です o ます que se usa en el habla informal. Es menos formal que です, pero cumple las mismas funciones gramaticales. Suele usarse en contextos en los que quieres ser informal, pero aún debes respetar las expectativas sociales de です/ます. Es un poco como ir a trabajar con ropa *business casual*.
+
+>
+-
+
+っす también se usa a veces para contraer ございます, una versión *keigo* de ある. De nuevo, le quita la formalidad, pero mantiene la cortesía.
+
+おはようございます → おはようっす → おっす (sí, de verdad)
+
+=== 18 | Existencia con いる y ある, y además である
+
+Los verbos いる y ある expresan **existencia**. La diferencia entre los dos es si el sujeto es algo «animado» o no.
+
+- Un animal y una persona llevan いる.
+- Una mesa y un sándwich llevan ある.
+- Algo como un coche, que se mueve pero no está vivo, a veces puede usar uno u otro según el contexto y el foco de la oración.
+
+! No te dejes engañar pensando que se trata de «estar vivo» o no. No es así. Por ejemplo, los tifones llevan いる porque se mueven por sí mismos. Los robots de las películas de ciencia ficción también llevan いる. A veces las personas también pueden llevar ある, sobre todo en lenguaje antiguo y en frases hechas.
+
+>
+En la casa hay un gato.
+Hay una tienda.
+
+! Tanto ある como いる son verbos de existencia y, para marcar el lugar de existencia, normalmente usamos に en lugar de で.
+
+## «Tener» algo
+
+A veces, cuando se quiere decir que se tiene o posee algo, se usa ある o いる. Técnicamente no significan «tener», pero es una traducción equivalente a como usamos «tener» en inglés. Es solo una diferencia en la manera de expresarlo.
+
+>
+Hay un escritorio / Tengo un escritorio.
+Tengo un gato.
+
+## Conjugación
+
+いる se conjuga como un verbo ichidan.
+
+! Hay otro verbo いる: 要る, que significa «necesitar». La diferencia es que este se conjuga como godan, así que, salvo en la forma simple, puedes distinguirlos fácilmente cuando están conjugados.
+
+ある se conjuga como un verbo godan, pero su conjugación negativa es irregular.
+
+||
+|ある|
+|**ない**|
+|あった|
+|あります|
+|ありません|
+
+>
+No hay tienda.
+
+## である
+
+Ahora que conocemos ある, podemos hablar del origen de だ: である. である es una versión formal de だ (ser). A diferencia de だ y です, である puede usarse en oraciones de relativo que se unen a sustantivos:
+
+>
+(sinsentido agramatical)
+persona que es amiga | formal
+
+Quizá recuerdes que usamos ではない como negativo de だ. ではない es básicamente el negativo de である.
+
+>
+-
+
+! **Nota**: でない también existe, pero, por alguna rareza del idioma, añadir は se ha convertido en la versión estándar y esperada al negar である. No hay una razón de fondo; simplemente es así. Aun así, puedes ver でない, sobre todo en textos escritos más formales o en ciertas frases hechas.
+
+=== 19 | Preguntas con か
+
+En japonés, las preguntas se forman con el **tono de voz**, y a veces terminan en か o también en の, según el nivel de cortesía.
+
+Esta lección trata las preguntas de sí o no con か. Más adelante veremos las preguntas con palabras interrogativas («qué», «quién»...) y las preguntas con の.
+
+## El signo de interrogación es opcional
+
+En el texto escrito, donde el tono no se percibe, los escritores suelen indicar que hay una pregunta con un signo de interrogación ？, igual que en inglés. Pero ten en cuenta que no es obligatorio: las preguntas también pueden terminar solo en か (o incluso の) y un punto 。 sin signo de interrogación. El japonés no tiene las mismas reglas de puntuación que el inglés.
+
+>
+¿Hace calor? | informal
+¿Hace calor? | cortés
+
+## か es sobre todo para la forma cortés
+
+Cuando una pregunta se forma con か, este va simplemente al final de la oración. Sin embargo, normalmente el か de pregunta se reserva para la forma cortés (ですか？ y ますか？). En la forma informal no se suelen hacer preguntas terminadas en か, porque puede sonar muy seco y demasiado directo. La gente simplemente usa un tono de voz ascendente, como en el ejemplo de arriba.
+
+Hay situaciones en las que か también puede usarse en la forma informal, pero suelen ser preguntas retóricas o tienen un matiz concreto difícil de explicar en una guía para principiantes. No caigas en la trampa de hacer todas las preguntas poniendo か al final, al menos hasta que sepas de verdad lo que haces.
+
+! Este último consejo no se aplica al lenguaje ficticio de los medios, y es una de las fuentes más comunes de desconexión entre el japonés de la vida real y el de la ficción (anime, manga, libros, etc.).
+
+>
+¿Eres de la policía? (suena agresivo, lenguaje de ficción)
+
+## Preguntas corteses
+
+Como se ve arriba, para hacer una pregunta con か en lenguaje cortés, basta con añadir か después de です/ます.
+
+>
+**¿**Es estudiante (él)**?**
+**¿**Es viejo**?**
+**¿**Vas a comer**?**
+
+## か en frases hechas
+
+Hay algunas frases y expresiones hechas que pueden usar か para hacer lo que parecen preguntas retóricas, pero que en realidad no son preguntas. Por ejemplo:
+
+>
+Ah, ya veo.
+
+そっか es una contracción informal de そうか, literalmente «¿es así?».
+
+=== 20 | Preguntas con の y el のだ explicativo
+
+Otra partícula de pregunta parecida a か es の. Las preguntas con の llevan una connotación bastante distinta de las que se hacen con か. Más adelante explicaremos ese matiz; primero centrémonos en la estructura.
+
+## Preguntas informales con の
+
+Para hacer preguntas con の en la forma informal, añade の al final de los verbos y los adjetivos い, y なの después de los sustantivos y los adjetivos な (sin だ). El signo de interrogación es opcional.
+
+|Afirmación|Pregunta|
+|学生(だ) — Es estudiante.|学生なの？ — ¿Es estudiante?|
+|普通(だ) — Es normal.|普通なの？ — ¿Es normal?|
+|寒い — Hace frío.|寒いの？ — ¿Hace frío?|
+|魚を食べる — Como pescado.|魚を食べるの？ — ¿Comes pescado?|
+
+## Preguntas corteses con のですか
+
+En la forma cortés, simplemente añadimos ですか después del の, aunque sea una oración con verbo. En el habla suele contraerse en んですか en lugar de のですか.
+
+|Informal|Cortés|
+|学生なの？|学生なんですか？|
+|普通なの？|普通なんですか？|
+|寒いの？|寒いんですか？|
+|魚を食べるの？|魚を食べるんですか？|
+
+## Afirmaciones con のだ
+
+の también puede usarse para terminar afirmaciones, no solo preguntas. En este uso, la entonación debería dejar claro que no es una pregunta, pero además la estructura es ligeramente distinta.
+
+Para hacer afirmaciones con の en japonés informal, se aplica la misma regla que en las preguntas con の, pero terminando en のだ (o んだ):
+
+>
+Es estudiante.
+Es normal.
+Hace frío.
+Como pescado.
+
+Y en la forma cortés es igual que en las preguntas con のですか, solo que quitando el か después de です.
+
+>
+-
+-
+-
+-
+
+Terminar las afirmaciones con だ puede sonar seco, y a menudo la gente suaviza el tono añadiendo よ o ね después de んだ en las afirmaciones informales. Veremos las partículas finales よ y ね en una sección posterior.
+
+También puedes terminar las afirmaciones con の directamente, sin だ, pero suena femenino, así que ten cuidado.
+
+## El matiz explicativo
+
+Hablemos ahora del matiz que dan estas preguntas y afirmaciones con の.
+
+A primera vista, tanto las preguntas con の como las afirmaciones con のだ parecen iguales que las preguntas y afirmaciones normales sin の(だ), pero la presencia de este の(だ) les añade una especie de tono **«explicativo»** o **«inquisitivo»**.
+
+## Al preguntar: buscas una aclaración
+
+Cuando haces una pregunta con の？ o んですか？, añades la implicación de que esperas que la otra persona te dé una explicación, una excusa o un motivo de lo que le preguntas. Normalmente haces estas preguntas cuando buscas que te aclaren algo.
+
+>
+¿Es que Mary es estudiante?
+
+Puedes preguntar esto cuando llegas a la conclusión de que Mary podría ser estudiante por algún indicio surgido en una conversación, pero no lo sabes con certeza. Buscas una confirmación.
+
+>
+¿Es que te gustan los gatos?
+
+Puedes preguntar esto al ver a alguien jugando feliz con unos gatos y buscar una confirmación.
+
+Para dejarlo aún más claro, comparemos estas dos oraciones:
+
+>
+¿Qué haces?
+¿Qué *estás haciendo*?
+
+! Nota: en la segunda oración, «haciendo» va en cursiva para indicar el tono.
+
+Puedes imaginar la primera al preguntarle por teléfono a un amigo qué anda haciendo, solo por curiosidad y buscando tema de conversación. La segunda, en cambio, suena más inquisitiva, quizá incluso agresiva: puedes imaginar que la usas si ves a alguien forzando tu coche y lo pillas con las manos en la masa. Algo como «Tío, ¿qué demonios haces?». Esperas, incluso exiges, una explicación.
+
+## Al afirmar: das una aclaración
+
+De manera parecida, cuando hacemos afirmaciones con un matiz explicativo usamos んだ. Igual que las preguntas con の？ buscan una aclaración, las afirmaciones con んだ dan una explicación o información adicional que el hablante quiere hacer saber al oyente.
+
+Hay algunos usos comunes de んだ, pero no los veremos todos aquí, porque es un tema con muchos matices, difícil de explicar y fuera del alcance de una guía para principiantes. Los verás usados muchísimo con la inmersión y la exposición. Solo ten presente esta diferencia básica:
+
+>
+Soy japonés.
+En realidad, soy japonés. (no lo sabías, pero soy japonés)
+
+La primera suena a una simple afirmación, un hecho. Estás diciendo algo sobre ti. La segunda, en cambio, suena a que estás explicando algo o intentando aclarar una situación. Su significado concreto depende del contexto, pero el matiz que transmite es que sientes que necesitas dar una explicación o aclaración al decir ese hecho.
+
+>
+Hay todo tipo de cosas en este mundo. (te lo digo yo)
+No recuerdo bien lo que pasó después. (doy una excusa sobre mí)
+Te digo que eso me da igual. (énfasis adicional con tono explicativo)
+
+## Al darse cuenta de algo: だったんだ
+
+Un uso concreto de んだ que vale la pena señalar es que a menudo se usa cuando el hablante se da cuenta de información nueva. Suele usarse en pasado para destacar el paso del estado de «no saber» al de «saber».
+
+>
+Ah, así que era estudiante.
+Ah, así que era eso. (lit.: «ah, era ese tipo de cosa»)
+
+También puede usarse como una especie de frase hecha para decirle al oyente que sigues la conversación.
+
+>
+Ah, ya veo.
+
+Es común responder a las preguntas hechas con の con afirmaciones que terminan en のだ.
+
+! Nota: a veces puedes ver preguntas de este tipo que terminan en のだ, a menudo con un ？ al final, y el tono dejará claro que es una pregunta. No hay gran diferencia con una pregunta normal con の, pero suena más fuerte y potencialmente más agresivo: 何してるんだ？！
+
+=== 21 | Sumar más con も y と
+
+## も: «también»
+
+も es un marcador de **inclusión**. Puedes pensar en él como «también». A veces, «incluso».
+
+も es una partícula que, como は, se combina con otras partículas ya existentes. Cuando se usa も para marcar algo que normalmente iría marcado con が o を, esa partícula se omite y solo queda も. Con las demás partículas, simplemente se añade も después de la original.
+
+>
+Yo **también** voy. (además de otras personas)
+**También** quiero comer pescado. (además de otra cosa)
+**También** voy a la escuela. (voy a otros sitios, pero también a la escuela)
+
+! Aunque も suele «ocultar» を, también puedes encontrarte をも. Es algo poco común y no vale la pena pensarlo mucho; solo no te sorprendas cuando lo veas. Puedes considerarlo una versión más enfática.
+
+も puede usarse con afirmaciones negativas. Normalmente incluye el sustantivo dado en el conjunto de cosas para las que la negación es cierta, pero a veces hace cosas raras, porque la negación cambia cómo funcionan la inclusión y la exclusión lógicas.
+
+>
+Yo **tampoco** como. (además de otras personas)
+
+## と: «y»
+
+La partícula と también se usa para expresar cierta «inclusión», pero funciona de manera muy distinta a も. Puede parecer similar en la traducción, pero no te dejes engañar: no se parecen en nada.
+
+と normalmente hace una **lista** de cosas.
+
+>
+Jim **y** Mary no vendrán.
+
+## と: «con» alguien
+
+と también puede marcar a la persona **«con»** la que el sujeto hace una acción. No lo confundas con で, que puede parecer similar: la diferencia es que と suele usarse para personas (con quién haces algo), mientras que で se usa para herramientas y cosas (con qué haces algo).
+
+>
+Estudio **con** Yan.
+escribir **con** un bolígrafo (lit.: «por medio de un bolígrafo»)
+
+A veces で y と pueden parecer intercambiables, pero el matiz es un poco distinto. Compara lo siguiente:
+
+>
+jugar **con** todos
+jugar todos **juntos**
+
+En inglés la traducción es prácticamente la misma, pero:
+
+- と, en la primera oración, implica que el sujeto juega **con** todos como un grupo de personas adicional (es decir, sujeto + todos los demás).
+- En la segunda oración, en cambio, el sujeto forma parte del grupo, y juegan **como** todos juntos («todos» incluye al sujeto).
+
+Es un matiz muy sutil, pero es bueno conocerlo.
+
+=== 22 | Acciones y estados que perduran con ている y てある
+
+Veamos ahora ている y てある. Usan いる y ある como verbos auxiliares.
+
+## ている
+
+ている indica una **acción o un estado que perdura**. En muchos verbos significa algo progresivo o continuo (acción que perdura), pero en otros significa que el resultado de una acción se mantiene en cierta condición (estado que perdura).
+
+>
+Estoy comiendo. | acción que perdura
+Está muerto. | estado que perdura
+
+En la conversación, el い de ている suele omitirse, tanto en la escritura como en el habla. Esto incluye la forma ます (てます).
+
+>
+Estoy comiendo.
+
+## ておる
+
+ておる es una variante formal de ている. おる y いる tienen prácticamente el mismo significado. ておる puede pronunciarse とる.
+
+>
+¿Qué estás diciendo?
+
+## てある
+
+てある trata de algo que está en un estado que perdura **como resultado de la acción de alguien**. てある siempre expresa un estado resultante, **nunca** una acción.
+
+>
+La cena ya está hecha.
+
+てある puede convertir el objeto directo en sujeto. Esto significa que el «objeto lógico» normal del verbo se marca con が o は (o no se marca), como la cena en el ejemplo de arriba. Sin embargo, como el japonés es lingüísticamente raro, a veces también puede usarse を.
+
+! Por último, expresa un estado, no una acción, así que てある no debe considerarse «la pasiva» del verbo. El japonés tiene una pasiva de verdad que veremos pronto.
+
+=== 23 | Los demostrativos: las palabras こそあど
+
+Los **demostrativos** son palabras que significan cosas como «este», «ese», etc.
+
+El japonés se diferencia del inglés en dos aspectos. Primero, sus demostrativos son mucho más regulares; y segundo, corresponden a tres «ubicaciones» en lugar de dos. Es más fácil mostrarlo que explicarlo, así que veamos ejemplos:
+
+## これ, それ, あれ, どれ
+
+>
+esto (algo que está cerca de quien habla)
+eso (algo que está cerca de quien escucha)
+aquello (algo que está lejos tanto de quien habla como de quien escucha)
+cuál
+**Esto** es un bolígrafo.
+¿**Eso** es un gato? (el gato está cerca de quien escucha)
+¿Qué es **aquello**? (señalando algo lejos de ti y de quien escucha)
+¿**Cuál** te gusta más? (lit.: ¿cuál es bueno?)
+
+Las cuatro palabras de arriba son «pronombres demostrativos». Dos de ellas se traducen al inglés como «that», pero tienen connotaciones distintas en japonés. それ es para cosas que están cerca de quien escucha. あれ es para cosas que están lejos tanto de quien habla como de quien escucha.
+
+Por si no habías notado el patrón, como señala el título de esta lección, a veces las llamamos en conjunto **こそあど**, porque solo se diferencian en la primera sílaba kana.
+
+Aunque exista la división entre los dos «that», la manera de usar estas palabras es muy parecida a la del inglés.
+
+## この, その, あの, どの
+
+Hay otro grupo de demostrativos こそあど muy parecidos que gramaticalmente funcionan de otra manera, pero que son difíciles de explicar traducidos, así que veamos primero los ejemplos:
+
+>
+este <sustantivo>
+ese <sustantivo>
+aquel <sustantivo>
+qué <sustantivo>
+
+Estas palabras no pueden existir solas: **deben** unirse al sustantivo que va después. El significado es el mismo que el del otro grupo, pero su uso es ligeramente distinto.
+
+Imagina que tienes un libro en la mano y quieres decir «Esto es un libro». «Libro» es el foco de la oración, así que dirías これは本です. Simplemente afirmas «esto = libro» con una cópula. Pero si quieres decir algo **sobre** ese libro, dirías この本は面白いです. **Este libro** es interesante. «Este» y «libro» se convierten en una sola unidad. En inglés, tanto «This is a book» como «This book is interesting» usan la misma palabra, «this»; en japonés, una usa これ y la otra, この.
+
+Lo mismo se aplica a todas las demás palabras こそあど con の.
+
+## La regla general
+
+Hay muchas otras palabras con esta estructura こそあど. No las veremos todas aquí, pero suelen ser bastante regulares, porque todas siguen la regla:
+
+>
+cerca de quien habla
+cerca de quien escucha
+lejos de ambos
+palabra de pregunta
+
+あ es la única fila con una pronunciación un poco irregular, pero lo sabrás cuando las encuentres. Aquí tienes algunos ejemplos:
+
+|こ|そ|あ|ど|
+|ここ — aquí (este lugar)|そこ — ahí (ese lugar)|あそこ — allí|どこ — ¿dónde?|
+|こちら — en esta dirección|そちら — en esa dirección|あちら — en aquella dirección|どちら — ¿en qué dirección?|
+|こう — de esta manera|そう — de esa manera|ああ — de aquella manera|どう — ¿de qué manera?|
+|こいつ — este tipo|そいつ — ese tipo|あいつ — aquel tipo|どいつ — qué tipo|
+
+! Nota: el grupo こちら también puede usarse para referirse a personas de manera cortés en un entorno cortés, porque añade un tono indirecto. En cambio, el grupo こいつ a menudo puede sonar grosero, así que no llames こいつ a la gente.
+
+## No es solo distancia física
+
+Igual que en inglés, la distancia física no es lo único que determina el uso de estas palabras.
+
+- También pueden usarse para referirse a algo distante en el tiempo.
+- Incluso pueden depender de cuánto conocen el tema quien habla y quien escucha.
+
+Algo mencionado antes en una conversación podría llamarse あの<cosa>, pero algo que se acaba de mencionar es más probable que sea その<cosa>. Igual que en inglés a veces no sabemos si decir «this» o «that», tampoco en japonés la gente está siempre de acuerdo, así que la distinción no siempre es estricta en estas situaciones.
+
+=== 24 | La forma pasiva y los pares transitivos
+
+Los verbos **pasivos** existen para convertir el objeto de un verbo en el sujeto. A diferencia de てある, las pasivas describen la acción mientras ocurre, en vez de afirmar algo sobre el estado que deja su resultado.
+
+Un ejemplo sencillo de oración pasiva sería «El pastel es comido por mí». La versión activa sería «Yo como el pastel». En la versión pasiva, el pastel pasa a ser el sujeto, porque la acción de comer se ve desde su perspectiva.
+
+## Cómo se forma la pasiva
+
+Los verbos godan e ichidan forman la pasiva de maneras distintas.
+
+- Los verbos **godan** toman la raíz negativa y reemplazan ない por れる, el sufijo de la pasiva.
+- Los verbos **ichidan** toman la raíz y añaden られる.
+
+Ambos, al pasar a la forma pasiva, se convierten en verbos ichidan y siguen sus reglas habituales de conjugación.
+
+|Activa|Pasiva|
+|食べる — comer|食べ**られる** — ser comido|
+|殺す — matar|殺**される** — ser asesinado|
+
+>
+los cadáveres de las personas asesinadas
+El pescado fue comido.
+
+## Quién hace la acción
+
+La persona que realiza una acción es el **«agente»**. Si quieres mencionar el agente de un verbo pasivo, usas に o によって, aunque con ciertos verbos también es aceptable から. Hay algunas reglas sobre cuándo usar に o によって, pero no hace falta que las busques ni las memorices ahora. Solo reconoce el patrón cuando lo veas.
+
+>
+El pescado fue comido **por** un gato.
+
+## Transitivo e intransitivo
+
+En el estudio de la gramática existe el concepto de **«transitividad»** verbal, que básicamente define si un verbo acepta o no un objeto directo. Como sabemos por la [lección 3](lesson:3), el objeto directo se marca con を, y el sujeto, con が.
+
+>
+**Lo** maté. | transitivo
+**Él** muere. | intransitivo
+
+! Nota: no caigas en la trampa de creer que, si una oración usa が, es intransitiva, y que, si usa を, es transitiva. Los verbos transitivos también tienen sujeto. En una oración como 私が魚を食べる, 食べる sigue siendo un verbo transitivo a pesar de que haya un が.
+
+## Pares transitivos
+
+Los **«pares transitivos»** son pares de verbos japoneses que representan el mismo tipo de acción, pero uno es transitivo y el otro no.
+
+|Transitivo|Intransitivo|
+|(XがYを)上げる — levantar algo|(Xが)上がる — algo sube|
+|(XがYを)出す — sacar algo|(Xが)出る — salir|
+
+En inglés los pares transitivo/intransitivo son muy raros («raise/rise» es uno que se menciona a menudo), porque el mismo verbo suele poder usarse de forma transitiva e intransitiva: «I blew up a car», «hice explotar un coche» (acción transitiva), frente a «A car blew up», «un coche explotó» (acción intransitiva).
+
+! Es importante recordar la diferencia entre un verbo intransitivo y un verbo transitivo conjugado en pasiva. Un verbo intransitivo sigue describiendo una acción realizada activamente por un sujeto, mientras que un verbo transitivo en pasiva describe una acción que el sujeto recibe pasivamente por la influencia de alguien o de otra cosa.
+
+=== 25 | La forma potencial y できる
+
+La **forma potencial** existe para poder decir que algo «se puede hacer».
+
+- En los verbos **godan**, la «u» se reemplaza por «e» y se añade る. Es decir, «u» → «eru».
+- En los verbos **ichidan**, es idéntica a la conjugación pasiva.
+
+Sí, es confuso. Tan confuso que a veces puedes encontrar oraciones en las que no está claro, o es ambiguo a propósito, si un verbo ichidan está en pasiva o en potencial. Tienes que dejarte llevar.
+
+>
+poder comer
+poder matar
+poder morir
+poder beber
+
+## ら抜き: 食べれる
+
+Como probablemente hayas notado, 食べれる aparece como variante aceptable de 食べられる con un gran **!** al lado. En el japonés hablado y coloquial es común acortar los verbos ichidan en la forma potencial quitando la sílaba ら (a esto se le llama ら抜き). No es «correcto» y no debe hacerse en situaciones formales ni por escrito, pero es bastante común en el lenguaje hablado informal. No puede hacerse con todos los verbos ichidan, pero no hay reglas claras sobre cuáles lo permiten y cuáles no. Depende de la preferencia personal, así que no intentes aprender una regla: solo ten presente que existe y aprende a reconocerlo.
+
+## する → できる
+
+Para el verbo irregular する usamos como variante potencial el verbo alternativo できる. Es una excepción, así que simplemente hay que aprenderla como tal.
+
+>
+Ayer **no pude** estudiar.
+
+## が, に y を con el potencial
+
+Para que la dualidad potencial/pasiva sea aún más confusa, tenemos que hablar de una rareza que tienen los verbos potenciales en japonés y que el inglés no tiene.
+
+En las formas potenciales, la noción de «sujeto» y «objeto» de los verbos transitivos puede volverse gramaticalmente poco clara. Veamos un ejemplo:
+
+>
+Como pizza. (no potencial, forma estándar)
+Puedo comer pizza. (potencial, forma estándar)
+
+¿Qué pasa aquí? Las tres opciones son válidas y significan casi lo mismo. Además, según el contexto y las frases de alrededor, el は de esos ejemplos también puede ser が (sí, incluso puedes tener 私がピザが食べられる, una oración con doble が).
+
+! Lo único que necesitas recordar es que, con los verbos potenciales, が puede usarse para marcar *también* el objeto de la acción, no solo el sujeto. Y en esas oraciones, el sujeto a veces puede marcarse con に.
+
+Algunas personas consideran incorrecto el uso de を como en el ejemplo de arriba, pero es increíblemente subjetivo, y lo verás tan a menudo que considerarlo incorrecto es solo cosa de viejos que les gritan a las nubes. La versión con を suele ser más común en oraciones de relativo o en oraciones muy largas y complicadas.
+
+## ことができる
+
+Hay otra manera de expresar un significado potencial, y es simplemente añadir ことができる después de un verbo en forma simple. Veremos qué significa este こと en una lección posterior, pero por ahora toma ことができる como una sola unidad.
+
+>
+**No pude** responder.
+
+Las diferencias entre ことができる y la conjugación potencial normal son increíblemente pequeñas y a menudo imperceptibles. ことができる puede sonar un poco más formal por ser más largo, pero no vale la pena preocuparse por eso. Puedes considerarlos prácticamente intercambiables.
+
+=== 26 | Expresar voluntad y deseo con たい y ほしい
+
+En esta lección aprenderemos tres maneras de expresar deseo o intención en japonés.
+
+## 1. La forma volitiva: おう/よう
+
+La forma **«volitiva»**, おう/よう, dice que quieres hacer o harás algo, o invita a otras personas, como «hagamos X». También se usa en construcciones compuestas sobre acciones voluntarias. La forma volitiva de los verbos godan es «-ou», y la de los verbos ichidan es よう. Se pronuncia con una «o larga», no como お más う.
+
+>
+Pongámonos en marcha.
+¿Qué tal si vamos?
+Creo que voy a comer.
+
+! Nota: aprenderemos este uso de と con 思う en una sección posterior; no te preocupes demasiado por él ahora.
+
+La forma volitiva de です es でしょう, y la de だ es だろう. Normalmente «invitan a una idea», como una conjetura o una posibilidad.
+
+>
+Está bien, ¿no crees?
+Ya sean perros, ya sean gatos, no hay ningún problema.
+
+## 2. たい
+
+La segunda manera de expresar deseo es たい. たい es un auxiliar parecido a un adjetivo い que se une igual que ます.
+
+>
+Quiero morirme.
+Quiero comer helado.
+
+En la última oración de ejemplo también es aceptable を. En cuanto a が y を, たい funciona de forma parecida a los verbos potenciales: tanto が como を pueden marcar el objeto del deseo, aunque cada verbo puede tener preferencia por uno u otro. No intentes memorizarlo; solo ten presente que existe y que es japonés válido.
+
+## 3. ほしい
+
+La última manera de expresar deseo es con 欲しい, un adjetivo い.
+
+>
+Quiero helado.
+
+! Nota: como たい, ほしい también entra en la categoría de adjetivos peculiares en los que が marca el objeto del deseo, y a veces puede reemplazarse por を. Sin embargo, a diferencia de たい, をほしい es mucho menos correcto y menos común. Aun así puedes verlo, pero mucha gente lo considerará un japonés torpe. Es mejor evitarlo.
+
+## てほしい: lo que quieres que haga otra persona
+
+Otra peculiaridad de ほしい es que puede usarse como auxiliar después de la forma て de un verbo para dar órdenes suaves o hacer peticiones.
+
+>
+Quiero que dejes de hablar de eso.
+
+Puede sonar un poco más impersonal e indirecto que てください, y también puede usarse para dar un consejo general sobre lo que te gustaría que alguien hiciera desde tu punto de vista. Lo importante es recordar que usas がほしい para hablar de ti y てほしい para hablar de los demás.
+
+=== 27 | Decir «si» y «cuando» con los cuatro condicionales
+
+En japonés, los condicionales enuncian primero la **condición** y después la **acción resultante**. Son una de las maneras de conectar dos oraciones del tipo «A hace B» en una estructura como «Si A hace B, entonces C hace D». Por supuesto, también son aceptables estructuras como «Si A es B, entonces C hace D» o cualquier otra combinación.
+
+Ojalá fuera tan simple como arreglárselas con un solo condicional; sería estupendo. Pero lo divertido del japonés es que hay muchas maneras distintas de decir cosas parecidas, y los condicionales son uno de esos casos. Por desgracia, todos tienen usos y matices distintos, increíblemente difíciles de explicar en términos de la gramática del inglés, así que tendrás que apoyarte en la intuición y la exposición.
+
+Hay cuatro condicionales principales: たら, ば, と y なら. Todos caen en algún punto entre «si» y «cuando», y a veces incluso «al» (como en «Al despertar, oí un ruido extraño fuera»). En realidad hay más maneras de formar oraciones condicionales, pero estas son las principales de esta lección.
+
+! Como siempre, no intentes memorizar esta lección a la perfección: aprende a reconocer cada uno de los ejemplos cuando los encuentres y ten presente que, a grandes rasgos, significan «si» o «cuando».
+
+## ば: si se cumple, basta
+
+El condicional más simple que veremos es la forma ば, que convierte los verbos en una condición. Se forma cambiando la «u» del final del verbo por «e» y añadiendo ば.
+
+- En los verbos **godan**, se reemplaza la «u» por «e».
+- En los verbos **ichidan**, se añade れ después de la raíz.
+
+>
+**Si** miras, morirás.
+**Si** te mato, todo terminará.
+
+ば implica que la condición es **suficiente** para que ocurra el resultado. Es un «si» verdaderamente lógico. Puede usarse incluso para ciertas peticiones, como «Si vas a llegar tarde, llama y yo me encargo de todo». Sin embargo, ば no implica que la condición vaya a ocurrir tarde o temprano, así que no puede usarse en cosas como «Cuando pases por aquí, ven a verme». En la narración a veces puede significar «ocurrió X, y luego Y», pero este uso no condicional es bastante limitado y no tan común fuera de las obras literarias.
+
+Para el condicional ば de la cópula だ, tenemos que «expandirla» a である y conjugar eso.
+
+>
+Si fuera una persona normal, seguro que no podría desobedecer esa orden.
+
+En los adjetivos い, convertimos い en ければ:
+
+>
+Si te parece bien, enséñame, por favor.
+
+## たら: si ocurre… o cuando ocurrió
+
+たら es otro condicional que en algunos usos se parece a ば. A diferencia de ば, sin embargo, tiene un alcance más amplio y un matiz de **serie de acciones en secuencia**. Puede conectar dos hechos en una secuencia puramente hipotética o estrictamente temporal. Puede ser «Si ocurre A, entonces B», pero también «Al ocurrir A, ocurrió B justo después». Para distinguirlo más fácilmente, en las frases de sentido hipotético es común usar もし al principio, como pista para el oyente.
+
+>
+**En caso de que** haya enemigos, los abatiré. | hipotético
+**Cuando** me desperté por la mañana, no había nadie en el comedor.
+
+El uso de たら como «cuando» o «al» es común al contar hechos pasados puntuales que te ocurrieron, a menudo de forma inesperada.
+
+En el sentido hipotético, たら y ば suelen ser intercambiables. Incluso hay variación regional: la gente de una zona de Japón puede preferir uno u otro, y viceversa. Por eso no deberías preguntar cosas como «¿por qué esta persona usó たら en vez de ば?». Simplemente acéptalo.
+
+## ったら no es un condicional
+
+Hay otro uso especial de たら, normalmente justo después de nombres, en la forma ったら. Este ったら tiene un significado completamente distinto y solo actúa como partícula que marca una exclamación de exasperación. No es un condicional.
+
+>
+¡Vamos, papá, haz el favor de espabilar!
+
+## と: siempre que ocurre, ocurre
+
+と se usa para enlazar dos hechos cuando uno es **consecuencia natural** del otro, de forma marcadamente secuencial. Se parece al orden temporal de たら, pero en vez de marcar hechos individuales («hice X y luego…»), se usa para describir hechos generales que ocurren siempre («en cuanto haces X, entonces…»).
+
+>
+**Si** comes demasiado, engordas.
+
+Este と también es común en la narración para describir una serie de hechos que ocurren uno tras otro. En este uso, parece que el lector no tuviera control sobre los hechos y fuera solo el espectador de una función en la que ocurren «naturalmente» ante sus ojos.
+
+>
+**Tras** caminar un rato, salieron a un lugar despejado.
+
+## なら: suponiendo que sea así
+
+El último condicional de esta lección es なら. なら es un condicional **estrictamente hipotético**. Implica que la condición se da por cierta en el mundo hipotético en el que tiene lugar la afirmación.
+
+Esto significa que, cuando dices X なら Y, el significado se acerca a «Si consideramos el caso de que X sea cierto, entonces Y», aunque no suena tan largo como en inglés. Es una manera muy común de expresar las cosas.
+
+>
+**Si resulta que** quieres ir, vayamos juntos.
+
+Debido a este matiz concreto de なら, es el único condicional en el que la segunda cláusula puede ocurrir **antes** que la primera. と, たら y ば no pueden hacerlo.
+
+>
+**Si vas a** conducir, no bebas.
+
+La acción de 飲む tendría que ocurrir antes de la condición 運転する; por eso el hablante **supone** que 運転する ocurrirá en el mundo hipotético en el que da el consejo (飲まないで).
+
+## ならば y のなら
+
+A veces なら puede aparecer como ならば. El significado es el mismo, pero suena más literario.
+
+Con verbos y adjetivos い, a veces puede colocarse の entre el verbo y なら. Esto puede dar cierto matiz adicional (parecido al の explicativo de のだ), pero no hace falta recordarlo. Solo recuerda que la versión con の puede sonar más literaria y formal.
+
+>
+**Ya que** tanto deseas saberlo, te lo contaré.
+**Ya que** tanto quieres saberlo, te lo cuento.
+
+=== 28 | Repaso de los verbos
+
+Por fin hemos visto todas las raíces básicas de los verbos godan, así que es un buen momento para repasar lo aprendido. Por favor, no intentes memorizarlo. Basta con saber que estas ideas existen. Si te quedas en blanco mirando la lección, relájate. Si no puedes con ella, sigue adelante.
+
+## Los verbos godan
+
+Los nombres que damos son solo descripciones o recordatorios sencillos de la forma, no nombres gramaticales propiamente dichos. Para quienes tengan curiosidad, se presenta el nombre japonés con su terminología correspondiente, pero no necesitas recordarlo. Si en el resto de la guía se menciona una raíz o forma, será con la descripción sencilla, no con el nombre japonés.
+
+|Forma|Nombre|Término japonés|
+|書**か**(ない)|raíz negativa|未然形 — forma irrealis|
+|書**き**(ます)|raíz ます|連用形 — forma continuativa|
+|書**く**|forma simple o de diccionario|終止形, predicativa, o 連体形, atributiva|
+|書**け**(る/ば)|raíz potencial|已然形, perfectiva, o 仮定形, hipotética|
+|書**け**|forma imperativa|命令形 — forma imperativa|
+|書**こう**|forma volitiva|意向形 — forma volitiva|
+
+Recuerda que en los verbos godan hay reglas especiales para conjugar el pasado y la forma て. Por ejemplo, en la fila de la «k», き se convierte en い:
+
+>
+-
+
+## Los verbos ichidan
+
+En los verbos ichidan la raíz no cambia, así que es mucho más fácil: solo reemplaza る:
+
+>
+forma negativa
+forma ます
+forma simple o de diccionario
+forma potencial
+forma condicional o en ば
+forma imperativa
+forma volitiva
+forma て
+forma de pasado
+
+## する y くる
+
+Y los dos verbos irregulares, する y くる:
+
+|Forma|する|くる|
+|negativa|しない|こない|
+|raíz ます|し(ます)|き(ます)|
+|simple|する|くる|
+|potencial|できる|これる|
+|raíz ば|すれば|くれば|
+|imperativa|しろ/せよ|こい|
+|volitiva|しよう|こよう|
+|forma て|して|きて|
+|pasado|した|きた|
+
+! Además, como recordatorio, el verbo godan 行く se conjuga de forma irregular como 行って/行った en la forma て y el pasado.
+
+=== 29 | Partículas finales de oración: ね, な, よ, ぞ, ぜ y わ
+
+Algunas partículas pueden ir al final de la oración y se usan para mostrar cómo se siente el hablante o para añadir un impacto emocional. Las descripciones de esta lección no son literales: son solo una manera de representar el tono de fondo. Es un tema con muchísimos matices, y solo puede adquirirse con mucha exposición.
+
+Traducir las oraciones de ejemplo de esta sección va a ser muy difícil, porque el inglés no usa este tipo de lenguaje y a menudo se pierde en una traducción (natural); tenlo en cuenta.
+
+## ね: buscar acuerdo
+
+La partícula final ね da la sensación de que el hablante quiere que el oyente **esté de acuerdo**. ね también puede ir al principio de la oración, y sirve para llamar la atención del oyente. En este uso, sobre todo si se duplica (ね、ね！), puede sonar femenino o mono.
+
+>
+Hace buen tiempo. (¿no te parece?)
+Oye, oye, hermanito.
+
+## な(ぁ): para uno mismo
+
+な(ぁ) indica **énfasis dirigido a uno mismo**. Suele usarse cuando algo te emociona o te alivia (a menudo algo positivo, pero también puede usarse en negativo). Ten en cuenta que hay otra partícula final con la que puede confundirse, y en esos casos esta suele escribirse con la vocal alargada. En el habla, el tono es distinto.
+
+>
+Ah, qué bien.
+
+## よ: hacer saber algo
+
+よ da la sensación de que el hablante quiere **notificar** al oyente alguna información. Puede que el oyente ya la conozca, pero el hablante recalca que esa información puede ser nueva o interpretarse de otra manera, y quiere que el oyente la tenga en cuenta.
+
+>
+Lo recordabas, y eso me alegra.
+
+Para mostrar una diferencia sencilla de uso entre よ y ね:
+
+>
+Esto está rico.
+
+Ambas oraciones significan en el fondo lo mismo, pero:
+
+- ね solo puede usarse si tanto el hablante como el oyente han probado la comida.
+- よ se usa cuando el hablante quiere que el oyente (que no la ha probado) sepa que le parece rica.
+
+## ぞ: afirmar con fuerza
+
+ぞ indica **aseveración**. Puede sonar un poco tosco, pero no es necesariamente descortés. Puede parecer ligeramente masculino, pero en ciertas expresiones y contextos también lo usan las mujeres.
+
+>
+Oye, aquí no hay nadie.
+¡Allá voy! (hablando de sí mismo, para sí mismo)
+
+## ぜ: más desenfadado
+
+ぜ es como ぞ, pero suena más desenfadado. De hecho, puede convertir en sugerencias afirmaciones que de otro modo serían tajantes. No se usa mucho en la vida real y puede sonar cómico si se usa mal.
+
+>
+Venga, vámonos ya.
+
+## わ: tres usos
+
+La partícula final わ tiene tres usos principales:
+
+- **Énfasis femenino** parecido a よ. Se encuentra casi exclusivamente en la ficción, y suele usarse para representar a personajes estereotípicos de お嬢様, sobre todo en la forma ですわ.
+- **Uso informal neutro**. Es prácticamente estándar en todo Japón y, en general, neutro en cuanto al género. Tiene el matiz de un よ reflexivo: lo usas con énfasis cuando te dices a ti mismo un sentimiento subjetivo del que te acabas de dar cuenta.
+- **わ del dialecto de Kansai**. No hay mucho que decir, porque en esta guía no estudiamos dialectos, pero puedes encontrártelo si consumes contenido con habla de Kansai, que es muy común.
+
+La gente suele confundir el わ femenino con el わ neutro, pero son muy distintos. En la vida real es comunísimo que los hombres usen わ, así que no te dejes engañar.
+
+>
+Eso me da igual. | femenino
+Nada más salir, ya estaba acabado. (para mí)\\[強風オールバック/白上フブキ(cover)](https://www.youtube.com/watch?v=hU2m_Dh5mS4)
+
+## Hay muchas más, y se combinan
+
+Hay muchas más partículas como estas, y verlas todas no es una expectativa realista. Las irás encontrando a medida que consumas contenido en japonés; no te sorprendas cuando ocurra. Recuerda que en su mayoría no cambian el significado de las oraciones: solo les dan un aire.
+
+Muchas de estas partículas también pueden encadenarse (よ + ね → よね), y hay un orden de precedencia implícito (ねよ está mal, よね está bien). No las veremos, pero ten presente que adquieren un significado que es más que la suma de sus partes. Todo es cuestión de aire, claro.
+
+## だ antes de la partícula
+
+Una última nota es el papel de だ después de sustantivos y adjetivos な al final de la oración, antes de añadir partículas. La manera «correcta» en japonés es usar だ (o です) si la oración termina en sustantivo o adjetivo な, y añadir la partícula justo después:
+
+>
+-
+
+Sin embargo, es gramaticalmente aceptable quitar ese だ y unir la partícula directamente al sustantivo. Esto suele sonar femenino, y su uso en la vida real es mucho más limitado que en la ficción.
+
+>
+-
+
+=== 30 | Citas con と, って y という
+
+Hay dos tipos básicos de oración subordinada. El primero es el que modifica a un sustantivo, que ya aprendimos en la [lección 14](lesson:14). El segundo es una cláusula incrustada, a menudo llamada **«cita»**, como la parte subrayada de «Dijo que __la guerra terminaría pronto__».
+
+って y と, llamadas **marcadores de cita**, suelen asumir el papel de marcar esas cláusulas incrustadas.
+
+>
+Creo que está bien.
+He oído que se ve.
+Dije que no tenía miedo.
+
+## Cita directa e indirecta
+
+En inglés distinguimos entre citas directas e indirectas por la puntuación. Por ejemplo:
+
+>
+«Me comeré el pastel», dijo. (cita directa)\\Dijo que se comería el pastel. (cita indirecta)
+
+El mismo concepto no se aplica al japonés, donde la distinción entre cita directa e indirecta es más difusa. Aunque existen las comillas (como 「　」) y pueden ayudar a identificar las citas directas, no son obligatorias, y verás tanto citas directas como indirectas aparecer «libremente» en el texto, marcadas solo con un simple って o と.
+
+## La cita debe ser una oración completa
+
+La cláusula incrustada dentro de una cita tiene que ser una afirmación «completa», así que, si termina en un adjetivo な o un sustantivo, tiene que terminar en だ. Hay algunas excepciones y usos que pueden saltarse esta regla, pero en la mayoría de las situaciones tienes que asegurarte de que だ esté ahí, o la oración sonará mal.
+
+>
+Creo que es una persona amable.
+
+## って
+
+En las citas, って es esencialmente una versión coloquial de と.
+
+>
+¡Te dije que no! ¿O no?
+¿Qué has dicho?
+
+Como puedes ver en el segundo ejemplo, el verbo («dijo», «pensó», etc.) a menudo puede omitirse si es obvio por el contexto y el tono.
+
+En algunos usos, って también puede asumir el papel de **tema**, parecido a は. En esos casos no es realmente una cita: es solo otro marcador de tema.
+
+>
+Tanaka es buena persona.
+
+## という
+
+La construcción という (a menudo contraída en っていう o incluso っつう) se usa tanto que ha adquirido significados adicionales además del literal «dicen/dije que».
+
+Puede usarse para «pegar» partes de una oración de manera que fluyan mejor y resulten menos torpes. Es difícil dar una explicación completa de todos estos casos, pero lo verás tan a menudo que es mejor adquirir una «sensación» de su uso mediante la exposición. A veces という no añade ningún significado, así que no intentes traducirlo si no puedes.
+
+Puede usarse para dar una **definición** o describir una **cualidad**. Este uso se parece a である, pero tiene un matiz ligeramente distinto.
+
+>
+las personas que son (identificadas como) investigadores
+las personas que son investigadores
+
+También puede usarse para dar **énfasis por repetición** en algunas expresiones hechas:
+
+>
+hoy mismo, precisamente este día
+todos y cada uno de los árboles
+
+=== 31 | Los adverbios
+
+Los **adverbios** son palabras que describen verbos, adjetivos e incluso otros adverbios. Dan información adicional, como la manera en que se realiza una acción. En español, «generosamente» en «Añade azúcar generosamente» es un adverbio.
+
+## Adverbios «verdaderos»
+
+El japonés tiene adverbios **«verdaderos»** (副詞), que pueden usarse sin ninguna partícula ni marca especial y colocarse (casi) en cualquier lugar de la oración.
+
+>
+**De verdad** que no lo entiendo.
+No sirvió **para nada**.
+
+Estos dos ejemplos usan adverbios «verdaderos». Si convertimos la primera oración en 意味が**まったく**わからない, no cambia nada. Estas palabras a veces pueden parecer sustantivos, pero la diferencia clave es que no van marcadas con una partícula. A veces *también* pueden funcionar como sustantivos. Las palabras especiales, como los contadores, también son adverbios. Leeremos más sobre los contadores en una lección posterior.
+
+Además de estos adverbios «verdaderos», hay otros tipos que usan conjugaciones o partículas especiales.
+
+## Adverbios con と
+
+Los **adverbios と** son palabras que toman と para convertirse en adverbios.
+
+>
+matar **con naturalidad / espontáneamente / por naturaleza**
+Aparecen **uno tras otro**.
+
+## Adverbios con に
+
+Del mismo modo, los **adverbios に** son palabras que toman に.
+
+>
+estudiar **libremente**
+¿**De verdad** está bien?
+
+Los adverbios に suelen ser originalmente sustantivos o adjetivos な. En estos últimos, basta con convertir な en に.
+
+>
+una manera **natural** de hablar
+decir **con naturalidad**
+
+Quizá hayas notado en el ejemplo anterior que el adjetivo な 自然 puede funcionar como adverbio con と y con に. No es raro, ya que las palabras pueden tener varios papeles y usos. En este caso hay una ligera diferencia de matiz, difícil de explicar. Solo recuerda que と suele sonar más formal o literario que に.
+
+! Muchas expresiones que los libros de texto consideran «puntos gramaticales» son solo sustantivos o frases nominales con に añadido como marcador adverbial para dar significados adicionales.
+
+## Adjetivos い → く
+
+Igual que los adjetivos な se convierten en adverbios con に, los adjetivos い también pueden convertirse en adverbios reemplazando い por く.
+
+>
+levantarse **temprano**
+
+## Adverbio と + する
+
+Algunos adverbios と pueden tomar el verbo する y convertirse en verbos que describen un estado. Este uso suele ser idiomático y limitado a conjugaciones concretas (como した, している, etc.).
+
+>
+El interior del coche **era amplio**.
+
+=== 32 | Pedir amablemente con なさい y prohibir con な
+
+## なさい
+
+なさい le pide a alguien que haga algo. Da la sensación de que quien lo pide espera que el oyente haga la acción, pero sigue siendo una petición amable. Tiene un aire indirecto y suave, y a menudo puede verse como femenino, aunque es bastante neutro en cuanto al género. El hablante suele tener un rango superior al del oyente, y es común entre profesores y madres cuando riñen a los niños. También lo encuentras en expresiones hechas comunes como おやすみなさい, en cuyo caso no lleva ningún matiz extra.
+
+>
+Escucha, por favor.
+Come, por favor.
+
+## な de prohibición
+
+Por último, llegamos a な, usado para indicar **prohibición**. Se une al final de una afirmación sin ます y sin pasado. Esta partícula final puede confundirse con la partícula final な mencionada en la [lección 29](lesson:29). El contexto y el tono te dirán cuál es cuál. Son muy distintas.
+
+>
+¡No te acerques! (¡No vengas!)
+
+! Nota: la parte さい de なさい también suele omitirse. Puedes distinguirla fácilmente del な de prohibición porque se une a la raíz ます del verbo.
+
+>
+Escucha, por favor.
+¡No escuches!
+
+=== 33 | Palabras interrogativas: なに, だれ, どれ, いつ, etc.
+
+Se llaman **interrogativos**. Se usan para preguntar «qué», «quién», «cuál», «cuándo»… A veces aparecen también como parte de construcciones gramaticales más grandes o de expresiones hechas.
+
+|Kanji|Lectura|Significado|Ejemplo|Traducción|
+|何|なに|qué|何する？|¿Qué vas a hacer?|
+|誰|だれ|quién|あなた、誰？|¿Quién eres?|
+|—|どれ|cuál|どれがいいと思いますか？|¿Cuál crees que es bueno?|
+|—|いつ|cuándo|次の電車はいつですか？|¿Cuándo es el próximo tren?|
+
+Hay muchas otras palabras interrogativas; todas funcionan de forma parecida, así que no las enumeraremos todas. Si recuerdas la lección sobre las [palabras こそあど](lesson:23), la parte ど del conjunto こそあど se refiere a estas palabras.
+
+! Al hacer preguntas, algo que debes tener en cuenta es **nunca** marcar estas palabras con la partícula は. La única excepción son algunas expresiones hechas como 何はともあれ, pero literalmente se cuentan con los dedos de una mano.
+
+>
+¿Quién vino ayer (aquí)?
+
+=== 34 | か, も y でも con palabras interrogativas
+
+## か: «algo», «alguien»
+
+Además de marcar preguntas, か también puede usarse para convertir las palabras interrogativas en **sustantivos genéricos**.
+
+|Interrogativo|Con か|
+|なに — qué|なに**か** — **algo**|
+|だれ — quién|だれ**か** — **alguien**|
+|どこ — dónde|どこ**か** — **algún** lugar|
+|いつ — cuándo|いつ**か** — **algún** día, en algún momento|
+
+A menudo なにか se contrae en なんか:
+
+>
+¿Quieres beber **algo**?
+
+Asegúrate de no confundir estos dos usos:
+
+>
+¿Qué pasó? (lit.: ¿qué hubo?)
+¿Pasó algo? (lit.: ¿hubo algo?)
+
+Fíjate en que, con las palabras interrogativas + か, es común omitir la partícula が que va después (何かが → 何か), posiblemente porque es más fácil de pronunciar.
+
+## も: «todo», «nada»
+
+De manera parecida, también podemos usar も para convertir las palabras interrogativas en **sustantivos «inclusivos/exclusivos»**. Piensa en palabras como «cualquier cosa» o «nada».
+
+|Con も|Significado|
+|なにも|cualquier cosa / nada|
+|だれも|todos / cualquiera / nadie|
+|どれも|cualquiera de ellos / ninguno de ellos|
+|いつも|en cualquier momento / nunca / siempre|
+
+>
+Aquí **no hay nada**.
+algo que **todo el mundo** (**cualquiera**) sabe
+¿**Siempre** has estado pensando en eso?
+
+! Nota: cuando 誰も es el sujeto de una afirmación no negativa, が no puede omitirse, así que se convierte en 誰もが.
+
+## でも: «cualquiera»
+
+Hay una distinción lógica entre «cada cosa en particular» y «una cosa cualquiera en particular». Al añadir でも a algunas de estas palabras, puedes darles el sentido de «cualquiera», de «una cosa cualquiera en particular».
+
+>
+¿Salvarías (de verdad) a **cualquiera** (sin importar quién)?
+**Cualquier** lugar (sin importar dónde) está bien.
+
+=== 35 | Sustantivos genéricos y nominalización con 事, 物, ところ y の
+
+## 事 y 物: «cosa»
+
+{事|こと} y {物|もの} significan ambos «cosa».
+
+- 事 se usa generalmente para cosas **intangibles**, como acciones o estados.
+- 物 se usa generalmente para cosas **tangibles**, como objetos.
+
+Gramaticalmente son sustantivos, así que, como cualquier otro sustantivo, pueden ser modificados por verbos y adjetivos.
+
+>
+Ah, se me acaba de ocurrir algo bueno.
+Quiero comer algo rico.
+
+## 所: «lugar»
+
+{所|ところ} es una palabra que significa «lugar». Se usa en patrones parecidos, incluidos los que tratan de lugares intangibles, como momentos en el tiempo o en un progreso, y aspectos de algo o alguien. A menudo se contrae en とこ.
+
+>
+Llegaste justo en el momento oportuno. (momento = «lugar» en el tiempo)
+Sigamos hasta donde podamos. (lit.: intentemos hacerlo hasta donde seamos capaces)
+Este aspecto suyo es lo bueno que tiene (ella).
+
+## Frases enteras como sustantivos
+
+Estos tres sustantivos genéricos pueden convertir frases enteras en sustantivos. Esto permite al japonés usar frases como si fueran cosas, sin usar cláusulas incrustadas. Es, básicamente, un caso especial simplificado de las oraciones de relativo que aprendimos en la [lección 14](lesson:14).
+
+Estos sustantivos genéricos son la base de frases y expresiones comunes como las siguientes:
+
+>
+Mientras no te excedas, no hay manera de que mueras.
+
+死ぬことはない es literalmente algo como «no existe el hecho/momento de “morirás”».
+
+Otra es <verbo>たことがある, que literalmente significa algo como «existe la acción de haber hecho <verbo>», es decir, «haber hecho <verbo> antes»:
+
+>
+**He** oído eso **antes** en alguna parte.
+
+## こと y の para nominalizar verbos
+
+こと, en particular, se usa a menudo para **nominalizar verbos**. En inglés hacemos algo parecido con la construcción en «-ing»: «jugar al fútbol» es una acción, pero «el acto de jugar al fútbol» es una cosa (abstracta).
+
+En japonés también podemos usar の para lograr un resultado parecido. Hay algunos casos en que こと y の no pueden reemplazarse entre sí, pero en su mayoría su uso es muy similar al nominalizar acciones.
+
+>
+Me gusta cantar canciones.
+
+## の: «el…», «la…»
+
+の también puede usarse como sustantivo genérico para reemplazar una palabra más concreta cuando aquello de lo que hablamos se deduce del contexto. Esto funciona tanto con adjetivos como con verbos.
+
+>
+**El** rojo está bien.
+
+=== 36 | Hacer listas con や, とか, など, と, か y に
+
+En japonés, las listas se hacen marcando cada elemento con una partícula de «enumeración» concreta que define la naturaleza de la lista. Puede haber listas exhaustivas y no exhaustivas.
+
+- Una lista **exhaustiva** enuncia explícitamente todos los elementos que la componen: «Fui al centro comercial con Paul y Frank».
+- Una lista **no exhaustiva** da algunos ejemplos o describe la naturaleza de sus elementos, y deja espacio a la ambigüedad: «Fui al centro comercial con Paul, Frank y el resto del grupo».
+
+Según la naturaleza de la lista, a menudo el último elemento pierde su partícula de enumeración y en su lugar lleva la partícula de caso que se aplica a toda la lista.
+
+## や: unos ejemplos de algo común
+
+や hace una lista **no exhaustiva** con algunos ejemplos de elementos que comparten una idea general común.
+
+>
+comer con cucharas y tenedores (y cosas así)
+
+## と: todos los elementos
+
+と se trató antes como nota al margen, pero aquí lo veremos explícitamente y lo compararemos con や. と hace una lista **exhaustiva** «genérica». Cuenta todos los elementos de la lista.
+
+>
+Comí manzanas, pescado y *taiyaki*.
+
+Como ya dijimos, el último と es opcional y suele omitirse.
+
+## か: alternativas
+
+か puede usarse para dar **alternativas**. Se acerca más a «o» que a «y», aunque la distinción a veces es difusa.
+
+>
+Como con cuchara o tenedor.
+
+## とか: una lista vaga
+
+とか hace una lista «vaga». Es vaga y, por tanto, **no exhaustiva**, pero cada elemento va por su cuenta: no se considera necesariamente que los elementos compartan una propiedad común.
+
+>
+comer con cuchara o tenedor (o algo)
+
+También puede usarse para hacer las cosas vagas con un solo elemento:
+
+>
+Por ejemplo, (**algo como** un) ordenador de sobremesa…
+
+A nadie le sorprenderá que とか sea básicamente como と + か. También puede usarse para enumerar verbos, a menudo para dar opciones alternativas. Es un rasgo distintivo que las demás partículas de enumeración de esta lección no tienen.
+
+>
+El problema no es si puedes luchar **o** no.
+¿Acaso estáis saliendo? (o algo así)
+
+Si la lista es demasiado larga (más de 2 o 3 elementos), es común separar los elementos del medio con comas, sin usar partículas.
+
+## など: «etcétera»
+
+など no es técnicamente una partícula de enumeración, sino más bien una partícula de relleno que suena como «etcétera» o «y demás». Da la idea de una lista de elementos abierta a más cosas parecidas. Su significado es similar a usar un solo や o とか para indicar que hay más ejemplos implícitos que no se dicen directamente.
+
+>
+Los seres humanos perfectos y cosas así no existen.
+
+Estas partículas de enumeración también se usan juntas a menudo, sobre todo con など. El patrón Xや、Y、Zなど es increíblemente común, como en la siguiente oración:
+
+>
+Hay expuestas todo tipo de armas: espadas, hachas, lanzas, arcos, etc.
+
+## に: uno tras otro
+
+Hay otra partícula de enumeración que a veces se pasa por alto: に. Se usa para enumerar cosas que van juntas en un conjunto, o que el hablante va nombrando una por una, como siguiendo el hilo de sus pensamientos o recordando activamente.
+
+>
+Sándwiches… leche… y luego café.
+
+=== 37 | Oraciones adversativas con が, けど, しかし y ても/でも
+
+## が: «pero»
+
+Sin relación con el が que **marca el sujeto**, el が **conjunción** indica que, aunque la primera afirmación es verdadera, la segunda también lo es. Con が, ambas afirmaciones son cláusulas independientes. A menudo, aunque no siempre, la segunda contrasta con la primera. Suele traducirse como «pero» o «aunque», pero hay casos en los que es simplemente «y» y no hay ningún contraste.
+
+>
+Es un poco pronto, **pero** felicidades.
+
+が se une después de una oración completa, así que, tras sustantivos y adjetivos な, **requiere** だ (o です). ですが es común en el habla y en el lenguaje cortés cotidiano, pero だが suena demasiado rígido y queda casi exclusivamente para el lenguaje escrito o muy formal.
+
+## けど: igual, pero menos formal
+
+Igual que が, también está la conjunción けど. Su uso y significado pueden considerarse prácticamente iguales. Como con が, existen tanto ですけど como だけど, y son muy comunes en el tono conversacional también en la vida real. けど suena menos formal que が.
+
+>
+Lo pensé un rato, **pero** no se me ocurrió nada.
+
+けど y が cubren un espacio de formalidad y cortesía con muchos matices, así que aquí van algunas pautas. No son reglas de verdad, solo consejos generales:
+
+- Si toda la oración está en forma simple, usa (だ)けど.
+- Si es lenguaje conversacional, no uses (だ)が.
+- Si toda la oración está en forma cortés, usa ですが.
+- Terminar una afirmación en forma cortés pero usar けど en medio es común, aunque puede sonar poco natural si el nivel de cortesía no es apropiado.
+
+## Introducir un tema
+
+Un uso muy común de が/けど es **introducir algo como tema** de manera indirecta. En este uso no tiene matiz adversativo («pero»): simplemente presenta algo antes de hablar de ello. Es común verlo con la partícula explicativa の, como なんだけど o なんですが:
+
+>
+(al teléfono) «¿Hola, Nemia? **Soy yo**, ¿qué pasa?»
+
+Este uso es muy común para preparar al oyente ante una petición o pregunta que tienes para él:
+
+>
+Tengo un favor que pedirte**…** ¿te parece bien?
+
+Este tipo de frase es tan común que en muchas situaciones el hablante ni siquiera necesita dar una explicación después de んですが/んだけど, hasta el punto de que la segunda mitad de la oración puede omitirse por completo.
+
+>
+(en una tienda) Disculpe, estoy buscando un libro… (¿podría ayudarme?)
+
+けど también puede aparecer como けれど y けれども. Son *casi* lo mismo, pero cuanto más largo, más formal suena.
+
+## しかし: «sin embargo»
+
+しかし es una interjección. Suena formal. Los angloparlantes tienden a abusar de ella porque se parece a como usamos «but» al principio de las oraciones en nuestro idioma, pero en japonés no es tan común.
+
+>
+**Sin embargo**, no lo sabía.
+
+## ても: «aunque»
+
+ても es una combinación de la forma て y も. Funciona como una conjunción que indica que la afirmación posterior es cierta *a pesar de* la anterior. Es parecido a una adversativa, pero no siempre lo es.
+
+>
+**Aunque** no te lo diga, lo entiendes, ¿verdad?
+
+## でも al principio de la oración
+
+También está でも, que puede usarse para añadir un significado adversativo de «pero» al principio de una nueva oración.
+
+>
+**Pero** tú lo entiendes, ¿no?
+
+=== 38 | Simultaneidad con ながら, あいだ, うちに y つつ
+
+Esta lección se centra en cómo decir que algo ocurre mientras pasa otra cosa.
+
+## ながら
+
+ながら indica que dos acciones son ciertas a la vez, porque ocurren al mismo tiempo. El sujeto de las dos acciones **debe** ser el mismo. «Veo la tele mientras como patatas fritas» está bien, pero «Veo la tele mientras mi hermano juega a videojuegos» no. ながら se une a la raíz ます del verbo.
+
+ながら tiene la forma **AながらB**: la acción descrita por B es la «principal», y la descrita por A es una acción «secundaria» que se hace al mismo tiempo. En la traducción este matiz no se nota fácilmente, así que veamos dos ejemplos:
+
+>
+Estudiemos **mientras** miramos la pantalla.
+Espero a que vuelva el abuelo **mientras** estudio allí.
+
+En el primer ejemplo, la acción principal es estudiar, y eso es lo que el hablante quiere hacer; en el segundo, el hablante se centra en la acción de esperar, y mientras tanto estudia.
+
+## つつ
+
+つつ es otro auxiliar que puede usarse más o menos igual que ながら, salvo que suena más formal y queda casi solo para oraciones literarias.
+
+>
+**Mientras** decía eso, esboza una sonrisa amarga.
+
+## つつある
+
+つつある es un uso especial de つつ que implica que una acción está ocurriendo de forma continua, como un ている más formal.
+
+>
+Los tiempos están cambiando.
+
+Sin embargo, a diferencia de ている, no puede usarse con verbos que describen estados para decir «estar en el estado de»:
+
+>
+El hombre ya se estaba **muriendo**.
+El hombre ya estaba **muerto**.
+
+## 間/あいだ(に) y うちに
+
+間/あいだ(に) y うちに son otras dos maneras de decir que algo ocurre mientras pasa otra cosa, pero su uso es más general y tienen un alcance más amplio que ながら y つつ.
+
+**間/あいだ** dice que dos hechos cubren exactamente el mismo intervalo de tiempo, **en su totalidad**. Esto limita qué tipo de afirmaciones acepta. 間 en sí se comporta como un sustantivo.
+
+>
+**Mientras** esos dos estaban en el baño, pensé en muchas cosas.
+
+**A間にB** dice que B empieza y termina **dentro** del lapso en que tiene lugar A. A diferencia de la versión sin に, implica que la duración de B es más corta que la de A, porque debe estar completamente contenida en el intervalo de A.
+
+>
+Me pregunto qué pasó **mientras** estaba inconsciente.
+
+**うちに** dice que un hecho ocurre mientras la afirmación anterior a うちに sigue siendo cierta.
+
+>
+**Mientras** pensaba en esas cosas, el sol se puso por completo.
+
+A menudo tiene el matiz de que el hecho marcado por うちに es limitado en el tiempo y acabará terminando.
+
+>
+¿Los rescatamos **mientras** no están las arañas?
+
+Esto se usa a menudo para dar recomendaciones o sugerencias del tipo «antes de que ocurra X, deberíamos hacer Y».
+
+>
+Comamos **antes de que** se enfríe. (lit.: comamos mientras no está frío)
+
+=== 39 | Dar razones con から, そして, ので y で
+
+## から: «como», «porque»
+
+から no es solo la partícula de caso «desde». También aparece como **conjunción**, usada para conectar dos oraciones, donde lo que va después de から es el resultado de lo que va antes.
+
+Puedes distinguir la conjunción から de la partícula de caso から porque la partícula solo va después de sustantivos, y la conjunción, después de cláusulas completas. Esto significa que, para añadir el から de «porque» a sustantivos y adjetivos な, debes añadir だ (o です). También puede ir directamente después de verbos y adjetivos い (algo que la partícula から no puede hacer).
+
+A(だ)からB significa, a grandes rasgos, «Es B, a causa de A».
+
+>
+Hace calor**, así que** quiero ir a la piscina.
+Todos son buenas personas**, así que** seguro que te caen bien.
+
+から puede ir al principio de una oración en la forma だから. En este uso puede ser énfasis, o dar una explicación de una afirmación anterior.
+
+>
+**¡Que te digo que** no digas eso, por favor!
+
+## ので: más objetivo
+
+ので funciona como から. Después de sustantivos y adjetivos な se convierte en なので o ですので.
+
+Hay algunas diferencias de matiz entre から y ので, pero la idea es que から suena más a opinión subjetiva y ので parece más objetivo. Por eso, en contextos corteses, から puede sonar insistente y a menudo se prefiere ので.
+
+>
+Fuera hace calor**, así que** ten cuidado.
+Era algo importante**, así que** lo dije dos veces.
+
+## で: una causa débil
+
+で puede usarse como conjunción parecida a «así que». Establece una relación débil de causa → efecto. で va después de sustantivos y adjetivos な. Con verbos y adjetivos い, se conjugan en la forma て para lograr el mismo resultado.
+
+>
+Fue repentino**, así que** no pude entenderlo de inmediato.
+
+Este uso de で también puede aparecer al principio de una afirmación para continuar otra anterior, a veces como それで:
+
+>
+**Entonces,** ¿qué vas a hacer ahora?
+
+## そして: «y por fin», «y por eso»
+
+そして es una interjección que, en esencia, da una sensación de final, como último elemento de una lista de afirmaciones en secuencia («y al final…»), o de razón concluyente («y por eso…»). Puede sonar formal.
+
+>
+**Y al final,** ese día por fin llegó.
+**Y así,** muchas gracias.
+
+=== 40 | Comparar con より y の方が
+
+## より: «que»
+
+より se usa para comparar dos cosas de forma directa, como el «que» de «Soy más listo que tú». Cuando usas より, no necesitas una palabra para «más», a diferencia del inglés, que necesita decir «**more** X than Y» o «X**er** than Y». A veces より puede ir seguido de も para dar énfasis.
+
+>
+Es más fuerte **que** nadie.
+
+En este ejemplo, 誰より sin も puede sonar raro y es menos común.
+
+## より: «desde»
+
+より también se usa en construcciones sobre la posición relativa (en el espacio o el tiempo), parecido a から.
+
+>
+acercarse **desde** el sur
+**Desde** el Nuevo Mundo
+
+Este uso de より es común en las cartas, donde より marca al remitente y へ al destinatario.
+
+## AよりBの方が
+
+Si quieres enunciar ambos lados de una comparación, marcas el límite inferior con より y el superior con 方. En este uso, 方 es un sustantivo que se lee ほう (¡que no te engañe la lectura かた!) y, como todo sustantivo, se une a otros sustantivos con の y puede llevar partículas después. En una comparación, el «lado» de 方 suele marcarse con が, sea o no el sujeto de la acción.
+
+>
+Las desventajas son **mayores** que las ventajas.
+
+El lado de より puede omitirse si se sobrentiende.
+
+>
+Va **más** con mi carácter actuar solo.
+
+Literalmente, este uso de 方 marca un «lado» de la comparación. XよりYの方がZ puede entenderse como «partiendo **desde** el lado X, el lado Y es **más** Z», donde X es el límite inferior e Y el superior.
+
+## 方がいい: «es mejor»
+
+Hay algunas expresiones idiomáticas que usan 方が.
+
+<verbo>方がいい significa «es mejor hacer <verbo>». En esta construcción es común usar el verbo en **pasado** si la afirmación viene de un consejo personal y no de una verdad general.
+
+>
+Creo que **sería mejor** que lo dejaras.
+**Es mejor** tener un poco de margen, supongo.
+
+Cuando いい se conjuga en pasado, como 方がよかった, implica cierto arrepentimiento o reproche por una acción que debió o no debió hacerse en el pasado.
+
+>
+¿**Habría sido mejor** luchar en serio?
+
+=== 41 | Contar cosas
+
+Hablemos ahora de cómo contar cosas. Cuando quieres decir una cantidad, normalmente no puedes tener números «sueltos» en medio de una oración. Tienes que combinarlos con una palabra especial que describe qué tipo de cantidad estás definiendo. Estas palabras especiales se llaman **«contadores»**, y hay **muchísimos**. Algunos son increíblemente concretos y cambian según lo que cuentes, pero otros son más genéricos, y las reglas no son tan estrictas como quizá te hagan creer.
+
+Es como en inglés, donde no puedes decir «I eat 3 breads» y tienes que decir «como 3 **barras** de pan» o «3 **rebanadas** de pan». El japonés funciona así con la mayoría de las cosas contables.
+
+## El contador つ
+
+El contador más común es つ; sin embargo, つ también es especial porque no pasa de 9. Si necesitas contar más de 9 cosas «genéricas», tienes que usar otro contador (a menudo 個, aunque no siempre puedes usar 個 para todo).
+
+|Número|Lectura|
+|一つ|ひとつ|
+|二つ|ふたつ|
+|三つ|みっつ|
+|四つ|よっつ|
+|五つ|いつつ|
+|六つ|むっつ|
+|七つ|ななつ|
+|八つ|やっつ|
+|九つ|ここのつ|
+|十|とお (es una excepción: no es un contador)|
+
+Como puedes ver, la pronunciación de estas palabras es increíblemente molesta de aprender. No intentes memorizar todo esto; solo ten presente que existe y expónte a ello mediante la inmersión. Lo mismo se aplica a muchos otros contadores, como los de días (日), meses (月), años (年), edad (歳/才), etc. Las lecturas son increíblemente irregulares.
+
+Una excepción interesante, en el tema de la edad, es que a veces se dice directamente con números, sin contador:
+
+>
+¡Solo tengo 12 años!
+
+## Funcionan como adverbios
+
+Si recuerdas una lección anterior, los contadores funcionan como adverbios y pueden ir casi en cualquier lugar de la oración, igual que ellos. Además, como los adverbios, los contadores no pueden marcarse con partículas de caso. Aunque parecen sustantivos, no lo son.
+
+>
+Tengo dos hermanos.
+
+Estas dos oraciones significan lo mismo (pero la segunda es más común).
+
+=== 42 | Conjunciones de enlace: のに, ように, ために, せいで y おかげで
+
+## のに: «a pesar de»
+
+のに está relacionado con ので, pero funciona en la dirección opuesta. Mientras que ので significa «a causa de X, Y», のに significa «a pesar de X, Y». Como ので, es más «objetivo» que otras adversativas. A のに también le encanta ir al final de las oraciones, como marcador enfático de decepción o descontento.
+
+>
+**Aunque** pensaba que no volvería a verte, pudimos encontrarnos de nuevo.
+
+Igual que ので, のに necesita な después de sustantivos y adjetivos な.
+
+>
+Es algo tan obvio si lo piensas un poco… (suena decepcionado)
+
+## ように: «de manera que»
+
+ように significa en esencia «de modo que», como en «camina de modo que no se te vea la espalda». Se mueve en una línea fina entre «con el propósito de» y «de manera que».
+
+>
+Caminar **de manera que** no se oigan los pasos.
+
+! Si te ayuda, puedes pensar en ように como un sustantivo (よう = «manera») convertido en adverbio por に. La cláusula que califica a よう se vuelve «adverbial» respecto del verbo principal.
+
+## ために: «para»
+
+ために usa literalmente el sustantivo ため, «propósito», más に para formar una conjunción.
+
+>
+Corría **para** confirmar eso.
+
+En muchas situaciones, ために y ように son intercambiables con el significado de «con el propósito de», pero no siempre.
+
+ために también puede usarse con el significado de «por el bien de», en lugar de «con el propósito de». El matiz es distinto en inglés, pero en japonés no siempre es obvio. に también puede omitirse.
+
+>
+**Por** ti, haría cualquier cosa.
+
+## せいで: «por culpa de»
+
+せい es un sustantivo que significa «culpa» y se usa para indicar causa, culpa o razón. Normalmente implica que el efecto es **indeseable**.
+
+>
+¡Es **por tu culpa** que acabé así!
+
+## おかげで: «gracias a»
+
+Lo contrario de せいで es おかげで, que implica un sentimiento de **agradecimiento**.
+
+>
+**Gracias a** ti me salvé.
+
+=== 43 | Parecido y rumores con みたい, らしい, ぽい y そう
+
+En japonés hay muchas maneras de decir «X se parece a Y» o «X parece Y».
+
+## みたい
+
+Una de ellas es el sufijo adjetival な みたい. Se parece a la forma たい de 見る → 見たい; sin embargo, en japonés moderno se considera algo completamente aparte y no debe confundirse.
+
+みたい (**siempre** se escribe en kana y **nunca** debe escribirse como 見たい) es un adjetivo な y se conjuga como tal. Significa «parece».
+
+>
+Esa persona parece japonesa.
+persona que parece un héroe
+
+Aunque みたい es a todos los efectos un adjetivo な, cuando se usa de forma adverbial a veces se conjuga como un adjetivo い. Se considera informal o jerga, pero lo verás lo bastante a menudo en los medios japoneses como para que convenga conocerlo.
+
+>
+Está en el columpio como un niño.
+
+Ambos ejemplos son válidos, pero el primero es más correcto.
+
+## らしい
+
+らしい es un adjetivo auxiliar que se une a sustantivos, verbos o adjetivos y dice que algo **«parece ser así» de hecho**, según las circunstancias. らしい es apropiado para cosas que se traducirían como «parece X», más que como «con aire de X».
+
+>
+un nombre que parece japonés
+
+También puedes ver らしい con el significado de **«he oído que»**, para transmitir rumores o información obtenida de terceros.
+
+>
+**He oído que** la salida será mañana hacia el mediodía.
+
+## ぽい/っぽい
+
+ぽい/っぽい es un sufijo adjetival い que dice que algo **«parece ser así» de forma subjetiva**, por su apariencia o por propiedades estereotípicas. Se traduce bien como «con aire de X» o «tipo X». Suena informal.
+
+>
+Acabas de pensar que mi nombre suena **como** de chica, ¿verdad? (lit.: «femenil», «como de mujer»)
+
+## そう: «parece», por la impresión
+
+Hay dos construcciones distintas del sufijo auxiliar そう.
+
+La primera se une a la raíz ます de un verbo o a un adjetivo, y significa **«parece»**. Se usa para describir cosas desde una impresión o perspectiva subjetiva, a menudo por su apariencia física. そう convierte en adjetivo な aquello a lo que se une.
+
+>
+una sopa que parece deliciosa
+
+! No confundas la palabra かわいそう (que da lástima) con la versión そう de かわいい (mono). No existe una versión そう de かわいい. Si quieres decir que algo parece mono, puedes usar かわいくみえる.
+
+## そう: «he oído que»
+
+El otro そう se une a la forma completa de la palabra anterior, así que con adjetivos な y sustantivos se convierte en だそう. Este uso significa **«he oído que»**, y se parece al uso de らしい para rumores que vimos antes. Suena un poco más formal.
+
+>
+**He oído que** murieron más de 2000 personas.
+
+=== 44 | Lo que está mal con だめ, いけない y ならない, y cómo decir «deber»
+
+## だめ
+
+だめ es una palabra que significa algo como «no está bien», «inútil» o «no sirve». Puede usarse para decir que algo estaría mal, después de conectar la afirmación anterior con ては o con condicionales como たら, etc.
+
+>
+**No está bien** molestar demasiado a los demás. (lit.: «si molestas demasiado a los demás, no está bien»)
+Si hubiera sido Japón, **habría estado mal**, pero aquí parece que no hay problema.
+
+## ならない e いけない
+
+ならない e いけない se parecen a だめ, pero suenan más fuertes y llevan la implicación de que algo está **prohibido**, sea por decisión de alguien o por expectativas sociales.
+
+>
+Robar cosas ajenas **es inaceptable**. (lit.: «es impropio»)
+
+## Cómo decir «tener que»
+
+Los tres grupos de «no está bien» (だめ, ならない, いけない) se usan a menudo con un condicional negativo (〜なければならない, 〜なくてはいけない, 〜ないとダメ y cualquier otra combinación parecida) para transmitir el significado de **«tener que»**.
+
+Como Aてはならない significa «no se debe hacer A», lógicamente (no A)てはならない significa «no se debe *no* hacer A»; por lo tanto, «se debe hacer A».
+
+Así es como se dice «debes hacer X» o «tienes que hacer X» en japonés. Suena larguísimo, pero te acostumbrarás en nada.
+
+>
+Hay muchas cosas que **tengo que hacer**. (lit.: «cosas que, si no las hago, no será aceptable»)
+
+! En cuanto al estilo, la combinación 〜ないと + ならない se considera poco elegante, y algunas personas la considerarán incorrecta. La encontrarás con relativa frecuencia incluso en libros, pero es aconsejable evitarla y optar por 〜ないといけない.
+
+## Contracciones y omisiones
+
+なければ suele contraerse en なきゃ, y ては, en ちゃ (では es じゃ).
+
+>
+¡**No** te mueras! (lit.: «morirse no está bien»)
+
+Cuando el contexto lo da a entender, al final de una afirmación suele omitirse la parte que va después del condicional, porque estas expresiones son tan increíblemente comunes que todo el mundo entiende lo que sigue.
+
+>
+**Tienes que** comer antes de que se enfríe.
+
+=== 45 | Enumerar y repetir acciones con 〜たり〜たり y ては
+
+Ya vimos en la [lección 36](lesson:36) que es posible hacer listas **no exhaustivas** de verbos con la partícula de enumeración とか.
+
+たり es otra partícula/conjugación que puede usarse de manera parecida. En realidad, es más común y conversacional usar esta que とか.
+
+## Cómo se forma
+
+La forma たり de un verbo es simplemente el pasado + り:
+
+|Diccionario|Pasado|Forma たり|
+|食べる|食べた|食べたり|
+|飲む|飲んだ|飲んだり|
+|切る|切った|切ったり|
+|死ぬ|死んだ|死んだり|
+
+## «Cosas como A y B»
+
+Al final de una lista de acciones con 〜たり, lo natural es añadir el verbo する, que convierte todo el bloque de verbos en una frase conjugable que se comporta como un verbo gigante.
+
+>
+Porque quiero hacer **cosas como** tomarnos de la mano, abrazarnos y besarnos.
+
+A diferencia de encadenar verbos con la forma て, たり no supone ningún orden ni precedencia estrictos entre las acciones. Simplemente dice que cualquiera de esas acciones (e incluso otras no mencionadas) tiene lugar en el orden que sea.
+
+- **AてB** significa, a grandes rasgos, «haz A, luego haz B».
+- **AたりBたりする** significa «hacer cosas como A y B».
+
+## Otros usos idiomáticos
+
+Además de su explicación más básica, tiene otros usos idiomáticos concretos. Puede usarse para:
+
+- suavizar una afirmación;
+- añadir el matiz de que lo que dices pretende sorprender al oyente;
+- indicar algo que ocurre habitualmente;
+- indicar una posibilidad probable.
+
+Estos usos idiomáticos de たり a veces se solapan, así que no es fácil determinar exactamente cuál es cuál.
+
+Como otras partículas de enumeración no exhaustiva, puede funcionar con un solo elemento en la lista.
+
+>
+Perdón por reírme.
+En realidad, sí que es así.
+Antes jugábamos juntos a menudo.
+¿Será que quizá necesitas dinero?
+
+## Acciones que se alternan
+
+〜たり〜たり también puede usarse para destacar dos acciones que ocurren repetidamente en **alternancia**. En este uso, las dos acciones suelen ser opuestos naturales, y no se usa el verbo する al final del grupo.
+
+>
+Se hacía grande, luego pequeño, luego grande, luego pequeño…
+
+La conjugación ては también puede usarse de manera parecida.
+
+>
+Bebe y ríe, y luego ríe y bebe.
+
+=== 46 | «Solo» con だけ, のみ, ばかり y しか
+
+だけ, のみ y ばかり son variaciones de «solo» o «solamente». しか es parecido, pero solo puede usarse en afirmaciones negativas.
+
+## だけ
+
+だけ significa «solo eso», en términos de cantidad. Actúa como una partícula.
+
+>
+**Solo** voy yo.
+No soy **solo** yo.
+
+## のみ
+
+のみ es como un だけ menos coloquial.
+
+>
+El único condimento es sal y pimienta.
+
+## ばかり
+
+ばかり es otra palabra para «solo». También puede pronunciarse ばっか o ばっかり.
+
+- **Xばかり** se centra en que todo lo que entra en la definición de X es verdadero.
+- だけ y のみ se centran en que es falso lo que queda fuera de la afirmación.
+
+Piensa en la diferencia de sensación entre «Solo hay esto» y «No hay nada más».
+
+>
+No creo que todo sea malo.
+Todo eran cosas que no entendía.
+
+La estructura <verbo>てばかりいる se usa a menudo para transmitir una actitud crítica hacia alguien, diciendo que solo hace una cosa una y otra vez, hasta el punto de ser perjudicial.
+
+>
+No hace más que dormir.
+
+## ばかり: «acaba de»
+
+ばかり también puede usarse con afirmaciones temporales para transmitir lo pronto o lo reciente que ocurrió algo.
+
+>
+La batalla no ha hecho más que empezar.
+
+## しか
+
+しか se usa con afirmaciones **negativas** para transmitir el mismo significado que だけ, pero con el foco en todo lo demás que no es lo marcado.
+
+>
+Aquí no hay nadie más que yo.
+
+También existe el compuesto だけしか. Funciona exactamente igual que しか, pero con más énfasis.
+
+=== 47 | Todavía, ya y otra vez con もう, まだ y また
+
+## もう: «ya» y «ya no»
+
+Con afirmaciones positivas, もう expresa **«ya»**. Con afirmaciones negativas, se combina con la negación para expresar **«ya no»**.
+
+Básicamente, もう significa que hay un **cambio de estado**: la afirmación pasa de ser falsa o irrelevante a ser verdadera: «ya» y «ya no».
+
+>
+¡Qué tarde es! (lit.: ya es esta hora)
+**Ya** comí.
+¿**Ya** no vas a comer más?
+
+もう también puede aparecer como expresión enfática de frustración.
+
+>
+**Ya** basta. (lit.: ya está en un nivel suficiente)
+(ruidos de enfado y frustración)
+
+En afirmaciones sobre el futuro cercano, もう puede significar «pronto». Suele ir acompañado de un adverbio que expresa proximidad, pero a veces solo se da a entender.
+
+>
+Parece que **ya** está por llegar.
+
+## もう: «más»
+
+Otro uso de もう expresa **«más»** de una cantidad.
+
+>
+¡**Otra** copa más!
+Un poco **más**.
+
+## まだ: «todavía»
+
+まだ expresa la idea de **«todavía»** o «aún», y es lo contrario de もう. Se usa cuando un estado **sigue igual**.
+
+>
+¿**Todavía** vas a comer (más)? / ¿Vas a seguir comiendo?
+¡**Todavía** no he perdido!
+¡**Todavía** no!
+
+まだまだ es un adverbio y una expresión hecha que también funciona como un まだ más enfático.
+
+! Nota cultural: si alguien te dice que tu japonés es bueno, respondes まだまだ, porque todavía te queda mucho camino por recorrer.
+
+## もう en preguntas
+
+もう se usa para «ya» en las preguntas afirmativas, porque もう destaca un cambio.
+
+>
+¿**Ya** lo escribiste?
+¿**Ya** tienes sueño?
+
+## また: «otra vez»
+
+また expresa la idea de **«otra vez»**.
+
+>
+Vino **otra vez**.
+Parece que **otra vez** no viene.
+
+! Intenta no confundir また con まだ (vas a confundir また con まだ al 100 %).
+
+=== 48 | Permiso con いい e invitaciones en negativo con ませんか
+
+## いい: dar y pedir permiso
+
+いい solo significa «bueno» o «bien» y no es en sí un término gramatical, pero se usa a menudo en patrones sobre el **permiso**. Después de la forma て, pide permiso para hacer la acción marcada por て. てもいい funciona prácticamente igual, y verás cualquiera de las dos con bastante frecuencia.
+
+>
+¿**Puedo** comer?
+**Claro**.
+
+Cuando la gente usa よかった, normalmente expresa **alegría**, no bondad. よかった no debe usarse para dar permiso.
+
+>
+**Me alegro** de que hayas venido.
+
+Cuando hay negación, las afirmaciones de «permiso» con いい suelen estar entre el permiso y la petición, igual que en un inglés excesivamente cortés. En el caso de negativo + ていい, tanto ないで(も)いい como なくて(も)いい significan más o menos lo mismo y son en su mayoría intercambiables. なくて(も)いい es más común.
+
+>
+**No pasa nada si** no comes.
+
+## いいです: «no, gracias»
+
+Como respuesta, いい(です) suele asumir el significado de **rechazo** (como «estoy bien así»).
+
+>
+¿Necesita una bolsa?
+No, **así está bien**.
+
+## Invitar en negativo
+
+En una lección anterior vimos que la forma volitiva puede usarse para invitar o animar a alguien a hacer algo contigo. Hay otra manera de preguntarle a alguien si quiere hacer algo junto contigo: usar una **pregunta formulada en negativo**. Es parecido al «¿no quieres…?».
+
+>
+¿Por qué no vamos mañana a ver una película?
+
+Esta estructura también puede usarse para peticiones que no son invitaciones.
+
+>
+Disculpa, ¿podrías repetirlo una vez más? (lit.: «¿no me lo dirías otra vez?»)
+
+=== 49 | Los muchos usos de とする
+
+とする tiene cuatro usos principales.
+
+## 1. Suponer algo
+
+El primero significa que alguien **supone o asume** algo; se usa con afirmaciones. Piensa en ello como «haz como si» o «actúa como si». Es más fácil verlo como una invitación, pero también puede formar parte de una oración más larga sobre las suposiciones de otra persona.
+
+>
+**Suponiendo que** eso fuera verdad, ¿qué pasaría?
+**Aun suponiendo que** alguien viniera a llamarnos, no sería extraño.
+
+## 2. として: «como»
+
+El segundo es un auxiliar として, con un significado general y vago de «funcionar como X». Está directamente relacionado con el primer uso: piensa en ello como «considerar a Y como un X». En este uso suele ir justo después de sustantivos.
+
+>
+Esa decisión, **como** médico, no fue un error.
+
+## 3. Sensaciones y sonidos
+
+El tercer uso significa que algo pasa por un estado **«experiencial»**, y se usa básicamente con palabras «miméticas» como つるつる, «resbaladizo, liso». «Miméticas» son las palabras que representan sonidos (onomatopeyas) o atributos que se perciben como sonidos.
+
+>
+Sentí un hormigueo en la mejilla.
+
+## 4. Volitivo + とする
+
+Por último, とする puede aparecer después de un verbo en forma volitiva. Esto puede darle dos significados distintos, aunque a menudo parecidos.
+
+El primero es el de algo que está **«a punto de ocurrir»**, ya sea como acción voluntaria bajo el control del sujeto o como algo involuntario e inevitable (como un fenómeno de la naturaleza, etc.).
+
+>
+Cuando **estaba a punto de** salir del cuartel general, me llamó Alfonse.
+También ese tiempo **estaba a punto de** llegar a su fin.
+
+El otro significado se acerca más a **«intentar hacer algo»** y solo puede usarse con acciones voluntarias.
+
+>
+Parece que está **intentando** comerme en serio.
+
+Cuando el verbo es una acción voluntaria, a veces la línea entre «a punto de» e «intentar» puede ser ambigua. Si lo piensas, cuando intentas hacer algo pero fracasas porque te interrumpen, también estabas a punto de hacerlo. Así que la construcción puede asumir ambos significados a la vez:
+
+>
+Cuando **intenté** seguir comiendo, oí un ruido.\\Cuando **estaba a punto de** seguir comiendo, oí un ruido.
+
+=== 50 | Probar cosas con てみる
+
+El auxiliar てみる proviene del verbo 見る, y eso puede dar una pista para recordar su significado. A grandes rasgos significa **«probar a hacer algo (y ver qué pasa)»**. Sin embargo, cuando se usa con este significado, nunca debe escribirse en kanji.
+
+てみる indica que la acción se «prueba» o se hace con la intención de ver cuál será el resultado.
+
+>
+Voy a probarlo. (y ver qué tal / ver si me gusta / ver si está envenenado, etc.)
+Probé a hacer una tarta de chocolate.
+Intenta imaginarlo, por favor.
+
+## てみる y ようとする no son lo mismo
+
+En la lección anterior vimos otro punto gramatical que puede traducirse como «intentar hacer»: ようとする.
+
+En japonés, estos dos puntos gramaticales son muy distintos, pero al traducirlos suelen ser fuente de confusión.
+
+- てみる da por hecho que la acción se va a realizar y que lo que importa es el **resultado**.
+- ようとする implica que lo difícil (el «intento») es la **acción** en sí. A menudo se usa suponiendo que el sujeto ni siquiera podrá «hacer» la acción.
+
+Fíjate en la diferencia entre estas dos oraciones:
+
+>
+Primero, **probemos** a escapar una vez.
+Agarré la mano de la chica, que **intentaba** escapar.
+
+La primera oración se centra en que el hablante no sabe cómo irá su intento de huida, pero quiere probar y ver. La segunda detiene a la chica antes de que siquiera empiece a escapar. Implica que **intentó** iniciar la acción de «escapar», pero no pudo llevarla a cabo.
+
+=== 51 | Pensar y sentir con と思う y と考える
+
+Los verbos 思う y 考える suelen traducirse ambos como «pensar». Sin embargo:
+
+- 考える se relaciona con un tipo de pensamiento más metódico y analítico. Puedes pensar en él como «considerar» o «evaluar», aunque no siempre es tan serio.
+- 思う se centra más en la sensación (a veces involuntaria) de los pensamientos que flotan en la mente de alguien.
+
+## と考える
+
+Ya vimos la partícula と que se usa para citar pensamientos en la [lección 30](lesson:30). Repasa esa lección si la olvidaste. 考える funciona de la misma manera.
+
+>
+Supongo que lo normal es **pensar** que hubo algún problema.
+
+## と思う
+
+Volviendo a と思う, su uso básico es el de un simple pensamiento o sensación. Normalmente significa que **el hablante** piensa algo.
+
+>
+**Pensé** que había venido.
+
+Este pensamiento suele ser natural y espontáneo.
+
+## Lo que piensan los demás: と思っている
+
+Una particularidad del verbo 思う es que, cuando hablamos de **otras personas**, suele ir en la forma ている. En este uso puede implicar que tenemos alguna razón para suponer algo sobre los pensamientos de otra persona (quizá expresó su opinión en voz alta).
+
+>
+Él **pensaba** de verdad que eso era lo correcto.
+
+## ようと思う: lo que piensas hacer
+
+Por último, cuando と思う se usa con una frase volitiva, significa que el hablante **está pensando en hacer algo**.
+
+En este uso se parece a たい, pero es más concreto y se centra en acciones realmente planeadas a relativamente corto plazo, más que en un estado de deseo.
+
+>
+**Creo que voy a** comer.
+
+=== 52 | Más preguntas con っけ, かな, かい, だい, じゃない y じゃん
+
+## っけ: «¿cómo era…?»
+
+っけ se usa cuando el hablante ha olvidado algo o intenta recordar algo que alguna vez supo. Suele usarse, aunque no exclusivamente, como pregunta dirigida a uno mismo.
+
+>
+¿Qué era?
+¿Dónde lo había puesto?
+
+っけ casi nunca se usa con nada que no sean sustantivos, salvo en pasado. Cuando se usa, normalmente se pone algo en medio (como el んだ explicativo).
+
+>
+¿Dónde estaba?
+¿Cómo se llamaba esto?
+
+## かな: «me pregunto»
+
+Parecido a っけ, también existe かな. Suele pronunciarse con entonación ascendente, como una pregunta, pero, igual que っけ, va dirigida a uno mismo. Simplemente significa que el hablante se pregunta algo o tiene dudas, parecido a «me pregunto». No hace falta decir que viene de la unión de la partícula de pregunta か y la partícula final な.
+
+>
+Tengo algo que contarte. **¿Te vendrá bien** ahora?
+
+A menudo va después de la forma volitiva de un verbo, para indicar que el hablante está a punto de decidirse a hacer algo.
+
+>
+Bueno, ¿me pongo a leer un libro o algo?
+
+## かい y だい
+
+かい es un marcador de pregunta «amistoso», sobre todo para hablantes masculinos. Fuera de la conversación familiar puede sonar grosero o demasiado directo. No es tan común en la vida real como en la ficción. En el uso estándar, solo puede usarse para preguntas de **sí o no**.
+
+>
+Jovencita, ¿estás bien?
+
+En paralelo a かい también existe だい. La sensación es prácticamente la misma, pero, a diferencia de かい, だい se usa para preguntas que esperan **una respuesta de verdad**.
+
+>
+¿Qué vais a hacer a partir de ahora?
+
+## じゃない y じゃん: «¿no?»
+
+じゃない también puede usarse para hacer **preguntas de confirmación**. Sí, cuando va unido a sustantivos es idéntico al «no es» normal. No, no hay forma de evitarlo. Si tienes suerte, habrá un signo de interrogación después.
+
+>
+Está bien, **¿no?**
+
+Fíjate en que añadir una cópula después de verbos y adjetivos い es técnicamente incorrecto, pero este tipo de じゃない tiene vida propia y puede aparecer después de ellos. No niega el predicado: solo añade un matiz de pregunta negativa («¿no es así?») y se comporta como una partícula final de oración.
+
+じゃん es una contracción informal de じゃない.
+
+=== 53 | La forma causativa
+
+せる es un verbo auxiliar **«causativo»**. Significa la acción de **hacer que** alguien haga algo o **dejar que** lo haga. Sí, se usa tanto para **obligar** como para **permitir**.
+
+## Cómo se forma
+
+- En los verbos **godan**, せる se une a la raíz negativa.
+- En los verbos **ichidan**, se inserta さ entre せる y la raíz.
+
+>
+hacer que (algo) termine
+dejar morir (a alguien)
+hacer que (alguien) coma
+
+! Seamos realistas: hay excepciones y formas cortas o coloquiales (書かせる → 書かす). No hace falta que te preocupes demasiado por ellas, pero ten presente que existen.
+
+## Quién causa y quién hace
+
+Cuando usamos un verbo en forma causativa:
+
+- el **causante o agente** (quien «obliga» o «permite») suele marcarse con は o が;
+- el **destinatario** (quien es «obligado» o a quien se le «permite») puede marcarse con に o con を. La elección entre estas dos partículas depende del verbo que se use.
+
+Cuando usamos に, el causativo se interpreta como «permitir», más que «obligar». En cambio, cuando usamos を, puede ser cualquiera de los dos.
+
+Con los verbos intransitivos, el destinatario puede marcarse con を, pero con los transitivos solo puede marcarse con に. En este uso, con verbos transitivos, a veces es difícil saber si la oración significa «permitir» u «obligar».
+
+>
+Dejar que los niños jueguen fuera.
+No voy a hacer/dejar que un niño beba alcohol. (lit.: «no hay alcohol que yo haga o deje beber a los niños»)
+
+## Causativo + pasiva
+
+La forma causativa también puede encadenarse con la pasiva (せる → せられる).
+
+>
+escribir
+hacer que (alguien) escriba
+ser obligado a escribir (por alguien)
+
+Las oraciones causativo-pasivas no pueden asumir el significado de «que te permitan», solo el de **«que te obliguen»**.
+
+## する → させる
+
+Con los verbos する, la forma causativa puede darle a un verbo que normalmente se usa de forma intransitiva un significado explícitamente transitivo (する → させる).
+
+>
+El aire está seco. | intransitivo
+un dulce hecho de fruta que se ha secado | transitivo
+
+=== 54 | Volverse y convertir con なる y する
+
+Ya hemos visto なる en algunos ejemplos de lecciones pasadas. Ahora veamos más a fondo cómo funciona.
+
+## なる: «volverse», «convertirse»
+
+なる es un verbo que significa algo como «convertirse en» o «acabar siendo». Además de «convertirse», puede usarse para todo tipo de estados indirectos, como que un equipo acabe estando formado por ciertos miembros o que un rumor resulte ser cierto.
+
+>
+¡**Seré** el rey de los piratas!
+**Serán** 1500 yenes.
+
+に es la partícula que marca el sustantivo (o la cosa) en que el sujeto «se convierte». Como siempre, el orden de las partículas puede cambiar el énfasis, como vemos en la primera oración de ejemplo.
+
+En realidad, なる toma un **adverbio**, y no solo sustantivos marcados con に. Lo que pasa es que los sustantivos (y los adjetivos な) pueden volverse adverbiales cuando se usa に.
+
+Podemos confirmarlo cuando intentamos usar なる con adjetivos い. Para hacerlo, tenemos que convertirlos en adverbios, así:
+
+>
+A partir de ahora me haré mucho, mucho más fuerte.
+
+Lo mismo con las formas negativas (ない):
+
+>
+La comida **deja de** estar buena.
+
+## Verbo + なる
+
+Incluso los verbos pueden combinarse con なる.
+
+- Los verbos en forma negativa se conjugan como adjetivos い, y lo mismo pasa con los verbos en la forma たい.
+- Los verbos en forma simple, no negativa, necesitan un sustantivo auxiliar extra, como よう, que a grandes rasgos significa «a la manera de» (el mismo よう que ya vimos en la [lección 42](lesson:42)).
+
+>
+Me **han entrado ganas** de comer takoyaki.
+Si bajamos por aquí, de verdad **dejaremos de** saber el camino.
+Lo que no se veía **pasa a** verse.
+
+Es común que la estructura ようになる lleve el verbo en forma potencial, con el significado de **«llegar a poder hacer»** algo.
+
+## する: «hacer que algo sea…»
+
+En paralelo a <adverbio> + なる, veremos ahora <adverbio> + する.
+
+Puedes considerar する la versión «activa» de なる:
+
+- <adverbio> + なる significa «**volverse** <adverbio>»;
+- <adverbio> + する significa «**hacer** (algo) <adverbio>».
+
+La estructura de la oración funciona exactamente igual que con なる, salvo que marcamos con を la cosa a la que se le «hace» eso.
+
+>
+Todos abrieron los ojos con asombro. (lit.: «hicieron redondos sus ojos»)
+Ella ensanchó su sonrisa. (lit.: «hizo más profunda su sonrisa»)
+Las cosas ricas hacen feliz a la gente. (lit.: «convierten a la gente en felicidad»)
+
+=== 55 | Reflexivos con 自分
+
+En inglés no dices «Jim rompió el reloj de Jim» cuando solo hay un Jim. Dices «Jim rompió su reloj» o, a veces, «Jim rompió su propio reloj». No dices «Jim hirió a Jim» ni «Jim lo hirió»: dices «Jim se hirió a sí mismo».
+
+«Su propio» y «a sí mismo» tienen la propiedad de ser **«reflexivos»**. Cuando necesitas algo reflexivo en japonés, 自分 cumple esa función.
+
+>
+Se comió **su propio** cuerpo.
+Juega **solo**.
+
+Algunos hablantes usan a veces 自分 como pronombre, normalmente de primera persona (como 私, etc.), pero a veces también de segunda (お前, etc.). Es un uso concreto que no significa «propio»: es solo un pronombre normal. El contexto y la experiencia te dirán cómo se está usando.
+
+## 自分自身: más énfasis
+
+A veces 自分 puede enfatizarse con 自身:
+
+>
+Quien estaba allí era **él mismo**.
+
+=== 56 | Más negativos con なくて, ないで, ず y ずに
+
+En la [lección 11](lesson:11) hablamos brevemente de la diferencia entre なくて y ないで. Profundicemos un poco más.
+
+## なくて: «no… y por eso…»
+
+Cuando ponemos un verbo o un adjetivo い en la forma なくて, se comporta como una forma conjuntiva て normal («hacer X, y…»). En este uso es común que implique una secuencia de causa → efecto («no hice X, y por eso ocurrió Y»), aunque no es estrictamente obligatorio.
+
+>
+Siento **no haber podido** ser de ayuda. (lit.: «no fui de ayuda **y por eso** lo siento»)
+
+## ないで: «sin…»
+
+También podemos formar el negativo con ないで; pero, a diferencia de なくて, este uso suele implicar la **manera o el estado** en que se hace la acción siguiente. Puedes pensar que la afirmación anterior a ないで se convierte en un «adverbio» de la que va después.
+
+>
+¿Acaso me has esperado **sin comer**?
+Entrar en la habitación **sin siquiera llamar**.
+
+## ず y ずに
+
+Hay otra manera de usar なくて y ないで, y es con las formas verbales 〜ず y 〜ずに. ず es una conjugación arcaica del verbo auxiliar negativo ぬ, pero en realidad no necesitas saberlo. Solo recuerda:
+
+- 〜ず es un reemplazo casi exacto de なくて (o, en algunos casos, de なく);
+- 〜ずに es un reemplazo de ないで;
+- en **algunos** casos, 〜ず solo (sin に) también puede usarse como ないで. (¡Viva el japonés!)
+
+>
+Lamento **no haber sido** de ayuda.
+Se quedó dormido **sin** comer nada.
+
+ず y ずに son más formales y rígidos que なくて y ないで, y se usan sobre todo en textos literarios. Sin embargo, oirás bastante ずに también en el lenguaje hablado, y aparecen mucho en frases y expresiones comunes.
+
+=== 57 | Auxiliares de arrepentimiento y tranquilidad: てしまう y ておく
+
+## てしまう: hecho por completo
+
+てしまう indica que algo está **«completo»** o «hecho por completo». También se usa cuando las cosas «acaban» en ese estado «completo», como después de un error. Una buena manera de recordarlo es pensar en «ya está hecho» y «ahora sí que la he hecho buena». A menudo puede tener un matiz de **arrepentimiento**.
+
+En el habla, てしまう también puede ser ちまう o ちゃう (o じゃう en las conjugaciones de verbos con sonido sonoro, como 死んでしまう → 死んじゃう).
+
+>
+**Acabé** comiéndomelo todo en un abrir y cerrar de ojos.
+Parece que me he muerto. (lit.: **acabé** muerto)
+
+Una vez que algo se hace con てしまう, la implicación es que no puede deshacerse.
+
+## ておく: hacerlo y dejarlo así
+
+ておく significa hacer algo y luego dejarlo tal cual, con la expectativa de que dé frutos en el futuro. Suele describirse como «hacer algo **como preparación**», porque en la práctica eso es lo que a menudo implica. También puede usarse de forma metafórica con el sentido de «hacer algo y luego quitártelo de la cabeza». ておく suele contraerse en とく.
+
+>
+Antes que nada, hay algo que quiero decirte.
+Es solo que quiero saberlo. (= para quedarme tranquilo)
+
+=== 58 | Dirección con ていく y てくる
+
+Ya tocamos brevemente la idea de dirección en la [lección 11](lesson:11), con los verbos auxiliares de dar てあげる, てもらう y てくれる. Profundicemos ahora un poco más en ella y presentemos dos auxiliares más: ていく y てくる.
+
+Cuando no se usan con sentido auxiliar, Vていく y Vてくる significan simplemente lo que dicen: «hacer V y luego ir/venir a algún lugar». Pero, cuando se usan como auxiliares, su significado se hace más profundo y pasa a ser más que la suma de sus partes.
+
+## ていく: alejándose
+
+El auxiliar ていく significa, a grandes rasgos, que algo está en curso y «seguirá adelante» en una dirección que **se aleja del hablante**, en el espacio o en el tiempo (presente → futuro). ていく puede contraerse en てく.
+
+>
+Aquello **se va** haciendo cada vez más grande.
+
+## てくる: acercándose
+
+Del mismo modo, el auxiliar てくる significa que algo estaba en curso y ha seguido **acercándose desde lejos hacia el hablante**, en el espacio o en el tiempo (pasado → presente), y que incluso podría continuar.
+
+>
+Me **llega** una voz desde atrás.
+
+Tanto ていく como てくる tienen un uso increíblemente matizado, y esta lección ni siquiera empieza a rascar la superficie de su complejidad, sobre todo cuando entran en juego los distintos tiempos.
+
+## Ejemplos
+
+Veamos simplemente algunos ejemplos y sigamos adelante. Captarás algunos de los matices y expresiones comunes con más experiencia.
+
+>
+Lo que hasta ahora no se veía **ha empezado** a verse.
+Los alrededores **han empezado** a volverse ruidosos.
+Se **ha ido** poniendo cada vez más pálida.
+El tiempo **se fue** volando.
+Este mundo **va** cambiando poco a poco.
+
+## Verbos que necesitan una dirección
+
+Algunos verbos **necesitan** combinarse con un verbo auxiliar de dirección para que algunas oraciones sean gramaticales. Por ejemplo, el verbo 引っ越す significa «mudarse (de casa)», pero, a diferencia del inglés, no tiene en sí una connotación de «movimiento» o dinamismo. Cuando quieres usarlo en el sentido de «acabo de mudarme aquí» y destacar la transición de un estado a otro, debes usar un verbo auxiliar de dirección. Otros verbos, como 送る y 歩く, funcionan de manera parecida.
+
+>
+**Se mudó** a esta ciudad por circunstancias de sus padres.
+Al final, ¿quién era la persona que **envió** el correo?
+Una chica **vino caminando** hacia aquí.
+
+=== 59 | Los usos coloquiales de だって
+
+Además del uso simple de (だ)って como cita, hay otros dos. Uno es una extensión del de cita, pero el otro no está relacionado históricamente.
+
+## だって exclamativo: «pero es que…»
+
+El だって exclamativo aparece delante de una oración y se usa como interjección adversativa, parecida a un しかし informal, o como explicación o continuación lógica de la oración anterior.
+
+>
+«¡Date prisa y haz los deberes!»\\«**¡Pero es que** estoy cansado…!»
+**Es que** es raro, ¿no te parece?
+
+## だって: «incluso»
+
+El otro だって es una versión más informal de も/でも cuando se usa después de sustantivos con el significado de «incluso».
+
+>
+Eso lo sé **hasta** yo.
+
+## たって en lugar de ても
+
+Este だって también puede reemplazar la conjugación ても de verbos y adjetivos, en la forma たって. Suena muy informal.
+
+>
+Coma lo que coma, no hay problema.
+**Aunque** no seas fuerte, no pasa nada.
+
+=== 60 | Expectativa con わけ, はず, べき, ものだ y かもしれない
+
+## わけ
+
+わけ es un sustantivo que significa **«razón»** (como en «por qué»). Puede usarse en muchas expresiones hechas. No es posible enumerarlas todas aquí; solo veremos algunas comunes.
+
+En el fondo, わけ(だ) enuncia una razón, explicación, hecho, reformulación lógica o conclusión. Este uso puede reemplazarse ocasionalmente por のだ.
+
+>
+Ya veo, así que esa posibilidad también existe.
+Entonces, por mucho que busquen, es lógico que no la encuentren.
+
+わけがない significa **«no puede ser que»**, e implica que algo no es ni remotamente concebible para el hablante.
+
+>
+**Es imposible que** exista algo tan ridículo.
+
+わけじゃない, en cambio, es una manera indirecta de **negar una situación**, una circunstancia o una conclusión lógica.
+
+>
+**No es que** no haya ninguna posibilidad.
+
+わけにはいかない significa que algo **no es posible** según el conocimiento general o las expectativas sociales.
+
+>
+**No puedo** dejar pasar esta oportunidad.
+
+Como わけ es una afirmación muy fuerte, a menudo se combina con という en la forma というわけ para suavizar el impacto de la expresión.
+
+## はず
+
+はず expresa que el hablante **espera** que algo sea de hecho cierto o llegue a serlo. Puede parecerse al «debería» o «debe de», pero no cubre exactamente el mismo abanico de situaciones. はず también implica que la expectativa se basa en un razonamiento y no es pura conjetura.
+
+>
+Esto no **tenía** que ser así, no **tenía** que ser así.
+Pero si hasta hace un momento **debía de** estar en su habitación…
+Todos los que estaban allí **debieron de** pensarlo.
+
+## べき
+
+べき indica que el hablante espera que se mantenga cierto comportamiento o estado, porque no hacerlo sería malo, irresponsable, etc.
+
+>
+**Deberíamos** irnos de aquí.
+**Deberías** preguntar lo que no entiendes.
+
+Sin embargo, hay algunas situaciones en las que べき no siempre es tan fuerte, sobre todo en preguntas en las que se pide la sabiduría o el consejo de alguien.
+
+>
+¿Adónde crees que **deberíamos** ir?
+
+En pasado, como べきだった, dice que una acción o estado «era» o «habría sido» lo correcto, normalmente lo segundo.
+
+>
+**Deberíamos haber** tenido más cuidado.
+
+べし es una versión arcaica de べき. Solo ten presente que existe.
+
+## ものだ
+
+ものだ también puede expresar «deber», con el matiz de que es un «deber» **general** que se aplica a mucha gente, no solo a una persona o un grupo concretos. A menudo se usa para expresar «cómo son las cosas» por naturaleza.
+
+>
+Los niños **deben** hacer caso a sus padres.
+
+## かもしれない
+
+かもしれない es una terminación de oración compuesta. Se une de la misma manera que か por sí solo. Expresa que el hablante cree que la afirmación es una **posibilidad**. A veces se añade por cortesía a cosas que se sabe que son ciertas.
+
+>
+**Quizá** todavía esté medio dormida.
+
+En la conversación informal, かもしれない suele acortarse a simplemente かも.
+
+=== 61 | Aproximar con ころ y くらい, y límites con まで, ほど y すぎる
+
+## ころ
+
+ころ es un sustantivo que significa, a grandes rasgos, **«tiempo aproximado»**. Te encontrarás mucho Xのころに. Puede ser una conjunción, «hacia la época de X», o un sustantivo como «la época general en que X», con la partícula に. En algunas situaciones, ころ puede unirse directamente a los sustantivos como el sufijo ごろ.
+
+>
+Recuerdo un anime que vi **cuando era** niño.
+Ah, es verdad, fue **más o menos por esta época** del año pasado, ¿no?
+
+## くらい
+
+くらい toma una medida o cantidad (incluido el tiempo) y la hace **aproximada**. Es completamente intercambiable con ぐらい, y depende por entero de la preferencia del hablante.
+
+>
+¿Te va bien **sobre** la una de la tarde?
+
+También puede usarse con el sentido de **«hasta el punto de»** o «al nivel de», y ni un milímetro más.
+
+>
+Estaba tan rico **como para** querer comerlo todos los días.
+
+Cuando se combina con la partícula は, da el matiz de **«al menos»**.
+
+>
+**Al menos** habrás oído su nombre.
+
+## まで y までに
+
+まで significa en esencia **«hasta»**. El límite marcado por まで está incluido en el conjunto.
+
+>
+**Hasta** el día en que se acabe el mundo.
+
+まで suele combinarse con から como 〜から〜まで (desde 〜 hasta 〜).
+
+>
+**Desde** las cosas pequeñas **hasta** las grandes.
+
+までに cambia el significado de まで a **«para, antes de»** (como en «hacer algo para el próximo viernes»).
+
+>
+Lo terminaré **para** pasado mañana.
+
+## ほど
+
+ほど significa en esencia «tan… como» en una comparación. En el fondo, el significado central de ほど es **«hasta el grado de»**.
+
+>
+No soy **tan** fuerte **como** ellos.
+
+En afirmaciones positivas en las que ほど se une a una «cantidad», es una **aproximación**.
+
+>
+Todavía queda **más o menos** la mitad del contenido.
+
+## すぎる
+
+すぎる es un verbo y significa «exceder» o «superar». Como verbo auxiliar, significa **«demasiado»** o indica un exceso de actividad. Se une a la raíz ます.
+
+>
+Comí **demasiadas** cosas ricas.
+
+=== 62 | Referencias de tiempo con 後, 前, 先 y 時
+
+## 後: «después»
+
+後 es un sustantivo que significa **«después»**. X後で es una conjunción que dice que algo ocurre después de X, aunque no necesariamente de inmediato.
+
+>
+Ayer, **después de** cenar, volvimos enseguida a la habitación.
+
+## 前: «antes»
+
+前 es lo contrario de 後 y significa **«antes»**. 前 puede significar tanto «antes» en sentido espacial (es decir, delante de ti) como en sentido temporal (es decir, el pasado). Esto es poco intuitivo por la idea de «dejar atrás el pasado»; pero, si piensas en una fila de personas esperando, las que están *delante* de ti tendrán su turno *antes* que tú. Así que, cuando te toque a ti, el suyo ya estará *en el pasado*.
+
+La conjunción X前に significa que algo ocurre antes de que ocurra X, no necesariamente justo antes. Si X es un verbo, **no puede** estar en pasado.
+
+>
+**Antes de** pensar, mi cuerpo ya se había movido.
+
+前 y 先 son casi sinónimos.
+
+## 先: «antes», «delante», «punta»
+
+先 es un sustantivo que significa «antes», «adelante» o «parte delantera/extremo». En general, cuando 先 es espacial, significa la parte delantera (la «punta») de algo, o la dirección hacia la que va, no el lugar que está justo delante.
+
+>
+**Ante** mis ojos había una chica. (lit.: «más allá de mi línea de visión»)
+
+Igual que 前, también puede significar «antes» en el tiempo.
+
+>
+Eso ya lo dije **antes**.
+
+さっき es una versión informal de 先 que se usa exclusivamente con el significado de «hace un momento».
+
+## 時: «cuando»
+
+時 es un sustantivo que significa «tiempo», pero, si le pones una oración de relativo, puede actuar como conjunción (**«cuando»** o «en el momento de»).
+
+>
+**Mientras** pensaba en eso, oí una voz fuerte en la entrada de la posada.
+
+Verbo + 時 se comporta de forma distinta según el tiempo de los verbos que van antes y después. Hay varias reglas, pero en general, si el verbo anterior a 時 está en pasado, significa que la acción posterior a 時 ocurre cuando la anterior ya se ha completado. No intentes memorizar estas reglas; aprende a reconocerlas sobre la marcha.
+
+>
+**Cuando** desperté, estaba en un lugar desconocido.
+
+=== 63 | Un poco más: partículas y auxiliares extra
+
+Como última lección, hablemos de unas pocas partículas y auxiliares que no encajaron en ninguna de las demás.
+
+La mayoría son partículas de enumeración o de énfasis, difíciles de olvidar y fáciles de captar. Considéralas un último regalo de despedida.
+
+## なり: «ya sea… o…»
+
+なり puede ser un marcador de lista que señala ejemplos de opciones posibles.
+
+>
+Hace falta la orientación de un padre **o** de un profesor.
+
+## きり/っきり: «solo», «desde que», «por completo»
+
+きり/っきり es un sufijo auxiliar con tres significados.
+
+- En el patrón <sustantivo>きり, actúa como marcador de «solo».
+- En el patrón <afirmación>きり, significa básicamente «desde que <afirmación>».
+- En el patrón <raíz del verbo>きり, puede significar «hacer <verbo> por completo».
+
+## やら: duda y ejemplos
+
+やら es una partícula con dos significados. Puede usarse al final de una pregunta como か, pero con un matiz de incertidumbre y énfasis emocional.
+
+>
+De verdad, ¿en qué estarán pensando…?
+
+También puede usarse para enumerar posibilidades o ejemplos, como か para las alternativas.
+
+>
+Si es dentro de un sueño, puedo servirte té, dulces **y cosas así**.
+
+## こそ: «precisamente»
+
+こそ es una partícula enfática que actúa de forma muy parecida a acentuar la palabra al hablar. En otras palabras, literalmente **enfatiza** aquello a lo que se une. A menudo va «encima» de otras partículas, como が, は, を, etc., y las oculta.
+
+>
+Es **precisamente** en momentos así cuando debo mantener la calma.
+
+## さえ: «incluso», «con tal de que»
+
+さえ es una partícula enfática que significa «incluso un X», «solo un X» o «con tal de que X», según la frase.
+
+>
+**Si tan solo** yo no hubiera estado, esto no habría pasado.
+**Con tal de que** tengamos esto, ya nos las arreglaremos.
+
+## すら: «ni siquiera»
+
+すら es una partícula enfática ligeramente literaria, muy parecida a さえ. すら puede reemplazar a さえ cuando さえ significa «incluso un X».
+
+>
+**Ni siquiera** pude entender qué había pasado.
+
+## ずつ: «cada», «de… en…»
+
+ずつ es una partícula que significa «cada» o «por vez». Enfatiza que el ritmo de algo es constante.
+
+>
+Despacio… despacio… **paso a paso**.
+
+## がる: lo que muestran los demás
+
+がる es un verbo auxiliar que significa que **alguien que no es el hablante** muestra señales de algo. たがる es una combinación de たい y がる, y significa que alguien parece querer hacer algo.
+
+>
+Parecía que ella **quería** saberlo.
+
+## がち: tendencia
+
+がち es un verbo auxiliar que significa que alguien o algo tiene una **tendencia**. Desde fuera, la tendencia suele ser indeseable.
+
+>
+Desde atrás me llamó una voz **vacilante**.

@@ -18,9 +18,11 @@
   const pageOf = slug => Edits.data.pages[`${EDITION}:${slug}`] || null;
 
   // Where an explanation is shown now: the grammar points it was filed under, less the ones you
-  // took it out of, plus the ones you put it on.
+  // took it out of, plus the ones you put it on. An entry that explains no grammar point (`p`) has a
+  // page of its own: its notes, edits and questions are kept there.
   function placements(row) {
-    const list = row.g.map(([expression, slug]) => ({expression, slug, builtin: true, removed: !!pageOf(slug)?.removed?.[row.u]}));
+    const list = row.g.map(([expression, slug, title]) => ({expression, title, slug, builtin: true, removed: !!pageOf(slug)?.removed?.[row.u]}));
+    if (row.p) list.push({expression: row.p[2], slug: row.p[1], builtin: true, own: true, removed: false});
     for (const [key, edits] of Object.entries(Edits.data.pages)) {
       if (!key.startsWith(EDITION + ":") || !edits.added || !edits.added[row.u]) continue;
       const slug = key.slice(EDITION.length + 1);
@@ -28,7 +30,11 @@
     }
     return list;
   }
+  // The name the library shows for it; its language decides the typeface.
+  const nameOf = place => place.title || place.expression;
+  const langOf = place => (/[\u3040-\u30ff\u3400-\u9fff]/.test(nameOf(place)) && !/[a-z]{3}/i.test(nameOf(place)) ? "ja" : "");
   const shown = row => placements(row).filter(place => !place.removed);
+  const grammarOf = row => shown(row).filter(place => !place.own);
   const editedByYou = row => Object.entries(Edits.data.pages).some(([key, edits]) =>
     key.startsWith(EDITION + ":") && edits.rows && edits.rows[row.u] && !(edits.added && edits.added[row.u]));
   const movedByYou = row => placements(row).some(place => place.removed || !place.builtin);
@@ -125,16 +131,16 @@
     if (state.levels.length && !state.levels.includes(row.l || "")) return false;
     if (state.q.trim()) {
       const needle = fold(state.q.trim());
-      const hay = fold([row.h, row.m, ...placements(row).map(place => place.expression)].join(" "));
+      const hay = fold([row.h, row.m, ...placements(row).flatMap(place => [place.expression, place.title || ""])].join(" "));
       if (!hay.includes(needle)) return false;
     }
     switch (state.view) {
-      case "several": return shown(row).length > 1;
+      case "several": return grammarOf(row).length > 1;
       case "studied": return studied(row);
       case "unstudied": return !studied(row);
       case "edited": return editedByYou(row);
       case "moved": return movedByYou(row);
-      case "nowhere": return !shown(row).length;
+      case "nowhere": return !grammarOf(row).length;
       case "questions": return questionsOf(row).length > 0;
       case "noquestions": return !questionsOf(row).length;
       default: return true;
@@ -173,7 +179,7 @@
     const top = element("div", "sb-row-top");
     top.append(element("span", "sb-number", String(row.n)));
     const heading = btn("sb-heading", row.h, L("Read it (← → for the next ones in this list)", "Leerla (← → para las siguientes de esta lista)"));
-    heading.lang = "ja";
+    if (!/[a-z]{3}/i.test(row.h)) heading.lang = "ja";
     heading.addEventListener("click", () => read(row));
     top.append(heading);
     if (row.l) top.append(element("span", "level " + row.l.toLowerCase(), row.l));
@@ -182,10 +188,10 @@
     if (row.m) li.append(element("p", "sb-meaning", row.m));
     const where = element("div", "sb-where");
     where.append(element("span", "sb-where-label", L("On:", "En:")));
-    for (const place of places) {
+    for (const place of places.filter(place => !place.own)) {
       const chip = element("span", "sb-place" + (place.removed ? " removed" : "") + (place.builtin ? "" : " yours"));
-      const link = element("a", "", place.expression);
-      link.lang = "ja";
+      const link = element("a", "", nameOf(place));
+      link.lang = langOf(place);
       link.href = grammarHref(place.slug) + "#row=" + encodeURIComponent(row.u);
       chip.append(link);
       if (place.removed) {
@@ -199,7 +205,7 @@
       }
       where.append(chip);
     }
-    if (!places.length) where.append(element("span", "qe-help", L("none", "ninguna")));
+    if (!places.some(place => !place.own)) where.append(element("span", "qe-help", L("no grammar point", "ninguna gramática")));
     const add = btn("sb-place-add", "＋ " + L("Grammar point", "Gramática"), L("Show it on another grammar point too, or move it there", "Mostrarla también en otra gramática, o moverla allí"));
     add.addEventListener("click", () => placeRow(row));
     where.append(add);
@@ -268,8 +274,8 @@
       const paint = editing => {
         part.replaceChildren();
         if (places.length > 1) {
-          const head = element("a", "q-grammar", place.expression);
-          head.lang = "ja";
+          const head = element("a", "q-grammar", nameOf(place));
+          head.lang = langOf(place);
           head.href = grammarHref(place.slug);
           part.append(head);
         }
@@ -323,12 +329,12 @@
       top.append(element("span", "sb-number", String(row.n)));
       if (row.l) top.append(element("span", "level " + row.l.toLowerCase(), row.l));
       if (editedByYou(row)) top.append(element("span", "sb-flag", "✎ " + L("edited by you", "editada por ti")));
-      const places = shown(row);
-      if (places.length) {
+      const places = shown(row), grammar = grammarOf(row);
+      if (grammar.length) {
         top.append(element("span", "sb-where-label", L("On:", "En:")));
-        for (const place of places) {
-          const link = element("a", "q-grammar", place.expression);
-          link.lang = "ja";
+        for (const place of grammar) {
+          const link = element("a", "q-grammar", nameOf(place));
+          link.lang = langOf(place);
           link.href = grammarHref(place.slug) + "#row=" + encodeURIComponent(row.u);
           top.append(link);
         }
@@ -387,8 +393,8 @@
     let close = null;
     for (const place of live) {
       const choice = btn("sb-result", "");
-      const name = element("strong", "", place.expression);
-      name.lang = "ja";
+      const name = element("strong", "", nameOf(place));
+      name.lang = langOf(place);
       choice.append(name);
       choice.addEventListener("click", () => { close(); open(place); });
       choices.append(choice);
@@ -436,7 +442,7 @@
   function takeOut(row, place) {
     const pageKey = `${EDITION}:${place.slug}`;
     const before = Edits.data.pages[pageKey] ? JSON.parse(JSON.stringify(Edits.data.pages[pageKey])) : null;
-    const last = shown(row).length === 1;
+    const last = grammarOf(row).length === 1;
     const edits = Edits.edit(place.slug, place.expression);
     if (place.builtin) edits.removed[row.u] = Date.now();
     else { delete edits.added[row.u]; delete edits.rows[row.u]; }
@@ -492,8 +498,9 @@
     const editor = SenseEditor.form({model, original, onCommit: commit, onCancel: () => leave()});
     const asked = () => !editor.dirty() || confirm(L("Discard your changes to this explanation?", "¿Descartar tus cambios en esta explicación?"));
     const leave = () => { if (asked()) close(); };
-    const where = shown(row).map(place => place.expression).join(", ");
-    const note = element("p", "qe-help sb-edit-where", L(`Shown on: ${where}. Your version replaces the source's text there; you can restore the original at any time.`,
+    const where = grammarOf(row).map(place => place.expression).join(", ");
+    const note = element("p", "qe-help sb-edit-where", !where ? L("Your version replaces the source's text; you can restore the original at any time.",
+                                                                  "Tu versión sustituye el texto de la fuente; puedes restaurar el original cuando quieras.") : L(`Shown on: ${where}. Your version replaces the source's text there; you can restore the original at any time.`,
                                                          `Aparece en: ${where}. Tu versión sustituye el texto de la fuente ahí; puedes restaurar el original cuando quieras.`));
     const box = element("div", "sb-editor");
     box.append(note, editor.form);
@@ -520,7 +527,7 @@
   let records = null;
   async function placeRow(row) {
     const box = element("div", "sb-picker");
-    const live = shown(row);
+    const live = grammarOf(row);
     box.append(element("p", "", L(`Where should “${row.h}” also appear?`, `¿En qué otra gramática debe aparecer «${row.h}»?`)));
     const input = element("input", "qe-input");
     input.type = "search";

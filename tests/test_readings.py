@@ -105,7 +105,7 @@ def test_gate_is_structural_not_semantic():
 def test_alternative_spellings_are_judged_separately():
     """`A・B` in one headword lists alternative spellings of ONE pattern.
 
-    NINJAL, bunpou, bunpro and IMABI write alternatives this way (43 kanji-bearing
+    NINJAL, bunpro and IMABI write alternatives this way (43 kanji-bearing
     rows), so the reading renders EACH alternative rather than the concatenation.
     Judged as one string the gate sees two kanji runs (即, 則) and only one そく in
     the reading, and rejected four correct NINJAL readings.

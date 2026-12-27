@@ -780,30 +780,6 @@
       "basis": "Reviewed source construction or Japanese topic label; overrides misleading/ambiguous display headwords."
     },
     {
-      "source": "bunpou",
-      "rowUid": "bunpou:115",
-      "sourceId": "114",
-      "forms": [
-        "ようだ"
-      ],
-      "sourceExpression": "比喩の「ようだ」と例示の「ようだ」の判別方法",
-      "meaning": "「ようだ」よりも前に「まるで」と「たとえば」を置いてみる。「まるで」が当てはまれば比喩、「たとえば」が当てはまれば例示。\n\n例比喩：  彼は（まるで）日本人のように、流暢な日本語を話す。例示：（例えば）トムさんのように日本語が上手に話せるようになりたい。",
-      "structure": null,
-      "basis": "Reviewed source construction or Japanese topic label; overrides misleading/ambiguous display headwords."
-    },
-    {
-      "source": "bunpou",
-      "rowUid": "bunpou:38",
-      "sourceId": "37",
-      "forms": [
-        "より"
-      ],
-      "sourceExpression": "AはBより・・・です。",
-      "meaning": "２つの物を比較する表現。",
-      "structure": "N1は N2より Adjectiveです",
-      "basis": "Reviewed source construction or Japanese topic label; overrides misleading/ambiguous display headwords."
-    },
-    {
       "source": "nihongo_net",
       "rowUid": "nihongo_net:464",
       "sourceId": "文型・例文：〜ほうがいい",

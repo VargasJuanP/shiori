@@ -27,12 +27,12 @@ SPANISH = {
 
 
 def corpus():
-    english = GrammarPoint(source='bunpro', source_id='1', row_uid='bunpro:1', expression='ながら',
+    english = GrammarPoint(source='dojg', source_id='1', row_uid='dojg:1', expression='ながら',
                            meaning='while; at the same time', explanation=EXPLANATION,
                            examples=(Example('音楽を聞きながら勉強する。', english='I study while listening to music.'),))
     japanese = GrammarPoint(source='hjgp', source_id='2', row_uid='hjgp:2', expression='ながら',
                             meaning='二つの動作を同時に行う。')
-    return {'sourceLabels': {'bunpro': 'Bunpro', 'hjgp': '日本語文型辞典'},
+    return {'sourceLabels': {'dojg': 'DOJG', 'hjgp': '日本語文型辞典'},
             'entries': [entry_to_json(MergedEntry('ながら', contributions=[english, japanese]))]}
 
 
@@ -180,15 +180,14 @@ def test_english_lines_inside_japanese_are_found_but_romaji_is_not():
     assert english_lines('音楽を聞きながら勉強する。') == []
 
 
-def test_japanese_explanations_show_the_spanish_and_keep_the_japanese(tmp_path):
+def test_japanese_explanations_show_the_spanish_and_the_original_edition_keeps_the_japanese(tmp_path):
     data = corpus()
     build_site(data, tmp_path, spanish=reviewed_cache(data, japanese=True))
     page = (tmp_path / grammar_path('ながら', spanish=True) / 'index.html').read_text(encoding='utf-8')
-    shown, original = page.split('Leer el original en japonés')
-    assert 'Se hacen dos acciones a la vez.' in shown and '二つの動作を同時に行う。' not in shown.split('<article')[1]
-    assert '二つの動作を同時に行う。' in original
+    assert 'Se hacen dos acciones a la vez.' in page and '二つの動作を同時に行う。' not in page.split('<article')[1]
+    assert 'Leer el original' not in page
     other = (tmp_path / grammar_path('ながら') / 'index.html').read_text(encoding='utf-8')
-    assert 'Se hacen dos acciones' not in other  # the original edition is unchanged
+    assert 'Se hacen dos acciones' not in other and '二つの動作を同時に行う。' in other  # the original edition is unchanged
 
 
 def test_checks_of_japanese_explanations():

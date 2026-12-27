@@ -1,0 +1,150 @@
+# The words of AIUEO in Spanish (reviewed 2026-12-27).
+# The themes of its entries
+状態	Estado
+程度	Grado
+理由	Razón
+列挙	Enumeración
+疑問	Duda
+条件	Condición
+強調	Énfasis
+無影響	Sin influencia
+様子	Apariencia
+原因	Causa
+断言	Afirmación rotunda
+時点	Momento
+否定	Negación
+並立	Coordinación
+基準	Criterio
+予想外	Contra lo esperado
+範囲	Alcance
+必要	Necesidad
+結果	Resultado
+関連	Relación
+選択	Elección
+直後	Justo después
+状況	Situación
+対比	Contraste
+評価	Valoración
+継続	Continuidad
+希望	Deseo
+期間	Periodo
+立場	Punto de vista
+仮定	Suposición
+推測	Conjetura
+伝聞	Información de oídas
+最高	Grado máximo
+手段	Medio
+批判	Crítica
+丁寧	Cortesía
+限定	Limitación
+対立	Oposición
+驚き	Sorpresa
+非限定	Sin limitación
+比較	Comparación
+可能性	Posibilidad
+堪らない	Sentimiento incontenible
+後悔	Arrepentimiento
+不足	Insuficiencia
+無視	Sin tener en cuenta
+目的	Finalidad
+提案	Propuesta
+確認	Confirmación
+許可	Permiso
+不可能	Imposibilidad
+傾向	Tendencia
+意図	Intención
+重複	Repetición
+経験	Experiencia
+禁止	Prohibición
+感覚	Sensación
+開始	Comienzo
+根拠	Fundamento
+追加	Adición
+頻度	Frecuencia
+判断	Juicio
+完了	Finalización
+最低限	Mínimo
+影響	Influencia
+部分否定	Negación parcial
+不必要	Falta de necesidad
+難易	Facilidad o dificultad
+除外	Exclusión
+契機	Desencadenante
+徹底	Hasta el final
+決定	Decisión
+順序	Orden
+無駄	Inutilidad
+助言	Consejo
+極端	Caso extremo
+同様	Semejanza
+軽視	Menosprecio
+最中	En pleno proceso
+不明確	Imprecisión
+話題	Tema
+依頼	Petición
+結論	Conclusión
+極力	Máximo esfuerzo
+代償	Coste
+命令	Orden o mandato
+感嘆	Exclamación
+許容	Tolerancia
+# The notes after some titles
+（限界）	límite
+（受け身形）	forma pasiva
+（可能）	posibilidad
+（意向）	intención
+（終助詞）	partícula final
+（用途）	uso o propósito
+（様態）	apariencia
+（比喩）	comparación
+（祈願）	deseo o ruego
+（典型）	rasgo típico
+（仮定・条件）	suposición y condición
+（引用）	cita
+（同類・並立）	semejanza y coordinación
+（逆接）	oposición
+（並立・原因）	coordinación y causa
+（強調）	énfasis
+（状態）	estado
+（範囲）	alcance
+（否定）	negación
+（命令）	mandato
+（予想外）	contra lo esperado
+（最高）	grado máximo
+（伝聞）	información de oídas
+（目的）	finalidad
+（推測）	conjetura
+（列挙）	enumeración
+（並立）	coordinación
+（原因）	causa
+# The words of the formulas, and the titles that have them
+名詞=	Sustantivo
+動詞=	Verbo
+形容詞=	Adjetivo en い
+形容動詞=	Adjetivo en な
+自発動詞=	Verbo de acción espontánea
+他動詞=	Verbo transitivo
+人物名詞=	Sustantivo de persona
+普通文=	Oración en forma simple
+否定文=	Oración negativa
+疑問文=	Oración interrogativa
+疑問詞=	Palabra interrogativa
+数量詞=	Palabra de cantidad
+数量=	Cantidad
+助詞=	Partícula
+主語=	Sujeto
+意向形=	Forma volitiva
+過去形=	Forma de pasado
+連体修飾形=	Forma que modifica al sustantivo
+辞書	forma de diccionario
+可能	forma potencial
+意向	forma volitiva
+受身	forma pasiva
+使役て	forma て del causativo
+疑問詞か	Palabra interrogativa + か
+疑問詞も	Palabra interrogativa + も
+〜数量は	Cantidad + は
+自発動詞れる・自発動詞られる	Verbo de acción espontánea + れる / られる
+範囲=	Ámbito
+場所=	Lugar
+時間=	Tiempo

@@ -18,6 +18,7 @@ from bugd.imabi_lookup import load_catalog
 from bugd.package import referenced_media
 from bugd.popup_lookup import load_overrides, lookup_plan
 from bugd.site_links import grammar_path, grammar_url
+from bugd.source_layout import REFILED_RECORDS, layouts
 from bugd.sources import source_names
 from bugd.sources.base import load_source_lock
 from bugd.sources.imabi import ImabiExtractor
@@ -62,6 +63,7 @@ def verify(snapshot: pathlib.Path, output: pathlib.Path, *, write_lock: bool = F
     if imabi_ids != {point.source_id for point in extracted.points}:
         raise ValueError("Publication snapshot is missing an acquired IMABI lesson")
 
+    moved = json.loads((snapshot.parent / "assets/moved-keys.json").read_text())["rows"]
     downloads = output / "downloads"
     assets = {}
     checked_rows = {}
@@ -117,16 +119,37 @@ def verify(snapshot: pathlib.Path, output: pathlib.Path, *, write_lock: bool = F
             raise ValueError(f"Previously published headwords were removed: {filename}")
         if lookup_terms != imabi_terms:
             raise ValueError(f"Missing IMABI lookups in {filename}: {sorted(lookup_terms - imabi_terms)}")
+        lessons = {key: layout for key, layout in layouts().items() if not english or layout["language"] == "en"}
+        laid_sources = {key.split(":", 1)[0] for key in lessons}
+        laid = {row_uid for source, row_uid in plan if source in laid_sources}
+        refiled = {row_uid for source, row_uid in plan if source == "ninjal_bunkei" or row_uid in REFILED_RECORDS} - laid
+        if unmapped := sorted(laid - set(moved)):
+            raise ValueError(f"Records without a lesson: {unmapped[:10]}")
         for (_, row_uid), item in plan.items():
             label = source_label(item["point"], corpus["sourceLabels"])
             for form in item["forms"]:
                 if label not in popup_sources.get(form, set()):
                     raise ValueError(f"Missing popup source {row_uid}: {filename} {form}")
-                if row_uid not in article_rows.get(form, set()):
+                if row_uid not in article_rows.get(form, set()) and row_uid not in laid and row_uid not in refiled:
                     raise ValueError(f"Missing full source explanation {row_uid}: {filename} {form}")
+        # A record of a laid-out source is part of a lesson, one explanation on each grammar
+        # point it explains (bugd.source_layout); NINJAL's reviewed entries keep their record's id.
+        shown = set().union(*article_rows.values())
+        for form, uids in article_rows.items():
+            if not uids:
+                raise ValueError(f"Article without explanations: {filename} {form}")
+        if missing := sorted(refiled - shown):
+            raise ValueError(f"Records with no explanation on any article: {filename} {missing[:10]}")
+        for key, layout in lessons.items():
+            for form in layout["grammar"] or [key]:   # an entry without grammar has a page of its own
+                article = output / grammar_path(form, english=english) / "index.html"
+                if f'data-source-row="{key}"' not in (article.read_text() if article.is_file() else ""):
+                    raise ValueError(f"Missing lesson {key}: {filename} {form}")
+        if missing := sorted({moved[row_uid] for row_uid in laid} - set(lessons)):
+            raise ValueError(f"Records whose lesson is missing: {filename} {missing[:10]}")
         # The popup has a four-sense budget. Every indexed lesson must still be
         # reachable on the article, with its own title, in both editions.
-        for form in sorted(lookup_terms):
+        for form in sorted(() if any(key.startswith("imabi:") for key in lessons) else lookup_terms):
             article = output / grammar_path(form, english=english) / "index.html"
             page = article.read_text()
             section = page.split('id="source-imabi"', 1)[-1].split('</section>', 1)[0]
@@ -182,6 +205,14 @@ def verify_illustrations(corpus: dict, catalog: dict | None, output: pathlib.Pat
         raw = published.read_bytes() if published.is_file() else b""
         if hashlib.sha256(raw).hexdigest() != item["website"]["sha256"]:
             raise ValueError(f"Published illustration differs from its catalog: {item['website']['file']}")
+    # The original edition shows a laid-out source by lesson: its picture is on each of its articles.
+    laid = {key: layout for key, layout in layouts().items() if "illustration" in layout}
+    laid_sources = {key.split(":", 1)[0] for key in laid}
+    for key, layout in laid.items():
+        picture = f'{ILLUSTRATIONS_DIR}/{html.escape(images[key.split(":", 1)[0] + ":" + layout["illustration"]]["website"]["file"])}"'
+        for form in layout["grammar"]:
+            if picture not in (output / grammar_path(form, english=False) / "index.html").read_text():
+                raise ValueError(f"Article does not show its illustration: {form} {key}")
     records = pictured = 0
     by_source: dict[str, int] = {}
     for entry in corpus["entries"]:
@@ -192,6 +223,8 @@ def verify_illustrations(corpus: dict, catalog: dict | None, output: pathlib.Pat
             records += 1
             by_source[point["source"]] = by_source.get(point["source"], 0) + 1
             for english in (False, True):
+                if not english and point["source"] in laid_sources:
+                    continue   # its lessons are checked below
                 page = (output / grammar_path(entry["expression"], english=english) / "index.html").read_text()
                 for key in keys:
                     if key not in images:

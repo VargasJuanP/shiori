@@ -1,0 +1,15 @@
+# Whole examples of 絵でわかる日本語 whose translation had lost a piece (reviewed 2026-12-26).
+# <post> <first line of the example, without spaces>	<Spanish, lines separated by " / ">
+11384883 「何」＋なり→「何なり」→「何でも」（「B」と同じ）	「何」＋なり→「何なり」→「何でも」 (cualquier cosa; igual que en 「B」) / 「いつ」＋なり→「いつなり」→「いつでも」 (p. ej.: hoy o cuando sea) / 「どこ」＋なり→「どこなり」→「どこでも」 (p. ej.: Tokio o donde sea) / 「どれ」＋なり→「どれなり」→「どれでも」 (p. ej.: el rojo o cualquiera)
+7102849 （例：元気だと思いきや学生だと思いきや）	(P. ej.: Pensaba que estaba bien, pero… / Pensaba que era estudiante, pero…)
+7102849 （例：元気かと思いきや学生かと思いきや）	(P. ej.: Pensaba que estaría bien, pero… / Pensaba que sería estudiante, pero…)
+9702410 ③A：料理が本当にうまいね！	A: ¡Qué bien cocinas! / B: ¡Qué va! A mí no se me da nada bien. / → Dice con modestia 「私は上手ではない」 (no se me da bien).
+18270291 好きだからといって、食べすぎなんじゃない？	Que te guste no es motivo: ¿no estás comiendo demasiado? / = Que te guste no es motivo: ¿no estás comiendo demasiado? (forma coloquial)
+17527605 ①あそこのパンはおいしいらしい	Al parecer, el pan de allí está delicioso. / 【Ver u oír】 Al ver que hay mucha gente haciendo fila, juzgas que 「おいしい」 (está rico). / 【Información de oídas】 Es información que te contó un amigo. / (Repaso: 〜ている (estado resultante))
+17527605 ②雨が降ったらしい	Al parecer, llovió. / 【Ver u oír】 Lo juzgas al ver que las calles y los coches están mojados. / 【Información de oídas】 Es información que te contó tu madre.
+11360877 ②国によって言語が違う	Los idiomas varían según el país. / 「Japón」 → japonés / 「Estados Unidos y Reino Unido」 → inglés / 「Canadá」 → inglés y francés / 「Taiwán」 → chino y taiwanés / 「China」 → chino / 「Vietnam」 → vietnamita / 「Corea」 → coreano / 「Rusia」 → ruso / 「Brasil」 → portugués
+9475682 天気予報で聞いたところによると、明日は雨だそうだ	Según he oído en el pronóstico del tiempo, mañana llueve. / Según dice el profesor, parece que él aprobó el Examen de Aptitud en Japonés. / Según he oído en la radio, parece que ha habido un terremoto en Tokio.
+7415545 うれしげだ→うれしそうだ	Se le ve contento. / Aspecto alegre → cara de alegría
+7415545 不安げだ→不安そうだ	Se le ve inquieto. / Cara de inquietud
+6453043 （例：きれいだとは限らない・学生だとは限らない）	(P. ej.: no necesariamente es bonito・no necesariamente es estudiante)
+4853538 （例：学生なもので・きれいなものだから）	(P. ej.: como soy estudiante / como es bonito)

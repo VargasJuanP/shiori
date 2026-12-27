@@ -454,14 +454,14 @@ def test_ai_generated_fields_travel_in_their_own_channel():
     where a renderer would present it as authoritative dictionary fact.
     """
     row = _row(
-        "bunpou",
+        "nihongo_net",
         "A",
         "からこそ",
         meaning="Precisely because",
         ai_generated={"mnemonic": "LLM-written memory hook", "difficulty": "hard"},
     )
-    keymap = _keymap([("bunpou", row, "からこそ")], [_point("からこそ", "からこそ", "からこそ")])
-    entries, stats = unify([("bunpou", row)], keymap, {"bunpou": "文法"})
+    keymap = _keymap([("nihongo_net", row, "からこそ")], [_point("からこそ", "からこそ", "からこそ")])
+    entries, stats = unify([("nihongo_net", row)], keymap, {"nihongo_net": "日本語NET"})
     contribution = entries[0].contributions[0]
     assert contribution.ai_generated == {
         "mnemonic": "LLM-written memory hook",
@@ -480,14 +480,14 @@ def test_ai_generated_fields_travel_in_their_own_channel():
 
 def test_an_ai_flagged_example_keeps_its_flag_through_the_merge():
     row = _row(
-        "bunpou",
+        "nihongo_net",
         "A",
         "からこそ",
         meaning="m",
         examples=[_example("人が書いた文。"), _example("AIが書いた文。", ai=True)],
     )
-    keymap = _keymap([("bunpou", row, "からこそ")], [_point("からこそ", "からこそ", "からこそ")])
-    entries, stats = unify([("bunpou", row)], keymap, {"bunpou": "文法"})
+    keymap = _keymap([("nihongo_net", row, "からこそ")], [_point("からこそ", "からこそ", "からこそ")])
+    entries, stats = unify([("nihongo_net", row)], keymap, {"nihongo_net": "日本語NET"})
     flags = {e.japanese: e.ai_generated for e in entries[0].contributions[0].examples}
     assert flags == {"人が書いた文。": False, "AIが書いた文。": True}
     assert stats["aiChannel"]["aiFlaggedExamples"] == 1
@@ -505,10 +505,10 @@ def test_the_ai_channel_reports_zero_without_claiming_it_is_absent():
 
 
 def test_an_ai_channel_that_is_not_an_object_is_refused():
-    row = _row("bunpou", "A", "からこそ", ai_generated="not an object")
-    keymap = _keymap([("bunpou", row, "からこそ")], [_point("からこそ", "からこそ", "からこそ")])
+    row = _row("nihongo_net", "A", "からこそ", ai_generated="not an object")
+    keymap = _keymap([("nihongo_net", row, "からこそ")], [_point("からこそ", "からこそ", "からこそ")])
     with pytest.raises(MalformedPayload, match="ai_generated"):
-        unify([("bunpou", row)], keymap, {"bunpou": "文法"})
+        unify([("nihongo_net", row)], keymap, {"nihongo_net": "日本語NET"})
 
 
 # --------------------------------------------------------------------------
@@ -795,7 +795,7 @@ def corpus():
 @requires_corpus
 def test_the_real_corpus_merges_into_the_expected_shape(corpus):
     rows, entries, stats = corpus
-    # Full seventeen-source corpus, including AIUEO, both HJGP editions, Kurabete,
+    # Full twenty-source corpus, including AIUEO, both HJGP editions, Kurabete,
     # Nihongo no Mori, All About Particles and Kurabete Joshi.
     # Pin per-source rows as well as totals so an import cannot mask lost data.
     # edewakaru: 1,248 v1.03 rows plus 153 picture-only v6 posts (2026.11.08).
@@ -811,21 +811,21 @@ def test_the_real_corpus_merges_into_the_expected_shape(corpus):
     # minna_chukyu / minna_shokyu: みんなの日本語 中級 (226) and 初級 (242), attach-only.
     from collections import Counter
     assert dict(Counter(source for source, _ in rows)) == {
-        "aiueo": 761, "all_about_particles": 69, "bunpou": 534, "bunpro": 964, "dojg": 751,
+        "aiueo": 761, "all_about_particles": 69, "bunpro": 964, "dojg": 751,
         "donna_toki": 1082, "edewakaru": 1401, "hjgp": 1245,
         "hjgp_en": 1049, "imabi": 495, "kurabete": 363, "kurabete_joshi": 112,
         "nihongo_net": 505, "nihongo_no_mori": 375, "nihongo_no_sensei": 1479,
         "ninjal_bunkei": 800, "quartet": 140, "tobira": 247, "yokubi": 132,
         "minna_chukyu": 226, "minna_shokyu": 242,
     }
-    assert stats["corpus"]["sourceRows"] == 12972
-    assert stats["unified"]["pointEntries"] == 3960
-    assert stats["unified"]["redirectEntries"] == 2878
-    assert stats["unified"]["entries"] == 6838
-    assert stats["unified"]["senses"] == 6699
-    assert stats["unified"]["multiSenseEntries"] == 331
-    assert stats["unified"]["multiSourceEntries"] == 1697
-    assert len(stats["corpus"]["sources"]) == 21
+    assert stats["corpus"]["sourceRows"] == 12438
+    assert stats["unified"]["pointEntries"] == 3944
+    assert stats["unified"]["redirectEntries"] == 2522
+    assert stats["unified"]["entries"] == 6466
+    assert stats["unified"]["senses"] == 6519
+    assert stats["unified"]["multiSenseEntries"] == 328
+    assert stats["unified"]["multiSourceEntries"] == 1666
+    assert len(stats["corpus"]["sources"]) == 20
 
 
 @requires_corpus
@@ -872,14 +872,14 @@ def test_every_tilde_first_source_spelling_is_still_reachable(corpus):
             unreachable.append(entry.expression)
     assert not unreachable, f"tilde-first spellings that reach no point: {unreachable[:5]}"
     tilde_redirects = [e for e in redirects if e[:1] in "〜～~"]
-    assert len(tilde_redirects) == 1773
+    assert len(tilde_redirects) == 1429   # the others are in retired-headwords.json
 
 
 @requires_corpus
 def test_no_headword_contains_a_line_break(corpus):
     """A multi-line string is not a lookup form.
 
-    `bunpou/247` published `〜向けに\\n類似文型「〜向き」との違い`, gluing an editorial
+    A row of a removed source once published `〜向けに\\n類似文型「〜向き」との違い`, gluing an editorial
     note about a DIFFERENT pattern onto its headword. The packaged `?query=`
     cross-reference already truncated at the break, so the rendered link and the
     headword disagreed and the entry was reachable under neither spelling. Fixed
@@ -962,7 +962,7 @@ def test_the_redirect_basis_breakdown_is_pinned(corpus):
     """Keep declared/folded/reading precedence pinned on the full corpus."""
     _, _, stats = corpus
     # nihongo_no_mori's and kurabete_joshi's redirects fold into the entry holding the row.
-    assert stats["redirects"]["byBasis"] == {"declared": 857, "folded": 2014, "reading": 7}
+    assert stats["redirects"]["byBasis"] == {"declared": 856, "folded": 1659, "reading": 7}
     assert sum(stats["redirects"]["byBasis"].values()) == stats["unified"]["redirectEntries"]
     assert stats["redirects"]["unresolvedCount"] == 2
 
@@ -989,27 +989,16 @@ def test_ordinal_senses_are_never_shuffled_in_the_real_corpus(corpus):
 def test_the_real_corpus_carries_no_ai_fields_and_no_media_but_keeps_both_channels(corpus):
     """Guards against a false claim in either direction.
 
-    Repinned by UGD-16: 文法/`bunpou` HAS now landed, and it is the one source on
-    the board that declares AI-generated fields (its deck author machine-generated
-    two extra example sentences per note). All 534 of its rows carry them and no
-    other source contributes any, so the count is the source's row count exactly.
-
-    The point of this test is unchanged and is the reason the numbers are pinned
-    rather than relaxed: the AI channel must stay SEGREGATED. `ai_generated` is a
-    separate dict on the record, never merged into the human-authored meaning /
-    structure / explanation fields, and `audit_packaged_merge.py` separately
-    asserts no `aiGenerated` key reaches the packaged banks at all. A nonzero
-    count here is therefore expected; a nonzero count in the ZIP is not.
+    The one source with AI-generated fields (the 文法 deck) was removed on
+    2026-12-27, so the count is zero; the channel itself stays, segregated from
+    the human-authored fields.
     """
     _, entries, stats = corpus
-    assert stats["aiChannel"]["contributionsWithAiFields"] == 534
-    assert stats["aiChannel"]["aiFlaggedExamples"] == 1068
+    assert stats["aiChannel"]["contributionsWithAiFields"] == 0
+    assert stats["aiChannel"]["aiFlaggedExamples"] == 0
     assert stats["aiChannel"]["channelPreserved"] is True
     assert stats["media"]["references"] == 0
-    # Attribution: every AI-flagged contribution is bunpou's, so the channel did
-    # not quietly open on a source that never declared one.
-    ai_sources = {c.source for e in entries for c in e.contributions if c.ai_generated}
-    assert ai_sources == {"bunpou"}
+    assert not any(c.ai_generated for e in entries for c in e.contributions)
 
 
 @requires_corpus
@@ -1018,7 +1007,7 @@ def test_conflicting_jlpt_levels_survive_the_real_merge(corpus):
     conflicting = [e for e in entries if len(e.jlpt_levels) > 1]
     # Every source's own level remains visible, including AIUEO's differences
     # and the 39 nihongo_no_mori adds with its books' own levels.
-    assert len(conflicting) == stats["jlpt"]["entriesWithConflictingLevels"] == 358
+    assert len(conflicting) == stats["jlpt"]["entriesWithConflictingLevels"] == 353
     # Each one must keep >1 DISTINCT level attributed to different sources,
     # otherwise the entry-level set is decorative.
     for entry in conflicting:
@@ -1032,12 +1021,12 @@ def _disagree(entry, without: set[str]) -> bool:
 
 @requires_corpus
 def test_nihongo_no_mori_adds_jlpt_conflicts_without_erasing_the_earlier_ones(corpus):
-    """The 319 -> 358 step is additive: without its rows, the 319 are unchanged."""
+    """The 315 -> 353 step is additive: without its rows, the 315 are unchanged."""
     _, entries, _ = corpus
     conflicting = [e for e in entries if len(e.jlpt_levels) > 1]
     earlier = [e for e in conflicting if _disagree(e, {"nihongo_no_mori"})]
-    assert len(earlier) == 319
-    assert len(conflicting) - len(earlier) == 39
+    assert len(earlier) == 315
+    assert len(conflicting) - len(earlier) == 38
     for entry in conflicting:
         if entry not in earlier:
             assert "nihongo_no_mori" in {c.source for c in entry.contributions if c.jlpt}, entry.expression
@@ -1057,7 +1046,7 @@ def test_bunpro_adds_jlpt_conflicts_without_erasing_the_pre_existing_ones(corpus
     # additive step is pinned separately below.
     conflicting = [e for e in entries if _disagree(e, {"nihongo_no_mori"})]
     without_bunpro = [e for e in conflicting if _disagree(e, {"nihongo_no_mori", "bunpro"})]
-    assert len(without_bunpro) == 231
+    assert len(without_bunpro) == 227
     assert len(conflicting) - len(without_bunpro) == 88
     # Every added conflict genuinely involves Bunpro disagreeing with a peer.
     for entry in conflicting:

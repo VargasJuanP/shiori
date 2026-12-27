@@ -200,7 +200,7 @@ def _run_cover(run: str, reading: str, start: int) -> int | None:
 #: the reading actually renders.
 _ANNOTATION = re.compile(r"[（(][^）)]*[）)]")
 
-#: A producer's ALTERNATIVE-SPELLING separator. NINJAL, bunpou, bunpro and IMABI
+#: A producer's ALTERNATIVE-SPELLING separator. NINJAL, bunpro and IMABI
 #: list alternative spellings of ONE pattern in a single headword field
 #: (`～に即して・～に則して` reading `～にそくして`), so the reading is the reading of each
 #: alternative rather than of the concatenation. 43 kanji-bearing rows use it.

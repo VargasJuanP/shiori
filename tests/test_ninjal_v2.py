@@ -140,7 +140,8 @@ def test_ninjal_card_website_and_english_translation_pipeline(tmp_path):
     page_entry = {"expression": point.expression, "variants": [], "contributions": [pjson]}
     html_ja = point_page(page_entry, {"ninjal_bunkei": ext.label}, page_entry, english=False)
     assert 'class="ninjal-entry"' in html_ja
-    assert "★★★★" in html_ja
+    assert "★" not in html_ja and "NINJAL level 4" in html_ja
+    assert '<h3 class="sense-heading">' in html_ja
     assert "<h4>Meaning</h4>" not in html_ja
     assert "<h4>In context" not in html_ja
 
@@ -245,3 +246,50 @@ def test_ninjal_real_archive_completeness_and_special_cases():
     assert "</s/>" in (youganai.structure or "")
     ct = youganai.provenance["ninjalEntry"]["senses"][0]["connections"][0]["connectionType"]
     assert ct == "V<s>ます</s>＋ようがない"
+
+
+def test_every_entry_is_filed_once_in_the_order_of_the_database():
+    from bugd.ninjal_entries import category, entries, file_entries, fixed, place
+
+    filed = entries()
+    assert sorted(number for number, _, _ in filed.values()) == list(range(1, 801))
+    assert len({title for _, title, _ in filed.values()}) == 800 and all(form for _, _, form in filed.values())
+    headwords = REPO / "data/sources/ninjal_bunkei/headwords.txt"
+    if headwords.is_file():
+        listed = [line.strip().replace("～", "〜") for line in headwords.read_text(encoding="utf-8").splitlines() if line.strip()]
+        listed.remove("〜中")   # named twice, published once; and 〜を皮切りに is published but not named
+        assert [title for _, title, _ in filed.values()] == [*listed, "〜を皮切りに"]
+
+    # 〜は〜で is not about は: it leaves that page, unless the page had nothing else.
+    uid, (number, title, form) = next((uid, entry) for uid, entry in filed.items() if entry[1] == "〜は〜で")
+    point = {"source": "ninjal_bunkei", "row_uid": uid, "provenance": {}}
+    other = {"source": "dojg", "row_uid": "dojg:1", "provenance": {}}
+    groups = {"は": {"contributions": [other, point]}, "で": {"contributions": [point]}, form: {"contributions": [other]}}
+    file_entries(groups, {name: name for name in groups})
+    assert [p["row_uid"] for p in groups["は"]["contributions"]] == ["dojg:1"]
+    assert [p["row_uid"] for p in groups["で"]["contributions"]] == [uid]
+    assert groups[form]["contributions"][1]["provenance"] == {"lessonNumber": number, "sectionTitle": title}
+
+    assert place("～ことができる")[0] == "ことができる" and place("ありません") is None
+    assert category("Causa/razón｜Causa/razón｜Origen", "原因・理由｜原因・理由｜発端") == "Causa y razón › Origen"
+    assert fixed("CO&amp;#8322;") == fixed("CO&#8322;") == "CO₂"
+
+
+def test_the_forms_set_each_kind_of_word_apart():
+    import re
+    from bugd.ninjal_entries import form_html, key_html
+    plain = lambda markup: re.sub(r"\s+", " ", re.sub("<[^>]+>", "", markup)).strip()
+    out, used = form_html("i-A1forma simple＋とかi-A2forma simple＋とか", "es")
+    assert out.count('class="form-word is-i-adjective" title="adjetivo en い"') == 2 and out.count("form-part") == 2 and used == {"i-A"}
+    assert plain(out) == "i-A1forma simple＋とか i-A2forma simple＋とか"
+    # Each way of attaching is on its line, with the remark under it.
+    out, used = form_html("Nのおかげで・N forma simple＋おかげで（pero 「Nだ」→「Nである＋おかげで・Nの＋おかげで」）", "es")
+    assert out.count('class="form-line"') == 2 and used == {"N"}
+    assert '<div class="form-remark">Pero 「Nだ」→「Nである＋おかげで・Nの＋おかげで」</div>' in out
+    # Brackets that are part of the form stay in it; 反面・半面 are not two ways of attaching.
+    assert plain(form_html("Nで（は）なくても", "ja")[0]) == "Nで（は）なくても"
+    assert form_html("i-A en forma simple＋反面・半面", "es")[0].count('class="form-line"') == 1
+    out, _ = form_html('Ｖ<span class="omitted">ます</span>＋<ruby>終<rt>お</rt></ruby>える', "ja")
+    assert '<span class="omitted">ます</span>' in out and "<rt>お</rt>" in out and "is-verb" in out
+    key = key_html({"N", "V"}, "es")
+    assert "verbo" in key and "sustantivo" in key and "adjetivo" not in key

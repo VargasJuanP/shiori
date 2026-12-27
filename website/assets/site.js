@@ -964,15 +964,16 @@ addEventListener("storage", event => {
 
 // Some forms became spellings of another entry (ながらにして of ながら): one grammar point,
 // one set of marks, notes, questions and edits. What was kept under the old entry moves to
-// the new one, once per browser, and again after importing an older copy.
-const MOVED_VERSION = 1;
+// the new one, once per browser, and again after importing an older copy. The same goes for
+// explanations: a Yokubi lesson was listed once per headword and is now one explanation.
+const MOVED_VERSION = 11;
 const MovedKeys = {
   map: null,
   async load() {
     if (!this.map) {
       const response = await fetch(`${root}assets/moved-keys.json?v=${MOVED_VERSION}`);
       if (!response.ok) throw new Error("moved-keys");
-      this.map = (await response.json()).keys || {};
+      this.map = await response.json();
     }
     return this.map;
   },
@@ -982,7 +983,71 @@ const MovedKeys = {
   },
   // Joins two texts without repeating one that is the same.
   join(a, b) { a = (a || "").trim(); b = (b || "").trim(); return a && b && a !== b ? `${a}\n\n${b}` : a || b; },
-  apply(map) {
+  // What you kept under a repeated explanation goes to the one that replaces it. If two of
+  // them have different texts of yours on one page, the second stays as an explanation of its own.
+  applyRows({rows = {}, lessons = {}}) {
+    let moved = 0;
+    for (const [pageKey, page] of Object.entries(Edits.data.pages)) {
+      const slug = pageKey.slice(pageKey.indexOf(":") + 1);
+      const place = id => {
+        const source = id.slice(0, id.indexOf(":"));
+        ((page.added ||= {})[id]) ||= {source, created: Date.now(), placed: true};
+        (page.sources ||= {})[source] ||= {label: lessons[id].label, builtin: true, updated: Date.now()};
+      };
+      for (const [old, id] of Object.entries(rows)) {
+        const row = page.rows && page.rows[old];
+        const added = page.added && page.added[old];
+        const removed = page.removed && page.removed[old];
+        if (!row && !added && !removed) continue;
+        moved++;
+        if (added) { (page.added[id] ||= added); delete page.added[old]; }
+        if (row) {
+          delete page.rows[old];
+          const mine = page.rows[id];
+          if (!mine) page.rows[id] = row;
+          else if (mine.html !== row.html) {
+            const extra = "u-" + old.replace(":", "-");
+            page.rows[extra] = row;
+            (page.added ||= {})[extra] = {source: id.slice(0, id.indexOf(":")), created: row.updated || Date.now()};
+          }
+          if (lessons[id].gone.includes(slug)) place(id);
+        }
+        if (removed) {
+          delete page.removed[old];
+          // Hidden here, unless you had also put a repeat of it on this grammar point.
+          if (!lessons[id].gone.includes(slug) && !(page.added && page.added[id])) page.removed[id] = removed;
+        }
+      }
+      for (const [name, ids] of Object.entries(page.order || {})) {
+        if (ids.some(id => rows[id])) { page.order[name] = [...new Set(ids.map(id => rows[id] || id))]; moved++; }
+      }
+    }
+    for (const q of Questions.all()) {
+      const id = rows[q.entry];
+      if (id) { q.entry = id; q.entryLabel = lessons[id].title[spanish ? 1 : 0]; moved++; }
+    }
+    return moved;
+  },
+  // A lesson studied everywhere it was listed stays studied where it is listed now, unless that
+  // grammar point has another lesson of the source you had not studied.
+  applyStudied({lessons = {}}) {
+    const done = (slug, source) => !!(((Study.data.grammars[slug] || {}).sources || {})[source] || {}).studied;
+    const all = Object.entries(lessons).map(([id, lesson]) => ({...lesson, source: id.slice(0, id.indexOf(":"))}));
+    for (const lesson of all) lesson.studied = lesson.was.length > 0 && lesson.was.every(slug => done(slug, lesson.source));
+    const before = new Set(all.flatMap(lesson => lesson.was));
+    let moved = 0;
+    for (const lesson of all.filter(item => item.studied)) {
+      for (const [slug, expression] of lesson.now) {
+        if (before.has(slug) || done(slug, lesson.source)) continue;
+        if (!all.filter(item => item.source === lesson.source && item.now.some(([other]) => other === slug)).every(item => item.studied)) continue;
+        Study.source(Study.edit(slug, expression), lesson.source, lesson.label).studied = true;
+        moved++;
+      }
+    }
+    return moved;
+  },
+  apply(data, first = false) {
+    const map = data.keys || {};
     let moved = 0;
     for (const [old, to] of Object.entries(map)) {
       const item = Study.data.grammars[old];
@@ -1031,6 +1096,8 @@ const MovedKeys = {
         if (to) { item.grammar = to.key; item.expression = to.expression; moved++; }
       }
     }
+    moved += this.applyRows(data);
+    if (first) moved += this.applyStudied(data);
     if (moved) { Study.save(); Questions.save(); Edits.save(); Results.save(); }
     return moved;
   },
@@ -1041,7 +1108,7 @@ const MovedKeys = {
 if ((Store.get("bees-keys-moved") || 0) < MOVED_VERSION) {
   if (!MovedKeys.hasData()) Store.set("bees-keys-moved", MOVED_VERSION, true);
   else MovedKeys.load().then(map => {
-    const moved = MovedKeys.apply(map);
+    const moved = MovedKeys.apply(map, true);
     Store.set("bees-keys-moved", MOVED_VERSION, true);
     if (moved) location.reload();  // the page was drawn with the old entries
   }).catch(() => { /* offline: tried again next time */ });
@@ -1052,8 +1119,17 @@ const CLEAN_TAGS = new Set(["P", "BR", "DIV", "SPAN", "RUBY", "RT", "RP", "STRON
   "SUB", "SUP", "SMALL", "UL", "OL", "LI", "TABLE", "THEAD", "TBODY", "TFOOT", "TR", "TD", "TH", "H3", "H4", "H5", "DETAILS",
   "SUMMARY", "FIGURE", "FIGCAPTION", "IMG", "A", "BLOCKQUOTE", "CODE", "PICTURE", "SOURCE"]);
 const CLEAN_DROP = new Set(["SCRIPT", "STYLE", "IFRAME", "OBJECT", "EMBED", "TEMPLATE", "svg", "MATH", "FORM", "INPUT", "BUTTON", "TEXTAREA", "SELECT"]);
-const CLEAN_ATTRIBUTES = {"*": ["class", "lang"], A: ["href"], IMG: ["src", "srcset", "sizes", "alt", "width", "height", "loading", "decoding"],
+const CLEAN_ATTRIBUTES = {"*": ["class", "lang"], A: ["href"], IMG: ["src", "srcset", "sizes", "alt", "width", "height", "loading", "decoding", "referrerpolicy"],
                           SOURCE: ["srcset", "type", "media", "sizes"], TD: ["colspan", "rowspan"], TH: ["colspan", "rowspan"], DETAILS: ["open"]};
+// A link to a grammar page of this site, written for the page you are on (kept text moves
+// between pages at different depths, editions and addresses); "" for any other address.
+function siteLink(href) {
+  let path = String(href || "").trim();
+  const home = new URL(root || "./", location.href).href;
+  if (path.startsWith(home)) path = path.slice(home.length);
+  const match = /^(?:\.{0,2}\/)*(?:(?:es|en)\/)?grammar\/([0-9a-f]{20})\/?(#[^\s"'<>]*)?$/.exec(path);
+  return match ? `${root}${edition}grammar/${match[1]}/${match[2] || ""}` : "";
+}
 function cleanHtml(html) {
   const doc = new DOMParser().parseFromString(`<div>${html}</div>`, "text/html");
   const box = doc.body.firstChild;
@@ -1067,7 +1143,9 @@ function cleanHtml(html) {
         if (!CLEAN_ATTRIBUTES["*"].includes(attribute.name) && !(CLEAN_ATTRIBUTES[child.tagName] || []).includes(attribute.name)) child.removeAttribute(attribute.name);
       }
       if (child.tagName === "A") {
-        if (!/^https?:\/\//i.test(child.getAttribute("href") || "")) child.removeAttribute("href");
+        const own = siteLink(child.getAttribute("href"));
+        if (own) child.setAttribute("href", own);
+        else if (!/^https?:\/\//i.test(child.getAttribute("href") || "")) child.removeAttribute("href");
         else { child.setAttribute("rel", "noreferrer"); child.setAttribute("target", "_blank"); }
       }
       for (const name of ["src", "srcset"]) if (/^\s*(javascript|data|vbscript):/i.test(child.getAttribute(name) || "")) child.removeAttribute(name);
@@ -2146,16 +2224,16 @@ if (levelPicker) {
   applyLevels();
 }
 
-// "L" switches between the English and Spanish editions of the same page
-// (from the original edition it opens the Spanish one). Every grammar page,
-// the library and the About page exist in both; the sources page lives at the
-// original edition's address in English.
+// "L" switches between the Spanish and original editions of the same page. When the site
+// offers the English edition (ENGLISH_LISTED in website.py) it switches between Spanish and
+// English instead; the sources page lives at the original edition's address in English.
+const englishListed = document.body.dataset.englishListed === "true";
 function otherEdition() {
   const root = new URL(document.body.dataset.root || "./", location.href);
   if (!location.href.startsWith(root.href)) return null;
   const rest = location.pathname.slice(root.pathname.length);
   let target;
-  if (rest.startsWith("es/")) target = "en/" + rest.slice(3);
+  if (rest.startsWith("es/")) target = (englishListed ? "en/" : "") + rest.slice(3);
   else if (rest.startsWith("en/")) target = "es/" + rest.slice(3);
   else target = "es/" + rest;
   if (target === "en/sources/") target = "sources/";
@@ -2502,7 +2580,9 @@ restorePlace();
 (function jumpToRow() {
   const match = location.hash.match(/^#row=(.+)$/);
   if (!match) return;
-  const id = decodeURIComponent(match[1]);
+  let id = decodeURIComponent(match[1]);
+  // A link kept from when a lesson had several rows.
+  if (/^yokubi:\d+$/.test(id)) MovedKeys.load().then(({rows = {}}) => { if (rows[id]) { id = rows[id]; go(); } }).catch(() => {});
   const go = () => {
     const sense = document.querySelector(`.sense[data-source-row="${CSS.escape(id)}"]`);
     if (!sense) return;
@@ -2731,7 +2811,8 @@ if (helpPage) {
   }
 }
 
-const editionKeyHint = spanish ? "Atajo: tecla L (español ⇄ inglés)" : "Shortcut: L (English ⇄ Spanish)";
+const editionKeyHint = englishListed ? (spanish ? "Atajo: tecla L (español ⇄ inglés)" : "Shortcut: L (English ⇄ Spanish)")
+  : spanish ? "Atajo: tecla L (español ⇄ original)" : "Shortcut: L (original ⇄ Spanish)";
 for (const link of document.querySelectorAll(".edition-link")) {
   link.title = editionKeyHint;
   link.addEventListener("click", () => rememberPlace(link.href));

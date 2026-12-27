@@ -1,0 +1,2119 @@
+# Spanish for the lines of each 日本語NET post, one per line and in the order of the post (scripts/layout_nihongo_net.py).
+# \\ is a line break and - leaves the line out. Meanings that the site gives in English and Japanese are translated once.
+=== 7295 〜あっての
+Gracias a que existe 〜, … es posible
+= Si no existiera 〜, … no sería posible
+=== 8358 〜いかんだ / いかんでは / 〜いかんによっては
+Según 〜 / dependiendo de 〜 / según si 〜 o no
+Significa lo mismo que 〜次第で, pero es una expresión más formal.
+=== 8360 〜いかんにかかわらず / いかんによらず / いかんをとわず
+Sin importar si 〜 o no
+Indica que, sea cual sea lo que dice la primera parte, lo que dice la segunda se cumple igualmente.
+=== 8298 〜かたがた
+Aprovechando 〜 / a la vez que 〜
+Nota: el sustantivo es de los que forman verbo con する.
+Sustantivos frecuentes:
+ご挨拶 (saludo), お礼 (agradecimiento), お見舞い (visita a un enfermo), ご報告 (informe), お詫び (disculpa)
+Es una expresión formal que **se usa mucho en los negocios y al hablar con superiores**.
+La segunda parte suele llevar un verbo de desplazamiento.
+Solo admite unos pocos sustantivos.
+=== 6508 〜かたわら
+Por un lado 〜 y, aparte, …
+Indica que alguien, además de una actividad social como el trabajo o la investigación, se dedica también a otra cosa.
+Las dos actividades se realizan **en momentos distintos**, y se usa para **actividades que se mantienen durante más tiempo** que con ながら. Suele emplearse para actos habituales.
+Leo el periódico mientras veo la tele. (la segunda es la correcta)
+Canto mientras toco la guitarra. (la segunda es la correcta)
+=== 8454 〜かと思いきや
+Creía que 〜, pero en realidad…
+① También se puede omitir el か de 〜かと思いきや y decir 〜と思いきや.
+② Transmite que al hablante le resulta inesperado.
+-
+=== 8295 〜からある / 〜からする / 〜からの
+〜 o incluso más…
+Recalca que una cantidad o un grado es grande.
+Cuando el sustantivo es un precio, se usa 〜からする.
+Con patrimonios y número de personas se usa sobre todo 〜からの.
+=== 9114 〜かれ〜かれ
+Aunque varíe el grado, 〜.
+Son muy frecuentes las expresiones hechas 遅かれ早かれ (tarde o temprano) y 多かれ少なかれ (en mayor o menor medida).
+=== 6567 〜がてら
+A la vez que 〜 / aprovechando 〜
+La segunda parte suele llevar un verbo relacionado con el desplazamiento, como 行く (ir) o 散歩する (pasear). Es algo más formal que ついで.
+Diferencia entre 〜がてら y 〜ついでに
+Las dos significan lo mismo, pero **〜がてら se usa en frases que implican desplazamiento**, así que no sirve en las demás.
+Aprovechando que compraba un libro por internet, acabé comprando también el DVD de un anime.
+Aprovechando que compraba un libro por internet, acabé comprando también el DVD de un anime. (incorrecta)
+=== 8421 〜が早いか
+En cuanto 〜
+① En la segunda parte no se pueden usar expresiones de voluntad, órdenes ni negaciones.
+② Es una expresión formal, propia sobre todo de la lengua escrita.
+③ Solo se puede usar para hechos pasados.
+=== 8898 〜きっての
+El mejor de 〜 / el número uno de 〜
+Se usa para hablar de quien más destaca o mejor representa a una organización, una región o un grupo.
+=== 6575 〜きらいがある
+Tener tendencia a 〜
+**Se usa para hablar de tendencias negativas.** No se puede usar con fenómenos naturales. Es propia de la lengua escrita y casi no se usa al hablar.
+En esta época suele llover con facilidad. (incorrecta)
+=== 9311 〜こととて
+Como 〜 / porque 〜
+Se usa para dar el motivo de una disculpa.
+① Es una expresión antigua.
+② Con la forma negativa del verbo hay dos maneras de decirlo: 〜ないこととて y 〜ぬこととて.
+=== 8211 〜ごとき / ごとく /  ごとし
+Como 〜
+Cuando ごとき sigue a un sustantivo que designa a una persona, expresa desprecio hacia ella. Si uno habla de sí mismo, expresa modestia.
+Es una expresión antigua, propia de la lengua escrita.
+=== 8110 〜すら
+Incluso 〜 / hasta 〜
+① Significa lo mismo que 〜さえ, pero 〜すら es más literaria.
+② Se usa sobre todo con cosas negativas.
+③ Transmite sorpresa o exasperación.
+=== 8397 〜ずくめ
+Haber mucho 〜 / no haber más que 〜
+① Se usa con objetos, colores, acontecimientos, etc.
+② **Muchos usos son expresiones hechas**, como 黒ずくめ (todo de negro) o いいことずくめ (todo cosas buenas).
+=== 8459 〜ずにはおかない / 〜ではおかない
+① Hacer 〜 sin falta (expresa una firme determinación)
+② Acabar 〜 de forma natural
+=== 8423 〜ずにはすまない / 〜ないではすまない
+No se puede dejar de 〜 / hay que 〜 sin falta
+Se usa para decir que, teniendo en cuenta la situación o las normas sociales, hay que hacer 〜.
+① En la segunda parte no se pueden usar expresiones de voluntad, órdenes ni negaciones.
+② Es una expresión formal, propia sobre todo de la lengua escrita.
+③ Solo se puede usar para hechos pasados.
+=== 8395 〜そばから
+Aunque se haga 〜, enseguida…
+① Se usa sobre todo con sentido negativo.
+② Describe que en situaciones parecidas se repite lo mismo una y otra vez. Es decir, no encaja con algo que pasa una sola vez.
+③ Transmite descontento o exasperación del hablante.
+Como 〜そばから no se usa para algo que pasa una sola vez, sino para lo que se repite en situaciones parecidas, una frase como la siguiente resulta forzada.
+Nada más comprar este móvil, se rompió. (incorrecta)
+=== 11125 〜たためしがない
+No hay precedentes de 〜 / no haber visto ni oído nunca que 〜
+Expresa descontento o sorpresa del hablante.
+No se puede usar para hablar de uno mismo.
+=== 8372 ただ〜のみ
+Únicamente 〜
+Limita algo, diciendo que no hay nada más aparte de ello.
+Nota: con los verbos en する, además de 〜するのみ, también se dice 〜あるのみ.
+① Es una expresión formal, de la lengua escrita.
+② Se puede omitir ただ.
+=== 10301 〜たところで
+Por mucho que 〜
+Indica que, por mucho que se haga lo que dice la primera parte, no se obtendrá el resultado esperado.
+① La frase termina en forma negativa.
+② No se puede usar junto con expresiones como 〜てください o 〜ましょう.
+=== 9151 〜たまでだ / 〜たまでのことだ
+No es más que haber hecho 〜
+Se usa para decir «no hay ninguna intención especial, simplemente hice 〜».
+=== 11154 〜たら〜たで
+En caso de 〜, lógicamente habría que … / en caso de 〜, el resultado siempre es …
+Nota: se usa repitiendo la misma palabra.
+=== 7167 〜たら最後 / 〜たが最後
+Si se hace algo como 〜, (se acabó todo).
+たら最後 es más coloquial.
+=== 8180 〜たりとも〜ない
+Ni 〜 / ni siquiera 〜
+En la primera parte se pone la unidad más pequeña y se niega incluso eso.
+=== 8201 〜たるもの
+Estando en la posición de 〜, (lógicamente) ….
+En la segunda parte va una expresión de juicio, como 〜なければならない o 〜べきだ.
+=== 9373 〜た分だけ
+Expresa que el grado o la duración de la acción de la primera parte influye también en la segunda.
+=== 9336 〜だに
+Ni siquiera 〜 / solo con 〜
+Por lo general se usa con una forma negativa: 〜だに〜ない.
+Nota: 夢 es una excepción y se dice 夢にだに.
+Es una expresión antigua.
+=== 9578 〜だの〜だの
+〜, 〜 y cosas así
+Se usa para citar varios ejemplos.
+① Se usa en la lengua hablada.
+② Transmite descontento o reproche del hablante.
+=== 6501 〜つ〜つ
+Unas veces 〜 y otras 〜
+Es la versión hecha de 〜たり〜たり y se usa en pocas situaciones. Expresa cosas que pasan en la misma escena y en el mismo intervalo de tiempo, así que no se puede usar en frases como esta.
+Mañana pienso estudiar y leer libros. (uso incorrecto)
+=== 11168 〜つくす
+Hacer 〜 por completo, sin dejar nada
+El kanji de つくす es 尽くす.
+=== 9739 〜てからというもの
+Desde que 〜, todo el tiempo
+Expresa que, a raíz de una acción, se produjo un gran cambio.
+=== 8209 〜てやまない
+Hacer 〜 muchísimo / 〜 de todo corazón
+Se usa para decir que el sentimiento del hablante es fuerte y se mantiene en el tiempo.
+Solo se une a unos pocos verbos, como 愛する (amar), 願う (desear), 信じる (creer) o 祈る (rezar).
+=== 8292 〜であれ〜であれ
+Sea 〜 o sea 〜, ….
+Se usa para poner ejemplos y decir que en cualquiera de los casos ….
+=== 8148 〜ではあるまいし / 〜でもあるまいし
+Como no es 〜, lógicamente ….
+① Es de la lengua hablada. No se usa en textos formales.
+② Para decirlo de forma algo más coloquial se usa 〜じゃあるまいし.
+③ En la segunda parte suele haber un juicio o una afirmación del hablante, un consejo al interlocutor, etc.
+=== 8456 〜とあれば
+Si 〜
+Se usa para decir que, dada la primera parte, es inevitable que ocurra la segunda.
+=== 10504 〜といい〜といい
+Tanto 〜 como 〜 / no solo 〜, sino también 〜
+Menciona rasgos llamativos y se usa para valorar a personas o cosas.
+=== 9800 〜というもの
+Durante todo 〜
+=== 8349 〜といえども
+Aunque sea 〜 / por mucho que 〜
+Nota: se puede omitir el だ de «adjetivo な + だ» y «sustantivo + だ».
+Es una expresión formal.
+=== 8365 〜ときたら
+En cuanto a 〜 / hablando de 〜
+**Se usa mucho para expresar descontento o reproche del hablante.**
+=== 7627 〜ところを
+Aunque 〜 / pese a encontrarse en la situación de 〜
+Es una expresión que muestra consideración hacia la situación del interlocutor.
+=== 6524 〜とはいえ
+Aunque se diga que 〜 / es 〜, pero
+=== 8262 〜ともあろう
+Alguien tan admirable como 〜
+Indica que una persona o cosa que el hablante tiene en alta estima ha hecho algo impropio de ella.
+Expresa sorpresa, enfado, decepción, etc. del hablante.
+=== 11390 〜ともなく / 〜ともなしに
+① Sin una intención especial de 〜
+Indica que se realiza una acción de forma inconsciente.
+② Aunque no está claro 〜, …
+Indica que la acción, el lugar, etc. no están claros.
+Se une a verbos de voluntad como 見る (ver), 聞く (escuchar), 読む (leer) o 覚える (memorizar).
+1. Sin una intención especial de 〜
+2. Aunque no está claro 〜, …
+=== 8309 〜ともなると / 〜ともなれば
+Cuando se llega a la situación o la posición de 〜, …
+En la segunda parte no van palabras que expresen voluntad o deseo.
+=== 8300 〜と相まって / 〜が相まって（あいまって）
+Sumado a 〜, todavía más…
+Significa que a una cosa se le suma otra y el efecto es aún mayor.
+=== 8461 〜ないまでも
+Aunque no llegue al punto de 〜
+En la segunda parte son frecuentes palabras como 少なくとも (al menos) o せめて (como mínimo).
+=== 8471 〜ながら
+En el mismo estado de 〜
+Describe que un estado continúa tal cual, sin cambiar.
+=== 8473 〜なくしては
+Si no hay 〜, no …
+Se usa para decir que, si no se da la primera parte, es difícil que se dé la segunda.
+Se puede omitir el は de なくしては.
+=== 8182 〜なくもない
+Según el caso, puede que 〜 / no es que no 〜 en absoluto
+① Es una forma de afirmar algo sin entusiasmo.
+② Significa lo mismo que ないことはない.
+=== 8279 〜なしに / 〜なしで
+Sin 〜
+En «A なしに B», lo normal sería hacer primero A y después B, pero B se hace sin haber hecho A.
+Nota: el sustantivo es de los que forman verbo con する.
+=== 8222 〜ならでは
+Propio de 〜 / que solo 〜 puede
+Expresa que esa característica casi no se ve en otros o que nadie más puede hacer eso.
+=== 8114 〜なり
+En el mismo momento en que 〜
+**En la segunda parte no van frases de voluntad, órdenes ni negaciones.**
+=== 8488 〜なり〜なり
+Da igual 〜 o 〜, el caso es hacer algo…
+Da igual 〜 o 〜, como se prefiera…
+① También se puede usar un solo なり.
+② No se puede usar con superiores.
+=== 9924 〜なりとも
+Aunque solo sea un poco de 〜 / al menos 〜
+Se usa para expresar un deseo o una valoración partiendo de una condición mínima.
+=== 8336 〜なりに
+Acorde con 〜 / en la medida que corresponde a 〜
+Cuando detrás va un sustantivo, se dice 〜なりのN.
+=== 10391 〜に〜を重ねて
+Repitiendo 〜 una y otra vez, aunque cueste
+=== 8391 〜にあって
+En 〜 (una situación o un lugar especial)
+Es más formal que 〜で o 〜において.
+=== 11566 〜にかかっては / 〜にかかったら / 〜にかかると / 〜かかれば
+Si 〜 se encarga, el resultado es totalmente distinto
+Indica que la influencia de 〜 es tan fuerte que el resultado es muy distinto del que cabría esperar.
+=== 9883 〜にかこつけて
+Poniendo 〜 como razón de cara a los demás / con la excusa de 〜
+La segunda parte suele ser algo que sería criticado si se supiera.
+=== 8410 〜にかたくない
+Poder 〜 fácilmente / es fácil 〜
+Se une sobre todo a ciertas palabras, como 想像 (imaginar), 理解 (comprender) o 推測 (suponer).
+=== 9018 〜にかまけて
+Estando pendiente de 〜
+Indica que, por estar demasiado ocupado o absorto en algo, se descuida lo demás.
+Se usa con cosas negativas.
+=== 8494 〜にして
+Con 〜 / al llegar a 〜
+Es una expresión enfática, con la que se muestra sorpresa o admiración por el grado de algo.
+=== 8311 〜にとどまらず
+No solo 〜
+Se usa para decir que algo no afecta solo a un ámbito reducido, sino a uno más amplio.
+=== 8378 〜にはあたらない
+① No tiene tanto valor o importancia como para 〜 / no hace falta 〜
+② No corresponde a 〜
+Nota: el sustantivo es de los que forman verbo con する.
+① あたる significa 相当する (corresponder, equivaler).
+② Se puede omitir el は de 〜には.
+Diferencia entre 〜には当たらない y 〜には及ばない
+〜には当たらない se usa para decir que **algo no tiene tanto valor ni importancia, y por eso no hace falta 〜**; si solo se quiere decir que no hace falta 〜, puede sonar poco natural.
+Solo me he caído un poco, no hace falta que se preocupe.
+Solo me he caído un poco, no hace falta que se preocupe. (incorrecta)
+=== 8381 〜には及ばない
+① No llega al punto de 〜 / no hace falta 〜
+② No está al nivel de poder ganar a 〜.
+Nota: el sustantivo es de los que forman verbo con する.
+=== 9345 〜には無理がある
+Es difícil 〜
+Expresa que algo es difícil de lograr o que en la práctica no se puede realizar.
+=== 7183 〜にひきかえ
+Al contrario que 〜 / en comparación con 〜
+〜にひきかえ contiene un sentimiento subjetivo.
+〜に対して se usa para contrastar desde una posición neutral.
+=== 9806 〜にもほどがある
+También 〜 tiene un límite
+Se usa para reprochar a alguien que su conducta ha pasado de la raya.
+=== 7322 〜にもまして
+Más que 〜 / 〜 también, pero sobre todo
+=== 8894 〜に則って
+Tomando 〜 como base… / conforme a 〜…
+Se usa para decir que se hace algo tomando como base una regla, una norma social, una costumbre, etc.
+=== 8341 〜に即して
+Tal como 〜 / conforme a 〜 / tomando 〜 como base
+Indica que la palabra que va delante sirve de referencia.
+事実 (los hechos), 現実 (la realidad), 実際 (la práctica), 状況 (la situación), 規則 (las reglas)
+Con la situación, la experiencia, etc. se escribe 即して; con leyes, reglas, etc., 則して.
+=== 8427 〜に堪える / 〜に堪えない
+Merece la pena 〜
+① 〜 hasta el punto de no poder soportarlo.
+② No merece la pena 〜
+Es una expresión que recalca el sentimiento.
+=== 9292 〜に忍びない
+No poder soportar / no aguantar / dar pena 〜
+忍ぶ significa 我慢する (aguantar).
+=== 7855 〜に至る / 〜に至るまで
+Acabar en 〜
+Se usa para decir que pasaron varias cosas y, al final, el resultado fue 〜.
+Hasta 〜 / hasta llegar a 〜
+Es una expresión que recalca el límite superior.
+=== 11509 〜に言わせれば
+En opinión de 〜…
+Nota: el sustantivo es una persona.
+Puede sonar arrogante, así que hay que usarla con cuidado.
+=== 8431 〜に足る
+Poder 〜 / merecer 〜
+=== 8005 〜に関わる
+Afectar a 〜
+Se usa para decir que algo afecta a cosas importantes, como 命 (la vida) o 生死 (la vida o la muerte).
+Estar relacionado con 〜
+=== 10261 〜に限ったことではない
+No es algo que se pueda decir solo de 〜 / no es solo 〜, hay más casos
+=== 8498 〜ねばならない
+Hay que 〜
+Nota: ある → あらねばならない / する → せねばならない
+Es una expresión antigua que casi no se usa en la conversación. Aparece en las series históricas de la NHK y en películas o series ambientadas en otras épocas.
+=== 8520 〜のやら
+¿〜? / me pregunto si 〜
+① Transmite duda o exasperación del hablante.
+② Es una expresión antigua que los jóvenes casi no usan.
+=== 8374 〜の極み
+Lo más 〜 posible
+Expresa que algo ha llegado al grado extremo.
+Es una forma antigua, que se usa sobre todo en expresiones hechas.
+=== 8192 〜の至り（いたり）
+Lo más 〜 posible.
+Expresa que el grado es altísimo y se ha llegado al máximo.
+Es una expresión bastante formal. Se usa en situaciones solemnes.
+=== 8259 〜はおろか
+〜, por supuesto, y además
+① Detrás va algo negativo; por eso es frecuente la forma negativa.
+② Es una expresión formal.
+③ Se usa mucho junto con 〜さえ, 〜までも o 〜も.
+=== 8282 〜ばそれまでだ / 〜たらそれまでだ
+Si 〜, se acabó todo
+Se usa para decir que, si pasa 〜, todo habrá sido en vano.
+=== 9823 〜びる
+Parecer 〜 / dar la sensación de 〜
+① Solo se une a unas pocas palabras. Por ejemplo, 大人びる (parecer adulto), 古びる (envejecer) o 田舎びる (parecer de pueblo).
+② Casi siempre se usa en la forma て (〜びて) o en la forma た (〜びた).
+=== 8171 〜べからず
+No se debe 〜
+Nota: con する también se puede decir すべからず.
+① Es una expresión formal. No se usa en la conversación cotidiana.
+② Aparece en refranes, tablones de anuncios, letreros, etc.
+=== 8272 〜べく
+Con la intención de 〜 / para 〜
+Se usa para decir que se hace algo con un objetivo o una fuerte voluntad.
+Nota: con する también se dice すべく.
+① Detrás no van peticiones, órdenes ni frases que busquen influir en el interlocutor.
+② Es una expresión formal.
+=== 9811 〜ほどのことではない
+No es nada importante, así que no hace falta 〜
+Indica que algo tiene poca importancia.
+=== 8173 〜まじき
+Se usa para criticar un acto o una actitud que alguien, por su profesión o su posición, no debería permitirse.
+Nota: con する también se puede decir すまじき.
+Se usa en pocas expresiones, como あるまじき (impropio) o 許すまじき (imperdonable).
+=== 9154 〜までだ / 〜までのことだ
+Como no hay otro medio, no queda más que 〜.
+① En la primera parte va una condición.
+② これまでだ y それまでだ significan que, como no hay más remedio, se acabó.
+=== 2671 〜までもない / 〜までもなく
+No hace falta molestarse en 〜
+〜までもない
+〜までもなく〜
+Diferencia entre 〜までもない y 〜なくてもいい
+〜までもない significa «no hace falta 〜», igual que 〜なくてもいい, pero no solo dice que algo es innecesario: **también da a entender que basta con hacer otra cosa más sencilla.**
+Veamos unos ejemplos.
+**Es un cálculo sencillo, no hace falta usar la calculadora.**\\→ Esta frase significa: «Es un problema sencillo, así que es más rápido calcularlo mentalmente. No hace falta usar la calculadora».
+**Para una herida así no hace falta ir al hospital.**\\→ Esta frase significa: «La herida es pequeña, así que basta con ponerle una tirita. No hace falta ir al hospital».
+Cuando basta con hacer otra cosa, como en estos casos, se usa 〜までもない.
+¿Y qué pasa con el siguiente ejemplo?
+**Tengo un abono de transporte, así que no hace falta que compre el billete cada vez.**
+¿No resulta más natural 切符を買わなくてもよい? Aquí, tener un abono significa simplemente que no hace falta comprar billetes, así que la frase queda más natural con 買わなくてもよい.
+=== 8512 〜まみれ
+Estar lleno de 〜
+Describe algo cubierto de mucha **suciedad**.
+血 (sangre), 泥 (barro), ほこり (polvo), 砂 (arena), 汗 (sudor), 油 (aceite)
+=== 7148 〜めく・〜めいて
+No se puede decir que sea del todo 〜, pero da esa sensación
+Solo se une a unas pocas palabras, como 春 (primavera), 冗談 (broma), 皮肉 (ironía), 謎 (misterio), 説教 (sermón) o 秘密 (secreto).
+=== 8323 〜もさることながら
+〜, por supuesto, pero además también …
+Se recalca lo que va detrás.
+=== 9785 ～もそこそこに
+Sin 〜 del todo
+Significa «no hacer 〜 lo suficiente, despacharlo deprisa».
+Indica que, por alguna razón, como tener prisa o estar cansado, se despacha algo sin acabarlo bien.
+=== 8401 〜ものを
+Si 〜, no habría pasado eso, pero…
+① Transmite descontento, arrepentimiento, etc. del hablante.
+② A veces se omite lo que va detrás de ものを.
+=== 9097 〜も同然だ / 〜同然だ
+Es casi lo mismo que 〜
+Se usa para decir que algo no es exactamente así, pero que el estado o la situación es prácticamente igual.
+=== 7110 〜や否や（〜やいなや）
+En cuanto 〜
+① En la segunda parte no se pueden usar expresiones de voluntad, órdenes ni negaciones.
+② **La segunda parte suele ser una acción inesperada.**
+=== 6563 〜ゆえに
+Debido a 〜
+Es una expresión formal y literaria. También se puede usar al principio de la frase, como conjunción.
+=== 8137 〜ようが / 〜ようと
+Aunque 〜, da igual: ….
+=== 7374 〜ようにも〜ない
+Aunque se intente 〜, no se puede / aunque se quiera 〜, (por alguna razón) no se puede.
+=== 9297 〜より
+Significa lo mismo que 〜から
+Indica el comienzo en el tiempo o el punto de partida en el espacio.
+① Es más formal que 〜から.
+② 〜から se puede usar con palabras que limitan, como だけ o しか〜ない, pero 〜より no.
+③ Se puede decir 〜から〜まで, pero no 〜より〜まで.
+=== 10678 〜わ〜わで
+〜 y encima 〜
+Significa que **varias cosas malas** ocurrieron a la vez y uno se vio en apuros.
+Se usa para recalcar el malestar o el disgusto del hablante.
+=== 8225 〜をおいて
+Nadie más que 〜 puede hacerlo
+① Es una expresión de gran elogio.
+② En la segunda parte suele haber una forma negativa.
+=== 8190 〜をもって（期限・手段・基準）
+Con 〜 / siendo 〜 lo último / tomando 〜 como criterio
+Con el sentido de medio, 〜をもって se usa sobre todo en situaciones formales.
+1. Plazo
+2. Medio o criterio
+=== 8125 〜をものともせず
+Sin dejarse vencer por 〜 / sin temer 〜 / sin preocuparse por 〜
+① Describe a alguien que hace frente con valentía al miedo o a las dificultades.
+② No se puede usar para acciones del propio hablante.
+=== 8325 〜をよそに
+Sin preocuparse por 〜 / sin temer 〜 / sin tener en cuenta 〜
+Se usa sobre todo para criticar a alguien.
+=== 8164 〜を余儀なくされる
+Por desgracia, no queda más remedio que 〜. / tener que 〜 a la fuerza
+Se usa para decir: «En realidad no quiero 〜, pero por circunstancias que no dependen de mí tengo que 〜».
+余儀がない significa que no hay otro modo.
+=== 10453 〜を兼ねて
+Junto con el propósito de 〜
+Significa que, además del objetivo principal, se hace algo con otro objetivo más.
+① Lo que va detrás de 兼ねて es el objetivo principal.
+② 兼ねる significa que una sola cosa o una sola persona cumple dos o más funciones.
+=== 9320 〜を境に
+Indica que antes y después de 〜 hay un gran cambio.
+=== 9316 〜を押して / 〜を押し切って
+Hacer 〜 pese a los problemas o la oposición
+Significa que, aunque haya problemas o resistencia, se sigue adelante contra ellos para lograr un objetivo.
+Solo se une a unos pocos sustantivos, como 病気 (enfermedad), 無理 (sobreesfuerzo) o 反対 (oposición).
+=== 8534 〜を皮切りに / 〜を皮切りとして
+Empezando por 〜, … uno tras otro
+Se usa mucho en las noticias y al informar de eventos.
+=== 8168 〜を禁じ得ない
+No poder contener el sentimiento de 〜
+① Es una expresión formal. No se usa en la conversación cotidiana.
+② Se une a sustantivos de sentimientos, como 怒り (ira) o 悲しみ (tristeza).
+=== 9085 〜を経て
+Después de vivir 〜 / después de que pase 〜 (tiempo) / pasando por 〜
+Indica por dónde se pasa: un tiempo, un lugar, un medio, etc.
+=== 8121 〜を踏まえて
+Partiendo de 〜 / teniendo en cuenta 〜
+Es una expresión formal, que se usa sobre todo en situaciones serias, como las reuniones.
+=== 8175 〜を限りに
+Siendo 〜 la última vez, (dejar algo que se venía haciendo o que continuaba hasta entonces)
+=== 9325 〜を顧みず / 〜も顧みず
+Sin preocuparse por 〜 / sin arredrarse ante 〜
+=== 8875 〜んがために
+Para 〜 (lograr un objetivo)
+Nota: con する se dice せんがために.
+Es una expresión antigua que casi no se usa en la conversación.
+A veces se usa en escritos, discursos, etc.
+=== 8538 〜んばかりに
+Casi como si fuera a 〜
+Nota: con する se dice せんばかりに.
+=== 8388 〜始末だ
+El resultado es que 〜
+Se usa para decir que, después de varias cosas, al final el resultado fue malo.
+Existe la expresión hecha この始末. Significa «esto es lo que hay» y expresa la exasperación del hablante.
+=== 10291 〜弾みに / 〜た拍子に
+Por haber hecho 〜, sin querer…
+Indica que un hecho provoca otro «sin querer» o «por descuido».
+=== 8274 〜手前（てまえ）
+① Como estoy en la posición o la situación de 〜, (no me queda más que …)
+② Como es delante de 〜,
+Se usa para decir «dada la situación o la posición de 〜, no hay más opción que …».
+Tiene en cuenta la imagen que el hablante da ante los demás. La segunda parte suele ser subjetiva.
+=== 8334 〜極まる /  〜極まりない
+Extremadamente 〜 / 〜 como nada en el mundo
+Expresa que el grado es muy alto.
+=== 9354 〜術がない
+No hay forma de 〜 / no se puede 〜
+術 (すべ) quiere decir 方法 (manera, medio).
+=== 3111 Nをもとに / もとにして
+Tomando 〜 como material / base / referencia
+=== 7092 〜あげく
+Se hizo 〜 de todo, pero al final….
+Transmite pena: uno se esforzó mucho, pero al final no sirvió.
+Diferencia entre 〜あげく y 〜結果 / 〜末に
+〜あげく solo se puede usar con malos resultados; 〜結果 y 〜末に, en cambio, sirven tanto si el resultado es bueno como si es malo.
+Después de pasar dos años repitiendo el examen, pude entrar en Medicina. (incorrecta)
+Después de pasar dos años repitiendo el examen, pude entrar en Medicina.
+Después de pasar dos años repitiendo el examen, pude entrar en Medicina.
+=== 7602 〜あまり
+Demasiado 〜
+Indica que el grado es muy alto.
+=== 8637 あまりの〜に / あまりの〜で
+Por ser demasiado 〜
+Significa que, como el grado es muy alto, se llega a un resultado fuera de lo normal.
+Es frecuente que se una a un adjetivo convertido en sustantivo.
+=== 7644 〜か〜ないかのうちに
+Casi al mismo tiempo que 〜
+Indica que algo ocurre justo antes de que ocurra lo primero.
+Nota: se repite el mismo verbo.
+Como se usa para hechos que ocurrieron de verdad, detrás no van frases de voluntad, peticiones, negaciones ni órdenes.
+Diferencia entre 〜か〜ないかのうちに y 〜たとたん
+〜か〜ないかのうちに indica el momento **justo anterior** a que ocurra algo. 〜たとたん, en cambio, indica el momento **justo posterior**.
+Por eso, en casos como estos no se pueden intercambiar.
+Nada más colgar el teléfono, volvieron a llamar.
+Nada más colgar el teléfono, volvieron a llamar. (incorrecta)
+=== 7120 〜かいあって / 〜かいもなく
+① Gracias al efecto de 〜
+② Ha merecido la pena 〜
+Se usa para decir que, aunque fue duro, haber hecho 〜 dio fruto y el resultado fue bueno.
+① Al hablar suele caerse el が de 〜かいがあって.
+② La forma negativa puede ser 〜かいがなく, pero se usa más 〜かいもなく.
+1. Frases afirmativas
+2. Frases negativas
+=== 7782 〜かと思うと / 〜かと思ったら
+En cuanto 〜, enseguida
+Justo después de un hecho ocurre otro.
+① Transmite que al hablante le sorprende o le resulta inesperado.
+**② No se puede usar para acciones propias.**
+③ Detrás no van frases de voluntad, órdenes, negaciones, etc.
+=== 2750 〜かねない
+Podría acabar 〜 / hay posibilidad de que se llegue al mal resultado de 〜
+Por una causa, existe la posibilidad de un mal resultado.
+=== 4327 〜かねる
+No poder 〜
+Expresa imposibilidad y, como es formal, se usa mucho en los negocios.
+かねる transmite que «aunque se intente, no se puede» o que «es difícil hacerlo», y se usa para negarse con rodeos.
+No se puede usar cuando falta la capacidad, así que no se pueden decir frases como estas.
+No puedo hablar chino. (incorrecta)
+El ser humano no puede volar. (incorrecta)
+=== 8412 〜かのようだ / 〜かのように
+Parece que 〜 / da la sensación de que 〜
+Se usa para decir que algo no es así en realidad, pero lo parece o da esa sensación.
+Nota: con los adjetivos en な, la forma afirmativa del presente es «adjetivo + である + かのようだ».
+Nota: con los sustantivos, la forma afirmativa del presente es «sustantivo + かのようだ» o «sustantivo + である + かのようだ».
+Cuando detrás va un sustantivo, se dice 〜かのようなN.
+=== 7805 〜からいうと / 〜からいって / 〜からいえば
+Si se piensa en 〜 / a juzgar por 〜
+=== 7828 〜からして
+① Se usa para poner un ejemplo y decir que, si ese es así, los demás también lo serán.
+② A juzgar por 〜
+Se usa sobre todo para valoraciones negativas.
+=== 7053 〜からすると / 〜からすれば
+Desde la posición de 〜
+=== 6665 〜からといって
+Aunque exista el motivo de 〜
+Al final de la frase suele haber una negación parcial, como 〜とは限らない, 〜わけではない o 〜とはいえない.
+=== 4102 〜がたい
+Es difícil 〜.
+**No se usa para decir que alguien no tiene la capacidad de hacer algo.**
+信じる (creer), 許す (perdonar), 理解する (comprender), 受け入れる (aceptar), 想像する (imaginar), etc.
+Este programa tiene demasiadas funciones y me cuesta usarlo.\\→ Aquí se usa 使いにくい.
+=== 6798 〜きり
+Desde que se hizo 〜, sin más
+Indica que, después de hacer algo, no se ha vuelto a repetir.
+Solo 〜
+Se usa para decir «solo 〜» con una cantidad. También se puede usar con これ, それ y あれ.
+=== 4268 〜くせに / くせして
+Aun estando en la posición o la condición de 〜
+・Se parece a 〜のに, que también expresa contraste, pero transmite descontento.
+・〜くせに se usa también **para ofender o criticar a alguien**.
+・くせして se usa en conversaciones informales.
+・También se usa **para tomarle el pelo a alguien**, como en 本当は嬉しいくせに (en el fondo te alegras, ¿eh?).
+No se puede usar para hablar de uno mismo. (El sujeto es otra persona.)
+Se usa con cosas negativas.
+Solo se puede usar con personas.
+=== 8041 〜くらいなら
+Antes que 〜, es preferible ….
+Compara algo que el hablante considera malo o desagradable con otra cosa.
+〜ほうがいい (es mejor 〜)
+〜ほうがましだ (es preferible 〜)
+=== 2717 〜げ
+Parecer 〜 / tener aire de 〜
+Se usa **con palabras que expresan sentimientos de las personas**, para decir que alguien da esa impresión.
+Casi no se usa para describir a un superior.
+A veces se une a sustantivos o verbos, pero solo a unos pocos.
+Diferencia entre 〜げ y 〜そうだ
+Cuando 〜そうだ se une a palabras que expresan sentimientos, se puede sustituir por 〜げ; en los demás casos, no.
+Ese pastel tiene una pinta deliciosa.
+Ese pastel tiene una pinta deliciosa. (incorrecta)
+=== 6114 〜ことだし
+Como 〜 / ya que 〜
+Es una forma de dar un motivo ligero.
+=== 7810 〜ことだろう / 〜ことか
+Sentir que algo es muy 〜
+Es una expresión que el hablante dice con emoción.
+① Se usa mucho con なんと, なんて, どれほど, どんなに, etc.
+② En la lengua escrita se usa 〜ことか; en la hablada, 〜ことだろう y 〜ことでしょう.
+=== 7641 〜ことだ（助言・忠告）
+Haz 〜 / es mejor que 〜
+No hagas 〜 / es mejor que no 〜
+Se usa para dar consejos o advertencias.
+No se usa con superiores.
+=== 6485 ことなく
+Sin 〜
+Es una expresión formal, así que, si se usa para cosas cotidianas, la frase puede sonar rara.
+Cuando tomo café, lo tomo sin echarle azúcar. (suena rara)
+=== 7203 〜ことに
+Es muy 〜
+① Se usa para recalcar lo que ha sentido el hablante.
+② Solo se usa con unas pocas palabras.
+③ **Detrás no van frases de voluntad.** Van hechos reales o ya terminados.
+驚いた (sorprenderse)
+悲しい (triste)
+おもしろい (interesante)
+残念な (lamentable)
+悔しい (que da rabia)
+困った (verse en apuros)
+嬉しい (alegre)
+ありがたい (de agradecer)
+=== 6092 〜ことになると / 〜こととなると
+Cuando se trata de 〜 / cuando sale el tema de 〜
+Indica que, al hablar de 〜, la actitud de alguien cambia de golpe.
+=== 6616 〜ざるを得ない
+Tener que 〜 / hacer falta 〜 a toda costa
+Indica que uno no quiere hacerlo, pero que la situación es inevitable y tiene que hacerlo.
+Nota: する y 来る son excepciones y se dicen せざるを得ない y 来ざるを得ない.
+=== 8092 〜ずじまい
+Terminar sin 〜
+Se usa para decir que algo que uno pensaba hacer acabó sin hacerse.
+Nota: しない → せずじまい
+① El ず de ずじまい expresa negación y じまい expresa «final».
+② Suele transmitir pena o arrepentimiento.
+=== 2728 〜ずにはいられない / 〜ないではいられない
+No poder evitar 〜. / acabar 〜 sin remedio.
+Se usa cuando no se puede aguantar algo físicamente, o cuando, al ver una situación, al hablante le nacen ganas de 〜 que no puede contener con la voluntad.
+=== 6072 〜そうにない /  〜そうもない
+Indica que es poco probable que se pueda hacer algo.
+Es algo que el hablante dice a juzgar por la situación.
+=== 7592 〜たて
+Recién 〜
+Recalca que algo es nuevo o está fresco. **Se usa sobre todo con sentido positivo.**
+=== 8518 〜たものではない
+No se puede 〜 de ninguna manera
+La forma coloquial es 〜たもんじゃない.
+=== 7208 〜だけあって /  〜だけのことはあって
+Como 〜, lógicamente ….
+① Detrás va una palabra de valoración.
+② No se puede usar en frases de futuro, intención, orden o suposición.
+③ **Tiende a usarse para expresar admiración o elogiar.**
+Diferencia entre 〜だけあって y 〜だけに
+① 〜だけに también se puede usar para valoraciones negativas, pero 〜だけあって encaja mal.
+② 〜だけに también se puede usar cuando el resultado es contrario a lo esperado, pero 〜だけあって encaja mal.
+Precisamente porque no creía que fuera a suspender, me quedé de piedra al ver el resultado.
+Precisamente porque no creía que fuera a suspender, me quedé de piedra al ver el resultado. (dudosa)
+=== 7718 〜だけに
+Como 〜, todavía más …. / como 〜, con mayor razón ….
+=== 7946 〜だけまし
+No se puede decir que sea bueno, pero es mejor que otras situaciones
+=== 6179 ～っこない
+No 〜 de ninguna manera / es imposible que 〜
+Es una negación fuerte, de la lengua hablada.
+Se usa con personas de confianza.
+No se puede usar con verbos de una sola sílaba delante de ます, como 見ます, います o 寝ます.
+=== 4292 〜っぱなし
+Dejar algo 〜
+Indica que alguien no hace algo que debería y lo deja tal cual.
+Se usa sobre todo con sentido negativo y transmite descontento o exasperación.
+P: (Enseñando una foto) Este soy yo. ¿Qué estoy haciendo?
+A: Está durmiendo.
+P: Eso es. ¿Y la luz?
+A: Está encendida.
+P: Sí. Yo siempre apago la luz para dormir. Pero hoy me he dormido con la luz encendida.
+P: Mi mujer se ha enfadado conmigo.
+P: (Enseñando una foto) Esto es un CD. Lo alquilé en Tsutaya.
+P: Tenía que devolverlo la semana pasada. Pero se me olvidó.
+P: Todavía tengo el CD. Lo tengo alquilado y sin devolver.
+P: ¿Está bien eso?
+A: No está bien.
+P: Eso es.
+P: Con つけっぱなし, en realidad habría que apagarla, pero no se apaga. No está bien, ¿verdad? La luz se queda encendida todo el tiempo.
+P: Con 借りっぱなし, en realidad habría que devolverlo, pero no se devuelve. No está bien, ¿verdad? El libro se queda prestado todo el tiempo.
+P: Para hablar de un estado así, que no está bien, se usa 〜っぱなし.
+P: ¿Qué forma del verbo va delante de っぱなし?
+A: La forma ます.
+P: Eso es.
+=== 3873 〜っぽい
+① Sustantivo / adjetivo en い + っぽい: dar la sensación de 〜 / parecer 〜
+② Sustantivo + っぽい: dar la sensación de que hay mucho 〜
+③ Verbo + っぽい: 〜 con facilidad / 〜 a menudo
+1. Dar la sensación de 〜 / parecer 〜
+2. Dar la sensación de que hay mucho 〜
+3. 〜 con facilidad / 〜 a menudo
+Se usa mucho para hablar del carácter.
+=== 7154 〜つつ
+Aunque
+También se dice 〜つつも.
+Mientras 〜
+=== 2707 〜つつある
+Estar 〜 poco a poco.
+Se usa en la lengua escrita. Indica que una acción o un efecto va cambiando en una dirección.
+=== 9720 〜てこのかた
+Desde que 〜, hasta ahora sin interrupción. / desde 〜
+No se puede usar para hablar de algo que va desde un **pasado cercano** hasta el presente.
+No puede expresar cosas del futuro.
+Significa lo mismo que 〜以来, pero 〜てこのかた es más formal y casi no se usa en la conversación cotidiana.
+También hay expresiones hechas como 〜年このかた (en los últimos 〜 años).
+=== 7312 〜てでも
+Incluso recurriendo a 〜
+Transmite un deseo muy fuerte de lograr algo como sea, por cualquier medio.
+=== 6595 〜てならない
+〜 hasta el punto de no poder contener el sentimiento / terriblemente 〜
+**Se une sobre todo a palabras que expresan sentimientos o sensaciones.**
+=== 10281 〜てはいられない
+No se puede seguir manteniendo la situación actual
+Se usa para decir que uno no puede hacer algo porque no tiene tiempo o no está con ánimo para ello.
+La forma coloquial es 〜てちゃいられない.
+Al hablar es frecuente omitir は, como en 〜ていられない, o は e い, como en 〜てられない.
+=== 7916 〜てまで / 〜までして
+Hasta el extremo de 〜
+Expresa sorpresa por lo grande que es el grado.
+=== 8158 〜てみせる
+Pienso esforzarme y 〜 / de verdad que voy a 〜
+① Muestra una firme decisión del hablante.
+② Hacer algo concreto para que el interlocutor lo entienda.
+=== 2761 〜というものではない
+No se puede decir que siempre 〜.
+Se usa con el mismo sentido que 〜わけではない, que es una negación parcial.
+=== 7646 〜といった
+Como 〜
+Se usa para poner ejemplos.
+Se usa sobre todo en la forma 〜や〜といった.
+=== 7841 〜といったら
+① 〜 es
+Se usa al hablar de la intensidad de una sorpresa o una emoción.
+② Al hablar de 〜
+N1といったらN2: al oír o ver N1, enseguida se piensa en N2.
+1. 〜 es
+2. Al hablar de 〜
+Con el sentido de «al hablar de 〜» se puede sustituir por 〜といえば.
+=== 6074 〜とか（で）
+Por lo visto 〜 y
+Sirve para contar lo que se ha oído. **También se usa cuando se quiere evitar ser tajante.**
+=== 6168 ～ところだった
+Estuvo a punto de 〜. / el resultado podría haber sido 〜.
+Se usa para hablar de algo que no llegó a ocurrir, pero que estuvo a punto.
+=== 7720 〜として〜ない
+No 〜 en absoluto
+Refuerza la negación.
+=== 6210 〜とともに（相関関係）
+Cuando 〜, poco a poco y en consecuencia
+Cuando cambia 〜, … cambia también
+=== 7818 〜となると / 〜となれば / 〜となったら
+Si llega a ser así
+Expresa una opinión o una valoración del hablante; se usa para decir que, suponiendo 〜, la situación es distinta.
+=== 7723 〜とは（定義）
+〜 significa ….
+La forma coloquial es 〜って.
+=== 7808 〜どころか
+① En realidad no es 〜, sino …. (justo lo contrario)
+② No solo 〜, sino también …: transmite **que al hablante le sorprende o le resulta inesperado**.
+Diferencia entre 〜ばかりでなく y 〜どころか
+Como 〜どころか transmite que al hablante le sorprende o le resulta inesperado, no se puede usar en ejemplos como este.
+Procuro comer todos los días no solo carne, sino también verduras.
+Procuro comer todos los días no solo carne, sino también verduras. (incorrecta)
+=== 6198 〜どころではない / 〜どころじゃない
+No se puede 〜 de ninguna manera / no hay tiempo para 〜
+Se usa para negar con fuerza, diciendo «no estoy para 〜» o «hay cosas más importantes que 〜».
+=== 6190 ～ないことには〜ない
+Si no 〜, no 〜
+Indica que, para que se dé la segunda parte, tiene que darse la primera.
+=== 7475 〜ないことはない / 〜ないこともない
+Puede que exista la posibilidad de 〜 / no se puede decir que 〜 nunca
+Es una forma de no ser tajante.
+=== 8095 〜ないでもない / 〜ないものでもない
+No es que no 〜 en absoluto / según el caso, 〜
+=== 8099 〜ないで済む / 〜ずに済む
+No hace falta 〜 / no hay problema aunque no 〜
+Transmite alivio porque no ha ocurrido lo que preocupaba.
+=== 9932 〜ないとも限らない
+Quizá 〜 / no se puede asegurar que sea así
+=== 5736 〜ながら（逆接）
+Aunque 〜 / pese a 〜
+En «〜ながら…», se usa para decir que, a diferencia de lo que cabría esperar de 〜, en realidad ….
+A veces se añade も y se dice ながらも, pero significa lo mismo.
+=== 3947 〜なんて
+Expresa la sorpresa o la emoción de ver u oír algo que no se esperaba.
+Se usa en la lengua hablada. En la escrita se usa 〜とは.
+=== 7610 〜にあたって / 〜にあたり
+Al 〜
+**Se usa en ocasiones especiales o importantes.**
+Ejemplos de situaciones: 新学期 (comienzo de curso), 入学 (ingreso), 卒業 (graduación), 就職 (primer empleo), 結婚 (boda), 発表 (presentación), 試験 (examen), etc.
+Es una expresión formal, así que no se usa en la conversación cotidiana.
+=== 5786 〜にかぎり
+Hacer … de manera especial solo para 〜.
+=== 6102 ～にしたら / ～にすれば / ～にしてみたら / ～にしてみれば
+Poniéndose en el lugar de 〜
+=== 5803 ～にしては
+No parecer propio de 〜 / no ser el resultado que cabría esperar de 〜…
+Expresa que algo no es como sería lógico pensar a partir de un hecho. Se usa para criticar o valorar a otras personas. Casi no se usa para uno mismo.
+〜わりに es una estructura parecida a 〜にしては.
+Muchas veces son intercambiables, pero, cuando se unen a un sustantivo muy abstracto, no se puede usar 〜にしては.
+Para tener 18 años, parece mayor.
+Para la edad que tiene, parece mayor. (incorrecta)
+〜にしては se usa con algo que muestre un contenido o una cifra concretos.
+=== 2755 〜にすぎない
+No es más que 〜
+Recalca que algo es de poca calidad o de poca cantidad.
+=== 3933 〜につき（理由）
+Debido a 〜, por el motivo de 〜
+Se usa mucho en avisos, como carteles y letreros. Es formal, así que casi no se usa en la conversación cotidiana.
+=== 6217 〜につけて
+Cada vez que 〜, siempre **surge el mismo sentimiento.**
+=== 7958 〜にて
+Con 〜 / en 〜
+① Lugar
+② Medio o manera
+③ Tiempo
+④ Causa o motivo
+Es una expresión formal. Se usa en textos y en situaciones solemnes.
+=== 3164 〜にともなって
+Cuando cambia A, cambia también B.
+Indica que, al cambiar una cosa, cambia también la otra.
+Se usa sobre todo para cuestiones sociales.
+=== 7386 〜にほかならない
+No es otra cosa que 〜 / es 〜 sin ninguna duda
+Es de la lengua escrita.
+Sirve para afirmar algo de forma tajante.
+=== 7493 〜にもかかわらず
+Aunque 〜
+Expresa sorpresa, descontento, crítica, etc. del hablante ante algo que no es como esperaba.
+En kanji se escribe にも拘らず.
+=== 7666 〜に先立って / 〜に先立ち
+Hacer lo necesario como preparación antes de 〜
+Se usa para acontecimientos especiales, como 卒業 (la graduación) o 留学 (estudiar en el extranjero).
+=== 8160 〜に加えて
+No solo 〜, además
+① Se usa para añadir a una cosa otra parecida.
+② Es una expresión algo formal.
+=== 4149 〜に基づいて
+Tomando 〜 como base / con 〜 como fundamento
+〜に即して
+=== 7995 〜に応えて
+Aceptando 〜 / de modo que se ajuste a 〜
+Se usa para decir que se hace algo conforme al deseo, la petición o las expectativas de alguien.
+=== 7216 〜に応じて
+Según 〜
+Si cambia lo primero, lo segundo cambia en consecuencia.
+=== 4465 〜に沿って
+Conforme a 〜 / sin apartarse de 〜
+=== 9633 〜に相違ない
+Seguro que 〜 / no cabe duda de que 〜
+Es una suposición que el hablante expresa con convicción.
+Es más formal que 〜に違いない.
+=== 7325 〜に越したことはない
+Según el sentido común, es mejor 〜. Es más seguro 〜.
+=== 8363 〜に限って
+① Solo en el caso de 〜, seguro que no 〜.
+② Solo en el caso de 〜 es especialmente así / por mala suerte pasa eso.
+1. Seguro que no 〜
+2. Es especialmente así / por mala suerte pasa eso
+=== 7617 〜に限らず
+No solo 〜, …
+En «…» va una palabra con un sentido más amplio que 〜.
+=== 7966 〜に際して
+Al 〜 / antes de 〜
+Se usa cuando se va a empezar algo especial.
+① Es una expresión formal.
+② Se usa para algo que va a ocurrir.
+=== 8791 〜ぬ
+No 〜
+Nota: con する se dice せぬ.
+Es una expresión antigua que casi no se usa en la vida diaria.
+=== 7885 〜ぬきにして / 〜ぬきで
+Sin tener en cuenta 〜 / dejando fuera 〜
+=== 7469 〜ぬく
+Hacer 〜 hasta el final con esfuerzo.
+=== 8017 〜のことだから
+Tratándose de 〜, seguro que
+Expresa algo que se deduce del carácter o de la conducta habitual de alguien.
+En la segunda parte va una suposición o un juicio.
+=== 7802 〜のだから / 〜んだから
+Como 〜
+El motivo es algo que conocen tanto el hablante como el oyente. Partiendo de eso, se usa para dar un juicio del hablante o para confirmar algo con el interlocutor.
+=== 6609 〜のみならず
+No solo 〜
+=== 7316 〜のもとで / 〜のもとに
+Bajo 〜 / apoyándose en 〜
+=== 7195 〜はさておき
+Dejando de lado 〜 por ahora
+Se usa, por ejemplo, para cambiar de tema y entrar en lo importante.
+=== 6625 〜はともかくとして
+Sin entrar ahora en 〜, ….
+Hay que pensar en 〜, pero por ahora se deja de lado y se da prioridad a ….
+=== 7932 〜はまだしも / 〜ならまだしも
+Si fuera 〜, todavía, pero / 〜 aún es aceptable, pero
+=== 7588 〜はもとより
+〜, por supuesto
+Es más formal que 〜はもちろん.
+=== 7929 〜ばかりか
+No solo 〜…
+① En la segunda parte son frecuentes 〜も, 〜さえ, 〜まで, etc.
+② En la segunda parte casi nunca van expresiones de voluntad, órdenes, invitaciones, etc.
+=== 7255 〜ばかりだ
+〜 cada vez más
+Indica que algo va cambiando **a peor**.
+=== 7615 〜ばかりに
+Como 〜 / a causa de 〜
+Suele expresar arrepentimiento o pena del hablante, y detrás va un mal resultado.
+〜たいばかりに y 〜が欲しいばかりに significan «porque uno desea 〜 a toda costa».
+=== 8150 〜ぶる
+Comportarse como si fuera 〜 (aunque en realidad no lo sea)
+① Describe una conducta o una actitud poco natural.
+② Se usa con sentido negativo.
+=== 6614 〜まい
+No tener intención de 〜
+Expresa una fuerte voluntad negativa. Por eso, el sujeto es la primera persona.
+Seguramente no 〜
+Expresa una suposición del hablante. Es una forma antigua, propia de la lengua escrita.
+Como es una suposición, el sujeto también puede ser una tercera persona.
+=== 9208 まだ〜ていない
+Indica que una acción o un hecho no ha terminado (no completado).
+① En la lengua hablada, Vていない pasa a ser Vてない.
+② Para responder que no a una pregunta, también se dice いいえ、まだです.
+=== 7874 〜まま（に）
+Tal como 〜 / conforme a 〜
+=== 7950 〜もかまわず
+Sin preocuparse por 〜
+Se usa para decir que alguien no se preocupa por algo que normalmente preocuparía.
+=== 8368 〜もしない
+No 〜 en absoluto
+Expresa descontento del hablante.
+=== 6176 〜もの / ～もん / 〜んだもん
+Porque 〜
+Es de la lengua hablada informal. Los niños la usan mucho.
+=== 7954 〜ものか / 〜ものですか
+No volver a 〜 nunca más / no 〜 de ninguna manera
+Expresa una negación fuerte.
+もんか es más coloquial que ものか.
+=== 8010 〜ものがある
+Se siente, de algún modo, que es 〜.
+Delante de ものがある suele ir una palabra que expresa un sentimiento.
+=== 5838 〜ものだから
+Como 〜
+Es una forma de dar un motivo; se usa con el sentido de disculpa de «en realidad no quería 〜, pero como 〜».
+La forma coloquial de もので es もんで.
+=== 4500 〜ものだ（当然 / 忠告・義務）
+Es natural que 〜
+Indica que algo es así por naturaleza. Expresa la naturaleza o la tendencia propia de las cosas.
+En la lengua hablada también se usa mucho もんだ.
+La forma negativa es 〜ものではない.
+Hay que 〜
+Se usa para decir que algo debe hacerse porque lo dicta el sentido común.
+En la lengua hablada también se usa mucho もんだ.
+La forma negativa es 〜ものではない.
+=== 6193 ものだ（感慨）
+Qué 〜, de verdad
+Es una forma de expresar con emoción admiración o sorpresa.
+=== 9507 〜ものなら
+Si 〜
+Expresa un deseo o una esperanza sobre algo difícil de lograr. Detrás van palabras de deseo u orden, como 〜たい, 〜みろ o 〜て欲しい.
+La forma coloquial es 〜もんなら.
+=== 2764 〜ものの
+Aunque
+=== 6584 〜やら〜やら
+〜, 〜 y cosas así
+Se usa para citar uno o dos ejemplos representativos entre muchas cosas.
+Suele usarse para decir que hay muchas cosas y es agobiante, o que uno está descontento.
+=== 8526 〜ようとしている
+Estar a punto de 〜 / ir a 〜 enseguida
+Indica el momento justo anterior a que algo empiece o termine.
+① El verbo es un verbo de acción instantánea.
+② No se puede usar 私 como sujeto.
+=== 8529 〜ようものなら
+Si uno hiciera algo como 〜
+Indica que, si por casualidad pasara algo como 〜, ocurriría algo terrible.
+=== 3179 〜わけがない
+Es impensable que 〜 / es imposible que 〜
+Se usa cuando el hablante dice con convicción que algo no es así. Niega por completo la posibilidad.
+Se puede sustituir por 〜はずがない.
+«Forma negativa + わけがない» es una doble negación y pasa a ser una suposición muy convencida: «seguro que 〜».
+En la conversación se usa mucho 〜わけない.
+=== 4205 〜をはじめ
+〜 en primer lugar
+Se usa para destacar con 〜をはじめ un ejemplo representativo y nombrar después otros del mismo grupo.
+=== 7408 〜をめぐって / 〜をめぐり
+Sobre 〜
+Se usa para explicar qué debate, conflicto o choque de opiniones hay.
+=== 6480 〜を問わず
+Independientemente de 〜 / sin que 〜 importe
+経験 (experiencia) / 年齢 (edad) / 性別 (sexo) / 学歴 (estudios) / 国籍 (nacionalidad) / 天候 (tiempo atmosférico)
+También se une a palabras que forman una pareja de opuestos, como 昼夜 (día y noche), 男女 (hombres y mujeres) o 有無 (haber o no haber).
+=== 7406 〜を契機に / 〜を契機として
+Tomando 〜 como una buena oportunidad / a raíz de 〜
+Es de la lengua escrita.
+Detrás suele ir algo con sentido positivo.
+=== 10661 〜を除いて / 〜を除き / 〜を除けば
+Con la excepción de 〜 / aparte de 〜
+Indica que se excluye una parte de un grupo.
+=== 8020 〜を頼りに / 〜を頼り / 〜を頼りにして
+Con la ayuda de 〜
+=== 7878 〜一方で
+① X es 〜, pero Y es 〜 (contraste)
+② En un aspecto es 〜, pero en otro es 〜 (coexistencia)
+Contraste
+Coexistencia
+=== 7777 〜上で
+Primero 〜 y después
+No indica solo que ocurre lo primero y después lo segundo, sino que lo primero es una condición previa para lo segundo.
+Solo se une a verbos de voluntad.
+1. Verbo + 上で
+2. Sustantivo + の上で
+=== 7435 〜上で（目的）
+Para 〜 / a la hora de 〜
+Al contratar a extranjeros, no miramos solo su nivel de japonés.
+Lo que hace falta para que el próximo festival cultural salga bien es que la clase esté unida.
+Lo importante al aprender un idioma es el equilibrio entre lo que se recibe y lo que se produce.
+Lo más importante para disfrutar de un viaje al extranjero es, seguramente, la seguridad.
+El diccionario es imprescindible para aprender un idioma.
+El portátil es una herramienta imprescindible en el trabajo.
+=== 7987 〜上は
+Como 〜, lógicamente ….
+① Es una expresión bastante formal.
+② **Se usa para hablar de una situación sin salida, de una determinación o de una resolución**.
+=== 7427 〜以上は
+Como 〜, lógicamente ….
+=== 2665 〜以来
+Desde que 〜, hasta ahora sin interrupción.
+Significa casi lo mismo que 〜てから, pero 〜て以来 expresa algo que continúa desde el pasado, así que no se usa si la acción posterior ocurre una sola vez.
+No se puede usar para hablar de algo que va desde un **pasado cercano** hasta el presente.
+No puede expresar cosas del futuro.
+1. Con verbos: Vて以来
+2. Con sustantivos: N以来
+Diferencia entre 〜以来 y 〜てからというもの
+Significan casi lo mismo.
+Sin embargo, 〜以来 se puede unir tanto a sustantivos como a la forma て del verbo.
+=== 7607 〜反面
+Por otro lado / en un aspecto es 〜, pero visto desde otro
+=== 7650 〜得る / 〜得ない
+Poder 〜 / no poder 〜
+① No se puede usar con el sentido de «tener o no la capacidad».
+Tom sabe leer unos pocos kanji. (incorrecta)
+② 得る se puede leer える o うる, pero en la forma negativa solo es えない.
+=== 7964 〜折に
+Cuando 〜 / con ocasión de 〜
+① Es más cortés que 〜ときに.
+② Casi no se usa para cosas negativas.
+③ Hay expresiones hechas como 折りに触れて (cuando se presenta la ocasión) y 折りを見て (cuando se vea el momento).
+=== 7303 〜末（すえ）に
+Se hizo 〜 de todo y, al final….
+Se puede omitir el に de 末に.
+Diferencia entre 〜あげく y 〜末に
+〜あげく solo se puede usar con malos resultados; 〜末に, en cambio, sirve tanto si el resultado es bueno como si es malo.
+Después de pasar dos años repitiendo el examen, por fin pude entrar en Medicina. (incorrecta)
+Después de pasar dos años repitiendo el examen, por fin pude entrar en Medicina.
+=== 7471 〜次第だ / 〜次第で
+Depende de 〜
+Es que 〜 / las circunstancias son que 〜
+=== 4198 次第（しだい）
+En cuanto 〜 / en cuanto termine 〜
+=== 4882 〜気味
+Dar la sensación de estar un poco 〜, a diferencia de lo habitual
+Se usa como palabra negativa.
+1. Verbo + 気味
+2. Sustantivo + 気味
+=== 6202 〜限り（条件の範囲）
+Mientras 〜 / mientras continúe el estado de 〜
+=== 7462 〜限り（限界）
+Hasta el límite de 〜 / hasta donde se pueda
+=== 2720 Nにとって
+Desde la posición de 〜 / desde el punto de vista de 〜
+Detrás va un juicio o una valoración.
+También se dice 〜とっては.
+La forma cortés es 〜にとりまして.
+=== 3346 Nによって（手段・方法）
+Hacer 〜 por medio de N o de la manera N
+Indica el medio o la manera.
+Se usa en la lengua escrita.
+Se puede sustituir por 〜で.
+**No se usa cuando simplemente se elige un medio.**
+Voy a la escuela en bicicleta todos los días. (incorrecta)
+Como con palillos. (incorrecta)
+**Ejemplos de palabras que van como sustantivo**
+インターネット (internet), メール (correo electrónico), 方法 (método), 結婚 (matrimonio), リサイクル (reciclaje), 対話 (diálogo), 教育 (educación), リクエスト (petición), 技術 (tecnología), システム (sistema), etc.
+① También se dice 〜により, que es algo más formal que 〜によって.
+② Cuando detrás va un sustantivo, se dice 〜によるN.
+Voy a la escuela en bicicleta todos los días.
+Suelo comunicarme con mis amigos por correo electrónico.
+=== 6200 Vたところ
+Al 〜, el resultado fue 〜 / al 〜, uno se dio cuenta de que 〜
+Es una expresión que indica qué dio pie a algo.
+=== 10355 いくら〜ても / どんなに〜ても
+Indica que la cantidad o el grado, sea cual sea, no influye.
+=== 8407 お〜だ
+Es una forma breve de decir 〜ていらっしゃる
+=== 4456 〜おかげで
+Gracias a 〜
+En principio **se usa para dar la causa de un buen resultado**.
+También se puede usar con un mal resultado, pero entonces es irónico.
+1. Buen resultado
+2. Ironía
+〜せいで se usa para hablar de la causa de un mal resultado.
+=== 10317 〜おきに
+A intervalos de 〜 / dejando un espacio de 〜
+Nota: el sustantivo es una palabra que expresa cantidad.
+=== 4451 〜おそれがある
+Existe la preocupación de que 〜 / hay posibilidad de que 〜
+Se usa para decir que puede **ocurrir algo malo**. Es algo formal y aparece mucho en noticias y avisos.
+Transmite miedo o preocupación del hablante.
+Verbo (forma de diccionario) + おそれがある
+Sustantivo + の + おそれがある
+=== 7328 〜かける / 〜かけの
+① Hacer 〜 a medias y no haber terminado todavía
+② Estar a punto de 〜.
+Con un verbo de acción continua, indica que algo está a medias, como en ①.
+Con un verbo de acción instantánea, indica el momento justo anterior, como en ②.
+=== 8082 〜かな / 〜かなあ
+① Expresa duda
+② Se usa para hacer una petición o pedir permiso
+1. Duda
+2. Petición o permiso
+=== 3328 〜から〜にかけて
+Desde más o menos 〜 hasta más o menos 〜
+Indica el comienzo y el final de un intervalo.
+① A diferencia de 〜から〜まで, el comienzo y el final no están claros.
+② No se usa para algo que pasa una sola vez.
+③ También se puede usar omitiendo 〜から.
+N１からN２にかけて se usa para decir que algo continúa sin interrupción dentro del intervalo que va de N1 a N2. Por eso no se puede usar para cosas que pasan una sola vez, como estas.
+Entre la medianoche y el amanecer vino a casa un amigo. (incorrecta)
+Entre mi casa y la estación hay muchas tiendas. (incorrecta)
+=== 7663 〜からには
+Como 〜, lógicamente…
+Se usa para expresar una determinación, un juicio, etc. del hablante.
+En la segunda parte van expresiones de voluntad, obligación, suposición, orden, afirmación tajante, etc.
+=== 3355 〜かわりに（代理・代用）
+No hacer lo que dice el verbo, sino otra cosa.
+No es N (una persona o cosa), sino otra (persona o cosa) la que ….
+También se dice Nにかわって en vez de Nのかわりに.
+Verbo (forma de diccionario) + かわりに
+Sustantivo + のかわりに
+=== 4186 〜がきっかけで / 〜をきっかけに
+La acción de 〜 sirvió de motivo / si se empezó a hacer eso es porque hubo 〜.
+=== 4377 〜がち
+Significa 〜 a menudo / estar 〜 con frecuencia / 〜 muchas veces.
+**Se usa con sentido negativo.**
+=== 7630 〜きる
+① Hacer 〜 del todo / hacer 〜 hasta el final
+② Hacer 〜 con fuerza / estar muy 〜
+=== 6205 〜くらい（軽視）
+Algo tan sencillo como 〜 / una cosa tan pequeña
+Se usa en 〜くらい cuando se considera que 〜 no es un problema importante, sino algo pequeño.
+=== 3918 こそ
+Expresa énfasis.
+Se usa con sentido positivo. (No se usa para recalcar algo negativo.)
+Sustantivo + こそ
+Verbo (forma de diccionario) + ことこそ
+Forma simple + からこそ
+=== 6188 ～こと
+Haz 〜 / hagan el favor de 〜
+Se usa para comunicar por escrito instrucciones, reglas, etc. (A veces también se dice de palabra.)
+Nota: el sustantivo es de los que forman verbo con する.
+=== 4285 〜ことから
+Por el motivo de 〜 / tiene su origen en 〜 / 〜 sirve de base para juzgar
+=== 5840 〜ことになっている
+La norma es que 〜 / está decidido que se hará 〜
+Significa que, por una regla, una costumbre, un plan, etc., ya está decidido que algo se haga o no se haga.
+=== 6095 〜ことはない
+No hace falta 〜 / es mejor no 〜
+① Se usa para aconsejar a alguien que está preocupado, diciéndole que no hace falta.
+② También se usa como crítica: «no hacía falta decirlo de forma tan dura, ¿no?».
+=== 10307 〜ごとに
+Cada vez que 〜 / de 〜 en 〜 / cada 〜
+En kanji, 〜ごとに se escribe 〜毎に.
+=== 6108 ～さえ
+Incluso 〜
+Da a entender que, si 〜 es así, lo demás también lo es, lógicamente.
+Transmite sorpresa o exasperación del hablante.
+Casi siempre se usa con sentido negativo.
+=== 2753 〜さえ〜ば
+Si se consigue 〜, lo demás no es problema.
+Significa que, si se cumple una condición, lo demás no importa y todo va bien.
+=== 4168 〜しかない / 〜ほかない
+No hay otra manera
+Se usa para decir con resignación que se hace algo porque no queda más remedio.
+ほかない
+1. しかない
+2. ほかない
+P: Has perdido el último tren. No hay autobuses. Solo hay taxis. ¿Qué haces?
+A: Vuelvo en taxi.
+P: Bien. Pero el taxi es caro, ¿no?
+A: No hay más remedio. Es que solo hay taxis.
+P: Eso es. No hay más remedio. Has perdido el último tren y tampoco hay autobuses, solo taxis.
+A: Sí.
+P: No queda más remedio que volver en taxi.
+タクシーで帰るほかありません。 (No queda más remedio que volver en taxi.)
+P: No se puede volver en autobús. No se puede volver en tren. «Volver en taxi» es lo único.
+P: Como no hay otra manera, aunque no me hace gracia, vuelvo en taxi.
+P: Se dice «No queda más remedio que volver en taxi».
+=== 6164 じゃない
+① Creo que quizá 〜 / seguramente 〜
+② Confirmación
+③ Sorpresa, crítica, etc. hacia el oyente
+=== 6631 〜ずに
+Sin 〜
+Significa lo mismo que [〜ないで](lesson:3142), pero 〜ずに es algo más formal.
+行かない → 行かずに
+飲まない → 飲まずに
+Nota: con する se dice せずに.
+=== 4434 〜せいで
+Por culpa de 〜
+Se usa para dar la causa de un mal resultado.
+Nota: con los adjetivos en な, la forma afirmativa del presente es «adjetivo + な + せいで» o «adjetivo + である + せいで».
+Nota: con los sustantivos, la forma afirmativa del presente es «sustantivo + の + せいで» o «sustantivo + である + せいで».
+-
+おかげで se usa con buenos resultados.
+También se dice 〜せいか, pero se usa cuando no se sabe claramente la causa.
+=== 8975 〜たがる
+〜たがる: expresa lo que una tercera persona quiere hacer.
+〜がる: expresa lo que una tercera persona quiere tener.
+Mi hija no quiere ir a la escuela para nada. ¿Habrá pasado algo allí?
+=== 11137 たとえ〜ても
+Aunque llegara a darse la situación de 〜
+Indica que, aunque se dé la primera parte, no influye en la segunda.
+=== 2682 〜たとたん
+En cuanto 〜 / al mismo tiempo que 〜
+Detrás va algo con el matiz de inesperado
+① En la segunda parte **no van frases de voluntad ni órdenes.**
+② Como en la segunda parte se cuenta algo inesperado, no se puede usar para cosas evidentes.
+③ **Como es solo una percepción subjetiva del hablante, a veces se puede usar aunque pase tiempo entre las dos cosas.**
+En cuanto se casó, mi marido dejó de cuidar su forma de vestir.
+Diferencia entre 〜たとたん y 〜かと思うと
+〜かと思うと no se puede usar para acciones propias.
+En cuanto me levanté, me sentí mal.
+En cuanto me levanté, me sentí mal. (incorrecta)
+=== 2743 〜たびに
+Siempre que 〜 / cada vez que 〜
+No encaja bien con cosas evidentes o habituales.
+En la segunda parte no van negaciones ni frases con adjetivo.
+Como no encaja bien con cosas evidentes o habituales, un ejemplo como este resulta poco natural.
+Cada vez que voy a la escuela, estudio. (incorrecta)
+Diferencia entre 〜たびに y 〜につけて
+En 〜につけて, **la segunda parte es un estado de ánimo que surge solo**, así que no se puede usar en frases como esta.
+Cada vez que viajo al extranjero, me sienta mal algo.
+Cada vez que viajo al extranjero, me sienta mal algo. (incorrecta)
+=== 8032 〜ために（原因）
+Expresa una causa o un motivo.
+① Se usa mucho en la lengua escrita. Es más formal que ので o から.
+② En la segunda parte no se pueden usar expresiones de juicio, orden, petición, voluntad, etc.
+③ Se puede omitir el に de ために.
+=== 3471 〜たものだ
+Se usa para recordar un estado del pasado o algo que ocurría a menudo.
+=== 6105 〜だけ
+Todo lo que entra en 〜
+Se usa para decir que se hace algo hasta el límite de lo que se puede 〜.
+Nota: no se une a sustantivos.
+=== 10596 〜だけでなく〜も
+No es solo eso. Hay más.
+Indica que el alcance es más amplio que 〜.
+=== 2737 〜だらけ
+Haber mucho 〜 / estar lleno de 〜
+Hay una gran cantidad de cosas del mismo tipo y **el estado no es bueno**.
+El sustantivo no tiene por qué ser algo malo o sucio.
+¿Qué es esta habitación llena de cuadros?
+=== 3458 〜だろう
+Es la forma simple de 〜でしょう. Expresa con suavidad lo que piensa el hablante; suposición
+=== 6169 ～っけ
+¿Era 〜?
+Sirve para preguntar a alguien algo que uno no consigue recordar. A veces se usa también al hablar solo.
+También se dice 〜ましたっけ y 〜でしたっけ.
+Nだっけ y Nだったっけ significan lo mismo.
+Hoy es miércoles, ¿no?
+Hoy era miércoles, ¿no?
+=== 5871 つい〜てしまう
+Hacer sin darse cuenta algo que uno cree que no debe hacer. Tiene sentido de arrepentimiento.
+=== 4176 〜ついでに
+Aprovechando la ocasión de 〜
+Se usa para decir que se aprovecha que uno va a hacer algo para hacer además otra cosa.
+Detrás de 〜ついでに suele ir algo de poca importancia o poca cantidad.
+P: Me he resfriado, así que voy a la farmacia. ¿Qué compro?
+A: Medicinas.
+P: Eso es. Compro medicinas.
+P: Ah, pero ahora no tengo papel higiénico.
+P: Voy a la farmacia. Compro medicinas. Pero, como me viene bien, compro también papel higiénico.
+P: Aprovechando que voy a la farmacia, compro papel higiénico.
+薬局へ行くついでにトイレットペーパーを買います。 (Aprovechando que voy a la farmacia, compro papel higiénico.)
+P: Como estoy resfriado, mi objetivo es comprar medicinas en la farmacia.
+P: Pero, como me viene bien, compro también papel higiénico.
+P: «Compro papel higiénico porque me viene bien», eso es.
+P: 〜ついでに se usa cuando uno tiene algo importante que hacer y, como le viene bien, hace a la vez otra cosa.
+=== 7831 〜つもりだ（実際とは異なる）
+Creía que 〜, pero en realidad no era así
+=== 8891 〜ている場合じゃない
+Se usa para decirle a alguien que deje ahora mismo lo que está haciendo y haga otra cosa.
+=== 7609 〜てからでないと / 〜てからでなければ
+Si no es después de 〜
+=== 7635 〜てしかたがない / 〜でしょうがない
+① Es tan 〜 que no se puede aguantar
+Indica que un sentimiento es tan fuerte que no se puede contener.
+② Es lo más 〜
+=== 6172 ～てたまらない
+Tan 〜 que no se puede aguantar / muy 〜
+Se usa para decir que surge un sentimiento fuerte y no se puede contener.
+También se puede repetir para darle énfasis: 〜て〜て たまらない.
+=== 5817 ～てはいけないから / ～といけないから
+Para que no se llegue a una mala situación
+Se usa para decir que se hace algo para evitar una situación que el hablante considera mala.
+Detrás de いけない, además de から, puede ir ので, 思って, 思うが, etc.
+=== 4350 〜てはじめて
+Hacer 〜 y, solo entonces…
+Expresa algo que uno no había hecho antes y que entendió o notó al vivirlo por primera vez.
+En la primera parte va el hecho que dio pie a lo que se cuenta en la segunda.
+=== 10409 〜てもしかたがない / 〜てもしょうがない
+No tiene sentido 〜 / es inútil 〜
+しょうがない se usa en la lengua hablada.
+=== 10420 〜ても始まらない
+No tiene sentido 〜 / con 〜 no se avanza
+Indica que hacer eso no lleva a que las cosas avancen.
+=== 10268 〜ても構わない
+No hay problema en 〜 / se puede 〜
+Expresa permiso o tolerancia.
+Casi no se usa con personas de confianza.
+=== 10274 〜て済む
+Basta con 〜 / se soluciona con 〜 / con 〜 no hay problema / vale con 〜
+Indica que se esperaba tener que hacer algo, pero que al final no hizo falta.
+=== 4460 ということだ <伝聞・結論>
+Dicen que 〜 / ha dicho que 〜.
+Sirve para contar lo que se ha oído y es algo más formal que 〜そうだ o 〜と言っていました. Se usa sobre todo en situaciones serias.
+Se puede sustituir por 〜とのことだ.
+Significa que 〜 / es decir, 〜
+=== 6561 〜というより（も）
+Más que decir 〜, sería más bien…
+Se usa para comparar las dos partes y decir que la segunda se acerca más o es más acertada que la primera.
+=== 3465 〜といえば
+Hablando de 〜
+・N2 es una cosa o un hecho que viene a la mente nada más oír N1.
+・Se usa mucho para sacar un tema o cambiar de conversación.
+=== 5832 〜といっても
+Aunque se diga 〜, en realidad….
+Se usa para expresar que la realidad es distinta de lo que hace pensar 〜.
+=== 6076 〜とおりに
+Igual que 〜
+=== 7773 〜とか〜とか
+〜, 〜 y cosas así
+Se usa para citar varios ejemplos.
+① Es algo más informal que 〜や〜など y propia de la lengua hablada.
+② Por lo dicho en ①, es mejor no usarla mucho con superiores.
+③ Cuando detrás va un sustantivo, se dice 〜とかのN, 〜とかいったN o 〜とかいうN.
+=== 2731 〜としたら
+Suponiendo que 〜 / si 〜 llegara a ocurrir de verdad
+Detrás va una expresión de juicio, suposición o duda.
+=== 10164 〜として
+En la posición de 〜 / en calidad de 〜 / a título de 〜
+Se usa para mostrar claramente una posición, una calidad, etc.
+=== 7907 〜としても / 〜としたって
+Incluso en el caso de que ocurriera 〜
+Indica que, aunque se dé la condición de la primera parte, no influye en la segunda.
+Es frecuente usarla con たとえ.
+=== 6587 〜とともに（いっしょに）
+Junto con 〜 / al mismo tiempo que 〜
+Es algo formal y se usa en situaciones serias.
+=== 10413 〜とのことだ
+Dicen que 〜 / ha dicho que 〜 / me han dicho que 〜
+Es una de las expresiones para contar lo que se ha oído.
+Se puede sustituir por 〜ということだ.
+=== 6606 〜とは限らない
+No se puede decir que siempre sea 〜. También hay excepciones.
+Es una negación parcial.
+Se usa mucho con いつも (siempre), 必ずしも (necesariamente), 全部 (todo) y 誰でも (cualquiera).
+Se puede omitir el だ de los adjetivos en な y de los sustantivos.
+=== 8352 〜とみえる
+Por lo visto 〜 / parece que 〜
+Expresa una suposición. Se usa para decir «por lo visto 〜 / parece que 〜» a partir de algún indicio.
+=== 5793 〜なあ
+Se usa para recalcar un sentimiento propio o expresarlo con emoción.
+También se usa al hablar solo.
+=== 8485 〜など / 〜なんか / 〜なんて
+Algo como 〜 / cosas como 〜
+① Se usa para poner un ejemplo
+② Se usa para mostrar modestia
+③ Se usa para menospreciar a alguien.
+1. Poner un ejemplo
+2. Modestia
+3. Menosprecio
+=== 3857 〜において / 〜における
+Se usa para lugares, escenas, situaciones, campos y ámbitos.
+Significa casi lo mismo que 〜で. Es de la lengua escrita formal, así que no se usa para cosas cotidianas.
+Todos los días como en el comedor. (incorrecta)
+Después de clase estudio en la biblioteca. (incorrecta)
+Los ejemplos de arriba son frases cotidianas, así que no se puede usar 〜において y hay que usar 〜で.
+=== 6475 〜にかけては
+En lo que respecta a 〜, es mejor que los demás (es increíble, tiene seguridad, etc.).
+Indica que alguien supera a los demás en técnica o conocimientos en un campo.
+Detrás va una expresión de valoración.
+=== 7377 〜にしたがって
+Al 〜, poco a poco
+Indica que, cuando cambia la primera parte, la segunda cambia en consecuencia.
+Por eso se usan palabras que expresan cambio.
+=== 7743 〜にしても〜にしても / 〜にせよ〜にせよ / 〜にしろ〜にしろ
+Sea 〜 o sea 〜, en cualquiera de los casos…
+En 〜 van dos cosas opuestas o dos cosas del mismo tipo.
+Las formas más formales son 〜にせよ〜にせよ y 〜にしろ〜にしろ.
+=== 3362 〜について
+Acerca de 〜
+Se usa para decir el objeto de acciones como hablar, escuchar, pensar, escribir o investigar.
+〜に関して es más formal que 〜について y se usa en documentos y en situaciones serias.
+=== 4520 〜につき（比率）
+Nにつき indica cuánto dinero o tiempo cuesta algo, o qué servicio hay, por cada N.
+Al hablar es frecuente omitir につき.
+=== 4493 〜につれて
+Al 〜, poco a poco
+Tanto en la primera parte como en la segunda se usan palabras que expresan cambio.
+=== 8047 〜には
+Para 〜
+Expresa finalidad.
+=== 7787 〜によっては
+En el caso de algún 〜, a veces pasa que ….
+=== 7261 〜によって（原因・理由）
+A causa de 〜.
+También se dice 〜により, que es algo más formal que 〜によって.
+=== 7006 〜によって（対応）
+Si cambia 〜, cambia también lo que va detrás.
+=== 8059 〜によると / 〜よれば
+Según 〜
+Indica la fuente de información o la base de un juicio.
+Suele usarse con expresiones para contar lo que se ha oído.
+〜によると y 〜によれば significan lo mismo.
+También existen las expresiones «(verbo en forma た) + ところによると» y «(verbo en forma た) + ところによれば».
+Al final de la frase suele ir 〜らしい o 〜そうだ.
+=== 4152 〜にわたって
+Abarcando la totalidad de 〜
+Describe que una acción o un estado abarca todo ese ámbito.
+=== 8492 〜に代わって
+En sustitución de 〜 / en representación de 〜
+Cuando detrás va un sustantivo, se dice 〜代わるN.
+=== 4618 〜に反して / 〜に反する
+Al contrario que 〜
+予想 (previsión), 期待 (expectativa), 意図 (intención)
+=== 4388 〜に対して（対象・対比）
+A 〜 / hacia 〜
+Cuando detrás va un sustantivo, se usa la forma 〜に対するN.
+En contraste con 〜
+=== 4373 〜に比べて
+Más que 〜
+Se puede sustituir por 〜より, la comparación que se estudia en el nivel inicial. También se dice 〜に比べると.
+P: (Enseñando la temperatura media del año pasado y de este) Son las temperaturas de Japón del año pasado y de este.
+P: ¿Cuál es más baja?
+A: La de este año.
+P: Eso es. ¿Que la del año pasado?
+A: La temperatura de este año es más baja que la del año pasado.
+P: Eso es. Eso lo estudiamos en el nivel inicial. Hoy vamos a aprender otra forma de decirlo.
+P: La temperatura de este año es más baja en comparación con la del año pasado.
+También se pueden comparar temas de nivel intermedio, como la esperanza de vida, los precios o los impuestos.
+=== 6090 〜に決まっている
+Seguro que 〜 / 〜 sin ninguna duda
+Es una suposición que se usa cuando el hablante está muy convencido.
+La forma coloquial es 〜に決まってる.
+=== 4110 〜に違いない
+Creo que seguro que 〜. Está claro que 〜.
+=== 7599 〜に関して
+Acerca de 〜
+Es más formal que 〜について y se usa sobre todo en la lengua escrita y en situaciones serias.
+Cuando detrás va un sustantivo, se puede decir de dos maneras: 〜に関するN y 〜に関してのN.
+=== 6124 〜に限る
+Lo mejor es 〜
+Se usa para defender lo que el hablante, de forma subjetiva, considera lo mejor.
+Se usa mucho junto con やっぱり.
+〜にかぎる **se usa para decir lo que el hablante, de forma subjetiva, considera lo mejor**. Por eso no se usa para juicios objetivos.
+Si quieres curarte de esta enfermedad, lo mejor es ir al hospital. (incorrecta)
+=== 8871 〜のでしょうか / 〜んでしょうか
+Sirve para preguntar con cortesía algo que el hablante se cuestiona.
+Nota: «adjetivo en な + だ» → «adjetivo + なのでしょうか»
+Nota: «sustantivo + だ» → «sustantivo + なのでしょうか»
+=== 6127 〜はずがない
+Es impensable que 〜 / es imposible que 〜
+① Se usa cuando el hablante dice con convicción que algo no es así.
+② Niega por completo la posibilidad.
+③ Expresa una negación fuerte.
+① Se puede sustituir por 〜わけがない.
+② «Forma negativa + はずがない» es una doble negación y pasa a ser una suposición muy convencida: «seguro que 〜».
+③ En la conversación también se usa 〜はずない.
+=== 7702 〜はもちろん
+〜, por supuesto
+① En la segunda parte se usa mucho la partícula も.
+② Las dos partes hablan de cosas de un nivel parecido.
+③ Es propia de la lengua hablada. La forma más formal es 〜はもとより.
+=== 8510 〜は別として
+Sin pensar en 〜 / sin incluir 〜
+=== 3959 〜ば〜ほど（相関関係）
+Si 〜, pasa …, y cuanto más 〜, más …
+Indica que, al aumentar el grado de la primera parte, aumenta también el de la segunda.
+A veces se omite 〜ば, que expresa la condición.
+=== 6622 〜ばかりでなく
+No solo 〜
+=== 6161 ～ば～のに（反実仮想）
+Si 〜, el resultado habría sido distinto, pero….
+Expresa pena o arrepentimiento porque algo no se hizo o no es así.
+Además de 〜ば, se pueden usar otras formas condicionales, como たら o なら.
+=== 9815 〜ふりをする
+Comportarse como si 〜 / hacer ver que 〜
+Describe que alguien se comporta como si fuera de una manera, aunque en realidad no lo sea.
+=== 8500 〜ぶり
+Después de un tiempo tan largo como 〜
+Se usa cuando el hablante siente que ha pasado mucho tiempo.
+La manera de 〜
+=== 7393 〜べきだ
+Es mejor 〜 / lo lógico es 〜
+Se usa para decir que, según el sentido común, lo lógico es 〜.
+Nota: con する se dice すべきだ.
+Cuando algo está establecido por una ley o una regla, se usa 〜なければならない.
+Para hablar de uno mismo también se usa 〜なければならない.
+La forma negativa es 〜べきではない.
+Cuando se habla de lo que hace otra persona, suele tener sentido de recomendación o advertencia.
+=== 9538 〜べきだった / 〜べきではなかった
+Ojalá hubiera 〜 / habría sido mejor 〜
+Se usa para decir que lo lógico era 〜, pero que **en realidad no se hizo**.
+Nota: con する también existe la forma すべきだった.
+① Transmite autocrítica o arrepentimiento del hablante.
+② La forma negativa es 〜べきではなかった.
+=== 7059 〜ほど〜はない
+〜 es lo mejor.
+Se usa para recalcar que, **desde el punto de vista subjetivo** del hablante, algo es lo máximo o lo mejor.
+Por eso no se puede usar con hechos objetivos.
+Uso incorrecto
+No hay montaña tan alta como el Everest. (incorrecta)\\→ El Everest es la montaña más alta del mundo.
+① Es frecuente usar 他に en la segunda parte (〜他にない, 〜は他にいない).
+② ほど se puede sustituir por くらい/ぐらい.
+=== 7045 〜ほど（程度）
+Expresa el grado de una acción o de un estado por medio de un ejemplo.
+La forma coloquial es 〜くらい.
+Cuando detrás va un sustantivo, se dice 〜ほどのN.
+=== 12108 まるで〜みたいだ（比喩）
+En realidad no es así, pero da esa sensación
+Sirve para comparar algo con otra cosa (símil). Es más informal que まるで〜ようだ y se usa en la conversación.
+También se puede usar omitiendo まるで.
+=== 10230 まるで〜ようだ（比喩）
+Sirve para comparar algo con otra cosa (símil).
+También se puede usar omitiendo まるで.
+También se puede decir まるで〜みたい, que es más coloquial.
+=== 7380 〜むきに
+Justo adecuado para 〜 / apropiado para 〜
+Diferencia entre 〜向けに y 〜向きに
+〜向け se usa para algo hecho o escrito pensando en un público concreto; 〜向き, en cambio, significa «justo adecuado para 〜».
+Este anime está escrito para niños.
+Este anime es más adecuado para adultos.
+Por ejemplo, このアニメは大人向きだ no dice que el anime se hiciera pensando en los adultos, sino que, porque tiene escenas grotescas o poco recomendables para los niños, es más adecuado que lo vean adultos que niños.
+=== 5781 〜むけに
+Para 〜 / dirigido a 〜 / de modo que sea apropiado para 〜
+Diferencia con la estructura parecida 〜向き
+〜向き es una estructura parecida.
+〜向け se usa para algo hecho o escrito pensando en un público concreto; 〜向き, en cambio, significa «justo adecuado para 〜».
+Este anime está escrito para niños.
+Este anime es más adecuado para adultos.
+Por ejemplo, このアニメは大人向きだ no dice que el anime se hiciera pensando en los adultos, sino que, porque tiene escenas grotescas o poco recomendables para los niños, es más adecuado que lo vean adultos que niños.
+=== 7791 〜も〜ば〜も
+〜 también … y además 〜 también ….
+=== 7384 〜ようがない / 〜ようもない
+No se puede 〜 / aunque se quiera 〜, no hay medio
+Se usa para recalcar que algo es imposible.
+=== 6128 〜ようとする
+① Indica que alguien, con la intención de 〜, está a punto de empezar a hacerlo.
+② Describe que alguien se esfuerza por 〜.
+=== 6213 〜わけだ / 〜というわけだ
+① Como …, lógicamente el resultado es 〜. / ¿así que por eso 〜?
+Se usa para explicar que algo es lógico a partir de un hecho o una situación, o cuando se entiende bien algo tras oír una explicación.
+② Como …, quiere decir que 〜, ¿no?
+Se usa para repetir lo que ha dicho el interlocutor o confirmarlo de nuevo.
+=== 4275 わけではない / わけじゃない
+No se puede decir que todo sea 〜.
+Se usa con el mismo sentido que 〜というものではない, que es una negación parcial.
+También se usa para negar con rodeos lo que cabría esperar de lo dicho justo antes.
+Afirmativo
+Negativo
+Verbo
+行くわけではない
+行かないわけではない
+Adjetivo en い
+安いわけではない
+安くないわけではない
+Adjetivo en な
+嫌いなわけではない
+嫌いじゃないわけではない
+Sustantivo
+風邪なわけではない
+風邪じゃないわけではない
+=== 7608 〜わけにはいかない
+① Se quiere 〜, pero por alguna razón no se puede
+② Hay que 〜 / lo lógico es 〜
+=== 5774 ～わりに
+Tan … que no parece 〜 / sin guardar proporción con 〜
+Se usa cuando uno esperaba un cierto nivel y en realidad ha sido mejor o peor. La diferencia puede ser de cualquier grado.
+Verbo
+言う
+言うわりには
+Adjetivo en い
+高い
+高いわりに
+Adjetivo en な
+大変な
+大変なわりに
+Sustantivo
+値段
+値段のわりに
+Para haber estudiado 10 horas al día, suspendió. (incorrecta)
+Para haber estudiado 10 horas al día, sus notas no fueron muy buenas.
+Como se ve en las frases de arriba, la segunda parte de 〜わりには tiene restricciones. En el ejemplo incorrecto solo hay dos resultados posibles, aprobar o suspender, sin grados intermedios.
+〜わりには no se puede usar con cosas que no tienen grados.
+=== 2712 〜を中心に / 〜を中心として
+Tomando 〜 como punto de partida / centrándose en 〜
+=== 7941 〜を込めて
+Poniendo 〜 / junto con 〜
+Significa hacer algo poniendo en ello sentimiento, fuerza, etc.
+愛 (amor), 気持ち (sentimiento), 心 (corazón), 祈り (oración), 恨み (rencor), 力 (fuerza), 願い (deseo)
+=== 9218 ～を通して / 通じて（手段・媒介）
+Por medio de 〜 / a través de 〜
+En la segunda parte son frecuentes palabras como 知る (conocer) o 学ぶ (aprender).
+=== 6122 ～を通して / 通じて（期間）
+Durante todo 〜
+=== 7288 〜一方だ
+〜 cada vez más
+Diferencia entre 〜ばかりだ y 〜一方だ
+〜ばかりだ solo se puede usar cuando algo cambia a peor; 一方だ se puede usar tanto para lo bueno como para lo malo.
+Como la empresa va bien, el sueldo no hace más que subir. (incorrecta)
+Como la empresa va bien, el sueldo no hace más que subir.
+=== 6661 〜上（に）
+Además de 〜 / y encima
+Si lo que va delante de 上に es bueno, lo que va detrás también lo es. Y, al revés, si lo que va delante es malo, lo que va detrás también lo es.
+=== 9670 〜合う
+Hacer 〜 mutuamente
+=== 10348 〜場合
+Toma una de las situaciones que pueden darse y dice qué hay que hacer si ocurre.
+① No se puede usar para algo que ya ha ocurrido (hechos pasados).
+② Se usa sobre todo para cosas indeseables o que no ocurren a menudo.
+=== 9069 数量 + は
+Por lo menos
+=== 4332 〜最中に
+Cuando se está 〜 / justo en medio de 〜
+No se puede usar con verbos de estado ni con verbos de acción instantánea.
+Mientras vivía allí hubo un terremoto. (incorrecta)
+=== 9698 〜直す
+Volver a 〜
+=== 5767 移動Vている
+Expresa el estado o la situación después de un desplazamiento.
+Kim está en China.\\→ Kim fue a China. Ahora está en China.
+=== 9131 〜結果
+Debido a 〜 (pasó … / se supo que …)
+En la segunda parte se dice qué ocurrió como consecuencia de la primera.
+Diferencia entre 〜あげく y 〜結果
+〜あげく solo se puede usar con malos resultados; 〜結果, en cambio, sirve tanto si el resultado es bueno como si es malo.
+Después de pasar dos años repitiendo el examen, pude entrar en Medicina. (incorrecta)
+Después de pasar dos años repitiendo el examen, pude entrar en Medicina.
+=== 9688 〜込む
+① Hacer 〜 durante mucho tiempo
+② Expresa un movimiento hacia dentro.
+1. Hacer 〜 durante mucho tiempo
+2. Movimiento hacia dentro
+=== 11078 〜途中に / 〜途中で
+Mientras se está haciendo 〜
+Indica el intervalo desde que empieza una acción o un evento hasta que termina.
+=== 9833 〜通す
+Hacer 〜 hasta el final / hacer 〜 todo el tiempo
+Solo se puede usar con acciones de personas.
+Solo admite unos pocos verbos.
+=== 5854 連用中止
+Es una de las maneras de unir frases con verbo o con adjetivo en い, y expresa enumeración o motivo.
+・Se usa para expresar el orden de las acciones o contenidos opuestos.
+・Se usa mucho también para explicar cómo se hace o cómo se usa algo.
+・Se usa mucho en la lengua escrita.
+いる pasa a ser おり. Casi no se usa con verbos de dos caracteres, como 見る, 寝る o 来る.
+=== 3557 〜際に / 〜際の
+Cuando 〜 / con ocasión de 〜
+Es una expresión formal. Por eso casi no se usa en la conversación cotidiana.
+Cuando se usa 際は, en la segunda parte suele haber 〜ください.
+=== 7648 （なんて）〜だろう
+Es muy 〜
+Sirve para expresar con emoción algo que ha impresionado o sorprendido.
+=== 4043 Nらしい（典型）
+Expresa que algo tiene las características típicas de lo que es.
+=== 4097 Vたらいいですか
+Se usa para pedirle instrucciones a alguien.
+Atención, porque se parece a [Vたらどうですか](lesson:4068).
+=== 4689 Vてくる（変化・移動）
+① Expresa la evolución o el cambio desde antes hasta ahora, tomando el presente como referencia.
+② Indica que la dirección del verbo es hacia donde está el hablante.
+〜てくる →　ahora　→　〜ていく
+=== 10363 〜かどうか
+Pregunta indirecta.
+Sirve para insertar dentro de una frase una pregunta que no lleva interrogativo.
+=== 9101 〜かもしれない
+Existe la posibilidad de que 〜
+Expresa algo que supone el hablante. Comparada con 〜でしょう / だろう, tiene menos fundamento y es una suposición insegura.
+=== 3088 〜がする
+Se usa para expresar sensaciones: 音 (ruido), 声 (voz), 味 (sabor), 匂い (olor), 香り (aroma), 感じ (sensación), etc.
+=== 7308 〜ことがある / 〜こともある
+No siempre, pero a veces 〜
+=== 7199 〜ことにする
+Decidir 〜
+Se usa para decir que uno ha decidido hacer o no hacer algo **por voluntad propia**.
+También existe 〜こととする, que es algo más formal.
+Para algo que se ha decidido al margen de la voluntad propia se usa 〜ことになる.
+=== 7232 〜ことになる
+Quedar decidido que 〜
+① Indica que un plan o un proyecto se decide al margen de la voluntad propia.
+② También se usa para decir con rodeos algo que uno ha decidido por voluntad propia.
+También se dice 〜こととなる, que es algo más formal que 〜ことになる.
+Para algo que uno ha decidido por voluntad propia se usa 〜ことにする.
+=== 4343 〜させてください
+Se usa para pedirle a alguien que nos deje hacer 〜.
+Suele usarse cuando uno está convencido de que la otra persona lo va a permitir.
+=== 9022 〜し、〜し
+① Enumeración
+Sirve para enumerar varias cosas. Transmite la idea de «además» o «encima» del hablante. Se usa mucho para valorar a personas o cosas.
+② Lista de motivos
+Da varios motivos y al final dice la conclusión.
+También se puede usar con un solo motivo, pero tiene el matiz de que hay otros que no se dicen.
+1. Enumeración
+2. Lista de motivos
+=== 9080 〜しか〜ない
+Solo 〜
+Se usa cuando uno siente que el grado es menor de lo que esperaba o que la cantidad es pequeña.
+El verbo siempre va en forma negativa.
+=== 7291 〜すぎる
+Demasiado 〜.
+Indica que el grado pasa de lo normal.
+Se usa sobre todo con sentido negativo.
+=== 6650 〜そうです（伝聞）
+Se usa para comunicar a otros una información que se ha visto u oído.
+=== 9004 〜そうです（様態）
+Parece 〜
+Se usa para decir lo que el hablante siente al ver algo.
+① Se conjuga como un adjetivo en な.
+② No se puede usar con cosas que se ven a simple vista, como かわいい (mono) o きれい (bonito).
+=== 9027 〜そうです（直前）
+Se dice cuando uno cree que algo está a punto de ocurrir.
+=== 3092 〜たばかり
+Hace poco que terminó 〜 o que se hizo 〜.
+Se usa para decir que ha pasado poco tiempo desde que terminó una acción.
+Diferencia entre 〜たばかりです y 〜たところです
+**〜たばかりです** abarca un intervalo de tiempo más amplio que **〜たところです**.
+Por ejemplo, cuando ha pasado algo de tiempo, como en estas frases, 〜たところです queda poco natural.
+Vine a Japón hace medio año, así que no hablo bien japonés. (incorrecta)
+Vine a Japón hace medio año, así que no hablo bien japonés.
+**Vタところです** es el momento **justo posterior** al final de la acción.
+**Vタばかり** es un **intervalo corto** desde el final de la acción (abarca algo de tiempo).
+Veamos más ejemplos.
+① Acabo de comprar unos zapatos.
+② Estos zapatos los compré hace nada y ya se han roto.
+¿Qué hay de la frase ①? ¿No imagináis a alguien que ha comprado unos zapatos en la zapatería y se lo cuenta a un amigo o conocido con el que se encuentra?
+¿Y la ②? Puede que se rompan justo después de comprarlos, pero ¿no imagináis más bien algo como «los compré, los llevé unos días y se rompieron» o «no hace ni una semana que los compré y ya se han roto»?
+Así pues, **〜たばかり** habla de **un tiempo corto desde la acción, pero que abarca cierto intervalo.**
+Si un estudiante os pregunta, ponedle muchos ejemplos para que entienda la diferencia.
+=== 6691 〜ために
+Sirve para expresar el objetivo de una acción.
+Delante de 〜ために se usa un verbo de voluntad.
+=== 4068 〜たらどうですか
+Sirve para proponerle a alguien que haga algo.
+Es una propuesta más directa que たほうがいい.
+Las formas coloquiales son 〜たら？ y 〜たらどう？.
+=== 4230 〜って
+Se usa para decir el nombre de una persona o una cosa.
+Es de la lengua hablada. También se puede decir 〜っていう.
+En la lengua escrita se usa 〜という.
+=== 4220 〜つづける
+Indica que una acción o una costumbre continúa.
+=== 10375 〜つもりだ
+Expresa un plan o una intención del hablante.
+Preguntarle a un superior 〜つもりですか es de mala educación, así que no se usa.
+=== 10075 〜てある
+Indica que alguien hizo algo con un propósito y que el resultado de esa acción permanece.
+El verbo es transitivo.
+=== 10171 〜ていく
+① Expresa la evolución o el cambio de ahora en adelante, tomando el presente como referencia.
+② Indica que la dirección del verbo se aleja del hablante.
+=== 10077 〜ていただけませんか
+Sirve para pedir algo con cortesía.
+La forma coloquial es 〜てくれない？.
+=== 4599 〜ておく
+① Hacer 〜 de antemano con algún propósito (preparación).
+② Mantener algo tal como está, sin hacer nada (dejarlo así).
+Solo se puede usar con verbos de voluntad.
+1. Preparación
+2. Dejar algo como está
+=== 4581 〜てくる（行って戻る）
+Indica que uno va un momento a otro sitio a hacer algo y vuelve cuando ha terminado.
+=== 10079 〜てしまう
+① Finalización: indica que una acción se completa del todo.
+② Arrepentimiento: se usa para decir que uno hizo algo sin querer y que lo lamenta o se arrepiente.
+1. Finalización
+2. Arrepentimiento
+=== 6804 〜てみる
+Hacer algo para comprobar cómo resulta, porque no se sabe si está bien
+Se une a verbos de voluntad.
+=== 10225 〜ても
+Expresa contraste
+=== 9162 〜て（理由・原因）
+Expresa un motivo o una causa.
+Detrás suele ir una palabra que expresa un sentimiento.
+Detrás no va un verbo de voluntad.
+=== 10381 〜でしょう（推量）
+Probablemente 〜
+Expresa una suposición. No se puede afirmar de forma tajante, pero **se usa para decir «probablemente 〜» con una sensación cercana a la certeza**, a partir de conocimientos, experiencia, análisis, etc.
+No se usa para hablar de uno mismo.
+La forma coloquial es 〜だろう.
+=== 9241 〜と
+Indica que, al realizar una acción, siempre ocurre a continuación otra cosa.
+**Se usa mucho para explicar cómo se maneja una máquina o cómo se llega a un sitio.**
+En la segunda parte no se pueden usar frases de voluntad, peticiones, etc.
+**No se puede usar para condiciones hipotéticas.**
+Si tuvieras un millón de yenes, ¿qué te gustaría hacer? (incorrecta)
+=== 10085 〜という
+Se usa para decir **el nombre de una cosa, una persona o un lugar** que el oyente probablemente no conoce.
+La forma coloquial es 〜っていう.
+=== 10081 〜ところだ
+① Indica el momento justo anterior a que empiece una acción. Ir a 〜 ahora.
+② Indica que una acción se está realizando justo en este momento.
+③ Indica el momento justo posterior al final de una acción. Acabar de 〜.
+1. Justo antes
+2. En pleno desarrollo
+3. Justo después
+=== 8632 なかなか〜ない
+① No poder 〜 fácilmente
+② Hace falta tiempo para 〜
+=== 10083 〜なさい
+Expresa una orden o una instrucción.
+=== 10139 〜なら
+① Retoma un tema que ha sacado el interlocutor para darle un **consejo** o hacerle una **petición** relacionada
+② Toma como tema lo que ha dicho el interlocutor para comentar algo
+③ Expresa limitación o contraste. Significa: «los demás no son 〜, pero, en lo que respecta a una cosa concreta, es 〜».
+1. Consejo o petición
+2. Tomarlo como tema
+3. Limitación o contraste
+=== 7219 〜にくい
+① Es difícil 〜
+② No 〜 fácilmente (cualidad)
+Diferencia entre 〜にくい y 〜づらい
+〜づらい es una estructura parecida, pero, como se puede deducir del kanji 辛い (penoso), transmite que al hablante le supone una carga mental o física.
+Me resulta violento hablar con mi jefe de que dejo el trabajo.
+Me resulta difícil hablar con mi jefe de que dejo el trabajo.
+Las dos frases significan que es difícil hablar de dejar el trabajo, y las dos son correctas, pero 話をしづらい tiene el matiz de que es difícil porque pesa un poco anímicamente.
+Además, 〜にくい se puede usar para una cualidad, como en このカバンは壊れにくい (este bolso no se rompe fácilmente), pero 〜づらい no.
+Diferencia entre 〜にくい y 〜がたい
+Para decir que algo es difícil por la capacidad o las circunstancias, no se puede usar 〜がたい.
+Por eso, en frases como estas no se pueden intercambiar.
+Tengo una herida en el pie y me cuesta andar.
+Tengo una herida en el pie y me cuesta andar. (incorrecta)
+=== 7823 〜にする
+Se usa para elegir y decidir una cosa entre varias opciones.
+=== 10063 〜ので
+Se usa para dar un motivo o una causa.
+Es una estructura algo más formal que から.
+En órdenes, prohibiciones, etc. se usa más から que ので.
+=== 10068 〜のに
+Aunque 〜
+Indica que el resultado fue distinto de lo que cabría esperar. **Transmite sorpresa, descontento, etc. del hablante.**
+Se usa para decir para qué sirve una cosa.
+El verbo suele ser 使います.
+Se usa para valorar una cosa, un lugar, etc.
+=== 2944 〜のは〜だ
+Es una construcción enfática.
+Se usa para recalcar lo que dice la segunda parte. Con esta estructura, toda la frase gana fuerza.
+=== 9285 〜は〜が、〜は（対比）
+Cuando se contrastan dos cosas o hechos se usa la partícula は.
+=== 6836 〜はじめる
+Indica el comienzo de una acción o un fenómeno.
+=== 4760 〜はずだ
+Tener una razón para creer que seguro que 〜.
+Para hablar de un plan del pasado se usa 〜はずだった.
+=== 11969 〜ば
+XばY: indica que, si se cumple la condición X, ocurre Y.
+① Se puede usar tanto con condiciones probables como con condiciones poco probables.
+② En la segunda parte suele ir un buen resultado.
+③ Es algo formal y propia de la lengua escrita.
+④ Se usa mucho en refranes. (Por ejemplo: 三人よれ**ば**、文殊の知恵。, «tres cabezas juntas piensan como un sabio».)
+=== 9829 〜ばかり
+Significa que hay mucho de lo mismo o que se hace lo mismo muchas veces. Se usa sobre todo con sentido negativo.
+1. Vてばかり
+2. Nばかり
+=== 7084 〜ほど〜ない（比較）
+En XはYほど〜ない, X e Y son más o menos igual de 〜, pero, si se comparan, X lo es en menor grado que Y.
+=== 9179 〜までに
+Antes de que llegue esa hora o esa fecha
+=== 7733 〜まま
+Indica que un mismo estado continúa sin cambiar.
+Diferencia entre 〜たまま y 〜ながら
+**Vたまま se usa con verbos de acción instantánea.**
+(Ejemplos) 立ったまま、食べる。 (Comer de pie.) / 死んだまま、動かない。 (Está muerto y no se mueve.) / 電気をつけたまま、寝る。 (Dormir con la luz encendida.)
+**Vながら, en principio, no se usa con verbos de acción instantánea.**
+(Ejemplos) ご飯を食べながら、新聞を読む。 (Leer el periódico mientras se come.) / 音楽を聞きながら、本を読む。 (Leer un libro escuchando música.)
+=== 12113 〜みたいだ（推量）
+Creo que 〜 / da la sensación de que 〜
+Expresa lo que el hablante siente o supone por medio de los cinco sentidos
+Es más informal que 〜ようだ y se usa al hablar con amigos, familiares y personas de confianza.
+=== 12124 〜みたいな / 〜みたいに （例示）
+Se usa para poner un ejemplo concreto
+=== 7236 〜やすい
+Es fácil 〜 / llegar a estar 〜 con facilidad
+=== 9033 〜ようだ（推量）
+Expresa lo que el hablante siente o supone por medio de los cinco sentidos
+=== 10058 〜ようと思う
+Se usa para decir un plan o una decisión que el hablante ha pensado en el momento de hablar.
+=== 10055 〜ようと思っている
+Se usa para comunicar una intención o un plan del hablante.
+〜ようと思っている es algo que el hablante lleva tiempo pensando. 〜ようと思う es algo que ha pensado en el momento de hablar.
+=== 12098 〜ような / 〜ように （例示）
+Se usa para poner un ejemplo concreto
+En la lengua hablada se usa 〜みたいな.
+Cómo distinguir el ようだ de símil del ようだ de ejemplo
+Prueba a poner まるで y たとえば delante de ようだ.
+Si encaja まるで (como si), es un símil; si encaja たとえば (por ejemplo), es un ejemplo.
+Símil: Habla japonés con fluidez, como si fuera japonés.
+Ejemplo: Quiero llegar a hablar japonés bien, como Tom, por ejemplo.
+=== 9200 〜ようにしている
+Expresa que uno hace algo por costumbre
+=== 10234 〜ようにする
+Esforzarse por 〜 / hacer 〜 con empeño
+Se usa cuando el hablante decide esforzarse conscientemente en 〜 y lo dice.
+=== 4058 〜ようになる / 〜なくなる
+Antes no era 〜, pero ahora es 〜.
+Expresa un cambio de situación o de capacidad.
+Uso incorrecto
+Últimamente hago poco ejercicio y he empezado a engordar. (incorrecta)
+1. 〜ようになる
+2. 〜なくなる
+=== 4673 〜ように（目標・期待）
+Hacer 〜 para que se cumpla un objetivo
+Diferencia entre 〜ために y 〜ように
+Diferencia en la conexión
+〜ために se une a **verbos de voluntad**.
+〜ように se une a **verbos que no son de voluntad**.
+Diferencia de matiz
+En 〜ために, la voluntad de lograr el objetivo es fuerte.
+〜ように tiene el matiz de hacer algo **con esfuerzo** para lograr el objetivo. También se usa para **pedir** algo, como en 息子が試験に受かるようにお祈りする。 (Rezo para que mi hijo apruebe el examen.)
+=== 10129 〜らしい（推量）
+Quizá 〜 / dicen que 〜
+Expresa una suposición, «quizá 〜», a partir de información que se ha visto u oído.
+=== 10051 〜予定だ
+Tener intención de 〜
+Se usa para hablar de un plan ya fijado. **También se puede usar cuando no interviene la voluntad del hablante.**
+1. Verbo + 予定です
+2. Sustantivo + の予定です
+=== 7227 〜出す
+① Indica el comienzo de una acción.
+② Indica un movimiento de dentro, o de un lugar oculto, hacia fuera.
+③ Indica que se crea o hace aparecer algo que no existía (creación).
+Palabras que suelen acompañarla con el sentido ①
+突然 (de repente), 急に (de pronto), いきなり (de golpe)
+1. Comienzo de una acción
+2. Movimiento de dentro, o de un lugar oculto, hacia fuera
+3. Creación
+Diferencia entre 〜始める y 〜出す
+① Las dos indican el comienzo de una acción, pero 〜出す no se puede usar en frases de voluntad.
+Pienso empezar a ir a una academia de conversación inglesa el año que viene. (incorrecta)
+Pienso empezar a ir a una academia de conversación inglesa el año que viene.
+② 出す tiene el matiz de que la acción empieza de repente; 始める, el de que empieza poco a poco.
+Se ha puesto a llover.
+Ha empezado a llover.
+=== 10549 〜必要がある
+Tener que 〜
+Significa que, para lograr un objetivo, hay que 〜.
+=== 8972 数量 + も
+Expresa que una cantidad es grande.
+Transmite sorpresa del hablante.
+=== 3144 〜ほうがいい
+Sirve para aconsejar a alguien que haga (o no haga) algo.
+Se usa para dar un consejo o una advertencia, porque, si no se hace así, pasará algo malo.
+=== 10396 （自動詞）ている
+Indica que continúa el estado resultante de algo que ocurrió antes del momento de hablar.
+Verbos intransitivos representativos
+開く (abrirse), 閉まる (cerrarse), 入る (entrar), 出る (salir), つく (encenderse), 消える (apagarse), 壊れる (romperse), 汚れる (ensuciarse), 落ちる (caerse), 沸く (hervir), 集まる (reunirse), 決まる (decidirse), 始まる (empezar)
+=== 6933 〜終わる
+Indica el final de una acción.
+No se puede usar con fenómenos naturales ni fisiológicos.
+Por ejemplo: 雨が降り終わる (terminar de llover) / 赤ん坊が泣き終わる (terminar de llorar un bebé)
+=== 7245 〜間
+Durante todo el tiempo de 〜
+Detrás de 間 va una acción que continúa o una palabra que expresa un estado.
+Diferencia entre 〜間 y 〜間に
+Detrás de 〜間 va algo que continúa; detrás de 〜間に, en cambio, va una acción que termina enseguida.
+Mientras mi hermano jugaba a un videojuego, estuve a su lado mirando todo el rato. (incorrecta)
+Mientras mi hermano jugaba a un videojuego, estuve a su lado mirando todo el rato.
+Mientras esté en Japón, quiero ver sumo.
+Mientras esté en Japón, quiero ver sumo. (incorrecta)\\→ Con 間, significaría que uno quiere ver sumo durante todo el tiempo que esté en Japón.
+=== 7088 〜間に
+Hacer … en el periodo de 〜.
+Nota: no es hacer 〜 todo el tiempo.
+Detrás de 間に no se pueden usar verbos ni expresiones de continuidad.
+**Uso incorrecto**
+Mientras mi hermano jugaba a un videojuego, estuve a su lado mirando todo el rato. (incorrecta)
+=== 10334 （形容詞）する
+Indica que se hace que algo cambie a un estado
+-
+=== 10359 （疑問詞）〜か
+Pregunta indirecta.
+Sirve para insertar dentro de una frase una pregunta que lleva interrogativo.
+=== 3009 AながらB
+Una misma persona hace a la vez dos cosas, A y B.
+En AながらB, B es la acción principal y A es una información adicional que dice cómo se hace B.
+Por eso, la siguiente conversación resulta rara.
+Empleado: Perdone, tengo que hablar con usted de algo importante.\\Jefe de sección: Vale. Pero ahora tengo una reunión con un cliente, así que ¿te importa si andamos hablando? (Lo correcto: 歩きながら話してもいいかな, ¿te importa si hablamos andando?)
+Además, en principio no se puede usar con verbos de acción instantánea, así que una frase como esta también es incorrecta.
+Me fui de casa mientras encendía la tele. (incorrecta)
+=== 9918 〜あとで
+Después de 〜
+Indica que la primera parte ocurre antes que la segunda.
+Diferencia entre 〜てから y 〜あとで
+-
+=== 9888 あまり〜ない
+Indica que el grado no es alto
+Nota: siempre se usa en forma negativa.
+=== 11377 〜から
+Se usa para dar un motivo o una causa.
+=== 10553 〜がいちばん
+Indica que algo tiene el grado más alto entre todo lo que se compara (tres cosas o más).
+Cuando solo se comparan dos cosas, se usa la estructura AはBより〜です.
+=== 10467 〜が欲しい
+Expresa un deseo o una esperanza del hablante.
+No puede expresar los deseos de una tercera persona (él, ella, etc.).
+Con un superior no se puede usar 〜欲しいですか (es de mala educación).
+=== 9358 ぜひ
+Recalca una petición o un deseo.
+① En principio no se usa con frases negativas.
+No vengas, por favor, sin falta. (incorrecta)
+② Como se usa para acciones de personas, no sirve para fenómenos naturales.
+Mañana es el festival deportivo, que odio, así que espero que llueva sin falta. (incorrecta)
+=== 10461 〜たい
+Expresa el deseo de hacer algo.
+Esta estructura no se puede usar para decir lo que quiere hacer una tercera persona (él, ella, etc.).
+Con un superior no se puede usar 〜たいですか (es de mala educación).
+Se conjuga como un adjetivo en い.
+→ 行きたいです / 行きたくないです / 行きたかったです / 行きたくなかったです
+=== 8206 〜たり〜たり
+Cita dos o tres ejemplos representativos entre varias cosas.
+También se puede usar con un solo たり.
+=== 10513 〜だけ
+Expresa limitación
+En inglés, «only» va delante del sustantivo («only N»); en japonés, en cambio, el sustantivo va delante: Nだけ.
+=== 13873 〜てから
+XてからY: primero se hace X y, cuando se ha terminado, se hace Y.
+Tiene el matiz de que, para que ocurra lo que dice la segunda frase, primero tiene que ocurrir lo que dice la primera.
+=== 7298 〜てはいけない
+Expresa prohibición o restricción.
+En la lengua hablada se dice ちゃいけない o じゃいけない.
+=== 6644 〜てもいいですか
+Se usa para pedir permiso
+のむ → のんでもいいですか
+たべる → たべてもいいですか
+みる → みてもいいですか
+=== 10368 〜でしょう（確認・同意）
+Sirve para confirmar algo con alguien o pedir que esté de acuerdo
+=== 9036 〜で（手段・方法）
+Expresa el medio o la manera.
+-
+=== 3976 〜とき
+Se usa en AときB para indicar con A el momento del estado o la acción de B.
+El tiempo del verbo de A (V1) no depende del tiempo de la oración principal, es decir, del verbo de B (V2). Por eso hay que tener cuidado: algunos estudiantes se equivocan al traducir desde el inglés.
+El tiempo de V1 depende de si ocurre antes o después que V2. Si V1 ocurre antes que V2, V1 va en pasado (forma た); si ocurre después, V1 va en presente (forma de diccionario).
+Verbo (forma de diccionario) + とき
+Verbo (forma ない) + とき
+Verbo (forma た) + とき
+Adjetivo en い + とき
+Adjetivo en な + な + とき
+Sustantivo + の + とき
+=== 10474 とても
+Expresa que el grado es grande.
+También se usa とっても, que es más enfático o informal.
+=== 10403 〜と思う
+Sirve para dar una opinión o decir lo que uno supone.
+=== 10589 どうやって
+Sirve para preguntar la manera.
+=== 10534 どんな
+① Sirve para preguntar cómo es una persona, una cosa o un lugar
+② Sirve para preguntar qué tipo o qué cosa concreta le gusta a alguien
+Ejemplos: preguntar cómo es algo
+Ejemplos: preguntar qué tipo o qué cosa concreta le gusta a alguien
+=== 3142 〜ないで
+Hacer B sin hacer A.
+のむ → のまないで
+たべる → たべないで
+みる → みないで
+=== 6640 〜ないでください
+Sirve para indicarle a alguien que no haga algo.
+のむ → のまないでください
+たべる → たべないでください
+みる → みないでください
+=== 9253 〜なくてもいい
+No hace falta 〜.
+=== 10425 〜なければならない
+Tener la obligación de 〜 / haber necesidad de 〜
+Para responder que no a la pregunta 〜なければなりませんか se usa la estructura 〜なくてもいいです.
+=== 6726 〜なる
+Expresa un cambio de estado. Algo cambia del estado A al estado B.
+=== 9057 〜は〜より・・・です
+Sirve para comparar dos cosas.
+=== 9895 〜はどうですか
+Se usa para preguntarle a alguien su opinión, su impresión, etc.
+=== 1058 〜ましょう
+① Sirve para invitar a alguien a hacer algo juntos («hagamos»)
+② También se usa para aceptar una invitación
+A: ¿Vamos a tomar algo esta noche?\\B: Vamos.
+=== 8998 〜ましょうか
+Sirve para ofrecer ayuda.
+=== 9899 〜ませんか
+Sirve para invitar a alguien
+Se usa mucho junto con 一緒に (juntos).
+=== 10540 もう〜した
+Expresa que una acción o un hecho ya se ha completado.
+Para responder a la pregunta もう〜ましたか？ que todavía no se ha completado, se dice いいえ、まだです o いいえ、まだ〜**ていません**.
+=== 10576 〜をください
+Expresa una petición.
+Se usa, por ejemplo, para pedir en un restaurante o al comprar en una tienda.
+=== 7018 〜前に
+Se usa para decir cuál de dos acciones se hace primero.
+No se puede usar con expresiones de tiempo sin número, como 昨日 (ayer), 今日 (hoy), 去年 (el año pasado), 今年 (este año) o 先月 (el mes pasado).
+=== 3057 〜方（かた）
+La manera de hacer 〜
+=== 9874 （目的）に行く / 来る / 帰る
+Expresa el objetivo de ir a ese lugar.
+1. Vにいきます
+2. Nにいきます

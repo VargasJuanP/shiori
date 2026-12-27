@@ -21,7 +21,7 @@ result matches the committed snapshot.
 
 | Source | A fresh clone gets it from |
 |---|---|
-| AIUEO, Bunpro, 文法 | Committed `extracted.json.gz`: the Anki packages were local exports and are no longer available |
+| AIUEO, Bunpro | Committed `extracted.json.gz`: the Anki packages were local exports and are no longer available |
 | DoJG v1.01, 毎日のんびり日本語教師 | aiko-tanaka/Grammar-Dictionaries at a pinned commit (GitHub raw) |
 | DOJG v2 | Committed: a local archive with no public download |
 | Donna Toki | A pinned public mirror on GitHub (raw) |
@@ -42,23 +42,13 @@ verified by digest) and drop its `url`, rather than letting the rebuild break.
 
 ## Local Anki decks (no longer available; their extractions are committed)
 
-The three packages below were local exports. They are gone, so each source
+The packages below were local exports. They are gone, so each source
 directory commits the extraction every release was built from
 (`extracted.json.gz`, pinned by the lock's `extraction` entry), and `make
 extract` uses it. To re-extract a source, put the package with the locked digest
 back in its directory.
 
-### 1. 文法.apkg  (`/home/skerraut/documents/文法.apkg`, 7.5 MB)
-- Notetype: `文法 Cloze`
-- 534 notes / 534 cards
-- Fields: 文型, 意味, 接続, JLPTレベル, 備考,
-  例文1..例文15 (Japanese example sentences, HTML with <strong> highlights),
-  AI丁寧度 (AI politeness/register tag), AI例文1, AI英訳1, AI例文2, AI英訳2 (AI-generated examples w/ English)
-- Rich human-written 意味/接続/備考 + up to 15 real example sentences per point.
-- NOTE: fields prefixed `AI…` are AI-generated — flag/segregate per user policy
-  (no LLM-generated content presented as authoritative dictionary fact; keep behind a labelled disclosure or drop).
-
-### 2. Bunpro Grammar Reference.apkg  (`/home/skerraut/Documents/Bunpro Grammar Reference.apkg`, 257 MB)
+### Bunpro Grammar Reference.apkg  (`/home/skerraut/Documents/Bunpro Grammar Reference.apkg`, 257 MB)
 - Notetype: `Bunpro Grammar Model Final V3`
 - 964 notes / 964 cards  (large — media-heavy, 14,885 zip members)
 - Fields: Grammar_Order, ID, Title, Meaning, JLPT, Structure, Nuance, Nuance_JP,
@@ -288,6 +278,8 @@ back in its directory.
 - Attach-only and publication-neutral, after Kurabete Joshi: 75 points join an existing point,
   49 are separate senses on existing pages and 16 create new points. Reviewed library merges
   list ことになった, たうえで, のようだ and たとしても with ことになる, 上で, ようだ and としても.
+- On the website every point of the transcription is one card in the book's order, 135 in
+  all (`scripts/layout_quartet.py`); three that explain no grammar are listed without one.
 
 ### とびら 文法ノート (Tobira)
 - Book: 『とびら：Gateway to Advanced Japanese — Learning through Content and Multimedia』,
@@ -301,6 +293,8 @@ back in its directory.
   are separate senses on existing pages and 48 create new points. Reviewed library merges
   list forms such as ことない, を中心とする and そう言えば with ことはない, を中心に and
   そういえば.
+- On the website every note is one card in the book's order, 247 in all
+  (`scripts/layout_tobira.py`).
 
 ### みんなの日本語 中級 文法解説 (Minna Chukyu)
 - Books: 『みんなの日本語 中級 I・II 翻訳・文法解説 英語版』, スリーエーネットワーク.
@@ -313,6 +307,8 @@ back in its directory.
   edition. In 中級 II a point's form is the words the book prints in bold.
 - Attach-only and publication-neutral, after Tobira: 101 points join an existing point, 82
   are separate senses on existing pages and 43 create new points.
+- On the website every point is one card in the books' order, 226 in all
+  (`scripts/layout_minna.py`).
 
 ### みんなの日本語 初級 文法解説 (Minna Shokyu)
 - Books: 『みんなの日本語 初級 I・II 翻訳・文法解説 スペイン語版』, スリーエーネットワーク.
@@ -327,6 +323,9 @@ back in its directory.
   extracted.
 - Attach-only and publication-neutral, after Minna Chukyu: 77 points join an existing point,
   100 are separate senses on existing pages and 65 create new points.
+- The website does show the points left out of the dictionaries: every one is a card in the
+  books' order, 253 in all (`scripts/layout_minna.py`); four (such as greetings) are listed
+  without a grammar.
 - Reviewed library merges for both books list forms such as じゃなくて, ってことだ, わけである
   and でしょうか with ではなくて, ということだ, わけだ and でしょう.
 

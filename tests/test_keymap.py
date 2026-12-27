@@ -460,15 +460,15 @@ def test_a_reading_silent_source_does_not_block_an_orthographic_fold() -> None:
     mixes reading-bearing and reading-silent rows. Treating "no reading" as
     disagreement meant any reading-less source joining the target bucket
     permanently blocked the fold: `や否や` split from `やいなや` the moment
-    bunpou/511 landed there beside donna_toki.
+    a reading-silent row landed there beside donna_toki.
 
     Asserted as the property (silence does not veto), not as the one pair.
     """
     accepted, _ = link_between(
         dojg=[record("や否や", "や否や", reading="やいなや", variants=("やいなや",))],
         donna_toki=[record("やいなや", "やいなや", reading="やいなや")],
-        # An absent reading normalizes to "" (verified on the real bunpou row).
-        bunpou=[record("511", "やいなや", reading="")],
+        # An absent reading normalizes to "" (verified on a real row).
+        minna_shokyu=[record("511", "やいなや", reading="")],
     )
     assert [link.reason for link in accepted] == ["reading-identity"]
 
@@ -516,7 +516,7 @@ def test_a_reading_silent_proposer_cannot_claim_a_multi_source_bucket() -> None:
     rows, _, _ = rows_of(
         dojg=[record("や否や", "や否や", reading="", variants=("やいなや",))],
         donna_toki=[record("やいなや", "やいなや", reading="やいなや")],
-        bunpou=[record("511", "やいなや", reading="")],
+        minna_shokyu=[record("511", "やいなや", reading="")],
     )
     proposer = next(r for r in rows if r.row_id.source == "dojg")
     others = {
@@ -669,7 +669,7 @@ def test_malformed_keymap_payloads_fail_closed(payload: object) -> None:
 #: only a partial corpus. Require the full set, and skip with a message naming
 #: exactly which sources are missing.
 CORPUS_SOURCES = (
-    "aiueo", "bunpou", "bunpro", "dojg", "donna_toki", "edewakaru",
+    "aiueo", "bunpro", "dojg", "donna_toki", "edewakaru",
     "hjgp", "hjgp_en", "imabi", "nihongo_net", "nihongo_no_mori", "nihongo_no_sensei",
     "kurabete", "ninjal_bunkei", "yokubi",
 )
@@ -723,23 +723,24 @@ def test_corpus_counts_are_pinned(corpus: dict[str, object]) -> None:
     # and 2) is attach-only and publication-neutral too: 140 grammar points; so is
     # tobira (とびら): 247 grammar points; minna_chukyu (みんなの日本語 中級): 226 and
     # minna_shokyu (みんなの日本語 初級, Spanish edition): 242.
-    assert report["corpus"]["rows"] == 12972
+    # 2026.12.27: the 文法 deck was removed: 534 rows fewer.
+    assert report["corpus"]["rows"] == 12438
     assert report["corpus"]["declaredAliasRows"] == 1453
     assert report["corpus"]["duplicateRowsCollapsed"] == 209
-    assert report["corpus"]["substantiveRows"] == 11310
-    assert report["tierA"]["bijectiveBuckets"] == 1314
-    assert report["tierA"]["refusedCollisionBuckets"] == 221
+    assert report["corpus"]["substantiveRows"] == 10776
+    assert report["tierA"]["bijectiveBuckets"] == 1282
+    assert report["tierA"]["refusedCollisionBuckets"] == 218
     assert report["tierB"]["accepted"] == 39
-    assert len(corpus["points"]) == 6699
+    assert len(corpus["points"]) == 6519
     by_source = report["attachOnly"]["bySource"]
-    assert by_source["kurabete"]["counts"] == {"joined": 222, "new": 49, "separate": 92}
-    assert by_source["nihongo_no_mori"]["counts"] == {"joined": 241, "new": 29, "separate": 105}
+    assert by_source["kurabete"]["counts"] == {"joined": 221, "new": 50, "separate": 92}
+    assert by_source["nihongo_no_mori"]["counts"] == {"joined": 241, "new": 30, "separate": 104}
     assert by_source["all_about_particles"]["counts"] == {"joined": 27, "separate": 42}
     assert by_source["kurabete_joshi"]["counts"] == {"joined": 21, "new": 21, "separate": 70}
     assert by_source["quartet"]["counts"] == {"joined": 75, "new": 16, "separate": 49}
     assert by_source["tobira"]["counts"] == {"joined": 149, "new": 48, "separate": 50}
-    assert by_source["minna_chukyu"]["counts"] == {"joined": 101, "new": 43, "separate": 82}
-    assert by_source["minna_shokyu"]["counts"] == {"joined": 77, "new": 65, "separate": 100}
+    assert by_source["minna_chukyu"]["counts"] == {"joined": 102, "new": 43, "separate": 81}
+    assert by_source["minna_shokyu"]["counts"] == {"joined": 76, "new": 66, "separate": 100}
 
 
 @pytestmark_corpus

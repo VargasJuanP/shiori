@@ -1,0 +1,215 @@
+# Spanish for the 絵でわかる日本語 lines that no translated record has (reviewed 2026-12-26).
+# <line of the post, without spaces>	<Spanish>	[corrected Japanese, for a typo of the post]
+# "<Japanese> — <Spanish>" marks an example. "=" keeps the Japanese; "-" drops the line (blog code).
+②パーティーに来るかどうかにかからわず、連絡するようにしてね	* Vengas o no a la fiesta, avísame.	②パーティーに来るかどうかにかかわらず、連絡するようにしてね
+⑥このカフェは曜日にかからわず、いつもお客さんがたくさんいる	* Esta cafetería siempre tiene muchos clientes, sea el día de la semana que sea.	⑥このカフェは曜日にかかわらず、いつもお客さんがたくさんいる
+＊「年が近い」は「年齢が同じくらい」という意味	* 「年が近い」 significa «tener más o menos la misma edad».
+→転んだことで、スマホを壊してしまった	* Al caerme, rompí el móvil.
+「Aには無理がある」は「Aすることができない」「Aは難しい」という意味の文型です。Aを実現させるのは不可能だと言いたい時や、現実的ではないと言いたい時に使われます。	「Aには無理がある」 es un patrón que significa 「Aすることができない」 (no se puede hacer A) o 「Aは難しい」 (A es difícil). Se usa cuando quieres decir que es imposible hacer realidad A o que A no es realista.
+→一人で全部食べることはできないよ	* No puedes comértelo todo tú solo.
+→その計画は実行することができないと思います	* Creo que ese plan no se puede llevar a cabo.
+→この仕事を今日中に終わらせるのは難しい	* Es difícil terminar este trabajo hoy mismo.
+→彼のアイデアは採用することができない	* No podemos adoptar su idea.
+⑤そのうそには無理がありますね	* Esa mentira no se sostiene, ¿eh?
+→そのうそは信じることはできません	* No puedo creer esa mentira.
+→そのうそは現実的ではありませんね	* Esa mentira no es realista, ¿eh?
+「〜には無理がある」は会話でも使われますので覚えておきましょう😊	「〜には無理がある」 también se usa en la conversación, así que apréndelo😊
+【「無理」がつく文型】	【Patrones con 「無理」】
+B：いいえ、歩いて行けますので、ご心配には及びません	* B: No, puedo ir andando, así que no hace falta que se preocupe.
+「〜を余儀なくさせる」と混乱しやすい文型に「〜を余儀なくさせる」があります。どちらも書き言葉で、会話で使われることはほとんどありませんがN１の文型として区別して覚えておきましょう。	Hay un patrón que se confunde con facilidad con 「〜を余儀なくされる」: 「〜を余儀なくさせる」. Los dos son propios de la lengua escrita y casi no se usan en la conversación, pero apréndelos por separado como patrones del N1.	「〜を余儀なくされる」と混乱しやすい文型に「〜を余儀なくさせる」があります。どちらも書き言葉で、会話で使われることはほとんどありませんがN１の文型として区別して覚えておきましょう。
+「AあってのB」は「AがあるからBが成立する」「Aがあるから、Bが可能になる」という意味を表す文型です。「Aがなかったら、Bは成立しない」「AにはBが絶対に必要だ」ということを強調して言う場合によく使われます😊また「〜あってのこと」「〜あってのもの」という形もよく使われます。	「AあってのB」 es un patrón que significa 「AがあるからBが成立する」 (B existe porque existe A) o 「Aがあるから、Bが可能になる」 (B es posible gracias a A). Se usa mucho para recalcar que 「Aがなかったら、Bは成立しない」 (sin A, B no existiría) o que 「BにはAが絶対に必要だ」 (A es imprescindible para B)😊 También son frecuentes las formas 「〜あってのこと」 y 「〜あってのもの」.	「AあってのB」は「AがあるからBが成立する」「Aがあるから、Bが可能になる」という意味を表す文型です。「Aがなかったら、Bは成立しない」「BにはAが絶対に必要だ」ということを強調して言う場合によく使われます😊また「〜あってのこと」「〜あってのもの」という形もよく使われます。
+先生：いいですよ	* Profesor: Claro.
+「〜をものともせずに」は「〜に負けないで」「〜を気にしないで」という意味の文型です。「困難なことや大変なことがあっても、それを問題にしないでがんばっている」と言いたい時に使います。「〇〇さんは、〜に負けないでがんばっている」という意味で、他人ががんばっていることを褒める時に使用する文型ですので、話し手自身のことには使えません😦	「〜をものともせずに」 es un patrón que significa 「〜に負けないで」 (sin dejarse vencer por 〜) o 「〜を気にしないで」 (sin preocuparse por 〜). Se usa cuando quieres decir que alguien se esfuerza sin que le frenen las dificultades. Sirve para elogiar el esfuerzo de otra persona, con el sentido de 「〇〇さんは、〜に負けないでがんばっている」 (〇〇 se esfuerza sin dejarse vencer por 〜), así que se considera difícil usarlo para hablar de uno mismo (otros diccionarios también admiten ejemplos en primera persona)😦	「〜をものともせずに」は「〜に負けないで」「〜を気にしないで」という意味の文型です。「困難なことや大変なことがあっても、それを問題にしないでがんばっている」と言いたい時に使います。「〇〇さんは、〜に負けないでがんばっている」という意味で、他人ががんばっていることを褒める時に使用する文型ですので、話し手自身のことには使いにくいとされます（他の辞書は一人称の例も認めます）😦
+③山田くんは授業が始まるなり寝てしまった	* Yamada se quedó dormido nada más empezar la clase.
+→山田くんは授業が始まるとすぐに寝てしまった	* Yamada se quedó dormido en cuanto empezó la clase.
+また、前と後ろの主語は同じでなければいけません😨	Además, el sujeto de la parte de delante y el de la parte de detrás tienen que ser el mismo😨
+＊「ずぶ濡れ」とは「服などがすごく濡れてしまう」という意味です	* 「ずぶ濡れ」 significa que la ropa, etc., queda completamente empapada.
+すごくつらい	Es durísimo.
+言葉では表現できない	No se puede expresar con palabras.
+今さら引き下がれない	A estas alturas ya no se puede dar marcha atrás.
+「〜あげく」は「長い間〜した結果、〜した」「いろいろ〜した結果〜した」という意味を表す文型です。「〜あげく」はよくない結果になったことに使います😮長い間〜をして迷惑だった時や疲れてしまったと言いたい時などにもよく使われます。「〜あげく」「〜あげくに」は同じ意味です。	「〜あげく」 es un patrón que significa 「長い間〜した結果、〜した」 (después de hacer 〜 durante mucho tiempo, acabó…) o 「いろいろ〜した結果〜した」 (después de hacer 〜 de muchas maneras, acabó…). 「〜あげく」 se usa cuando el resultado no fue bueno😮 También se usa mucho cuando hacer 〜 durante mucho tiempo resultó una molestia o cuando quieres decir que acabaste cansado. 「〜あげく」 y 「〜あげくに」 significan lo mismo.
+③忙しくて、休もうに休めない	* Estoy tan ocupado que, aunque quiera descansar, no puedo.
+→忙しくて、休もうと思っても休めない	* Estoy ocupado y no puedo descansar aunque quiera.
+「〜が早いか」は「〜すると、すぐに…した」というように、２つの動作がほとんど同時に起こったことを表す文型ですので、後ろには「意志動詞」がきます。ですから、自然現象や状態の発生などに使うと不自然になります😨	「〜が早いか」 es un patrón que expresa que dos acciones ocurrieron casi al mismo tiempo, como 「〜すると、すぐに…した」 (en cuanto 〜, enseguida…), así que detrás va un «verbo volitivo». Por eso no suena natural si se usa con fenómenos de la naturaleza, la aparición de un estado, etc.😨
+「〜ねば・〜ねばならない・〜ねばならぬ」は動詞の「ない形」につきますが、例文①のように「する」の時は不規則変化になりますので気をつけましょう😨	「〜ねば・〜ねばならない・〜ねばならぬ」 se une a la «forma ない» del verbo, pero ten cuidado, porque con 「する」 cambia de manera irregular, como en el ejemplo ①😨
+❌する→しねば・しねばならない・しねばならぬ	=
+⭕️する→せねば・せねばならない・せねばならぬ	=
+N１の文型は会話で使うことが少ないものもたくさんありますが、テスト用としてしっかりと覚えておいてください😄	Muchos de los patrones del N1 se usan poco en la conversación, pero apréndetelos bien para el examen😄
+①母：わぁ！１００点じゃない！	* Madre: ¡Guau! ¡Pero si es un 100!
+娘：すごいでしょう〜？	* Hija: ¿A que es genial?
+母：うん、がんばったね！	* Madre: Sí, ¡cuánto te has esforzado!
+娘：急いだとしても、もう間に合わないよ〜	* Hija: Aunque me dé prisa, ya no llego a tiempo.
+【A】カキを食べていない	* 【A】 No ha comido ostras.
+【B】カキが苦手なんだろう	* 【B】 Será que no le gustan las ostras.
+・〜向けだ。	=
+B：そうかな〜	* B: ¿Tú crees?
+一部商品を例外として、全ての商品が半額になっております	* Todos los productos están a mitad de precio, con la excepción de algunos.	→一部商品を例外として、全ての商品が半額になっております
+B：５年間英語を勉強してきたにしては下手ですね	* B: Para haber estudiado inglés durante cinco años, se le da mal, ¿no?
+B：うん！	* B: ¡Sí!
+「〜を通して・〜を通じて」は［手段・仲介・経由］を表す文型です。「〜を手段として・〜で」「〜が仲介者（ちゅうかいしゃ）となって」「〜を経由して」という意味で使われます。「仲介者」とは「紹介する人」のことです。「〜を通して」は「〜に通じて」にチェンジすることができます😊	「〜を通して・〜を通じて」 es un patrón que expresa ［medio, mediación o paso por un lugar］. Se usa con los significados de 「〜を手段として・〜で」 (usando 〜 como medio; con 〜), 「〜が仲介者となって」 (con 〜 como intermediario) y 「〜を経由して」 (pasando por 〜). 「仲介者」 (ちゅうかいしゃ, intermediario) es «la persona que presenta a otras». 「〜を通して」 se puede cambiar por 「〜を通じて」😊	「〜を通して・〜を通じて」は［手段・仲介・経由］を表す文型です。「〜を手段として・〜で」「〜が仲介者（ちゅうかいしゃ）となって」「〜を経由して」という意味で使われます。「仲介者」とは「紹介する人」のことです。「〜を通して」は「〜を通じて」にチェンジすることができます😊
+❌私は英語が話しかねない	* ❌ (No se dice así.)
+B：すごいね〜	* B: ¡Qué increíble!
+日本人というだけで、ちゃんと敬語が使えるとは限らない	* No por el simple hecho de ser japonés se sabe usar bien el lenguaje honorífico.
+［「〜みたい」の形］①〜みたいだ。②〜みたいに＋動詞・形容詞③〜みたいだ＋名詞この「〜みたいだ」は【比況・比喩】を表す「〜ようだ」にチェンジできます。しかし、前に名詞がきた場合は「名詞＋のようだ」「名詞＋みたいだ」というように、「〜みたいだ」には「の」が入りませんので気をつけましょう😨	［Formas de 「〜みたい」］ ① 〜みたいだ。 ② 〜みたいに＋verbo o adjetivo ③ 〜みたいな＋sustantivo. Este 「〜みたいだ」 se puede cambiar por el 「〜ようだ」 que expresa 【comparación o metáfora】. Pero ten cuidado: cuando delante hay un sustantivo se dice 「sustantivo＋のようだ」 y 「sustantivo＋みたいだ」; es decir, 「〜みたいだ」 no lleva 「の」😨	［「〜みたい」の形］①〜みたいだ。②〜みたいに＋動詞・形容詞③〜みたいな＋名詞　この「〜みたいだ」は【比況・比喩】を表す「〜ようだ」にチェンジできます。しかし、前に名詞がきた場合は「名詞＋のようだ」「名詞＋みたいだ」というように、「〜みたいだ」には「の」が入りませんので気をつけましょう😨
+②日本語を教えるかわりに、英語を教えもらった	* A cambio de enseñarle japonés, me enseñó inglés.	②日本語を教えるかわりに、英語を教えてもらった
+①もっとちゃんと勉強しておくんだった	* Tendría que haber estudiado mejor.
+→もっとちゃんと勉強しておけばよかった	* Ojalá hubiera estudiado mejor.
+⑤学生の時に留学するんだった	* Tendría que haber estudiado en el extranjero cuando era estudiante.
+→学生の時に留学すればよかった	* Ojalá hubiera estudiado en el extranjero cuando era estudiante.
+③〜向けだ。	=
+当然のことですが、同時進行動作を表す「〜ながら」を「〜つつ」にチェンジすることはできません😅日本語能力試験を受ける人はしっかりと区別をして覚えておきましょう。	Como es natural, el 「〜ながら」 que expresa acciones simultáneas no se puede cambiar por 「〜つつ」😅 Si vas a presentarte al JLPT, apréndetelos bien por separado.
+③コンビニへ行くのついでに、友達にマンガを返しに行った	* Aprovechando que iba a la tienda, fui a devolverle el manga a mi amigo.	③コンビニへ行くついでに、友達にマンガを返しに行った
+→コンビニへ行く機会を使って、友達にマンガを返しに行った	* Aproveché la ocasión de ir a la tienda para devolverle el manga a mi amigo.
+②お母さんは私を心配するあまりが、毎日電話をかけてくる	* Mi madre se preocupa tanto por mí que me llama todos los días.	②お母さんは私を心配するあまり、毎日電話をかけてくる
+→お母さんはとても私を心配しているので、毎日電話をかけてくる	* Como mi madre se preocupa mucho por mí, me llama todos los días.
+この文法は動詞の「ない形」の「ない」をとって使用するものですが、例文④⑤のように「する」の場合は「しざるをえない」ではなく「せざるをえない」というようになります😊	Esta gramática se usa quitando el 「ない」 de la «forma ない» del verbo, pero con 「する」, como en los ejemplos ④ y ⑤, no se dice 「しざるをえない」, sino 「せざるをえない」😊
+❌先生に言われたら、しざるをえないよ	* ❌ (No se dice así.)
+この文型に似たものはまだいくつかありますので、また次回説明しますね😉	Todavía hay algunos patrones parecidos a este; los explicaré la próxima vez😉
+「〜ことにする」は自分で決めたことに使いますから「可能形」や「受身形」には使用できません😉	「〜ことにする」 se usa para lo que uno mismo ha decidido, así que no se puede usar con la «forma potencial» ni con la «forma pasiva»😉
+【「こと」シリーズ】	【Serie 「こと」】
+〜こと（命令）	〜こと (orden)
+〜ことか	=
+〜ことから	=
+〜ことがある	=
+〜ことができる（可能）	〜ことができる (posibilidad)
+〜ことができる（能力）	〜ことができる (capacidad)
+〜ことこの上ない	=
+〜ことだ・〜ないことだ	=
+〜ことだから	=
+〜ことだし	=
+〜ことで（Nのことで）	=
+〜こととて	=
+〜ことなしに	=
+〜ことなく	=
+〜ことに	=
+〜ことにしている	=
+〜ことには	=
+〜ことは〜が①（形容詞・名詞）	〜ことは〜が ① (adjetivos y sustantivos)
+〜ことは〜が②（動詞）	〜ことは〜が ② (verbos)
+〜ことはない	=
+〜ことはならない	=
+〜たことがある（経験）	〜たことがある (experiencia)
+〜だこと！	=
+（〜は）〜てのこと	=
+〜ても〜すぎることはない	=
+〜ということだ	=
+〜とのことだ	=
+〜ないこともない	=
+〜ないことには	=
+〜なかったことがある	=
+「〜んじゃないか」「〜じゃないか」と最後に「か」がつくと、男言葉になります。女性は使用できませんので気をつけてください😉	Si al final se añade 「か」, como en 「〜んじゃないか」 y 「〜じゃないか」, pasa a ser lenguaje masculino. Las mujeres no pueden usarlo, así que ten cuidado😉
+「中級文法（N２〜N３）」カテゴリの最新記事	-
+<%for(vari=0,l=articles.length;i<l;i++){%><%if(i>=rows)break;%>	-
+<li><ahref="<%=articles[i].permalink%>"><%=articles[i].title%></a></li>	-
+<%}%>	-
+(function(){	-
+RelatedArticles.load('ldblog_related_articles_f4a76541','5419032');	-
+})();	-
+「〜を見せる」は「AにBを見せる」「BにAを見せる」の形で使われ、「AにBが見えるようにする」という意味になります。「A」には人やグループなどを表すものが入ります。	「〜を見せる」 se usa con las formas 「AにBを見せる」 y 「BをAに見せる」, y significa «hacer que A pueda ver B» (「AにBが見えるようにする」). 「A」 es una persona, un grupo, etc.	「〜を見せる」は「AにBを見せる」「BをAに見せる」の形で使われ、「AにBが見えるようにする」という意味になります。「A」には人やグループなどを表すものが入ります。
+B：うん。雪が降るかもしれないわね	* B: Sí. Puede que nieve.
+息子：は〜い	* Hijo: ¡Vaaale!
+B：あ、ごめんね…	* B: Ah, perdona…
+「Aにする」は「Aの状態に変える」という意味の文型です。「A」には形容詞が入ります。［い形容詞］は「Aくする」になり、［な形容詞］は「Aになる」になります。	「Aにする」 es un patrón que significa «cambiar al estado A» (「Aの状態に変える」). En 「A」 va un adjetivo. Con ［adjetivos い］ es 「Aくする」 y con ［adjetivos な］ es 「Aにする」.	「Aにする」は「Aの状態に変える」という意味の文型です。「A」には形容詞が入ります。［い形容詞］は「Aくする」になり、［な形容詞］は「Aにする」になります。
+「V辞＋に行く」は、日常会話（にちじょうかいわ）でもよく使いますので復習しておきましょう😉	「V辞＋に行く」 también se usa mucho en la conversación diaria (日常会話, にちじょうかいわ), así que repásalo😉
+レストランで注文する時	Al pedir en un restaurante
+お店で何かを買う時	Al comprar algo en una tienda
+＊「貸し借り」とは、お金を貸したり借りたりすることです	* 「貸し借り」 es prestar y pedir prestado dinero.
+店長：いいよ。お大事にね	* Gerente: De acuerdo. Que te mejores.
+娘：は〜い	* Hija: ¡Vaaale!
+B：いいよ〜	* B: Claro.
+彼女：うん、わかった	* Novia: Vale, de acuerdo.
+A：じゃあ、一緒に行こう〜	* A: Entonces, ¡vamos juntos!
+B：ありがとうございます	* B: Muchas gracias.
+B：うん	* B: Sí.
+A：梅干しは？	* A: ¿Y umeboshi?
+B：食べることができるよ	* B: Puedo comerlo.
+A：すごいね〜	* A: ¡Qué increíble!
+B：でもカキは食べることができないの…	* B: Pero ostras no puedo comer…
+②このカレーは辛すぎで、食べられない	* Este curry es demasiado picante y no puedo comérmelo.	②このカレーは辛すぎて、食べられない
+また、例文④のように「〜てくる」は【過去→現在】を表します。つまり「〜てくる」は「過去→現在」、「〜ていく」は「現在→過去」ということですね😊（復習：〜ということだ）	Además, como en el ejemplo ④, 「〜てくる」 expresa 【pasado → presente】. Es decir, 「〜てくる」 es «pasado → presente» y 「〜ていく」 es «presente → futuro»😊 (Repaso: 〜ということだ)	また、例文④のように「〜てくる」は【過去→現在】を表します。つまり「〜てくる」は「過去→現在」、「〜ていく」は「現在→未来」ということですね😊（復習：〜ということだ）
+彼女：そうね	* Novia: Es verdad.
+また、受身形を使う場合は「〜思いをさせる」となると覚えておきましょう😉	Además, recuerda que, si se usa la forma causativa, es 「〜思いをさせる」😉	また、使役形を使う場合は「〜思いをさせる」となると覚えておきましょう😉
+＊「世」とは「世の中」のことです	* 「世」 es 「世の中」 (el mundo, la sociedad).
+【いったい＋疑問表現】	【いったい＋expresión interrogativa】
+【だいたい（数量）】	【だいたい (cantidad)】
+【だいたい（大部分）】	【だいたい (la mayor parte)】
+【だいたい（非難）】	【だいたい (reproche)】
+【情報源】山田くん	* 【Fuente de la información】 Yamada
+「〜め」を「い形容詞」に使う場合は「ーい＋め」となりますが、１音節のものの場合（辞書形にした時に２文字になるもの）は「い」をとらずに「め」をつけます😮	Cuando 「〜め」 se usa con un «adjetivo い», se quita la 「い」 y se añade 「め」, pero si la raíz tiene una sola sílaba (los que en la forma de diccionario tienen dos letras), se añade 「め」 sin quitar la 「い」😮	「〜め」を「い形容詞」に使う場合は「ー̶い＋め」となりますが、１音節のものの場合（辞書形にした時に２文字になるもの）は「い」をとらずに「め」をつけます😮
+濃	=
+⭕️濃いめ	* ⭕️ tirando a fuerte, cargado
+❌濃め	=
+また、「いい」「よい」には使えないと覚えておきましょう😨	Recuerda también que no se puede usar con 「いい」 ni 「よい」😨
+❌いいめ	=
+❌いめ	=
+❌よいめ	=
+❌よめ	=
+「〜め」はほとんど決まったものに使われますので、聞いたり見たりしながら自然に使えるようになるといいですね😉	「〜め」 se usa casi siempre con palabras fijas, así que lo ideal es que lo vayas usando con naturalidad a medida que lo oyes y lo ves😉
+「もう＋否定的表現（ひていてきひょうげん）」は「これ以上〜するのは〜だ」という意味を表す文型です。これは「これ以上〜の状態を続けることはできない」と言いたい時に使用します。後ろには「嫌だ」「無理だ」などの否定的表現を使います😊	「もう＋expresión negativa」 (否定的表現, ひていてきひょうげん) es un patrón que significa 「これ以上〜するのは〜だ」 (hacer 〜 más es 〜). Se usa cuando quieres decir que ya no se puede seguir en el estado de 〜. Detrás se usan expresiones negativas como 「嫌だ」 (no quiero) o 「無理だ」 (es imposible)😊
+［よく使われる否定表現］	［Expresiones negativas frecuentes］
+・嫌だ	* no quiero, me disgusta
+・やめて	* para ya
+・やめたい	* quiero dejarlo
+・やめなさい（・やめろ）	* deja de hacerlo
+・無理だ	* es imposible
+・限界だ	* he llegado al límite
+・たえられない	* no lo soporto
+・我慢できないなど	* no aguanto más, etc.
+【上級レベルの人へ】	【Para quienes tienen nivel avanzado】
+「もう＋否定表現」の１つとして、「もうたくさんだ」という表現があります。これは「これ以上我慢できない」という意味で使われます😮	Una de las formas de 「もう＋expresión negativa」 es la expresión 「もうたくさんだ」. Se usa con el significado de 「これ以上我慢できない」 (no aguanto más)😮
+文句ばっかり…もうたくさん！	* No haces más que quejarte… ¡Ya basta!
+→文句ばっかり言うわね…もう我慢できないわ！	* No haces más que quejarte… ¡Ya no lo aguanto!
+「もうたくさん」は「いいかげんにしろ！」と同じくらい、相手の行動に対してイライラしたり、怒ったりしている時に使いますので、使用するときは気をつけましょう😀	「もうたくさん」 se usa cuando el comportamiento de la otra persona te irrita o te enfada tanto como para decir 「いいかげんにしろ！」 (¡ya está bien!), así que ten cuidado al usarlo😀
+「もう＋否定表現」は会話でもよく使いますので、ドラマやアニメなどでも聞く機会が多いと思います😉	「もう＋expresión negativa」 también se usa mucho en la conversación, así que seguro que lo oirás a menudo en series y anime😉
+「もういい」	=
+「〜だけに」は「〜だけあって」と一緒に覚えておくといいと思います😊	Creo que conviene aprender 「〜だけに」 junto con 「〜だけあって」😊
+→あなた以外に頼める人はいなかったの	* → No tenía a nadie más que a ti a quien pedírselo.
+「Aを除いて〜ない」は「A以外に、〜できる人はいない」「A以外にふさわしいものはない」という意味の文型です。「A」を高く評価する文型で、「A以外に適当な［人・もの・こと］はない」「Aのほかに、同じくらいすばらしい［人・もの・こと］はない」と言いたい時に使われます。「〜を除いて、ほかに〜ない」という形もよく使われます。	「Aを除いて〜ない」 es un patrón que significa 「A以外に、〜できる人はいない」 (nadie más que A puede 〜) o 「A以外にふさわしいものはない」 (no hay nada adecuado aparte de A). Valora mucho a 「A」 y se usa cuando quieres decir que no hay otra ［persona o cosa］ adecuada aparte de A, o que no hay otra igual de buena. También se usa mucho la forma 「〜を除いて、ほかに〜ない」.
+こんなに歌が上手な歌手は、彼女を除いていないわ	* No hay ninguna cantante que cante tan bien aparte de ella.
+＝こんなに歌が上手な歌手は、彼女を除いてほかにいないわ	* = No hay ninguna otra cantante que cante tan bien aparte de ella.
+類似文型に「〜をおいて」がありますので、一緒に覚えておきましょう。	Hay un patrón parecido, 「〜をおいて」, así que apréndelos juntos.
+⑥店員：今から１５分間、タイムサービスでステーキが半額です！	* Dependiente: ¡Durante los próximos quince minutos, los filetes están a mitad de precio en la oferta relámpago!
+娘：お母さん、ステーキが安いみたいだよ！！！	* Hija: ¡Mamá, parece que los filetes están baratos!
+母：そうね、買いに行きましょう！	* Madre: Sí, ¡vamos a comprar!
+「〜みたいだ」は「〜の感じがする」という意味で使われる文型です。これは【五感推量（ごかんすいりょう）】を表す「〜ようだ」の口語的文型です。【五感推量の「〜ようだ」】とチェンジすることができます😊「〜ようだ」と同じように、【五感】を使って推量・判断している時に使われます。例文によっては、どの五感を使って判断したのかはっきりしない場合もよくあります😮	「〜みたいだ」 es un patrón que se usa con el significado de 「〜の感じがする」 (da la sensación de 〜). Es la forma coloquial del 「〜ようだ」 que expresa una 【conjetura a partir de los cinco sentidos】 (五感推量, ごかんすいりょう), y se puede cambiar por ese 「〜ようだ」😊 Igual que 「〜ようだ」, se usa cuando se conjetura o se juzga algo con los 【cinco sentidos】. Según el ejemplo, muchas veces no está claro con cuál de ellos se ha juzgado😮
+（復習：〜ようだ（五感推量））（復習：〜によって（区別））［五感］視覚→「見て」判断嗅覚→「嗅いで」判断味覚→「食べて」判断	(Repaso: 〜ようだ（五感推量）) (Repaso: 〜によって（区別）) ［Los cinco sentidos］ vista (視覚) → se juzga «viendo»; olfato (嗅覚) → se juzga «oliendo»; gusto (味覚) → se juzga «comiendo»	（復習：〜ようだ（五感推量））（復習：〜によって（区別））［五感］視覚→「見て」判断　嗅覚→「嗅いで」判断　味覚→「食べて」判断
+触覚→「触って」判断	tacto (触覚) → se juzga «tocando»
+聴覚→「聞いて」判断	oído (聴覚) → se juzga «escuchando»
+⑤日本語能力試験（にほんごのうりょくしけん）に合格できるように、毎日勉強します	* Estudio todos los días para poder aprobar el JLPT.
+「〜ように」は「目的」を表す文型です。「無意志動詞の辞書形・ない形」「動詞の可能形」に使われます。「できる・わかる・見える・聞こえる」などの状態動詞（じょうたいどうし）によく使われます😮「AようにB」の形で、「A」には【目的】や【目標】が入り、「B」には「目的を達成しよう！」という意志動作が入ります😊	「〜ように」 es un patrón que expresa «finalidad». Se usa con la forma de diccionario o la forma ない de los verbos no volitivos y con la forma potencial de los verbos. Es muy frecuente con verbos de estado (状態動詞, じょうたいどうし) como 「できる・わかる・見える・聞こえる」😮 En la forma 「AようにB」, 「A」 es la 【finalidad】 o la 【meta】 y 「B」 es una acción voluntaria para alcanzarla😊
+→妹は若いから、オールをしてもどうもないようだ	* → Como mi hermana menor es joven, parece que no le pasa nada aunque pase la noche en vela.
+「〜だけに」は「〜だから当然〜」「〜にふさわしい程度・能力・価値あって〜」という意味で使われる文型です。「〜だけに」は、ほとんどの場合「価値」や「能力」について【いい評価】をする時に使われます😊また、この「〜だけに」は「〜だけあって」にチェンジすることができます😮（復習：〜だけあって・〜だけのことはあって）	「〜だけに」 es un patrón que se usa con el significado de 「〜だから当然〜」 (como es 〜, es natural que 〜) o 「〜にふさわしい程度・能力・価値があって〜」 (con un nivel, una capacidad o un valor acordes con 〜). 「〜だけに」 se usa casi siempre para hacer una 【buena valoración】 del valor o la capacidad de algo😊 Además, este 「〜だけに」 se puede cambiar por 「〜だけあって」😮 (Repaso: 〜だけあって・〜だけのことはあって)
+＝人気ラーメン店と言われるだけあって、お客さんがたくさん並んでいる	* = No en vano dicen que es un local de ramen popular: hay muchos clientes haciendo cola.
+②お母さんがパンを焼いているみたいだ【嗅覚】パンのにおいがしたので「パンを焼いている」と思った③妹が泣いているみたいだ【聴覚】妹が泣いている声が聞こえたので「泣いている」と思った④明日は雨が降るみたいだ【視覚】ニュースを見て「明日は雨が降る」と思った【聴覚】ニュースを聞いて「明日は雨が降る」と思った⑤あのラーメン屋さんは人気があるみたいだ【視覚】ラーメン屋さんの前に人がたくさん並んでいるのを見て「人気がある」と思った【聴覚】友達に「人気があるんだよ」と聞いて「人気がある」と思った＊この例文だけでは【視覚】を使ったのか【聴覚】使ったのかはわかりません	* Parece que mamá está haciendo pan.\n【Olfato】 Olía a pan, así que pensé que lo estaba haciendo.\n\nParece que mi hermana pequeña está llorando.\n【Oído】 Oí su llanto, así que pensé que estaba llorando.\n\nParece que mañana va a llover.\n【Vista】 Vi las noticias y pensé que mañana llovería.\n【Oído】 Oí las noticias y pensé que mañana llovería.\n\nParece que ese local de ramen es popular.\n【Vista】 Vi a mucha gente haciendo cola delante y pensé que era popular.\n【Oído】 Un amigo me dijo que era popular y lo pensé.\n* Solo con este ejemplo no se sabe si se usó la 【vista】 o el 【oído】.	②お母さんがパンを焼いている**みたいだ**\n【嗅覚】パンの**においがした**ので「パンを焼いている」と思った\n\n③妹が泣いている**みたいだ**\n【聴覚】妹が泣いている声が**聞こえた**ので「泣いている」と思った\n\n④明日は雨が降る**みたいだ**\n【視覚】ニュースを**見て**「明日は雨が降る」と思った\n【聴覚】ニュースを**聞いて**「明日は雨が降る」と思った\n\n⑤あのラーメン屋さんは人気がある**みたいだ**\n【視覚】ラーメン屋さんの前に人がたくさん並んでいるのを**見て**「人気がある」と思った\n【聴覚】友達に「人気があるんだよ」と**聞いて**「人気がある」と思った\n＊この例文だけでは【視覚】を使ったのか【聴覚】使ったのかはわかりません
+⑥店員：今から１５分間、タイムサービスでステーキが半額です！娘：お母さん、ステーキが安いみたいだよ！！！【聴覚】「ステーキが半額」と聞いて「安い」と思った	* Dependiente: ¡Durante los próximos quince minutos, los filetes están a mitad de precio en la oferta relámpago!\nHija: ¡Mamá, parece que los filetes están baratos!\n【Oído】 Oyó «los filetes están a mitad de precio» y pensó que estaban baratos.	⑥店員：今から１５分間、タイムサービスでステーキが半額です！\n娘：お母さん、ステーキが安い**みたいだ**よ！！！\n【聴覚】「ステーキが半額」と**聞いて**「安い」と思った
+【視覚】他のお客さんがステーキを買いに行くのを見て「安い」と思った	* 【Vista】 Vio que otros clientes iban a comprar filetes y pensó que estaban baratos.
+＊この例文では【聴覚】を使ったのか【視覚】使ったのかはわかりません	* * En este ejemplo no se sabe si se usó el 【oído】 o la 【vista】.
+日常会話では「〜ようだ」よりも「〜みたいだ」の方がよく使われます。とても大切な文型ですので、「〜ようだ」と一緒にしっかりと覚えておきましょう😉	En la conversación diaria se usa más 「〜みたいだ」 que 「〜ようだ」. Es un patrón muy importante, así que apréndelo bien junto con 「〜ようだ」😉
+【関連文法】	【Gramática relacionada】
+［目的・目標］テストの日を忘れない	* 【Finalidad, meta】 no olvidar la fecha del examen
+［意志動作］書いておく	* 【Acción voluntaria】 apuntarlo
+［目的・目標］１００点を取る	* 【Finalidad, meta】 sacar un 100
+［意志動作］勉強する	* 【Acción voluntaria】 estudiar
+［目的・目標］寝ない	* 【Finalidad, meta】 no dormirse
+［意志動作］コーヒーを飲む	* 【Acción voluntaria】 tomar café
+また、目的の「〜ように」は「A（前の文）」と「B（後ろの文）」の主語は同じではなくてもOKです😮［例］	Además, con el 「〜ように」 de finalidad, el sujeto de «A (la oración de delante)» y el de «B (la de detrás)» no tienen por qué ser el mismo😮 ［Ejemplo］
+【Aの主語】みんな	* 【Sujeto de A】 todos
+【Bの主語】私	* 【Sujeto de B】 yo
+【Aの主語】娘	* 【Sujeto de A】 mi hija
+【Bの主語】私（お母さん・お父さん）	* 【Sujeto de B】 yo (la madre o el padre)
+【Aの主語】私	* 【Sujeto de A】 yo
+【Bの主語】あなた	* 【Sujeto de B】 tú
+③（私が）ちゃんとわかるように説明してちょうだい！	* ¡Explícamelo de manera que (yo) lo entienda bien!
+「〜よう」を使う文型はとてもたくさんあります😨１つ１つ区別をして覚えておきましょう。また、目的を表す「〜ために」と一緒に覚えておくといいと思います😉	Hay muchísimos patrones que usan 「〜よう」😨 Apréndelos distinguiéndolos uno por uno. Además, conviene aprenderlo junto con el 「〜ために」 que expresa finalidad😉
+①テストの日を忘れないように、書いておく	* Lo apunto para no olvidar la fecha del examen.
+②１００点が取れるようにがんばって勉強する	* Estudio mucho para poder sacar un 100.
+③寝ないように、コーヒーを飲む	* Tomo café para no dormirme.
+①みんなに見えるように、（私は）大きく書きます	* (Yo) escribo en grande para que todos lo vean.
+②娘がしっかり勉強するように、（私は）いい辞書を買ってあげた	* (Yo) le compré a mi hija un buen diccionario para que estudiara en serio.
+若気に至りとはいえ、あの時は大変失礼なことを言ってしまい申し訳ありませんでした	* Aunque fuera cosa de la juventud, siento mucho haberle dicho algo tan grosero en aquel momento.	若気の至り**とはいえ**、あの時は大変失礼なことを言ってしまい申し訳ありませんでした
+動詞［た形］＋のを契機にとして	Verbo［forma た］＋のを契機として	動詞［た形］＋のを契機として
+→イベントを行うの前に、一言あいさつをさせていただきます	* → Antes de celebrar el evento, permítanme decir unas palabras.	→イベントを行う前に、一言あいさつをさせていただきます
+・〜向きの＋名詞	〜向きの＋sustantivo
+・〜向きに＋動詞	〜向きに＋verbo
+⭕️先生に言われたら、せざるをえないよ	* ⭕️ Si me lo dice el profesor, no me queda más remedio que hacerlo.
+〜ことになっている	=

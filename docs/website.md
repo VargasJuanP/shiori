@@ -34,7 +34,7 @@ model in CI. Enable GitHub Pages with **GitHub Actions** as its source. Pushes t
 1. Run `make acquire`. It downloads every source input pinned by
    `data/sources/*/SOURCE.lock.json` that is not committed, from the URL its lock
    records, and verifies its digest (see `SOURCES.md`, "Rebuilding from this
-   repository"). The three Anki packages are no longer available, so extraction
+   repository"). The two Anki packages are no longer available, so extraction
    copies their committed `extracted.json.gz`. To re-extract one, put the
    package with the locked digest in its source directory.
 2. Run `make all` to extract, align, merge and validate the complete corpus.
@@ -106,7 +106,7 @@ through each page's disclosure or switch to the original edition.
 `make` (or `make release`) builds both full editions from the committed snapshot
 and verifies the release. `website/data/release.json` pins the exact archive and
 index bytes. Verification also reads every committed IMABI file through its
-digest lock, accounts for every lesson, checks all 17 sources, validates both
+digest lock, accounts for every lesson, checks all 20 sources, validates both
 archives against the pinned Yomitan schemas, and checks every article link and
 heading in both editions.
 

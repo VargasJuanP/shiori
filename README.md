@@ -17,13 +17,13 @@ website changes are added in this repository.
 3. Select the downloaded ZIP
 
 You can also [browse the grammar library (Shiori)](https://vargasjuanp.github.io/shiori/)
-use the [English website](https://vargasjuanp.github.io/shiori/en/) or the [Spanish website](https://vargasjuanp.github.io/shiori/es/).
+or use the [Spanish website](https://vargasjuanp.github.io/shiori/es/).
 Every dictionary entry links to its page, with all contributing explanations and
 examples. Search by grammar, reading or meaning, and filter by JLPT level or source.
 絵でわかる日本語's illustrations and DoJG's diagrams are shown on the website and in
 the dictionary popup.
 
-Japanese popup lookup covers **all 10,455 source records** across the 17 sources.
+Japanese popup lookup covers **all 10,776 source records** across the 20 sources.
 Grammar notation such as `Nらしい` is indexed under its Japanese text (`らしい`),
 with kana aliases and conjugation support for known endings. Reference articles
 use Japanese topic names. See [lookup coverage and examples](docs/lookup-coverage.md).
@@ -59,7 +59,6 @@ Every grammar point shows a compact card with progressive disclosure — click t
 | Donna Toki | どんなときどう使う 日本語表現文型辞典 | EN/JA | "When and How to Use" expression pattern dictionary |
 | 日本語教師 | 毎日のんびり日本語教師 | JA/ZH | Grammar explanations for Japanese teachers |
 | Bunpro | Bunpro Grammar Reference | EN | SRS-based grammar reference |
-| 文法 | 文法 | JA | Personal grammar Anki deck |
 | IMABI | IMABI | EN | Comprehensive Japanese grammar lessons (modern + classical) |
 | Yokubi | Yokubi | EN | The Common Grammar Guide (yoku.bi) |
 | AIUEO | AIUEO JLPT Grammar | EN/JA | 761 grammar records with 3,805 bilingual examples from the AIUEO Anki deck |
@@ -70,7 +69,7 @@ Every grammar point shows a compact card with progressive disclosure — click t
 
 ### What makes this different from installing them separately?
 
-- **Single lookup**: one dictionary, one card per grammar point — not 17 separate popups
+- **Single lookup**: one dictionary, one card per grammar point — not 20 separate popups
 - **Merged entries**: when multiple sources describe the same grammar point, their contributions are merged into one card with per-source attribution
 - **Deduplication**: the keymap stage aligns entries across sources so you don't see the same point repeated
 - **Progressive disclosure**: compact by default, expand any source's details on demand
@@ -84,7 +83,7 @@ pip install .
 make
 ```
 
-The default build recreates **both full 17-source editions** from the committed
+The default build recreates **both full 20-source editions** from the committed
 corpus and English translation cache, checks their pinned asset digests, and
 verifies every dictionary-to-article link. It needs no source downloads, Anki
 exports, scraper access or model credentials. The ZIPs, update indexes and
@@ -120,7 +119,7 @@ pinned commit, and 絵でわかる日本語's illustrated edition from Google Dr
 other input is committed: IMABI's pages, NINJAL's CC BY 4.0 database,
 くらべてわかる's archive, the DOJG v2 archive, 日本語の森's transcription handoff,
 HJGP EN, the scraped 日本語NET banks, and the extracted
-records of the three Anki decks (AIUEO, Bunpro, 文法), whose packages are no
+records of the two Anki decks (AIUEO, Bunpro), whose packages are no
 longer available. See [SOURCES.md](SOURCES.md#rebuilding-from-this-repository).
 
 `make verify-rebuild` does all of this in a temporary export of the committed

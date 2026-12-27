@@ -1,0 +1,495 @@
+# Each lesson of IMABI, in the order of its table of contents, and the grammar points it explains (reviewed).
+# page | grammar, grammar…    (# title)
+29: 日本語  # Introduction to Japanese
+53: 母音 | 発音  # Pronunciation I: Vowels
+59: 発音 | 子音  # Pronunciation II: Consonants
+63: アクセント | 無声化  # Pronunciation III: Pitch Accent & Devoicing
+65: ひらがな  # Hiragana　ひらがな
+67: カタカナ  # Katakana　カタカナ
+69: 仮名遣い | 四つ仮名  # Kana III: Orthography　仮名遣い
+71: 漢字 | 部首  # Kanji Intro I　漢字入門①
+73: 漢字 | 音読み | 訓読み | 送り仮名 | 当て字  # Kanji Intro II　漢字入門②
+76: 名詞 | 代名詞  # Nouns and Pronouns　名詞と代名詞
+79: だ | じゃない | ではない  # The Copula Verb だ
+81: でした | です | ではありません | ではありませんでした  # Copular Sentences II
+83: が  # The Subject Marker が
+85: は  # The Particle は I: The Topic/Contrast Marker
+87: かった | くない | くなかった | くないです | くありません | い形容詞  # Adjectives　形容詞
+89: である | な | な形容詞  # Adjectival Nouns I　形容動詞①
+91: を | 自他動詞  # The Particle を I
+93: た | ない | ます | 一段動詞 | ました | なかった  # Ichidan Verbs　一段活用動詞
+95: た | ない | ます | ました | なかった | 五段動詞  # Godan Verbs　五段活用動詞
+97: くる | する  # The Verbs する & 来る
+99: か  # The Particle か I: Basic Questions
+101: か | ませんか | ないのか | じゃないですか  # The Particle か W/ The Negative
+103: が  # The Object Marker が
+105: も  # The Particle も I: Also/Too
+107: あの | あれ | この | これ | その | それ  # こそあど I: This & That
+109: ら | これら | それら | あれら | こいつ | そいつ | あいつ  # Kosoado II: These & Those
+111: あそこ | ここ | そこ  # Kosoado こそあど III: Here & There
+159: と  # The Parallel/Case Particle と
+137: の  # The Attributive Marker の
+139: に  # The Locational Marker に
+141: へ  # The Particle へ
+143: で  # The Particle で I
+147: ある | いる | とある  # The Existential Verbs ある & いる
+124: て | くて  # The Conjunctive Particle て I: The Affirmative
+145: て  # The Final Particle て
+1219: ないで | なくて | なくてもいい  # The Negative て形: ～なくて & ～ないで
+149: ている | ないでいる | ずにいる  # The Progressive/Continued State: ～ている
+151: てある  # ～てある
+1642: 数字  # Sino-Japanese Numbers
+135: つ  # Native Numbers & The Counter ～つ
+133: 人 | 円 | 冊 | 課 | 歩 | 枚 | 匹 | 頭 | 足 | 台 | 階 | 年齢 | 杯 | 本 | 個  # Counters with Sino-Japanese Numbers I
+306: 点 | 名 | 羽 | 部 | 戸 | 発 | 軒 | 人前 | 丁 | 泊 | 通 | 尾 | 巻 | 隻 | 錠  # Counters With Sino-Japanese Numbers II
+304: 文字 | クラス | 品 | 桁 | 切れ | 玉 | 房 | 株 | 袋 | 箱 | 棟 | 組み | 皿 | 束 | 駅  # Counters W/ Native Numbers I
+201: 時間表現  # Deictic Time
+217: 年 | 日付 | 時刻  # Non-Deictic Time I
+2074: 時間表現  # Non-Deictic Time II: Determiners
+2224: 時間表現  # Non-Deictic Time III: Context-Dependent Words
+197: 日 | 週間 | ヶ月 | 年  # Time Counters I: ～日・週間・ヶ月・ 年
+199: 分 | 時間 | 秒 | 晩 | 夜  # TIME COUNTERS II: ～時間・分・秒・晩・夜
+1688: 度 | 回 | 遍 | いちど  # Counters for Frequency: ～度・回・遍
+1983: かつて | たものだ  # Used To: ～たものだ& かつて
+215: とき  # When: 時
+237: ころ  # When II: ～頃
+211: 前 | 直前 | まえに  # Before: ～前
+213: あと | てから | のち  # After I: あと, のち, & ～てから
+232: 間  # While I: ～間
+235: うち | うちが | うちに | ないうちに | うちは  # While II: ～うち
+154: 職業  # Occupation
+157: 地理  # World Geography
+113: 挨拶  # Greeting Phrases 挨拶の表現
+115: はい | はあ | ええ | うん  # Yes Phrases
+118: いいえ | いえ | いや | 否 | ううん  # No Phrases
+181: から  # The Starting Point Marker から
+183: まで | までに  # The Particle まで
+9840: を  # The Transition Marker を
+185: 副詞 | もう | もっと  # Adverbs
+187: 連用形 | 副詞  # Adverbs from Adjectives
+189: いい  # よい・いい
+191: ノ形容詞 | な形容詞  # Adjectival Nouns II: No-Adjectival Nouns
+209: 連体修飾 | い形容詞 | な形容詞  # Adnominal Adjectives: /i/ vs /na/
+219: 自他動詞  # Transitive & Intransitive Verb Pairs
+193: 多い | 少ない  # 多い & 少ない
+195: おなじ  # 同じ
+163: こちら | そちら | あちら  # こそあど IV: こちら, そちら, & あちら
+230: そういう | そんな | どんな | こんな | あんな | こういう | ああいう | どういう  # こそあど V: んな, ～いう風な, Etc.
+221: と  # The Citation Particle と
+3526: と | に | ようにする | にする | になる  # The Result Markers に & と
+161: と | に  # The Standard Markers に & と
+3561: に  # The Purpose Marker に
+249: 出す | 出る | 始める  # Start to I: ～始める & ～出す
+165: いつ | どこ | なぜ | なに | だれ  # Interrogatives I
+167: か | かどうか | のか | だか  # The Particle か III: Indirect Question
+263: も  # The Particle も II
+203: から | ので  # The Conjunctive Particles から & ので
+205: のに  # The Particle のに
+261: だけ  # The Particle だけ
+223: でも  # The Particle でも
+225: や  # The Parallel Particle や
+438: など | なんか  # The Particle など・なんか
+227: し  # The Particle し
+239: あげる | くださる | くれる | もらう  # Giving Verbs
+241: てもいい | て結構だ | ても大丈夫だ | なくてもいい  # Permission
+243: が | けど  # The Conjunctive Particles が & けれど
+245: ね | よ | よね  # The Final Particles よ & ね
+247: と | な  # 語尾 II: な & と
+5406: かかる | かける  # Start to II: ～かける & ～かかる
+251: やむ | 終わる | おえる  # End: ～終わる・終える, ～やむ
+255: られる | 可能形  # Potential I: The Potential Form
+257: できる  # Potential II: できる
+259: 代名詞  # Pronouns II
+300: てあげる | てくれる | てもらう  # ～てあげる, ～てくれる, & ～てもらう
+265: 方  # The Non-Question “How”: ～方(かた)
+267: いくら | どう | いかが  # Interrogatives II: The Question “How”
+269: か | でも | も | 疑問詞  # Interrogatives III: With Particles
+271: の  # The Particle の II
+273: で  # The Particle で II
+277: たち | ども | ら | がた  # Pluralization
+279: たち  # Pluralization II: ～たち
+253: おきに | ごとに | 毎  # 毎～, ～ごとに, & ～おきに
+275: かもしれない  # Might: かもしれない
+302: しる | わかる  # 知る VS 分かる
+308: てほしい | ほしい  # Wanting Something: ほしい
+2984: たい  # Personal Desire: ～たい
+310: がる  # The Auxiliary Verb ～がる
+3033: たい | たいものだ | てもらいたい | ていただきたい | たいところだ  # ～たい w/Other Grammar
+312: たり  # The Particle たり
+314: こと | の | もの  # Nominalizers: の, こと, & もの
+316: ことがある | ことがない | こととする | こととなる | ことにしている | ことにする | ことになる | ことはない | こともある  # Expressions with こと
+7485: のだ  # The Scope Marker ～のだ
+9904: のだ  # The Mood Marker ～のだ
+318: ながら  # The Particle ながら I: Simultaneous Action
+320: 挨拶  # Greetings II　挨拶表現②
+322: 着る | かぶる | 履く | 脱ぐ  # The Verbs for “To Wear” & “To Take Off”
+324: 遊ぶ | ふざける | 遊戯する | プレイする | 演じる  # The Verbs for “To Play”
+326: 値段  # To Cost: Money Terminology
+410: やすい  # Easy I: ～やすい
+328: にくい  # Difficult I: ～にくい
+330: すぎる | に過ぎる  # Too: ～すぎる
+332: つづける | 続く  # The Verbs 続く ＆ 続ける
+500: が | ようにする | ようになる | を  # Object Marking: が VS を
+502: 気  # Idioms I: 気
+504: 元気  # How to Use 元気
+529: する  # Suru Verbs
+334: しか | ほか  # Shika & Hoka
+336: たら | と | なら | ば  # The Conditionals
+338: たら | ば  # Conditional Phrases
+340: も  # The Particle も III
+342: てはいけない | てはだめだ | てはならない  # Must Not
+344: ないといけない | なくてはならない | なければならない  # Must
+346: いけない | わけにはいかない | いかない  # Ikanai/ikenai
+348: 方位 | 方向  # Directions
+350: 急ぐ  # The Verb 急ぐ
+386: ていく | てくる  # ～ていく & ～てくる
+388: に越したことはない | ほうがいい  # Best That
+390: てしまう  # ～てしまう
+392: ておく  # Advanced Preparation: ～ておく
+426: ため  # ～ために I: In order to…
+428: ため  # Due to
+430: ように  # So that
+432: とおり  # ～とおりに
+434: てみせる | てみる  # Trying
+446: みたいだ | ようだ  # Similarity
+11842: ようにする | ようになる | なくなる  # ～ようになる& ～ようにする
+2403: らしい | らしからぬ  # The Auxiliary ～らしい
+6763: っぽい  # The Suffix ～っぽい
+448: そうだ | てそうだ  # Seem: ～そうだ
+450: そうだ  # Hearsay: ～そうだ
+454: いちばん | 最も  # The Superlative
+456: な | 命令形  # The Imperative
+352: に  # Agent Marker Ni
+354: られる | 受身  # The Passive
+415: 受身  # The Passive II: 不可抗力の受身
+356: から | に  # ニ格 VS カラ格
+358: させる  # The Causative I: ～させる & ～せる
+360: させられる  # Causative-Passive
+362: ましょう | ましょうか | よう | ようと思う | う  # The Volition Form: ～（よ）う
+12635: だろう | でしょう | だろうに  # The Auxiliaries だろう・でしょう
+13085: とか  # The Particle とか
+440: なんて  # The Particle なんて
+442: くらい | ほど  # The Particles ほど & くらい
+444: より  # The Particle より
+492: あるいは | それとも | または  # Or
+478: 中  # During/Throughout
+436: ようとしている | ようとする | ようにする  # Try II
+12522: ことこの上ない | ことに | ことには | ことは | ということだ | ないことには  # Phrasal こと
+364: 家族  # Family
+412: さん | 様 | ちゃん  # Honorifics I: 敬称 I:  ～さん, ～様, Etc.
+417: 敬称 | 先生  # Honorifics II: Standalone 敬称
+368: 敬語  # Honorifics III: Nouns
+370: でございます | 敬語  # Honorifics IV: Adjectives & The Copula
+372: られる | 敬語  # Honorifics V: Light Keigo
+374: くださる | させていただく | なさる | 敬語  # Honorifics VI: Regular Verbs
+376: いらっしゃる | おいでになる | 敬語  # Honorifics VII: Irregular Verbs I
+775: になります  # Honorifics: ｛と・に｝【なります・なっております】
+777: のほう  # Honorifics: ～のほう
+120: ありがとう  # Expressions of Gratitude　感謝の表現
+122: すみません | 失礼します | お詫び  # Expressions of Apology　お詫びの言葉
+378: いつ | なに  # What & When
+380: だれ | どこ | どちら | どなた | どいつ  # Who & Where
+382: どうして | なぜ | なんで | なにゆえ  # Why
+384: いずれ | どちら | どっち | どれ | ほうが  # Which
+452: という | ということ | というもの  # ～という, ～ということ, & ～というもの
+458: むく | 向き | 向け  # Direction Intransitives + を: 向く
+207: くせに  # Criticizing: くせに・くせして
+460: 忘れる | 直す | まちがえる | あやまる | 直る | 違える | 違う  # Fix/Error: ～忘れる, ～直す, ～間違える, & ～誤る
+463: きる | 合う | 合わせる | なれる  # Used to/together…
+13112: あがる | 上げる  # ～上がる & ～上げる
+465: あまり | 呼応の副詞 | まだ | 全然  # Adverbs III
+494: さ | み | 名詞化  # Adjective Nominalization
+496: く | 名詞化  # Adjective Nominalization II
+9427: め  # The Affix ～め
+531: 化  # The Suffix -Ka　接尾辞の「～化」
+506: 接続詞  # Conjunctions
+508: 否 | 未 | 無 | 非 | 不  # Negative Prefixes
+4488: 概数 | 助数詞  # Counters w/ Approximations
+510: なに | 幾 | 数 | 半 | 余り  # Prefixes/Suffixes w/ Counters
+512: へた | 上手 | 得意 | 苦手  # Good/Bad At
+514: 好き | 大好き | 愛する  # Like & Love
+516: 嫌い | 嫌う | 憎い  # Hate
+518: 年齢  # Old
+520: さすが | やはり  # やはり & さすが
+522: せっかく | わざわざ  # The Adverbs せっかく & わざわざ
+524: せめて  # The Adverb せめて
+527: 慣用句  # Idioms II: Phrases
+468: 擬声語 | 擬音語  # Onomatopoeia (擬声語) I: 擬音語 I
+474: 擬声語 | 鳴き声  # Onomatopoeia II
+476: 擬態語 | 擬情語  # Onomatopoeia III
+480: 体  # The Body
+483: 色  # Colors I　色の表現、その一
+485: 真 | 色  # Colors II　　色の表現、その二
+487: 食べ物  # Food
+490: 天文  # Astronomy: The Planets & More
+470: 植物 | 動物 | 生物  # Plants & Animals
+535: について | に関して | をめぐって  # About
+11821: だけあって | だけに | だけのことはあって  # だけに・だけ（のことは）あって
+575: 感動詞  # Interjections
+539: てある  # ～てある w/ を
+6727: ぜ | ぞ  # The Final Particles ぞ & ぜ
+7011: さ  # The Final Particle さ
+541: い | かしら | かな | が | け | じゃん | たら  # 語尾 III
+11972: こと | ことか | ことだ  # The Final Particle こと
+3478: てよ | だわ | かしら  # てよ・だわ言葉
+543: て  # The Particle て III
+545: なくもない | も | ようともする | たり  # The Particle も IV
+547: も  # The Particle も V: Adverb Intensifier「も」による副詞の取り立て形
+16635: たつもりで | つもり | つもりだった  # Planning: ～つもりだ
+549: はずだ  # Should: ～はずだ
+16596: べき | べきだった | べきではない | べきではなかった  # Obligation: ～べきだ
+552: ずつ | わりで  # ずつ & わりで
+554: ず  # The Auxiliary Verb ～ず I
+6906: ない  # The Intensifier ～ない
+556: 自体 | 自分 | 自己 | 自ら | 自ずから | 己 | 各々  # Reflexive Pronouns
+558: 目 | 番目 | 回目 | 第 | 序数  # Ordinal Numbers
+560: 基 | 滴 | 票 | 件 | 行 | 画 | 種類 | 脚 | 着 | 膳 | 貫 | 対 | 男 | 女  # Counters VIII
+562: 形容詞語幹 | 複合語  # Adjectives VI: Compounds
+564: ヶ月 | ヶ | ヶ所 | ヶ年 | ヶ条 | ヶ国  # Counters with ヶ・ヵ
+566: 体 | 慣用句 | 諺  # The Body II: Idioms and Proverbs
+569: です  # The Grammaticality of ～です
+12050: だ  # Copula Ellipsis 「だ」の省略
+12344: だの | だか | だとか  # だか & だの
+577: 命令形 | 連用形 | 連体形 | 未然形 | 終止形 | 已然形  # The Bases
+580: 連用形  # 連用形　→　Noun
+582: 連用中止形  # 連用中止形
+584: た | 時制  # Tense I: The Auxiliary Verb -TA
+586: 非過去形 | 時制  # Tense II: The Morpheme -RU/U
+588: ては  # ～ては
+590: のみ | のみならず  # The Particle のみ
+592: からこそ | こそ | てこそ | ばこそ  # The Particle こそ
+537: ならまだしも | しも | なきにしもあらず | をしも  # The Particle しも
+594: わけだ  # わけだ
+596: わけがない | わけではない | わけにはいかない  # わけではない, わけがない, わけにはいかない
+598: ながら | ながらに | ながらも  # The Particle ながら II: ながら（も）& ながらに（して）
+600: に決まっている | に相違ない | に違いない  # No doubt that
+602: に則って | に即して | に基づいて | に沿って | をもとに | を踏まえて  # Based on
+605: てからというもの | てこのかた | て以来  # ～てからというもの, ～て以来, & ～てこのかた
+607: 場合 | に備えて  # Circumstance: 場合 & ～に備えて
+609: たびに | につけ | 都度  # Whenever II: ～度に, ～都度,　& ～につけ
+6329: 隙に | まに  # While III: ～隙に & ～間（ま）に
+611: こととする | ことにする | する | としたことが | としたら | とすると | とすれば | ようにする  # The Supplementary Verb する
+613: に対して  # ～に対して
+615: いう | 開く | 限る | 閉じる | 伴う | 張る | 自他動詞  # Intransitive & Transitive: Part 1
+617: 吹く | 巻く | 運ぶ | 催す | 結ぶ | 頼る | 自他動詞  # Intransitive & Transitive: Part II
+619: として | としては | にとって | にとっては  # Standpoint: として（は） VS にとって（は）
+621: を通して | を通じて  # Through: を通じて & を通して
+623: にかけて | にわたって  # Span: ～にかけて & にわたって
+625: によって | によらず | によると  # ～によって
+627: ざるを得ない | やむを得ない  # ～ざるを得ない & やむを得ない
+629: 使役 | 自他動詞  # Causative Form Issues
+632: 受身 | 決まる | 定まる | 自他動詞  # Intransitive vs Passive
+634: 捕まる | 自受動詞 | 見つかる | 自他動詞  # Intransitive-Passive Verbs
+636: 他受動詞 | 自他動詞  # Transitive-Passive
+638: さえ | すら | だに  # The Particles さえ, すら, & だに
+654: において  # ～において・における
+656: かいもなく | ことなく | ないことには | なくして | なし | なしでは | なしには | なき  # Negative Patterns
+662: ならでは | をおいて | を除いて  # Exception
+664: ずにはいられない  # Can’t Help I
+666: てしかたがない | てたまらない | てならない | てやまない | にたえない | にたえる  # Can’t Help II
+668: ずにはおかない | ずにはすまない | ないではおかない | をよぎなくさせる | を余儀なくされる | を禁じ得ない  # Can’t Help III
+670: よい  # Easy II: ～よい
+713: がたい | づらい  # Difficult II: ～がたい & ～づらい
+715: する | 増す | 働く | 引く | 自他動詞  # Intransitive & Transitive: Part 3
+717: 自他動詞  # Intransitive & Transitive: Part 4
+719: 漢語動詞 | 自他動詞  # Intransitive & Transitive: Part V (Sino-Japanese Verbs)
+721: とは限らない | に限って | に限らない | を限りに | 限り | 限りでは  # Limit
+724: にくわえて | にとどまらず | はおろか | はもちろん | はもとより | もさることながら | ともあれ  # Addition
+9543: と  # The Quotative Particle と III
+728: まい | まいか | まいとする | まじき | でもあるまい | こともあるまい | のではあるまい | あろうことかあるまいことか | ではあるまいか  # Negative Volition: ～まい
+1021: たろう | ましょう | よう | う | なかろう  # Suppositional ～（よ）う w/ Adjectives & Verbs
+12800: ようが | ようと | かろうが | まいが | まいと  # Whether/No Matter… Or…:   V1 ～（よ）う｛が・と｝V1＋～まい｛が・と｝
+12931: ものなら | ようにも | ようものなら  # ～（よ）うにも & ～（よ）うものなら
+178: だ | である | です  # Copula Verb Variants
+571: い形容詞  # Adjectives VIII: Sound Changes
+573: 連体形 | ナル形容動詞 | タル形容動詞  # Adjectives IX: Old Bases
+730: かと思うと | とおもうと | とたん | なり | や | やいなや | 次第  # As soon as
+732: ところ | ところで | ところが | ところを  # Combination Particles with ところ
+734: いか | いがい | いご | 以上 | 以内 | 以前 | 以来 | 以降 | 以遠 | 以往  # 以 Adverbial Nouns
+736: まま | もと | 思いきや  # Circumstance
+738: あげく | た末 | 上で | 始末だ | 結果  # Result
+740: ないまでも | にひきかえ | にもまして | に反して | に比べて | とひきかえに  # Compare/Contrast
+742: とともに | にこたえて | にしたがって | につれて | にともなって | に応じた  # As (change)
+744: てまで | ないまでも | にまで | まで | までして | までもない  # The Particle まで II
+747: ての | あっての  # ～ての
+749: もの | もので | ものか | ものを  # Combination Particles with もの
+751: ばかり  # Combination Particles with ばかり
+753: たって | だって | って  # The Particles って, たって, & だって
+755: からある | からする | からの  # The Particle から II: ～からある, ～からの, & ～からする
+757: かえる | 変わる | 終わる | おえる | まちがえる | 間違う | 自他動詞  # Transitivity VII
+760: 喜ぶ | 負ける | 当たる | 怒る | 自他動詞  # Transitivity VIII
+762: 垂らす | 垂れる | 気づく | 生きる | 触る | 触れる | 自他動詞  # Transitivity IX
+765: 畳語  # Reduplication: Nouns
+767: 畳語 | い形容詞  # Reduplication: Adjectives
+769: 畳語 | な形容詞  # Reduplication: Adjectival Nouns
+771: 副詞 | 畳語  # Reduplication: Adverbs
+773: 込む  # 込む
+779: える | られる  # Spontaneity: ～（ら）れる & ～える
+781: 可能形 | あたう  # Potential III
+784: どころ  # The Particle どころ
+786: となく | とは  # と Combination Particles I: となく & とは
+788: とあって | とあれば | といった | といって | とも  # と Combination Particles II
+790: というと | といえば | といったら  # “When it Comes to…” I:というと, といえば, & といったら
+792: となると  # When it Comes to II “When it Comes to…” II:となると, となったら, & となれば
+794: ったら | ってば  # ～ったら & ～ってば
+796: といい | といわず  # Whether it be…or…: ～といい & ～といわず
+798: ときたひには | ときたら | ときては | とくると | ときている | とくれば  # ”When it Comes to…” III:と｛きたら・きては・くると・きた日には・きている（ものだ）・くれば｝
+801: ということは | というのに | というのは | とはいえ | というものの | といいながら  # と Combination Particles IV
+660: える | かねない | かねる | きれる | 得ない | 得る  # Potential IV
+681: にしては | わりに  # Considering…: わりに（は） & にしては
+683: にかかわらず | にもかかわらず | を問わず  # Disregard I
+685: いかんにかかわらず | いかんによらず | によらず | いかんをとわず  # Disregard II
+687: をものともせず | を押して | を顧みず  # Disregard III
+711: もかまわず | をよそに | にかまわず | にもめげず  # Disregard IV
+804: にあたって | にめんして | に臨んで | に際して | の上で | を前にして | を控えて | 上で | 先立って | 折に | 際  # Occasion
+806: に値する | に及ぶ | に足る | に依存  # Worth and Extent
+808: 上 | 分  # Nominal Phrases I
+810: を中心に  # Centering: ～を中心に（して）
+812: 相応 | 代り | 経由  # Nominal Phrases II
+814: の極み | の至り | 至極 | 万一 | ゆかり  # Nominal Phrases III
+816: つつ | ながら | つつある  # Simultaneous Action II: The Particle つつ (VS ながら)
+819: ぬきの | ぬく | を抜きにして | ぬきで  # The Verb 抜く
+821: せいで | にかこつけて  # Fault: ～せいで & ～にかこつけて
+823: といったところだ | に至るまで | をはじめ | をはじめとして | をもって | を皮切りに  # Defining Parameter
+855: べからざる | べからず | べき | べく | べくして | べくもない | べし | ざるべし  # Phrases Made w/ the Bases of ～べきだ
+862: かかる | かける  # The Verbs かかる & かける
+865: かえって | くらいなら | というより | ましだ | むしろ | よりむしろ  # Rather
+867: はんたいに | 一方 | 反面 | 逆に  # Opposite: 逆に, 反対に, 反面, & 一方（で）
+870: をかねて | 先立って | かねて | かねがね | 前もって  # Beforehand: かねて, かねがね, 前もって, 先立って, Etc.
+872: なおさら | ましてや | 言うまでもない | いわんや | もってのほか | 当然  # To Say Nothing Of: ましてや, いわんや, もってのほか, 尚更, 言うまでもない, 当然
+875: いくら | たとえ | どんなに | どれだけ | かりに  # No Matter If: たとえ・いくら・どれだけ・どんなに
+979: とりわけ | 殊に | 特に | 就中 | 殊更 | 別に  # Adverbs for “Especially”
+982: あえて | 強いて | 押して | 達て  # Dare To: 強いて, 敢えて, 押して, & 達て
+984: 一旦  # The Adverbial Noun 一旦
+988: が早いか | きらいがある | そばから | たが最後  # Tendency
+990: かたがた | かたわら | がてら | ついでに  # Incidental
+4399: に  # The Parallel Particle に
+992: に  # The Particle に III: The Conjunctive に
+4429: に  # The Intensifier Particle に
+17017: や  # The Interjectory/Final/Adverbial Particle や
+986: こそあど | かく  # こそあど VI: Older Expressions
+825: 副詞  # 4 Morae Adverbs
+828: 相槌  # Aizuchi
+994: 思しい | 思わしい  # 思しい & 思わしい
+996: きり | なり | やら  # The Particles やら, なり, & きり
+999: 連体詞  # 連体詞
+1001: くとも | ずとも | たりとも | といえども | とも | ども | ようと | ようとも  # The Particles ども, とも, & たりとも
+1003: てたまる  # ～てたまる
+1005: きっかけ | をきっかけに | 契機  # Opportunity
+838: ごとき | さながら | しかず  # Similarity II
+1093: がために | んがために  # ～ために III: ～んがために & ～がために
+841: 九九  # Reading the 九九
+843: 小数 | 分数  # Decimals & Fractions
+845: 単位  # Numbers X: Measurements
+847: 大字 | 数字  # Large Numbers & 大字
+849: そびれる | 損なう | 残す | 漏らす | 逃す  # Miss out
+830: こなす | つく | つくす | 付ける | 果てる | 果たす | 立てる | 立つ  # More Endings I
+1012: 捲る | 返す | 通す | 返る | 殴る | 腐る  # More Endings II
+1015: あがる | 上げる | 下がる | 下げる | 入る | 入れる | 出る | 回す | 回る | 落ちる | 落とす | 渡る | 渡す | おりる | おろす  # Locational
+1019: こける | さす | 倦む | 倦ねる | 逸れる | 成す | 古す  # Final Endings
+1023: ら抜き言葉  # ら抜き言葉
+1025: かす  # The Causative III: ～かす
+1027: さ入れ言葉  # /sa/ Insertion　さ入れ言葉
+1029: なに  # Prefixes
+1069: 接尾辞  # Native Suffixes I
+1071: 接尾辞  # Native Suffixes II
+1074: 接尾辞  # Native Suffixes III
+1076: がかる | つく | びる | ぶる | めく | 張る | 立つ | 接尾辞 | ぐむ | さびる | 染みる | づく | づける | ばむ | めかす | やく | らぐ  # Native Suffixes IV
+1078: らか | やか  # The Adjectival Affix ～か
+1081: らぐ  # The Verbal Affix ～ぐ: ～らぐ・やぐ
+1083: 接尾辞 | 漢語  # Sino-Japanese Suf.
+1085: 接尾辞 | 漢語  # Sino-JapaneseSuffixesII
+1087: げ | ずくめ | だらけ | まみれ | めく | 気味 | みどろ  # Appearance
+1089: る  # Slang る Verbs
+1131: も  # The Particle も VI
+1134: たりとも | たる | たるもの | たるや | たるものは  # The Auxiliary ～たる: たるや、たるもの、たりとも
+1091: 敬語 | 参る | 伺う  # Hon. VI: Irreg. II
+1095: がために | がゆえに | ゆえ | ゆえに | よし | 所以 | 謂れ | ことゆえ  # ～故, 所以, 謂れ, & 由
+1415: ク語法  # The Nominalizing Affix /-aku/
+1100: たらしめる | しめる | ならしめる  # The Causative IV: ～しめる
+1125: なんらか | 何某か  # Rare Interrogatives
+1128: 擬声語 | 擬音語  # Onomatopoeia IV
+1143: お | ご | 美化語  # 美化語
+1145: とて  # The Particle とて
+1147: して | からして | なくして | にして  # The Particle して
+1149: つ  # The Case & Conjunctive Particles つ
+1151: しき  # The Particle しき
+1153: いで | いでか  # The Particle いで
+1007: 暦 | 西暦 | 元号  # Calendar Systems of Japan
+1010: 春夏秋冬  # The Seasons　春夏秋冬
+679: 祝日  # Holidays　日本の祝日
+677: 雨  # Rain　雨
+832: 冠婚葬祭  # Japanese Ceremony Customs 冠婚葬祭
+836: 君が代 | いろは  # The 君が代 & いろは
+1155: 句読点 | 句点 | 読点 | 括弧  # Punctuation
+1158: ローマ字  # Romanization
+1160: 略語  # Abbreviations
+1162: 語源  # Etymology
+1166: 四字熟語  # Four-Character Idioms
+1168: 諺  # Proverbs 諺
+1164: 和製英語  # 和製英語
+1171: 自他動詞 | くっつかる | 求まる  # Dialectical 自他動詞
+1173: 音読み | 訓読み  # 音訓 (ON & KUN Readings)
+1178: 送り仮名  # Okurigana
+1222: 四つ仮名  # Yotsugana
+1256: 変体仮名  # Hentaigana
+1261: 名乗り訓  # 名乗り訓
+1263: 部首  # Kanji Radicals 部首
+1266: 国字  # Japanese-Made Kanji: 国字
+1268: 当て字  # 当て字
+1272: 漢字 | 旧字体 | 新字体  # Kanji Simplification　漢字の簡略化
+1274: 代用字  # 同音の漢字による書き換え
+1276: 交ぜ書き  # 交ぜ書き
+1279: 略字 | 幽霊字  # 略字 & 幽霊字
+1035: 母音  # Phonology I: Vowels
+1037: 子音  # Consonants
+1039: アクセント  # Pitch
+1041: 連濁  # 連濁
+1043: 露出形 | 被覆形  # Bare & Covered Forms
+1045: 撥音添加 | 撥音化  # 撥音添加 & 撥音化
+1047: 促音化  # 促音化
+1049: サ行 | ハ行  # Phonology VIII: サ行とハ行の揺れ
+1051: ウ音便  # Phonology VI: ウ音便
+1033: 幼児語  # 幼児語
+1053: 倒語  # Verlan
+1031: 敵性語禁止  # 敵性語禁止
+674: 古典文法  # Intro to Classical
+852: 歴史的仮名遣い  # Kana Orthography
+1284: 古典文法 | 品詞 | 構文  # Basic Syntax
+1290: にあり | とあり | なり（断定） | たり（断定）  # Copula Verbs
+1293: ク活用 | シク活用  # Classical Adjectives I
+1295: ナリ活用 | タリ活用  # Classical Adjectives II
+1299: 四段活用 | 古典文法  # Class. Regular Verbs I
+1302: 上一段活用 | 下一段活用  # Classical Verbs II　古典文法に於ける上一段・下一段活用動詞
+1304: 上二段活用 | 下二段活用  # Classical Verbs III古典文法に於ける上二段・下二段活用動詞
+1307: サ行変格活用 | カ行変格活用  # Class. Irregular Verbs I
+1310: ラ行変格活用 | ナ行変格活用  # Classical Irregular Verbs II
+1313: ず  # The Auxiliary Verb ～ず II
+1316: き | けり  # The Auxiliary Verbs ～き & ～けり
+1319: つ（完了） | ぬ（完了）  # 「完了」を示す「ぬ」・「つ」
+1322: り | たり（完了）  # The Auxiliary Verbs ～たり & ～り
+1326: 代名詞 | 古語  # Nouns & Pronouns
+1328: 数字  # Numbers
+1330: 副詞 | 古典文法  # Classical Adverbs
+1332: 接続詞 | 古典文法  # Classical Conjunctions
+1334: 感動詞 | 古典文法  # Classical Interjections
+1337: こそあど  # Demonstratives
+1281: が | を  # The Particles Ga & Wo
+1339: に | にて | へ  # Ni, Nite, & E
+1341: から | より  # Yori & Kara
+1343: と | の  # The Particles の & と
+1345: して | て | で  # The Particles て, して, & で
+1348: つつ | ながら  # The Particles つつ & ながら
+1351: ば  # The Particle ば
+1353: と | とも | ど | ども  # The Particles と, とも, ど, & ども
+1355: ものの | ものを | ものから | ものゆゑ  # Combination Particles with もの
+1357: か | かは | こそ | ぞ | は | も | や | やは | なむ  # Bound Particles
+1360: さえ | すら | だに | など | のみ | ばかり | まで | しも  # Adverbial Particles
+1363: らし  # The Auxiliary Verb ～らし
+1365: ます  # The History of ～ます
+1367: 万葉仮名  # Man’yogana
+672: 給ふ  # The Verb 給ふ
+640: 沖縄語  # Okinawan Script
+726: と  # The Particle と III: と + …～ない
+1097: ク語法  # ク語法
+3307: 文法用語 | 活用形 | 助詞  # Glossary ※作成中

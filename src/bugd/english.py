@@ -29,7 +29,7 @@ MODEL_NAMES = {"gpt-6-luna": "GPT-6 Luna", "claude-haiku-5-5": "Claude Haiku 5.5
 #: Part of every cache key, so a new prompt would retranslate everything. Luna
 #: and Haiku share prompt version 1: the prompt text is unchanged.
 PROMPT_VERSION = 1
-MONOLINGUAL_SOURCES = {"bunpou", "edewakaru", "hjgp", "kurabete", "kurabete_joshi", "nihongo_net", "nihongo_no_mori", "nihongo_no_sensei", "ninjal_bunkei"}
+MONOLINGUAL_SOURCES = {"edewakaru", "hjgp", "kurabete", "kurabete_joshi", "nihongo_net", "nihongo_no_mori", "nihongo_no_sensei", "ninjal_bunkei"}
 FIELDS = ("meaning", "structure", "nuance", "explanation", "notes")
 #: Sources written in Spanish (a textbook's Spanish edition). The English edition
 #: translates all their prose, and each example from its Japanese sentence; the

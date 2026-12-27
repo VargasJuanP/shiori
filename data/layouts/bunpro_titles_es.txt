@@ -1,0 +1,68 @@
+# Bunpro's number and the Spanish of a title with English words
+24	Adjetivos en い
+28	Adjetivos en な
+12	Verbos en る (forma de diccionario)
+26	Verbos en う (forma de diccionario)
+51	Verbos en る (negativo)
+888	Verbos en う (negativo)
+1104	の (preguntas)
+874	Adjetivos en い (pasado)
+953	Adjetivo en い + sustantivo
+954	Adjetivo en な + sustantivo
+895	Verbos en る (pasado)
+41	Verbos en う (pasado)
+355	がある + sustantivo
+873	Adjetivos en い: くない
+896	Verbos en る (negativo de pasado)
+897	Verbos en う (negativo de pasado)
+416	Verbo + て
+48	Verbo + にいく
+951	Adjetivo en い (predicado)
+952	Adjetivo en な + だ
+876	Adjetivos en い: くなかった
+950	Verbos (no pasado)
+357	Verbo［た・ている］+ sustantivo
+1103	が・の (sujeto)
+770	Verbo + て + B
+58	Sustantivo + まで
+360	Verbo + まで
+35	Verbo + てもいい
+769	Adjetivo + て・sustantivo + で
+771	Adjetivo + て + B
+719	Adjetivo + の(は)
+145	Verbo［れる・られる］
+142	に (frecuencia)
+121	Verbo［よう］
+1112	する (tener, llevar puesto)
+1111	かかる (tiempo, precio)
+1113	する (costar)
+119	Número + も
+634	Número o cantidad + は
+621	なん + contador + か
+725	Número + しか〜ない
+777	Verbo［て］
+153	Verbo［せる・させる］
+772	Verbo［て］ + B (causa)
+164	Causativo-pasivo
+773	Verbo［て］・sustantivo［で］ + B
+776	Verbo［て］ + B (contraste)
+778	Verbo［ないで］
+132	れる・られる (potencial)
+727	Frase interrogativa + か
+625	Sustantivo＋型
+620	Partícula + の
+761	さ (interjección)
+665	さ (muletilla)
+760	さ (よ informal)
+267	Verbo［volitivo］とする
+482	Verbo［volitivo］ + としたが
+679	後(の) + sustantivo
+840	Adjetivo en い［く］ + もなんともない
+842	Verbo + だに
+851	Verbo［ない］もの(だろう)か
+852	Verbo［て］ + みせる
+858	Adjetivo + 限りだ
+1069	ん (argot)
+1070	つ (argot)
+979	Verbo よう・う ⇒ よ・お
+982	Adjetivo en い ⇒ く
