@@ -578,6 +578,9 @@ def test_every_nihongo_no_sensei_page_is_laid_out_without_its_chinese():
     import re
     from bugd.source_layout import blocks_html, layouts, one_card_per_lesson, plain_text
     pages = {key: layout for key, layout in layouts().items() if key.startswith('nihongo_no_sensei:')}
+    # One page is only in the package of 2023, which `make acquire` downloads and the repository does not hold.
+    if not (pathlib.Path(__file__).resolve().parents[1] / 'data/sources/nihongo_no_sensei/term_bank_1.json').is_file():
+        pytest.skip('source inputs not acquired')
     script = lessons_script('layout_nihongo_no_sensei')
     source, table = script.read(), script.chinese()
     assert len(pages) == 828 and list(pages) == [f'nihongo_no_sensei:post-{number}' for number in source]
