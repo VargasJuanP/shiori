@@ -30,17 +30,17 @@ Object.assign(SPANISH, {
   "Lock this note": "Bloquear esta nota", "Unlock this note": "Desbloquear esta nota",
   "Dark mode": "Modo oscuro", "Light mode": "Modo claro", "Shortcut: D": "Atajo: tecla D",
   "Reset": "Restablecer", "This cannot be undone.": "No se puede deshacer.", "Copied": "Copiado", "Could not copy": "No se pudo copiar",
-  "Done": "Listo", "Open study mode: notes and progress by source": "Abrir el modo estudio: notas y progreso por fuente",
+  "Done": "Listo", "Open study mode: notes by entry and progress by source": "Abrir el modo estudio: notas por entrada y progreso por fuente",
   "Source studied": "Fuente estudiada", "Close study mode": "Cerrar el modo estudio",
   "Mark this source as studied": "Marcar esta fuente como estudiada",
-  "Write a note on this source": "Escribir una nota sobre esta fuente",
+  "Write a note on this entry": "Escribir una nota sobre esta entrada", "Entry": "Entrada",
   "Summary": "Resumen", "Close notes": "Cerrar notas", "Saved": "Guardado", "Saving…": "Guardando…",
   "Your summary of this grammar, in your own words… (a picture by link: ![](https://…))": "Tu resumen de esta gramática, con tus palabras… (una imagen por enlace: ![](https://…))",
-  "Your note on this source… (a picture by link: ![](https://…))": "Tu nota sobre esta fuente… (una imagen por enlace: ![](https://…))",
+  "Your note on this entry… (a picture by link: ![](https://…))": "Tu nota sobre esta entrada… (una imagen por enlace: ![](https://…))",
   "image": "imagen", "Image not found": "Imagen no encontrada", "This note is empty.": "Esta nota está vacía.",
-  "Your notes by source": "Tus notas por fuente", "Show in the page": "Ver en la página", "Edit": "Editar",
-  "No notes on the sources yet. Open a source from the tabs to write one.":
-    "Aún no tienes notas por fuente. Elige una fuente en las pestañas para escribir una.",
+  "Your notes by entry": "Tus notas por entrada", "Show in the page": "Ver en la página", "Edit": "Editar",
+  "No notes on the entries yet. Open an entry from the tabs to write one.":
+    "Aún no tienes notas en las entradas. Elige una entrada en las pestañas para escribir una.",
   "Study": "Estudio", "All entries": "Todas", "Not studied": "Pendientes", "With notes": "Con notas",
   "Your progress": "Tu progreso", "studied": "estudiadas", "Total": "Total",
   "Search your notes…": "Buscar en tus notas…", "Export (JSON)": "Exportar (JSON)", "Import": "Importar",
@@ -62,9 +62,9 @@ Object.assign(SPANISH, {
   "Sources": "Fuentes", "On screen": "En pantalla", "Filtered": "Filtradas", "Show": "Mostrar", "From the page": "Según la página", "From your study": "Según tu estudio",
   "Full screen": "Pantalla completa", "Back to the side": "Volver al lateral", "Go to the source": "Ir a la fuente",
   "Scroll the page to a source when you open its note": "Desplazar la página hasta la fuente al abrir su nota", "All": "Todas", "Studied (sources)": "Estudiadas",
-  "No source on screen right now.": "Ninguna fuente en pantalla ahora.",
-  "No source matches this filter.": "Ninguna fuente coincide con este filtro.",
-  "No notes on the sources shown.": "No hay notas en las fuentes mostradas.",
+  "No entry on screen right now.": "Ninguna entrada en pantalla ahora.",
+  "No entry matches this filter.": "Ninguna entrada coincide con este filtro.",
+  "No notes on the entries shown.": "No hay notas en las entradas mostradas.",
 });
 
 Object.assign(SPANISH, {
@@ -84,7 +84,7 @@ Object.assign(SPANISH, {
   "In the library's order, with its saved filters": "En el orden de la biblioteca, con sus filtros guardados",
   "This is the first grammar of the library with its filters.": "Es la primera gramática de la biblioteca con sus filtros.",
   "This is the last grammar of the library with its filters.": "Es la última gramática de la biblioteca con sus filtros.",
-  "In progress": "En progreso", "in progress": "en progreso", "By level": "Por nivel",
+  "In progress": "En progreso", "in progress": "en progreso", "By source": "Por fuente", "By level": "Por nivel",
   "Only this level (click again for all)": "Solo este nivel (otro clic: todos)",
   "Last full copy": "Última copia completa", "You have not exported a full copy yet": "Aún no has exportado ninguna copia completa",
   "Ask the browser not to clear this site's data when it needs space": "Pedir al navegador que no borre los datos de este sitio cuando le falte espacio",
@@ -171,18 +171,49 @@ const Persist = {
 
 const STUDY_KEY = "bees-study";
 const Study = {
-  data: {v: 1, grammars: {}},
+  data: {v: 1, grammars: {}, entries: {}},
+  index: null,
   load() {
     const data = Store.get(STUDY_KEY);
     this.data = data && data.grammars ? data : {v: 1, grammars: {}};
+    this.data.entries ||= {};
+    this.index = null;
   },
   save() {
-    for (const [key, item] of Object.entries(this.data.grammars)) if (this.empty(item)) delete this.data.grammars[key];
+    this.index = null;
+    for (const [id, entry] of Object.entries(this.data.entries)) if (!(entry.note || "").trim()) delete this.data.entries[id];
+    for (const [key, item] of Object.entries(this.data.grammars)) if (this.empty(item, key)) delete this.data.grammars[key];
     return Store.set(STUDY_KEY, this.data);
   },
-  empty(item) {
-    return !item.studied && !item.later && !(item.summary || "").trim() &&
+  empty(item, key) {
+    return !item.studied && !item.later && !(item.summary || "").trim() && !this.notesOn(key).length &&
       Object.values(item.sources || {}).every(s => !s.studied && !(s.note || "").trim());
+  },
+  // Your notes are one per entry (one explanation of a source), the same wherever it appears:
+  // entries[id] = {note, source, label, title, places: {slug: expression}, locked, updated}.
+  entry(id) { return this.data.entries[id] || null; },
+  entryNote(id) { return (this.data.entries[id] || {}).note || ""; },
+  setNote(id, note, {source, label, title, places = []}) {
+    const entry = this.data.entries[id] ||= {places: {}};
+    Object.assign(entry, {note, source, label, title, updated: Date.now()});
+    for (const {slug, expression} of places) { entry.places[slug] = expression; this.edit(slug, expression); }
+    this.save();
+  },
+  // The entries with a note that appear on a grammar point: [[id, entry], …].
+  notesOn(key) {
+    if (!this.index) {
+      this.index = new Map();
+      for (const pair of Object.entries(this.data.entries)) {
+        if ((pair[1].note || "").trim()) for (const slug of Object.keys(pair[1].places || {})) this.index.set(slug, [...(this.index.get(slug) || []), pair]);
+      }
+    }
+    return this.index.get(key) || [];
+  },
+  // Where an entry is read: full screen on its source's page; one of yours, on its grammar point.
+  entryHref(id, entry, note = false) {
+    const slug = Object.keys(entry.places || {})[0];
+    if (/^own-/.test(entry.source || "") || /^u-/.test(id)) return `${root}${edition}grammar/${slug}/#row=${encodeURIComponent(id)}`;
+    return `${root}${spanish ? "es/" : ""}sources/${encodeURIComponent(entry.source)}/#${note ? "note" : "entry"}=${encodeURIComponent(id)}`;
   },
   get(key) { return this.data.grammars[key] || null; },
   edit(key, expression) {
@@ -196,12 +227,12 @@ const Study = {
     if (label) source.label = label;
     return source;
   },
-  hasNotes(item) {
-    return !!item && (!!(item.summary || "").trim() || Object.values(item.sources || {}).some(s => (s.note || "").trim()));
+  hasNotes(item, key) {
+    return !!this.notesOn(key).length || !!item && (!!(item.summary || "").trim() || Object.values(item.sources || {}).some(s => (s.note || "").trim()));
   },
   // Started but not finished: not marked studied, with a note or a source marked studied.
-  inProgress(item) {
-    return !!item && !item.studied && (this.hasNotes(item) || Object.values(item.sources || {}).some(s => s.studied));
+  inProgress(item, key) {
+    return !!item && !item.studied && (this.hasNotes(item, key) || Object.values(item.sources || {}).some(s => s.studied));
   },
 };
 Study.load();
@@ -509,7 +540,7 @@ function grammarRuleMatches(rule, info) {
   if (!any(rule.levels, info.levels && info.levels.length ? info.levels : [""])) return false;
   if (!any(rule.sources, info.sources || [])) return false;
   if (rule.study && rule.study.length && !rule.study.some(want => matchesStudy(want, info.key))) return false;
-  if ((rule.has || []).includes("notes") && !Study.hasNotes(Study.get(info.key))) return false;
+  if ((rule.has || []).includes("notes") && !Study.hasNotes(Study.get(info.key), info.key)) return false;
   if ((rule.has || []).includes("questions") && !(Questions.counts().get(info.key) || 0)) return false;
   if (rule.text && !fold(rule.text).split(" ").filter(Boolean).every(word => fold(info.text || "").includes(word))) return false;
   return true;
@@ -1022,6 +1053,15 @@ const MovedKeys = {
         if (ids.some(id => rows[id])) { page.order[name] = [...new Set(ids.map(id => rows[id] || id))]; moved++; }
       }
     }
+    for (const [old, note] of Object.entries(Study.data.entries)) {
+      const id = rows[old];
+      if (!id) continue;
+      const into = Study.data.entries[id];
+      if (!into) Study.data.entries[id] = Object.assign(note, {title: lessons[id].title[spanish ? 1 : 0]});
+      else { into.note = this.join(into.note, note.note); Object.assign(into.places ||= {}, note.places); }
+      delete Study.data.entries[old];
+      moved++;
+    }
     for (const q of Questions.all()) {
       const id = rows[q.entry];
       if (id) { q.entry = id; q.entryLabel = lessons[id].title[spanish ? 1 : 0]; moved++; }
@@ -1086,6 +1126,9 @@ const MovedKeys = {
         moved++;
       }
     }
+    for (const {places = {}} of Object.values(Study.data.entries)) {
+      for (const old of Object.keys(places)) if (map[old]) { places[map[old].key] = map[old].expression; delete places[old]; moved++; }
+    }
     for (const q of Questions.all()) {
       const to = map[q.grammar];
       if (to) { q.grammar = to.key; q.expression = to.expression; moved++; }
@@ -1113,6 +1156,72 @@ if ((Store.get("bees-keys-moved") || 0) < MOVED_VERSION) {
     if (moved) location.reload();  // the page was drawn with the old entries
   }).catch(() => { /* offline: tried again next time */ });
 }
+
+// Notes used to be one per source of a grammar point; now they are one per entry. The ones you
+// had pass to the entry they were about: the source's first one on that grammar point. A note
+// whose entry is no longer on the site stays where it was, and Notes still shows it.
+const EntryNotes = {
+  legacy() {
+    return Object.entries(Study.data.grammars).flatMap(([slug, item]) => Object.entries(item.sources || {})
+      .filter(([, source]) => (source.note || "").trim() && !source.kept).map(([name, source]) => ({slug, item, name, source})));
+  },
+  // A source's entries, from its page; [] when the site has no such source.
+  async rows(name) {
+    const response = await fetch(`${root}${spanish ? "es/" : ""}sources/${encodeURIComponent(name)}/`);
+    if (response.status === 404) return [];
+    if (!response.ok) throw new Error("source");
+    const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+    return JSON.parse(doc.querySelector("#source-entries").textContent);
+  },
+  target(slug, name, rows) {
+    const pages = ["orig", "en", "es"].map(e => Edits.data.pages[`${e}:${slug}`]).filter(Boolean);
+    const here = rows.filter(row => row.g.some(place => place[1] === slug) || (row.p && row.p[1] === slug));
+    const row = here.find(row => !pages.some(page => (page.removed || {})[row.u])) || here[0];
+    if (row) return {id: row.u, title: row.h, places: [...row.g, ...(row.p ? [[row.p[2], row.p[1]]] : [])].map(([expression, key]) => [key, expression])};
+    for (const page of pages) for (const [id, added] of Object.entries(page.added || {})) {
+      if (added.source !== name) continue;
+      const known = rows.find(row => row.u === id);
+      const text = new DOMParser().parseFromString((page.rows && page.rows[id] || {}).html || "", "text/html");
+      return {id, title: known ? known.h : (text.querySelector("h3") || {}).textContent || "", places: []};
+    }
+    return null;
+  },
+  async run() {
+    const lists = new Map();
+    await Promise.all([...new Set(this.legacy().map(old => old.name))].map(async name => {
+      try { lists.set(name, /^own-/.test(name) ? [] : await this.rows(name)); } catch { /* offline: tried again next time */ }
+    }));
+    if (!lists.size) return 0;
+    Study.load();  // what changed meanwhile
+    let moved = 0;
+    for (const {slug, item, name, source} of this.legacy()) {
+      if (!lists.has(name)) continue;
+      const to = this.target(slug, name, lists.get(name));
+      if (!to) { source.kept = true; continue; }
+      const entry = Study.data.entries[to.id] ||= {note: "", source: name, label: source.label || name, title: to.title, places: {}, updated: 0};
+      if (!entry.note.includes(source.note.trim())) entry.note = MovedKeys.join(entry.note, source.note);
+      entry.updated = Math.max(entry.updated || 0, item.updated || 0);
+      if (source.locked) entry.locked = true;
+      for (const [key, expression] of [[slug, item.expression], ...to.places]) {
+        entry.places[key] ||= expression;
+        Study.data.grammars[key] ||= {expression, summary: "", studied: false, later: false, sources: {}, updated: entry.updated};
+      }
+      source.note = "";
+      delete source.locked;
+      moved++;
+    }
+    Study.save();
+    if (moved) document.dispatchEvent(new Event("bees:data-changed"));
+    return moved;
+  },
+};
+addEventListener("load", () => {
+  if ((Store.get("bees-keys-moved") || 0) < MOVED_VERSION || !EntryNotes.legacy().length) return;
+  EntryNotes.run().then(moved => {
+    if (moved) toast("✓ " + (spanish ? "Tus notas ahora son por entrada: cada una pasó a la entrada de su fuente." : "Your notes are now one per entry: each went to its source's entry."),
+                     [[spanish ? "Ver mis notas" : "See my notes", () => { location.href = `${root}${edition}notes/`; }]], 9000);
+  }).catch(() => { /* tried again next time */ });
+});
 
 // Only harmless markup is kept from an edited explanation (or from an imported copy).
 const CLEAN_TAGS = new Set(["P", "BR", "DIV", "SPAN", "RUBY", "RT", "RP", "STRONG", "B", "EM", "I", "U", "S", "STRIKE", "DEL", "MARK",
@@ -1455,7 +1564,7 @@ const Backup = {
     for (const id of Images.used()) {
       try { const data = await Images.dataUrl("img:" + id); if (data) images[id] = data; } catch { /* ignore */ }
     }
-    return {app: "shiori", v: 3, exported: new Date().toISOString(), grammars: Study.data.grammars,
+    return {app: "shiori", v: 3, exported: new Date().toISOString(), grammars: Study.data.grammars, entryNotes: Study.data.entries,
             questions: Questions.data.questions, materials: Materials.data.materials, filters: SavedFilters.data.filters, hiddenFilters: SavedFilters.data.hidden, banks: Banks.data.banks, bankGroups: Banks.data.groups, results: [],
             edits: Edits.data.pages, mine: Edits.mine(), exams: (Store.get("bees-exams") || {exams: {}}).exams,
             settings: {prefs: Prefs.all(), hiddenSources: [...HiddenSources.all()], droppedSources: [...Dropped.all()], entryView: SourceView.pages()},
@@ -1485,6 +1594,8 @@ const Backup = {
       return result;
     };
     counts.grammars = merge(Study.data.grammars, data.grammars, i => i.updated || 0);
+    const notes = Object.fromEntries(Object.entries(data.entryNotes && typeof data.entryNotes === "object" ? data.entryNotes : {}).filter(([, e]) => e && typeof e.note === "string" && e.places && typeof e.places === "object"));
+    counts.notes = merge(Study.data.entries, notes, e => e.updated || 0);
     counts.questions = merge(Questions.data.questions, data.questions, q => q.updated || 0);
     counts.materials = merge(Materials.data.materials, data.materials && typeof data.materials === "object" ? data.materials : {}, m => m.updated || 0);
     Materials.save();
@@ -1557,6 +1668,7 @@ const Backup = {
     // An old copy's exam results become each question's record and each template's last score.
     if (typeof retireResults !== "undefined") { Exams.load(); counts.results = retireResults(); }  // with the templates just imported
     await MovedKeys.run();
+    await EntryNotes.run().catch(() => 0);  // a copy from when notes were one per source
     return counts;
   },
 };
@@ -1722,7 +1834,7 @@ function matchesStudy(want, key) {
   if (!want) return true;
   const item = Study.get(key);
   if (want === "pending") return !(item && item.studied);
-  if (want === "progress") return Study.inProgress(item);
+  if (want === "progress") return Study.inProgress(item, key);
   return !!(item && item[want]);
 }
 
@@ -2749,7 +2861,7 @@ if (helpPage) {
   };
   const remove = keys => { for (const key of keys) Store.remove(key); };
   const WIPES = {
-    notes: {keys: ["bees-study"], count: async () => Object.keys(stored("bees-study").grammars || {}).length, unit: say("grammar points", "gramáticas")},
+    notes: {keys: ["bees-study"], count: async () => new Set([...Object.keys(stored("bees-study").grammars || {}), ...Object.values(stored("bees-study").entries || {}).flatMap(e => Object.keys(e.places || {}))]).size, unit: say("grammar points", "gramáticas")},
     questions: {keys: ["bees-questions", "bees-banks", "bees-quiz-filter", "bees-answers", "bees-practice-setup", "bees-materials"], count: async () => Object.keys(stored("bees-questions").questions || {}).length, unit: say("questions", "preguntas")},
     exams: {keys: ["bees-exams", "bees-results", "bees-exam-progress", "bees-exam-draft"],
             count: async () => Object.keys(stored("bees-exams").exams || {}).length, unit: say("exams", "exámenes")},
@@ -2933,6 +3045,22 @@ if (studyPage) {
     label: (section.querySelector(".source-heading h2") || {}).textContent || section.dataset.source,
     number: (section.querySelector(".source-number") || {}).textContent || "",
   }));
+  // Each entry of a source (one explanation) has its own note, the same wherever the entry appears.
+  let entries = [];
+  function collect() {
+    entries = [];
+    for (const s of sections) {
+      const senses = [...s.section.querySelectorAll(":scope > .sense[data-source-row]")].filter(sense => !sense.classList.contains("user-removed"));
+      s.entries = senses.map((sense, i) => {
+        const title = (sense.dataset.heading || (sense.querySelector(":scope > h3.sense-heading") || {}).textContent || "").trim();
+        return {id: sense.dataset.sourceRow, sense, s, title: title || s.label + (senses.length > 1 ? ` · ${i + 1}` : ""), info: {source: s.name, label: s.label, title: title || expression, places: [{slug: key, expression}]}};
+      });
+      s.entries.forEach((e, i) => { if (s.entries.some(x => x !== e && x.title === e.title)) e.name = `${e.title} · ${i + 1}`; else e.name = e.title; });
+      entries.push(...s.entries);
+    }
+  }
+  collect();
+  const entryOf = id => entries.find(e => e.id === id);
   const item = () => Study.get(key);
   const button = (className, label, title) => {
     const node = element("button", className, label);
@@ -2945,7 +3073,7 @@ if (studyPage) {
   const bar = element("div", "study-bar");
   const studied = button("study-toggle", "✓ " + t("Studied"), t("Mark this grammar as studied"));
   const later = button("study-toggle later", "🔖 " + t("Review later"), t("Keep this grammar to review later"));
-  const notesButton = button("study-toggle notes", "✎ " + t("Study mode"), t("Open study mode: notes and progress by source"));
+  const notesButton = button("study-toggle notes", "✎ " + t("Study mode"), t("Open study mode: notes by entry and progress by source"));
   // The page shows only "Study mode"; the grammar's own marks sit in its Summary tab.
   bar.append(notesButton);
   (document.querySelector(".entry-meta") || studyPage.querySelector("h1")).after(bar);
@@ -2954,12 +3082,26 @@ if (studyPage) {
   for (const s of sections) {
     const tools = element("div", "study-tools");
     s.check = button("study-icon check", "✓", t("Mark this source as studied"));
-    s.pen = button("study-icon pen", "✎", t("Write a note on this source"));
+    s.pen = button("study-icon pen", "✎", t("Write a note on this entry"));
     tools.append(s.check, s.pen);
     const heading = s.section.querySelector(".source-heading");
     heading.append(tools);
     s.check.addEventListener("click", () => toggleSource(s));
-    s.pen.addEventListener("click", () => openPanel(s.name));
+    s.pen.addEventListener("click", () => { if (s.entries[0]) openPanel(s.entries[0].id); });
+  }
+  // A source with several entries has a pen on each one instead of the one in its heading.
+  function pens() {
+    for (const s of sections) {
+      s.pen.hidden = s.entries.length !== 1;
+      for (const e of s.entries) {
+        if (s.entries.length === 1) { e.pen = s.pen; continue; }
+        e.pen = [...e.sense.children].find(node => node.classList.contains("sense-pen"));
+        if (e.pen) continue;
+        e.pen = button("study-icon pen sense-pen", "✎", t("Write a note on this entry"));
+        e.pen.addEventListener("click", () => openPanel(e.id));
+        e.sense.append(e.pen);
+      }
+    }
   }
   // Per-source marks live in study mode only (the icons show while it is open).
   function toggleSource(s) {
@@ -3077,7 +3219,7 @@ if (studyPage) {
   const tabsEmpty = element("span", "notes-tabs-empty");
   panel.append(head, filterRow, tabs, body);
   document.body.append(panel);
-  let current = "";  // "" is the summary, otherwise a source name
+  let current = "";  // "" is the summary, otherwise an entry's id
 
   function tab(name, text) {
     const node = button("notes-tab", text);
@@ -3086,18 +3228,22 @@ if (studyPage) {
     node.addEventListener("click", () => { saveNow(); jumpedAt = Date.now(); select(name, jump.checked); });
     return node;
   }
-  tabs.append(tab("", t("Summary")), ...sections.map(s => {
-    const node = tab(s.name, s.number ? `${s.number} ${s.label}` : s.label);
-    node.title = s.label;
-    s.tab = node;
-    return node;
-  }), tabsEmpty);
+  // A source with one entry is named by the source; one with several, by each entry.
+  function drawTabs() {
+    tabs.replaceChildren(tab("", t("Summary")), ...entries.map(e => {
+      const node = tab(e.id, `${e.s.number} ${e.s.entries.length === 1 ? e.s.label : e.name}`.trim());
+      node.title = `${e.s.label} · ${e.name}`;
+      e.tab = node;
+      return node;
+    }), tabsEmpty);
+  }
+  drawTabs();
 
-  // A source is "on screen" when part of it shows above the panel (the panel covers the
+  // An entry is "on screen" when part of it shows above the panel (the panel covers the
   // bottom of a narrow screen).
   let onScreen = new Set();
-  let reading = "";       // the source across the reading line
-  let followed = "";      // the reading source the note last followed (or was chosen at)
+  let reading = "";       // the entry across the reading line
+  let followed = "";      // the reading entry the note last followed (or was chosen at)
   let typedAt = 0;        // last keystroke in the note
   let jumpedAt = 0;       // last tab click (its smooth scroll must not switch the note)
   // "On screen": the open source note follows the source being read, unless you are typing.
@@ -3115,34 +3261,34 @@ if (studyPage) {
     const seen = new Set();
     const line = bottom / 3;
     reading = "";
-    for (const s of sections) {
-      const rect = s.section.getBoundingClientRect();
-      if (rect.bottom > 60 && rect.top < bottom - 40) seen.add(s.name);
-      if (rect.height && rect.top <= line && rect.bottom > line) reading = s.name;
+    for (const e of entries) {
+      const rect = e.sense.getBoundingClientRect();
+      if (rect.height && rect.bottom > 60 && rect.top < bottom - 40) seen.add(e.id);
+      if (rect.height && rect.top <= line && rect.bottom > line) reading = e.id;
     }
     const changed = seen.size !== onScreen.size || [...seen].some(name => !onScreen.has(name));
     onScreen = seen;
     return changed;
   }
-  function shown(s) {
-    const source = (item() || {sources: {}}).sources[s.name] || {};
+  function shown(e) {
+    const source = (item() || {sources: {}}).sources[e.s.name] || {};
     switch (filter.value) {
-      case "screen": return isFull() || onScreen.has(s.name);  // full screen hides the page: list all
-      case "filtered": return !s.section.hidden && !s.section.classList.contains("level-off");
+      case "screen": return isFull() || onScreen.has(e.id);  // full screen hides the page: list all
+      case "filtered": return !e.s.section.hidden && !e.s.section.classList.contains("level-off") && !e.sense.classList.contains("level-off");
       case "pending": return !source.studied;
       case "studied": return !!source.studied;
-      case "notes": return !!(source.note || "").trim();
+      case "notes": return !!noteOf(e.id).trim();
       default: return true;
     }
   }
   function applyFilter() {
     let count = 0;
-    for (const s of sections) {
-      const visible = shown(s) || (s.name === current && !panel.hidden);
-      s.tab.hidden = !visible;
+    for (const e of entries) {
+      const visible = shown(e) || (e.id === current && !panel.hidden);
+      e.tab.hidden = !visible;
       if (visible) count++;
     }
-    tabsEmpty.textContent = count ? "" : t(filter.value === "screen" ? "No source on screen right now." : "No source matches this filter.");
+    tabsEmpty.textContent = count ? "" : t(filter.value === "screen" ? "No entry on screen right now." : "No entry matches this filter.");
     if (!panel.hidden && current === "") renderOthers();
   }
   let pending = false;
@@ -3163,24 +3309,15 @@ if (studyPage) {
   })
     .observe(document.querySelector("main") || document.body, {subtree: true, attributes: true, attributeFilter: ["hidden", "class"]});
 
-  function noteOf(name) {
-    const c = item();
-    if (!c) return "";
-    return name ? ((c.sources[name] || {}).note || "") : (c.summary || "");
-  }
+  const noteOf = id => (id ? Study.entryNote(id) : (item() || {}).summary || "");
   // A locked note cannot be edited until it is unlocked.
-  function isLocked(name) {
-    const c = item();
-    if (!c) return false;
-    return name ? !!(c.sources[name] || {}).locked : !!c.summaryLocked;
-  }
-  function lockButton(name) {
+  const isLocked = id => (id ? !!(Study.entry(id) || {}).locked : !!(item() || {}).summaryLocked);
+  function lockButton(id) {
     const node = button("notes-lock", "");
     node.addEventListener("click", () => {
       saveNow();
-      const c = Study.edit(key, expression);
-      if (name) { const source = Study.source(c, name, (sections.find(x => x.name === name) || {}).label); source.locked = !source.locked; }
-      else c.summaryLocked = !c.summaryLocked;
+      if (id) { const entry = Study.entry(id); if (entry) entry.locked = !entry.locked; }
+      else { const c = Study.edit(key, expression); c.summaryLocked = !c.summaryLocked; }
       Study.save(); refresh();
     });
     return node;
@@ -3206,17 +3343,18 @@ if (studyPage) {
     measure();
     followed = scroll ? name : reading;
     area.value = noteOf(name);
-    const s = sections.find(x => x.name === name);
-    area.placeholder = t(name ? "Your note on this source… (a picture by link: ![](https://…))" : "Your summary of this grammar, in your own words… (a picture by link: ![](https://…))");
+    const e = entryOf(name);
+    area.placeholder = t(name ? "Your note on this entry… (a picture by link: ![](https://…))" : "Your summary of this grammar, in your own words… (a picture by link: ![](https://…))");
     context.replaceChildren();
-    if (s) {
+    if (e) {
       const link = button("notes-link", "↥ " + t("Show in the page"));
-      link.addEventListener("click", () => goTo(s));
+      link.addEventListener("click", () => goTo(e));
       const done = button("notes-done", "✓ " + t("Source studied"), t("Mark this source as studied"));
-      done.addEventListener("click", () => toggleSource(s));
-      const label = element("span", "notes-ctx-source", `${t("Source")}: ${s.label}`);
+      done.addEventListener("click", () => toggleSource(e.s));
+      const label = element("span", "notes-ctx-source", `${t("Entry")}: ${e.name}`);
+      if (e.name !== e.s.label) label.append(element("small", "", e.s.label));
       context.append(label, done, lockButton(name), link);
-      if (scroll && !isFull()) goTo(s);  // a source the filters hide is shown first
+      if (scroll && !isFull()) goTo(e);  // a source the filters hide is shown first
     } else {
       const marks = element("div", "notes-marks");
       marks.append(studied, later, lockButton(""));
@@ -3230,30 +3368,41 @@ if (studyPage) {
     state.textContent = "";
     try { sessionStorage.setItem("bees-notes-tab", JSON.stringify({key, name})); } catch { /* ignore */ }
   }
-  // With the summary open, your source notes are listed below it, to write from them.
+  // With the summary open, your notes on the entries are listed below it, to write from them.
   function renderOthers() {
     others.replaceChildren();
     others.hidden = current !== "";
     if (current !== "") return;
-    others.append(element("h4", "", t("Your notes by source")));
-    const all = sections.filter(s => noteOf(s.name).trim());
+    others.append(element("h4", "", t("Your notes by entry")));
+    const all = entries.filter(e => noteOf(e.id).trim());
     const written = all.filter(shown);
-    if (!written.length) {
-      others.append(element("p", "notes-none", t(all.length ? "No notes on the sources shown." : "No notes on the sources yet. Open a source from the tabs to write one.")));
+    // Notes from when they were one per source, whose entry is no longer here.
+    const old = Object.entries((item() || {}).sources || {}).filter(([, source]) => (source.note || "").trim());
+    if (!written.length && !old.length) {
+      others.append(element("p", "notes-none", t(all.length ? "No notes on the entries shown." : "No notes on the entries yet. Open an entry from the tabs to write one.")));
       return;
     }
-    for (const s of written) {
+    for (const e of written) {
       const card = element("div", "notes-other");
       const top = element("div", "notes-other-top");
-      top.append(element("strong", "", s.label));
+      const name = element("strong", "", e.name === e.s.label ? e.name : `${e.name} · ${e.s.label}`);
+      name.title = name.textContent;
+      top.append(name);
       const go = button("notes-link", "↥", t("Show in the page"));
-      go.addEventListener("click", () => goTo(s));
+      go.addEventListener("click", () => goTo(e));
       const edit = button("notes-link", t("Edit"));
-      edit.addEventListener("click", () => { saveNow(); jumpedAt = Date.now(); select(s.name, jump.checked); });
+      edit.addEventListener("click", () => { saveNow(); jumpedAt = Date.now(); select(e.id, jump.checked); });
       const copy = button("notes-link", "⧉", t("Copy this note"));
-      copy.addEventListener("click", () => copyText(noteOf(s.name).trim(), copy, "⧉"));
+      copy.addEventListener("click", () => copyText(noteOf(e.id).trim(), copy, "⧉"));
       top.append(go, copy, edit);
-      card.append(top, renderMarkdown(noteOf(s.name)));
+      card.append(top, renderMarkdown(noteOf(e.id)));
+      others.append(card);
+    }
+    for (const [name, source] of old) {
+      const card = element("div", "notes-other");
+      const top = element("div", "notes-other-top");
+      top.append(element("strong", "", source.label || name));
+      card.append(top, renderMarkdown(source.note));
       others.append(card);
     }
   }
@@ -3262,10 +3411,10 @@ if (studyPage) {
     if (!timer) return;
     clearTimeout(timer);
     timer = 0;
-    const c = Study.edit(key, expression);
-    if (current) Study.source(c, current, (sections.find(s => s.name === current) || {}).label).note = area.value;
-    else c.summary = area.value;
-    Study.save(); refresh(false);
+    const e = entryOf(current);
+    if (e) Study.setNote(e.id, area.value, e.info);
+    else { Study.edit(key, expression).summary = area.value; Study.save(); }
+    refresh(false);
     state.textContent = t("Saved");
   }
   area.addEventListener("input", () => {
@@ -3276,6 +3425,9 @@ if (studyPage) {
   });
   function openPanel(name) {
     document.dispatchEvent(new CustomEvent("bees:panel", {detail: "notes"}));
+    saveNow();
+    collect(); drawTabs(); pens();  // edit mode may have changed the entries
+    if (name && !entryOf(name)) name = "";
     panel.hidden = false;
     document.body.classList.add("notes-open");
     document.body.classList.toggle("notes-full", isFull());
@@ -3329,11 +3481,11 @@ if (studyPage) {
   // "Show in the page" from full screen goes back to the side first.
   // "Show in the page": a source the filters hide is shown alone (and every level), then
   // the page goes to it; a visible one is simply scrolled to.
-  function goTo(s) {
-    const scroll = () => s.section.scrollIntoView({behavior: "smooth", block: "start"});
+  function goTo({s, sense}) {
+    const scroll = () => (s.entries.length === 1 ? s.section : sense).scrollIntoView({behavior: "smooth", block: "start"});
     let moved = false;
     if (s.section.hidden) { document.dispatchEvent(new CustomEvent("bees:only-source", {detail: s.name})); moved = true; }
-    if (s.section.classList.contains("level-off")) { document.dispatchEvent(new Event("bees:clear-levels")); moved = true; }
+    if (s.section.classList.contains("level-off") || sense.classList.contains("level-off")) { document.dispatchEvent(new Event("bees:clear-levels")); moved = true; }
     if (isFull()) { setFull(false); moved = true; }
     if (!moved) return scroll();
     requestAnimationFrame(() => requestAnimationFrame(scroll));  // once the page has its new layout
@@ -3360,52 +3512,59 @@ if (studyPage) {
     if (!full || current !== "") editor.insertBefore(others, state);
     if (!full) return;
     if (current === "") { ref.append(others); return; }
-    const s = sections.find(x => x.name === current);
-    if (!s) return;
-    const copy = s.section.cloneNode(true);
+    const e = entryOf(current);
+    if (!e) return;
+    const copy = e.s.section.cloneNode(true);
+    for (const sense of copy.querySelectorAll(":scope > .sense[data-source-row]")) if (sense.dataset.sourceRow !== e.id) sense.remove();
     copy.hidden = false;
     copy.classList.remove("source-section", "level-off", "studied");
     copy.classList.add("notes-ref-section");
-    for (const node of copy.querySelectorAll(".study-tools")) node.remove();
+    for (const node of copy.querySelectorAll(".study-tools, .sense-pen")) node.remove();
     for (const node of [copy, ...copy.querySelectorAll("[id]")]) node.removeAttribute("id");
     ref.append(copy);
     ref.scrollTop = 0;
   }
 
   function refresh(reloadArea = true) {
+    if (!panel.hidden) pens();
     const c = item() || {sources: {}};
     studied.setAttribute("aria-pressed", String(!!c.studied));
     later.setAttribute("aria-pressed", String(!!c.later));
     notesButton.setAttribute("aria-pressed", String(!panel.hidden));
-    notesButton.classList.toggle("has-notes", Study.hasNotes(item()));
+    notesButton.classList.toggle("has-notes", Study.hasNotes(item(), key));
     for (const s of sections) {
       const source = c.sources[s.name] || {};
       s.check.setAttribute("aria-pressed", String(!!source.studied));
       s.section.classList.toggle("studied", !!source.studied);
-      s.pen.classList.toggle("has-note", !!(source.note || "").trim());
-      s.pen.setAttribute("aria-pressed", String(!panel.hidden && current === s.name));
     }
+    for (const e of entries) {
+      if (!e.pen) continue;
+      e.pen.classList.toggle("has-note", !!noteOf(e.id).trim());
+      e.pen.setAttribute("aria-pressed", String(!panel.hidden && current === e.id));
+    }
+    const sourceOf = id => c.sources[(entryOf(id) || {s: {}}).s.name] || {};
     showLock();
     const done = context.querySelector(".notes-done");
-    if (done) done.setAttribute("aria-pressed", String(!!(c.sources[current] || {}).studied));
+    if (done) done.setAttribute("aria-pressed", String(!!sourceOf(current).studied));
     for (const node of tabs.children) {
       const name = node.dataset.name;
       if (name === undefined) continue;
       node.classList.toggle("has-note", !!noteOf(name).trim());
-      node.classList.toggle("studied", !!name && !!(c.sources[name] || {}).studied);
+      node.classList.toggle("studied", !!name && !!sourceOf(name).studied);
     }
     if (!panel.hidden) applyFilter();
     if (reloadArea && !panel.hidden && document.activeElement !== area) area.value = noteOf(current);
   }
   // Another tab of this site changed the notes.
   addEventListener("storage", event => { if (event.key === STUDY_KEY) { Study.load(); refresh(); } });
+  document.addEventListener("bees:data-changed", () => refresh());
   try { if (localStorage.getItem("bees-notes-full") || fullOnce()) { panel.classList.add("full"); expand.textContent = "⤡"; expand.title = t("Back to the side"); screenMode(); } } catch { /* ignore */ }
   refresh();
   // The panel stays open from one grammar to the next.
   if (localStorage.getItem("bees-notes-open")) {
     let tabName = "";
     try { const last = JSON.parse(sessionStorage.getItem("bees-notes-tab") || "null"); if (last && last.key === key) tabName = last.name; } catch { /* ignore */ }
-    openPanel(sections.some(s => s.name === tabName) ? tabName : "");
+    openPanel(entryOf(tabName) ? tabName : "");
     area.blur();
   }
   document.documentElement.classList.remove("notes-boot");
@@ -3429,7 +3588,7 @@ function studyMarks(card, path) {
   card.classList.toggle("is-later", !!(item && item.later));
   if (item && item.studied) marks.append(element("span", "mark-studied", "✓ " + t("Studied")));
   if (item && item.later) marks.append(element("span", "mark-later", "🔖 " + t("Review later")));
-  if (Study.hasNotes(item)) marks.append(Object.assign(element("span", "mark-notes", "✎"), {title: t("With notes")}));
+  if (Study.hasNotes(item, key)) marks.append(Object.assign(element("span", "mark-notes", "✎"), {title: t("With notes")}));
   if (asked) marks.append(Object.assign(element("span", "mark-questions", `? ${asked}`), {title: `${asked} ${t(asked === 1 ? "question" : "questions")}`}));
   if (item && item.updated) marks.append(Object.assign(element("span", "mark-date", when(item.updated)), {title: t("Last activity")}));
   // In the footer, so the level badges at the top stay put.
@@ -3451,20 +3610,27 @@ if (notesPage) {
   const summaryLine = element("p", "notes-summary");
   const list = element("div", "notes-list");
   // Import · Export ▾ · Delete ▾ (quiz.js, which runs after this file, makes the bar).
-  let lastShown = [];
+  let lastShown = [], entriesShown = [];
   document.addEventListener("DOMContentLoaded", () => toolbar.append(Transfer.bar({
     exports: () => [
       [spanish ? "Copia completa: todo lo tuyo" : "Full copy: everything of yours", () => Backup.download(), "", {run: true, title: t("Everything: notes, questions, banks, exams, edits and pictures")}],
-      [(spanish ? "Las notas que se ven" : "The notes shown") + ` (${lastShown.length})`, () => ({grammars: lastShown}), spanish ? "notas" : "notes"],
+      byEntry() ? [(spanish ? "Las notas que se ven" : "The notes shown") + ` (${entriesShown.length})`, () => ({entryNotes: entriesShown}), spanish ? "notas" : "notes"]
+                : [(spanish ? "Las gramáticas que se ven, con sus notas" : "The grammar points shown, with their notes") + ` (${lastShown.length})`, () => ({grammars: lastShown}), spanish ? "notas" : "notes"],
       [spanish ? "Markdown, para leer o imprimir" : "Markdown, to read or print", () => exportMd.click(), "", {run: true}],
     ],
     deletes: () => {
       const all = Object.keys(Study.data.grammars);
       const list = [];
-      if (lastShown.length < all.length) list.push([spanish ? "Las notas que se ven" : "The notes shown", lastShown.length,
-        () => { for (const key of lastShown) delete Study.data.grammars[key]; Study.save(); }, spanish ? "Notas y marcas borradas." : "Notes and marks deleted."]);
+      if (byEntry()) {
+        const notes = Object.keys(Study.data.entries);
+        if (entriesShown.length < notes.length) list.push([spanish ? "Las notas que se ven" : "The notes shown", entriesShown.length,
+          () => { for (const id of entriesShown) delete Study.data.entries[id]; Study.save(); }, spanish ? "Notas borradas." : "Notes deleted."]);
+        list.push([spanish ? "Todas las notas de entradas" : "All the notes on entries", notes.length,
+          () => { Study.data.entries = {}; Study.save(); }, spanish ? "Notas borradas." : "Notes deleted."]);
+      } else if (lastShown.length < all.length) list.push([spanish ? "Los resúmenes y marcas que se ven" : "The summaries and marks shown", lastShown.length,
+        () => { for (const key of lastShown) delete Study.data.grammars[key]; Study.save(); }, spanish ? "Resúmenes y marcas borrados." : "Summaries and marks deleted."]);
       list.push([spanish ? "Todas tus notas y marcas" : "All your notes and marks", all.length,
-        () => { Study.data.grammars = {}; Study.save(); }, spanish ? "Todas las notas y marcas borradas." : "All notes and marks deleted."]);
+        () => { Study.data.grammars = {}; Study.data.entries = {}; Study.save(); }, spanish ? "Todas las notas y marcas borradas." : "All notes and marks deleted."]);
       return list;
     },
     done: () => render(),
@@ -3474,25 +3640,42 @@ if (notesPage) {
   practiseShown.type = "button";
   const summaryRow = element("div", "notes-summary-row");
   summaryRow.append(summaryLine, practiseShown);
-  notesPage.append(toolbar, filterBox, summaryRow, list);
+  // Two lists: your notes, one per entry of a source, and the grammar points with your summary and marks.
+  const kinds = element("div", "notes-kinds");
+  kinds.setAttribute("role", "group");
+  for (const value of ["entries", "grammars"]) {
+    const node = element("button", "notes-kind");
+    node.type = "button";
+    node.dataset.kind = value;
+    node.addEventListener("click", () => { kind = value; remember(); render(); });
+    kinds.append(node);
+  }
+  notesPage.append(kinds, toolbar, filterBox, summaryRow, list);
   // Filters: your study mark, a JLPT level, and the order.
   const saved = Store.get("bees-notes-view") || {};
   // The study mark and the level are no longer buttons of their own: "My filters" does that.
   const filter = "";
   const level = "";
   let savedIds = filterIds(saved.saved);
-  const remember = () => Store.set("bees-notes-view", {filter, level, sort: sortSelect.value, saved: savedIds}, true);
+  let kind = saved.kind || (Object.keys(Study.data.entries).length || !Object.keys(Study.data.grammars).length ? "entries" : "grammars");
+  function byEntry() { return kind === "entries"; }
+  const remember = () => Store.set("bees-notes-view", {kind, entrySource: sourcePick.value, filter, level, sort: sortSelect.value, saved: savedIds}, true);
   const sortSelect = element("select");
-  for (const [value, label] of [["", "Recent activity"], ["alpha", "Alphabetical"], ["level", "By level"]]) {
+  for (const [value, label] of [["", "Recent activity"], ["alpha", "Alphabetical"], ["level", "By level"], ["source", "By source"]]) {
     const option = element("option", "", t(label));
     option.value = value;
     sortSelect.append(option);
   }
+  // The notes of one source only.
+  const sourcePick = element("select", "bank-select notes-source-pick");
+  sourcePick.setAttribute("aria-label", t("Source"));
+  sourcePick.append(Object.assign(element("option", "", saved.entrySource || ""), {value: saved.entrySource || ""}));
+  sourcePick.addEventListener("change", () => { remember(); render(); });
   if ([...sortSelect.options].some(option => option.value === saved.sort)) sortSelect.value = saved.sort;
   sortSelect.addEventListener("change", () => { remember(); render(); });
   const sortLabel = element("label", "notes-sort", t("Order") + " ");
   sortLabel.append(sortSelect);
-  filterBox.append(sortLabel);
+  filterBox.append(sourcePick, sortLabel);
   // One of "My filters" (grammar points), on top of the marks and the level.
   let savedMenu = null;
   document.addEventListener("DOMContentLoaded", () => {
@@ -3517,6 +3700,81 @@ if (notesPage) {
   let notesShown = PAGE;
   function render(keep = false) {
     if (keep !== true) notesShown = PAGE;
+    const total = {entries: Object.keys(Study.data.entries).length, grammars: Object.keys(Study.data.grammars).length};
+    for (const node of kinds.children) {
+      const mine = node.dataset.kind;
+      node.textContent = (mine === "entries" ? (spanish ? "Notas por entrada" : "Notes by entry") : (spanish ? "Resúmenes y marcas por gramática" : "Summaries and marks by grammar point")) + ` (${total[mine]})`;
+      node.setAttribute("aria-pressed", String(mine === kind));
+    }
+    sourcePick.hidden = !byEntry();
+    if (savedMenu) savedMenu.hidden = byEntry();
+    for (const option of sortSelect.options) option.hidden = option.disabled = option.value === (byEntry() ? "level" : "source");
+    if (sortSelect.selectedOptions[0].disabled) sortSelect.value = "";
+    if (byEntry()) renderEntries(); else renderGrammars();
+  }
+  // Your notes, each with its entry, its source and the grammar points where it appears.
+  function renderEntries() {
+    practiseShown.hidden = true;
+    const all = Object.entries(Study.data.entries);
+    const sources = new Map();
+    for (const [, e] of all) sources.set(e.source, {label: e.label || e.source, n: (sources.get(e.source)?.n || 0) + 1});
+    const wanted = sources.has(sourcePick.value) ? sourcePick.value : "";
+    sourcePick.replaceChildren(Object.assign(element("option", "", spanish ? "Todas las fuentes" : "All sources"), {value: ""}),
+      ...[...sources].sort((a, b) => a[1].label.localeCompare(b[1].label)).map(([name, {label, n}]) => Object.assign(element("option", "", `${label} (${n})`), {value: name})));
+    sourcePick.value = wanted;
+    const recent = (a, b) => (b[1].updated || 0) - (a[1].updated || 0);
+    const order = {alpha: (a, b) => (a[1].title || "").localeCompare(b[1].title || "", "ja"),
+                   source: (a, b) => (a[1].label || "").localeCompare(b[1].label || "") || a[0].localeCompare(b[0], "en", {numeric: true})}[sortSelect.value] || recent;
+    const words = fold(query.value).split(" ").filter(Boolean);
+    const shown = all.filter(([, e]) => (!wanted || e.source === wanted) &&
+      words.every(word => fold([e.title, e.label, e.note, ...Object.values(e.places || {})].join(" ")).includes(word))).sort(order);
+    entriesShown = shown.map(([id]) => id);
+    summaryLine.textContent = shown.length === all.length ? "" : (spanish ? `${shown.length} de ${all.length} notas` : `${shown.length} of ${all.length} notes`);
+    list.replaceChildren();
+    if (!all.length) { list.append(element("p", "notes-none", spanish ? "Aún no tienes notas. Abre una entrada de una fuente, o una gramática en el modo estudio (E), y escribe tu nota debajo del texto."
+                                                                    : "You have no notes yet. Open an entry of a source, or a grammar point in study mode (E), and write your note.")); return; }
+    if (!shown.length) { list.append(element("p", "notes-none", t("Nothing matches."))); return; }
+    for (const [id, e] of shown.slice(0, notesShown)) {
+      const card = element("article", "notes-card");
+      const top = element("div", "notes-card-top");
+      const name = element("a", "notes-card-title", e.title || e.label);
+      name.href = Study.entryHref(id, e);
+      if (!/[a-z]{3}/i.test(e.title || "a")) name.lang = "ja";
+      name.title = spanish ? "Abrir la entrada, con tu nota debajo" : "Open the entry, with your note below it";
+      top.append(name, element("span", "notes-card-source", e.label || e.source));
+      if (e.locked) top.append(element("span", "notes-badge", "🔒"));
+      const edit = element("a", "notes-card-open", "✎ " + t("Edit"));
+      edit.href = Study.entryHref(id, e, true);
+      const drop = element("button", "notes-card-delete", "🗑");
+      drop.type = "button";
+      drop.title = spanish ? "Borrar esta nota" : "Delete this note";
+      drop.setAttribute("aria-label", drop.title);
+      drop.addEventListener("click", () => {
+        delete Study.data.entries[id];
+        Study.save();
+        render(true);
+        toast(spanish ? "Nota borrada." : "Note deleted.", [[spanish ? "Deshacer" : "Undo", () => { Study.data.entries[id] = e; Study.save(); render(true); }]], 9000);
+      });
+      const actions = element("span", "notes-card-actions");
+      actions.append(edit, drop);
+      top.append(actions);
+      card.append(top);
+      const where = element("p", "notes-card-places", spanish ? "En: " : "On: ");
+      // An entry that explains no grammar point has a page of its own, with its own name.
+      const places = Object.entries(e.places || {}).filter(([, expression]) => expression !== e.title || /[\u3040-\u9fff]/.test(expression));
+      places.forEach(([slug, expression], i) => {
+        const link = element("a", "", expression);
+        link.lang = "ja";
+        link.href = pathOf(slug) + "#row=" + encodeURIComponent(id);
+        where.append(i ? " · " : "", link);
+      });
+      if (places.length) card.append(where);
+      foldable(card, e.note);
+      list.append(card);
+    }
+    showMore(shown.length);
+  }
+  function renderGrammars() {
     const recent = (a, b) => (b[1].updated || 0) - (a[1].updated || 0);
     const name = ([key, i]) => i.expression || key;
     const order = {
@@ -3526,13 +3784,14 @@ if (notesPage) {
     }[sortSelect.value] || recent;
     const entries = Object.entries(Study.data.grammars).sort(order);
     const all = entries.map(([, i]) => i);
+    const progress = entries.filter(([key, i]) => Study.inProgress(i, key)).length;
     summaryLine.textContent = `${all.filter(i => i.studied).length} ${t("studied")} · ` +
-      `${all.filter(i => Study.inProgress(i)).length} ${t("in progress")} · ${all.filter(i => i.later).length} ${t("to review")}`;
+      `${progress} ${t("in progress")} · ${all.filter(i => i.later).length} ${t("to review")}`;
     const words = fold(query.value).split(" ").filter(Boolean);
     savedIds = filterIds(savedIds);
     const savedList = savedIds.map(id => SavedFilters.get(id));
     if (savedMenu) savedMenu.refresh();
-    const shown = entries.filter(([key, i]) => (!filter || (filter === "progress" ? Study.inProgress(i) : i[filter])) &&
+    const shown = entries.filter(([key, i]) => (!filter || (filter === "progress" ? Study.inProgress(i, key) : i[filter])) &&
       (!level || levelsOf(key).includes(level)) &&
       words.every(word => fold([i.expression, i.summary].join(" ")).includes(word)) &&
       (!savedList.length || passesFilters(savedList, rule => grammarRuleMatches(rule, {key, levels: levelsOf(key), sources: sourcesOf.get(key) || [], text: [i.expression, i.summary].join(" ")}))));
@@ -3557,7 +3816,7 @@ if (notesPage) {
       top.append(name);
       for (const value of levelsOf(key)) top.append(element("span", "level " + value.toLowerCase(), value));
       if (i.studied) top.append(element("span", "notes-badge studied", "✓ " + t("Studied")));
-      else if (Study.inProgress(i)) top.append(element("span", "notes-badge progress", "◐ " + t("In progress")));
+      else if (Study.inProgress(i, key)) top.append(element("span", "notes-badge progress", "◐ " + t("In progress")));
       if (i.later) top.append(element("span", "notes-badge", "🔖 " + t("Review later")));
       const open = element("a", "notes-card-open", t("Open →"));
       open.href = pathOf(key);
@@ -3566,73 +3825,86 @@ if (notesPage) {
         if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         studyHere(key);
       });
-      const look = element("button", "notes-card-read", spanish ? "👁 Leer" : "👁 Read");
-      look.type = "button";
-      look.title = spanish ? "Leer el resumen y las notas por fuente; ← → para las demás de esta lista" : "Read the summary and the notes by source; ← → for the others in this list";
-      look.addEventListener("click", () => readNotes(key));
       const drop = element("button", "notes-card-delete", "🗑");
       drop.type = "button";
-      drop.title = t("Delete the notes and marks of this grammar point");
+      drop.title = spanish ? "Borrar el resumen y las marcas de esta gramática (las notas de sus entradas se quedan)" : "Delete the summary and marks of this grammar point (the notes on its entries stay)";
       drop.setAttribute("aria-label", drop.title);
       drop.addEventListener("click", () => {
         const kept = Study.data.grammars[key];
         delete Study.data.grammars[key];
         Study.save();
         render();
-        toast((spanish ? "Notas y marcas borradas: " : "Notes and marks deleted: ") + (i.expression || key),
+        toast((spanish ? "Resumen y marcas borrados: " : "Summary and marks deleted: ") + (i.expression || key),
               [[spanish ? "Deshacer" : "Undo", () => { Study.data.grammars[key] = kept; Study.save(); render(); }]], 9000);
       });
       const actions = element("span", "notes-card-actions");
-      actions.append(look, open, drop);
+      actions.append(open, drop);
       top.append(actions);
       card.append(top);
-      if ((i.summary || "").trim()) {
-        const body = element("div", "notes-card-body");
-        const rendered = renderMarkdown(i.summary);
-        body.append(rendered);
-        card.append(body);
-        const unfold = element("button", "notes-card-more", spanish ? "Ver todo ▾" : "Show all ▾");
-        unfold.type = "button";
-        unfold.hidden = true;
-        unfold.addEventListener("click", () => {
-          const open = body.classList.toggle("open");
-          unfold.textContent = open ? (spanish ? "Plegar ▴" : "Fold ▴") : (spanish ? "Ver todo ▾" : "Show all ▾");
-          if (open) body.style.maxHeight = ""; else measure();
-        });
-        card.append(unfold);
-        // Folded, the card still shows its first video, audio or YouTube player whole.
-        const measure = () => {
-          if (body.classList.contains("open")) return;
-          body.style.maxHeight = "";
-          body.style.removeProperty("--fold-solid");
-          const player = body.querySelector("video, audio, .md-youtube-wrap");
-          if (player) {
-            const bottom = player.getBoundingClientRect().bottom - body.getBoundingClientRect().top + 30;
-            if (bottom > body.clientHeight) body.style.maxHeight = Math.min(bottom, 640) + "px";
-            body.style.setProperty("--fold-solid", Math.min(bottom - 26, 614) + "px");
-          }
-          const long = body.scrollHeight > body.clientHeight + 4;
-          unfold.hidden = !long;
-          body.classList.toggle("folded", long);
-        };
-        requestAnimationFrame(measure);
-        Promise.resolve(rendered.media).then(() => requestAnimationFrame(measure)).catch(() => {});
-        body.addEventListener("loadedmetadata", measure, true);
-        for (const img of body.querySelectorAll("img")) img.addEventListener("load", measure, {once: true});
-      } else card.append(element("p", "notes-card-empty", spanish ? "Sin resumen todavía: ábrela y escríbelo en el modo estudio (E)."
+      if ((i.summary || "").trim()) foldable(card, i.summary);
+      else card.append(element("p", "notes-card-empty", spanish ? "Sin resumen todavía: ábrela y escríbelo en el modo estudio (E)."
                                                                  : "No summary yet: open it and write one in study mode (E)."));
+      // The notes on its entries, each a link to where it is.
+      const noted = Study.notesOn(key);
+      if (noted.length) {
+        const row = element("p", "notes-card-places", spanish ? "Notas en: " : "Notes on: ");
+        noted.forEach(([id, e], i) => { const link = element("a", "", `${e.title || e.label} (${e.label})`); link.href = Study.entryHref(id, e, true); row.append(i ? " · " : "", link); });
+        card.append(row);
+      }
+      // Notes from when they were one per source, whose entry is no longer on the site.
+      for (const [name, source] of Object.entries(i.sources || {})) if ((source.note || "").trim()) {
+        const box = element("section", "notes-source");
+        box.append(element("strong", "", source.label || name), renderMarkdown(source.note));
+        card.append(box);
+      }
       list.append(card);
     }
-    if (shown.length > notesShown) {
-      const left = shown.length - notesShown;
-      const more = element("button", "quiz-secondary notes-more", spanish ? `Mostrar ${Math.min(PAGE, left)} más (quedan ${left} de ${shown.length})`
-                                                                         : `Show ${Math.min(PAGE, left)} more (${left} of ${shown.length} left)`);
-      more.type = "button";
-      more.addEventListener("click", () => { notesShown += PAGE; const y = scrollY; render(true); scrollTo(0, y); });
-      list.append(more);
-    }
+    showMore(shown.length);
   }
-  // Opening a grammar point in study mode; closing it brings you back here.
+  function showMore(total) {
+    if (total <= notesShown) return;
+    const left = total - notesShown;
+    const more = element("button", "quiz-secondary notes-more", spanish ? `Mostrar ${Math.min(PAGE, left)} más (quedan ${left} de ${total})`
+                                                                       : `Show ${Math.min(PAGE, left)} more (${left} of ${total} left)`);
+    more.type = "button";
+    more.addEventListener("click", () => { notesShown += PAGE; const y = scrollY; render(true); scrollTo(0, y); });
+    list.append(more);
+  }
+  // A note in its card: a long one is folded to a few lines.
+  function foldable(card, text) {
+    const body = element("div", "notes-card-body");
+    const rendered = renderMarkdown(text);
+    body.append(rendered);
+    card.append(body);
+    const unfold = element("button", "notes-card-more", spanish ? "Ver todo ▾" : "Show all ▾");
+    unfold.type = "button";
+    unfold.hidden = true;
+    unfold.addEventListener("click", () => {
+      const open = body.classList.toggle("open");
+      unfold.textContent = open ? (spanish ? "Plegar ▴" : "Fold ▴") : (spanish ? "Ver todo ▾" : "Show all ▾");
+      if (open) body.style.maxHeight = ""; else measure();
+    });
+    card.append(unfold);
+    // Folded, the card still shows its first video, audio or YouTube player whole.
+    const measure = () => {
+      if (body.classList.contains("open")) return;
+      body.style.maxHeight = "";
+      body.style.removeProperty("--fold-solid");
+      const player = body.querySelector("video, audio, .md-youtube-wrap");
+      if (player) {
+        const bottom = player.getBoundingClientRect().bottom - body.getBoundingClientRect().top + 30;
+        if (bottom > body.clientHeight) body.style.maxHeight = Math.min(bottom, 640) + "px";
+        body.style.setProperty("--fold-solid", Math.min(bottom - 26, 614) + "px");
+      }
+      const long = body.scrollHeight > body.clientHeight + 4;
+      unfold.hidden = !long;
+      body.classList.toggle("folded", long);
+    };
+    requestAnimationFrame(measure);
+    Promise.resolve(rendered.media).then(() => requestAnimationFrame(measure)).catch(() => {});
+    body.addEventListener("loadedmetadata", measure, true);
+    for (const img of body.querySelectorAll("img")) img.addEventListener("load", measure, {once: true});
+  }
   // Opening a grammar point in study mode, full screen; closing it brings you back here, and
   // "next grammar" goes through the notes of this list.
   function studyHere(key) {
@@ -3644,39 +3916,6 @@ if (notesPage) {
     notesTrail(key);
   }
   const notesTrail = key => Trail.set(lastShown.includes(key) ? lastShown : [key], spanish ? "Tus notas" : "Your notes", key);
-  // Reading the notes one by one, in the order and with the filters of the list now.
-  function readNotes(key) {
-    const keys = lastShown.includes(key) ? lastShown : [key];
-    browseModal({items: keys, index: keys.indexOf(key), className: "browse-notes", show: (key, page) => {
-      const i = Study.data.grammars[key];
-      if (!i) { page.append(element("p", "notes-none", spanish ? "Estas notas se borraron." : "These notes were deleted.")); return key; }
-      const top = element("div", "browse-meta");
-      for (const value of levelsOf(key)) top.append(element("span", "level " + value.toLowerCase(), value));
-      if (i.studied) top.append(element("span", "notes-badge studied", "✓ " + t("Studied")));
-      else if (Study.inProgress(i)) top.append(element("span", "notes-badge progress", "◐ " + t("In progress")));
-      if (i.later) top.append(element("span", "notes-badge", "🔖 " + t("Review later")));
-      const go = element("a", "quiz-primary browse-go", spanish ? "Abrir en el modo estudio →" : "Open in study mode →");
-      go.href = pathOf(key);
-      go.title = spanish ? "Con las notas de todas sus fuentes; al cerrarlo vuelves aquí" : "With the notes of all its sources; closing it brings you back here";
-      go.addEventListener("click", event => { if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey) studyHere(key); });
-      top.append(element("span", "qe-spacer"), go);
-      page.append(top);
-      page.append(element("h3", "browse-label", spanish ? "Resumen" : "Summary"));
-      page.append((i.summary || "").trim() ? renderMarkdown(i.summary)
-        : element("p", "notes-card-empty", spanish ? "Sin resumen todavía." : "No summary yet."));
-      const notes = Object.entries(i.sources || {}).filter(([, s]) => (s.note || "").trim() || s.studied);
-      if (notes.length) {
-        page.append(element("h3", "browse-label", spanish ? "Notas por fuente" : "Notes by source"));
-        for (const [name, source] of notes) {
-          const box = element("section", "browse-source");
-          box.append(element("h4", "", (source.label || name) + (source.studied ? " ✓" : "")));
-          if ((source.note || "").trim()) box.append(renderMarkdown(source.note));
-          page.append(box);
-        }
-      }
-      return i.expression || key;
-    }});
-  }
   // The JSON export is the full copy (notes, questions, banks, exams, edits, pictures).
   exportMd.addEventListener("click", async () => {
     const images = {};
@@ -3694,9 +3933,12 @@ if (notesPage) {
       if ((i.summary || "").trim()) parts.push(inline(i.summary.trim()) + "\n");
       for (const s of Object.values(i.sources || {})) if ((s.note || "").trim()) parts.push(`### ${s.label || ""}\n${inline(s.note.trim())}\n`);
     }
+    const noted = Object.values(Study.data.entries).sort((a, b) => (a.label || "").localeCompare(b.label || ""));
+    if (noted.length) parts.push(`# ${spanish ? "Notas por entrada" : "Notes by entry"}\n`);
+    for (const e of noted) parts.push(`## ${e.title || ""} (${e.label || ""})\n_${Object.values(e.places || {}).join(" · ")}_\n\n${inline(e.note.trim())}\n`);
     saveFile(`shiori-notes-${today()}.md`, "text/markdown", parts.join("\n"));
   });
-  query.addEventListener("input", render);
+  query.addEventListener("input", () => render());
   addEventListener("storage", event => { if (event.key === STUDY_KEY) { Study.load(); render(); } });
   document.addEventListener("bees:data-changed", () => render());
   render();

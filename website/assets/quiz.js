@@ -4065,12 +4065,14 @@ retireResults();
 // file can be imported on any page. Deleting asks nothing: the toast offers to undo it.
 const Transfer = {
   KEYS: [STUDY_KEY, QUESTIONS_KEY, BANKS_KEY, RESULTS_KEY, EDITS_KEY, EXAMS_KEY, PREFS_KEY, HIDDEN_KEY, DROPPED_KEY, FORMATS_KEY, ANSWERS_KEY, MATERIALS_KEY, FILTERS_KEY_SAVED],
-  // parts: {grammars, questions, banks, pages, exams, mine, formats}: true for all, or a list of ids;
+  // parts: {grammars (with the notes of their entries), entryNotes, questions, banks, pages, exams, mine, formats}: true for all, or a list of ids;
   // `edits` instead of `pages`: edits already cut down to what is exported.
   async pack(parts) {
     const pick = (all, ids) => ids === true ? {...all} : Object.fromEntries([...(ids || [])].filter(id => all[id]).map(id => [id, all[id]]));
     const data = {app: "shiori", v: 3, partial: true, exported: new Date().toISOString(),
-      grammars: pick(Study.data.grammars, parts.grammars), questions: pick(Questions.data.questions, parts.questions),
+      grammars: pick(Study.data.grammars, parts.grammars),
+      entryNotes: pick(Study.data.entries, parts.entryNotes || (parts.grammars === true ? true : (parts.grammars || []).flatMap(key => Study.notesOn(key).map(([id]) => id)))),
+      questions: pick(Questions.data.questions, parts.questions),
       banks: pick(Banks.data.banks, parts.banks === true ? true : Banks.closure(parts.banks || [])), edits: parts.edits || pick(Edits.data.pages, parts.pages), exams: pick(Exams.data.exams, parts.exams),
       mine: pick(Edits.mine(), parts.mine),
       results: []};
@@ -4092,7 +4094,7 @@ const Transfer = {
     return data;
   },
   size(data) {
-    return Object.keys(data.grammars).length + Object.keys(data.questions).length + Object.keys(data.banks).length + Object.keys(data.edits).length +
+    return Object.keys(data.grammars).length + Object.keys(data.entryNotes || {}).length + Object.keys(data.questions).length + Object.keys(data.banks).length + Object.keys(data.edits).length +
            Object.keys(data.exams).length + Object.keys(data.mine).length + data.results.length + (data.settings ? 1 : 0) + Object.keys(data.formats || {}).length +
            Object.keys(data.materials || {}).length + Object.keys(data.filters || {}).length;
   },
@@ -4127,7 +4129,8 @@ const Transfer = {
     const parts = [];
     // [singular, plural] in each language
     const add = (n, en, es) => { if (n) parts.push(`${n} ${L(en[n === 1 ? 0 : 1], es[n === 1 ? 0 : 1])}`); };
-    add(counts.grammars[0] + counts.grammars[1], ["note", "notes"], ["nota", "notas"]);
+    add(counts.grammars[0] + counts.grammars[1], ["grammar point with notes or marks", "grammar points with notes or marks"], ["gramática con notas o marcas", "gramáticas con notas o marcas"]);
+    add([].concat(counts.notes || 0).reduce((a, b) => a + b, 0), ["note on an entry", "notes on entries"], ["nota de una entrada", "notas de entradas"]);
     add(counts.questions[0] + counts.questions[1], ["question", "questions"], ["pregunta", "preguntas"]);
     add(counts.banks[0] + counts.banks[1], ["bank", "banks"], ["banco", "bancos"]);
     add(counts.results, ["old exam result (now in its questions)", "old exam results (now in their questions)"], ["resultado de examen antiguo (pasado a sus preguntas)", "resultados de examen antiguos (pasados a sus preguntas)"]);
@@ -5954,8 +5957,11 @@ if (practicePage) {
         found = matches.map(r => r.key);
         for (const r of matches.slice(0, 7)) items.push({kind: L("Grammar", "Gramática"), label: r.expression, ja: true, key: r.key, detail: (r.levels || []).join(" ") + " · " + (r.title || r.summary || "").slice(0, 70), href: grammarUrl(r.key)});
         for (const [key, i] of Object.entries(Study.data.grammars)) {
-          const text = [i.summary, ...Object.values(i.sources || {}).map(s => s.note)].join(" ");
+          const text = [i.summary, ...Object.values(i.sources || {}).map(s => s.note || "")].join(" ");
           if (has([i.expression, text].join(" ")) && has(text)) items.push({kind: L("Your notes", "Tus notas"), label: i.expression || key, ja: true, detail: plain(i.summary).slice(0, 80), href: grammarUrl(key)});
+        }
+        for (const [id, entry] of Object.entries(Study.data.entries)) if (has([entry.title, entry.label, entry.note].join(" ")) && has(`${entry.title} ${entry.note}`)) {
+          items.push({kind: L("Your notes", "Tus notas"), label: `${entry.title} · ${entry.label}`, detail: plain(entry.note).replace(/\s+/g, " ").slice(0, 80), href: Study.entryHref(id, entry, true)});
         }
         for (const bank of Banks.all()) if (has(`${bank.name} ${bank.description || ""}`)) {
           items.push({kind: L("Bank", "Banco"), label: bank.name, detail: questionCountText(Banks.ids(bank).length), href: `${root}${edition}practice/#bank/${encodeURIComponent(bank.id)}`});

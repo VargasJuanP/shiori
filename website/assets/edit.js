@@ -31,7 +31,7 @@ const SenseEditor = (() => {
   function parse(html) {
     const doc = new DOMParser().parseFromString(`<div>${html}</div>`, "text/html");
     const box = doc.body.firstChild;
-    for (const node of box.querySelectorAll(".example-ask, .sense-ask, .edit-chip, .sense-tools")) node.remove();
+    for (const node of box.querySelectorAll(".example-ask, .sense-ask, .sense-pen, .edit-chip, .sense-tools")) node.remove();
     const model = {title: "", links: "", level: "", register: "", badges: "", blocks: []};
     for (const node of [...box.childNodes]) {
       if (node.nodeType === 3) {
@@ -498,7 +498,7 @@ const SenseEditor = (() => {
     decorate(sense);
   }
   function decorate(sense) {
-    for (const node of sense.querySelectorAll(":scope > .edit-chip, :scope > .sense-tools, :scope > .sense-ask")) node.remove();
+    for (const node of sense.querySelectorAll(":scope > .edit-chip, :scope > .sense-tools, :scope > .sense-ask, :scope > .sense-pen")) node.remove();
     const id = sense.dataset.sourceRow;
     sense.classList.toggle("user-edited", edited(id));
     sense.classList.toggle("user-added", added(id));
@@ -798,7 +798,7 @@ const SenseEditor = (() => {
        {disabled: !notes && !asked.length && !page, title: say("Your notes and marks, the questions and your edits of this grammar point", "Tus notas y marcas, las preguntas y tus ediciones de esta gramática")}],
       [say("Import…", "Importar…"), () => dataInput.click(), {title: say("Any file exported from Shiori", "Cualquier archivo exportado desde Shiori")}],
       [say("Delete your notes and marks here", "Eliminar tus notas y marcas de aquí"), () => Transfer.remove(say("Notes and marks deleted.", "Notas y marcas eliminadas."),
-        () => { delete Study.data.grammars[key]; Study.save(); }, "reload"), {danger: true, disabled: !notes}],
+        () => { for (const [id] of Study.notesOn(key)) delete Study.data.entries[id]; delete Study.data.grammars[key]; Study.save(); }, "reload"), {danger: true, disabled: !notes}],
       [say(`Delete its questions (${asked.length})`, `Eliminar sus preguntas (${asked.length})`), () => Transfer.remove(say("Questions deleted.", "Preguntas eliminadas."),
         () => Questions.remove(asked.map(q => q.id)), "reload"), {danger: true, disabled: !asked.length}],
       [say("Undo all your edits here", "Deshacer todas tus ediciones de aquí"), () => Transfer.remove(say("Your edits of this page were undone.", "Se deshicieron tus ediciones de esta página."),

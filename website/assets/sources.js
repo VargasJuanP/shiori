@@ -1,6 +1,6 @@
 "use strict";
-// One source's explanations, in the source's order: find them, open them, mark them studied,
-// edit them, choose which grammar points they appear on (your edits, in this browser), and
+// One source's explanations, in the source's order: find them, read them full screen (one by one or
+// in a row), mark them studied, write your note, edit them, choose which grammar points they appear on (your edits, in this browser), and
 // write, see and practise the questions tied to each one.
 // Builds on site.js (Study, Edits, Questions, element, toast) and quiz.js (L, btn, modal,
 // questionEditor, questionRow, startRunner, loadRecords).
@@ -75,6 +75,7 @@
   };
   const views = [["all", L("All", "Todas")], ["several", L("On several grammar points", "En varias gramáticas")],
                  ["studied", L("Studied", "Estudiadas")], ["unstudied", L("Not studied", "Sin estudiar")],
+                 ["noted", L("With your notes", "Con notas tuyas")],
                  ["questions", L("With questions", "Con preguntas")], ["noquestions", L("Without questions", "Sin preguntas")],
                  ["edited", L("Edited by you", "Editadas por ti")], ["moved", L("Placed or removed by you", "Cambiadas de gramática por ti")],
                  ["nowhere", L("On no grammar point", "En ninguna gramática")]];
@@ -89,7 +90,10 @@
     for (const chip of levels.children) chip.setAttribute("aria-pressed", "false");
     save(); draw();
   });
-  tools.append(search, levels, view, sort, count, reset);
+  const readAll = btn("quiz-secondary sb-read-all", "▤ " + L("Show the entries in full", "Ver las entradas completas"),
+                      L("The entries of this list one below another, full screen", "Las entradas de esta lista una debajo de otra, a pantalla completa"));
+  readAll.addEventListener("click", () => read(ordered(ROWS.filter(matches))[0], {mode: "all"}));
+  tools.append(search, levels, view, sort, count, reset, readAll);
   // Import · Export · Delete: your edits of this source and the questions tied to it.
   const ROW_IDS = new Set(ROWS.map(row => row.u));
   function sourceEdits() {
@@ -107,11 +111,15 @@
     return edits;
   }
   const sourceQuestions = () => Questions.all().filter(q => q.source === SOURCE);
+  const sourceNotes = () => Object.keys(Study.data.entries).filter(id => Study.data.entries[id].source === SOURCE);
   tools.append(Transfer.bar({
-    exports: () => [[L("Your edits of this source", "Tus ediciones de esta fuente") + ` (${Object.keys(sourceEdits()).length})`, () => ({edits: sourceEdits()}), L("edits-", "ediciones-") + SOURCE],
+    exports: () => [[L("Your notes on this source", "Tus notas de esta fuente") + ` (${sourceNotes().length})`, () => ({entryNotes: sourceNotes()}), L("notes-", "notas-") + SOURCE],
+                    [L("Your edits of this source", "Tus ediciones de esta fuente") + ` (${Object.keys(sourceEdits()).length})`, () => ({edits: sourceEdits()}), L("edits-", "ediciones-") + SOURCE],
                     [L("The questions tied to this source", "Las preguntas asociadas a esta fuente") + ` (${sourceQuestions().length})`,
                      () => ({questions: sourceQuestions().map(q => q.id)}), L("questions-", "preguntas-") + SOURCE]],
-    deletes: () => [[L("Your edits of this source, back to the original", "Tus ediciones de esta fuente, volviendo al original"), Object.keys(sourceEdits()).length, () => {
+    deletes: () => [[L("Your notes on this source", "Tus notas de esta fuente"), sourceNotes().length,
+                     () => { for (const id of sourceNotes()) delete Study.data.entries[id]; Study.save(); }, L("Notes deleted.", "Notas borradas.")],
+                    [L("Your edits of this source, back to the original", "Tus ediciones de esta fuente, volviendo al original"), Object.keys(sourceEdits()).length, () => {
                        for (const [key, mine] of Object.entries(sourceEdits())) {
                          const page = Edits.data.pages[key];
                          for (const part of ["rows", "added", "removed", "order", "sources"]) for (const id of Object.keys(mine[part])) delete page[part][id];
@@ -141,6 +149,7 @@
       case "edited": return editedByYou(row);
       case "moved": return movedByYou(row);
       case "nowhere": return !grammarOf(row).length;
+      case "noted": return !!noteOf(row).trim();
       case "questions": return questionsOf(row).length > 0;
       case "noquestions": return !questionsOf(row).length;
       default: return true;
@@ -167,25 +176,15 @@
     list.replaceChildren(...rows.slice(0, limit).map(item));
     if (!rows.length) list.append(element("li", "notes-none", L("Nothing matches these filters.", "Nada coincide con estos filtros.")));
     more.hidden = rows.length <= limit;
+    readAll.disabled = !rows.length;
+    for (const card of cards) card.refresh();
     more.textContent = L(`Show ${Math.min(STEP, rows.length - limit)} more`, `Mostrar ${Math.min(STEP, rows.length - limit)} más`);
   }
   more.addEventListener("click", () => { limit += STEP; draw(true); });
 
-  function item(row) {
-    const li = element("li", "sb-row");
+  // Where an entry appears, and the ways to change it.
+  function whereLine(row) {
     const places = placements(row);
-    const live = places.filter(place => !place.removed);
-    li.classList.toggle("studied", studied(row));
-    const top = element("div", "sb-row-top");
-    top.append(element("span", "sb-number", String(row.n)));
-    const heading = btn("sb-heading", row.h, L("Read it (← → for the next ones in this list)", "Leerla (← → para las siguientes de esta lista)"));
-    if (!/[a-z]{3}/i.test(row.h)) heading.lang = "ja";
-    heading.addEventListener("click", () => read(row));
-    top.append(heading);
-    if (row.l) top.append(element("span", "level " + row.l.toLowerCase(), row.l));
-    if (editedByYou(row)) top.append(element("span", "sb-flag", "✎ " + L("edited", "editada")));
-    li.append(top);
-    if (row.m) li.append(element("p", "sb-meaning", row.m));
     const where = element("div", "sb-where");
     where.append(element("span", "sb-where-label", L("On:", "En:")));
     for (const place of places.filter(place => !place.own)) {
@@ -209,173 +208,403 @@
     const add = btn("sb-place-add", "＋ " + L("Grammar point", "Gramática"), L("Show it on another grammar point too, or move it there", "Mostrarla también en otra gramática, o moverla allí"));
     add.addEventListener("click", () => placeRow(row));
     where.append(add);
-    li.append(where);
-    const actions = element("div", "sb-actions");
+    return where;
+  }
+  function studiedButton(row) {
     const done = btn("sb-study" + (studied(row) ? " on" : ""), studied(row) ? "✓ " + L("Studied", "Estudiada") : "○ " + L("Mark studied", "Marcar estudiada"));
-    done.disabled = !live.length;
+    done.disabled = !shown(row).length;
     done.title = L("Marks this source as studied on the grammar points where it appears", "Marca esta fuente como estudiada en las gramáticas donde aparece");
     done.addEventListener("click", () => setStudied(row, !studied(row)));
-    const edit = btn("quiz-secondary", "✎ " + L("Edit", "Editar"),
-                     L("Edit this explanation; your version shows on every grammar point where it appears", "Editar esta explicación; tu versión se ve en todas las gramáticas donde aparece"));
-    edit.disabled = !live.length;
-    edit.addEventListener("click", () => editRow(row, edit));
-    const asked = questionsOf(row);
+    return done;
+  }
+  // ＋ Question and, when it has some, ◇ its questions and ▶ Practise.
+  function questionButtons(row) {
+    const live = shown(row).length;
     const ask = btn("quiz-secondary", "＋ " + L("Question", "Pregunta"), L("Write a question about this explanation", "Escribir una pregunta sobre esta explicación"));
-    ask.disabled = !live.length;
-    if (!live.length) ask.title = L("It is on no grammar point: put it on one first", "No está en ninguna gramática: ponla antes en una");
+    ask.disabled = !live;
+    if (!live) ask.title = L("It is on no grammar point: put it on one first", "No está en ninguna gramática: ponla antes en una");
     ask.addEventListener("click", () => newQuestion(row, ask));
-    const look = btn("quiz-secondary", "👁 " + L("Read", "Leer"), L("Read the explanation, then go on to the next one with → (as filtered now)", "Leer la explicación y pasar a la siguiente con → (según el filtro actual)"));
-    look.addEventListener("click", () => read(row));
-    const noted = live.some(place => noteOf(place).trim());
-    const note = btn("quiz-secondary sb-note-button" + (noted ? " on" : ""), "📝 " + (noted ? L("Your note", "Tu nota") : L("Note", "Nota")),
-                     noted ? L("See or edit your note on it", "Ver o editar tu nota sobre ella") : L("Write a note on it (the same as in study mode)", "Escribir una nota sobre ella (la misma que en el modo estudio)"));
-    note.disabled = !live.length;
-    note.addEventListener("click", () => read(row, {note: true}));
-    actions.append(look, note, done, edit, ask);
-    if (asked.length) {
-      const open = openRows.has(row.u);
-      const toggle = btn("sb-questions-toggle" + (open ? " on" : ""), `◇ ${asked.length} ` + L(asked.length === 1 ? "question" : "questions", asked.length === 1 ? "pregunta" : "preguntas"),
-                         open ? L("Hide its questions", "Ocultar sus preguntas") : L("Show its questions", "Ver sus preguntas"));
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.addEventListener("click", () => { open ? openRows.delete(row.u) : openRows.add(row.u); draw(true); });
-      const practise = btn("quiz-secondary", "▶ " + L("Practise", "Practicar"), L("Practise this explanation's questions", "Practicar las preguntas de esta explicación"));
-      practise.addEventListener("click", () => practiseDialog(questionsOf(row), {title: L(`Practice · ${LABEL} · ${row.h}`, `Práctica · ${LABEL} · ${row.h}`)}));
-      actions.append(toggle, practise);
-    }
-    const lines = live.filter(place => noteOf(place).trim());
-    if (lines.length) {
+    const asked = questionsOf(row);
+    if (!asked.length) return [ask];
+    const isOpen = openRows.has(row.u);
+    const toggle = btn("sb-questions-toggle" + (isOpen ? " on" : ""), `◇ ${asked.length} ` + L(asked.length === 1 ? "question" : "questions", asked.length === 1 ? "pregunta" : "preguntas"),
+                       isOpen ? L("Hide its questions", "Ocultar sus preguntas") : L("Show its questions", "Ver sus preguntas"));
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    toggle.addEventListener("click", () => { isOpen ? openRows.delete(row.u) : openRows.add(row.u); draw(true); });
+    const practise = btn("quiz-secondary", "▶ " + L("Practise", "Practicar"), L("Practise this explanation's questions", "Practicar las preguntas de esta explicación"));
+    practise.addEventListener("click", () => practiseDialog(questionsOf(row), {title: L(`Practice · ${LABEL} · ${row.h}`, `Práctica · ${LABEL} · ${row.h}`)}));
+    return [ask, toggle, practise];
+  }
+  function questionBox(row) {
+    const asked = questionsOf(row);
+    if (!asked.length || !openRows.has(row.u)) return null;
+    const box = element("div", "sb-questions quiz-list");
+    for (const q of asked) box.append(questionRow(q, {onEdit: q2 => editQuestion(row, q2), onChanged: () => draw(true)}));
+    return box;
+  }
+
+  // A row of the list opens the entry full screen: there it is read, edited and given a note.
+  function item(row) {
+    const li = element("li", "sb-row");
+    li.dataset.row = row.u;
+    li.classList.toggle("studied", studied(row));
+    const top = element("div", "sb-row-top");
+    top.append(element("span", "sb-number", String(row.n)));
+    const heading = btn("sb-heading", row.h, L("Open the entry full screen, with your note and its editor", "Abrir la entrada a pantalla completa, con tu nota y su editor"));
+    if (!/[a-z]{3}/i.test(row.h)) heading.lang = "ja";
+    heading.addEventListener("click", () => read(row));
+    top.append(heading);
+    if (row.l) top.append(element("span", "level " + row.l.toLowerCase(), row.l));
+    if (editedByYou(row)) top.append(element("span", "sb-flag", "✎ " + L("edited", "editada")));
+    li.append(top);
+    if (row.m) li.append(element("p", "sb-meaning", row.m));
+    li.append(whereLine(row));
+    if (noteOf(row).trim()) {
       const line = btn("sb-note-line", "", L("Read it in full or edit it", "Leerla entera o editarla"));
-      line.append("📝 " + (live.length > 1 ? `${lines[0].expression}: ` : "") + plain(noteOf(lines[0])).replace(/\s+/g, " ").slice(0, 140) + (lines.length > 1 ? ` · +${lines.length - 1}` : ""));
+      line.append("📝 " + plain(noteOf(row)).replace(/\s+/g, " ").slice(0, 140));
       line.addEventListener("click", () => read(row, {note: true}));
       li.append(line);
     }
+    const actions = element("div", "sb-actions");
+    actions.append(studiedButton(row), ...questionButtons(row));
     li.append(actions);
-    if (asked.length && openRows.has(row.u)) {
-      const box = element("div", "sb-questions quiz-list");
-      for (const q of asked) box.append(questionRow(q, {onEdit: q2 => editQuestion(row, q2), onChanged: () => draw(true)}));
-      li.append(box);
-    }
+    const asked = questionBox(row);
+    if (asked) li.append(asked);
+    li.addEventListener("click", event => {
+      if (event.target.closest("a, button, input, select, textarea, label, details, .sb-questions") || String(getSelection())) return;
+      read(row);
+    });
     return li;
   }
 
-  // --- reading the explanations one by one ----------------------------------------------------------
-  // In the order and with the filters of the list now; your version if you edited it.
-  const texts = new Map();
-  const readText = async row => mineOf(row) || texts.get(row.u) || (await originalOf(row).then(text => { if (text) texts.set(row.u, text); return text; }).catch(() => null));
-  // Your note on this source, on a grammar point (the same note study mode shows for it).
-  const noteOf = place => ((Study.get(place.slug) || {}).sources || {})[SOURCE]?.note || "";
+  // --- the text and your note -------------------------------------------------------------------------
+  const readText = async row => mineOf(row) || await originalOf(row).catch(() => null);
+  // Your note on an entry: one, the same on every grammar point where it appears.
+  const noteOf = row => Study.entryNote(row.u);
+  const noteInfo = row => ({source: SOURCE, label: LABEL, title: row.h, places: shown(row).map(({slug, expression}) => ({slug, expression}))});
   function noteBox(row, {editNow = false} = {}) {
     const box = element("section", "sb-note");
-    box.append(element("h3", "browse-label", "📝 " + L("Your note", "Tu nota")));
-    const places = shown(row);
-    if (!places.length) { box.append(element("p", "qe-help", L("It is on no grammar point, so it has no note.", "No está en ninguna gramática, así que no tiene nota."))); return box; }
-    for (const place of places) {
-      const part = element("div", "sb-note-part");
-      const paint = editing => {
-        part.replaceChildren();
-        if (places.length > 1) {
-          const head = element("a", "q-grammar", nameOf(place));
-          head.lang = langOf(place);
-          head.href = grammarHref(place.slug);
-          part.append(head);
+    let area = null;
+    const paint = editing => {
+      area = null;
+      const text = noteOf(row), locked = !!(Study.entry(row.u) || {}).locked;
+      const head = element("div", "sb-note-head");
+      head.append(element("h4", "browse-label", "📝 " + L("Your note", "Tu nota")));
+      box.replaceChildren(head);
+      box.classList.toggle("empty", !text.trim() && !editing);
+      if (!editing) {
+        const edit = btn("quiz-secondary", text.trim() ? "✎ " + L("Edit the note", "Editar la nota") : "＋ " + L("Write a note", "Escribir una nota"));
+        edit.disabled = locked;
+        edit.addEventListener("click", () => paint(true));
+        head.append(edit);
+        if (text.trim()) {
+          const lock = btn("notes-lock", locked ? "🔒" : "🔓", locked ? L("Unlock this note", "Desbloquear esta nota") : L("Lock this note", "Bloquear esta nota"), true);
+          lock.addEventListener("click", () => { Study.entry(row.u).locked = !locked; Study.save(); paint(false); });
+          head.append(lock);
+          box.append(renderMarkdown(text));
         }
-        const text = noteOf(place);
-        if (!editing) {
-          part.append(text.trim() ? renderMarkdown(text) : element("p", "notes-card-empty", L("No note yet.", "Aún sin nota.")));
-          const edit = btn("quiz-secondary", text.trim() ? "✎ " + L("Edit the note", "Editar la nota") : "＋ " + L("Write a note", "Escribir una nota"));
-          edit.addEventListener("click", () => paint(true));
-          part.append(edit);
-          return;
-        }
-        const area = element("textarea", "qe-text sb-note-text");
-        area.rows = 6;
-        area.value = text;
-        area.placeholder = L("Markdown. The same note study mode shows for this source on this grammar point.",
-                             "Markdown. Es la misma nota que muestra el modo estudio para esta fuente en esta gramática.");
-        const save = btn("quiz-primary", L("Save", "Guardar"));
-        save.title = "Ctrl+Enter";
-        const cancel = btn("quiz-secondary", L("Cancel", "Cancelar"));
-        const store = () => {
-          const entry = Study.edit(place.slug, place.expression);
-          Study.source(entry, SOURCE, LABEL).note = area.value;
-          Study.save();
-          paint(false);
-          draw(true);
-          toast("✓ " + L("Note saved.", "Nota guardada."), [], 2000);
-        };
-        save.addEventListener("click", store);
-        cancel.addEventListener("click", () => { if (area.value === text || confirm(L("Discard the changes?", "¿Descartar los cambios?"))) paint(false); });
-        area.addEventListener("keydown", event => {
-          if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) { event.preventDefault(); store(); }
-          if (event.key === "Escape" && area.value === text) { event.stopPropagation(); paint(false); }
-          event.stopPropagation();
-        });
-        const tools = element("div", "sb-note-tools");
-        tools.append(mediaButtons(area), element("span", "qe-spacer"), cancel, save);
-        part.append(area, tools);
-        setTimeout(() => area.focus(), 0);
-      };
-      paint(editNow && !noteOf(place).trim() && places.length === 1);
-      box.append(part);
-    }
-    return box;
-  }
-  function read(row, {note = false} = {}) {
-    const rows = ordered(ROWS.filter(matches));
-    const at = rows.indexOf(row);
-    let noteFirst = note ? row.u : null;
-    browseModal({items: at < 0 ? [row] : rows, index: Math.max(0, at), className: "browse-sense", show: async (row, page, view) => {
-      const top = element("div", "browse-meta");
-      top.append(element("span", "sb-number", String(row.n)));
-      if (row.l) top.append(element("span", "level " + row.l.toLowerCase(), row.l));
-      if (editedByYou(row)) top.append(element("span", "sb-flag", "✎ " + L("edited by you", "editada por ti")));
-      const places = shown(row), grammar = grammarOf(row);
-      if (grammar.length) {
-        top.append(element("span", "sb-where-label", L("On:", "En:")));
-        for (const place of grammar) {
-          const link = element("a", "q-grammar", nameOf(place));
-          link.lang = langOf(place);
-          link.href = grammarHref(place.slug) + "#row=" + encodeURIComponent(row.u);
-          top.append(link);
-        }
-      } else top.append(element("span", "qe-help", L("On no grammar point", "En ninguna gramática")));
-      page.append(top);
-      const tools = element("div", "browse-switch");
-      const done = btn("sb-study" + (studied(row) ? " on" : ""), studied(row) ? "✓ " + L("Studied", "Estudiada") : "○ " + L("Mark studied", "Marcar estudiada"));
-      done.disabled = !places.length;
-      done.addEventListener("click", () => { setStudied(row, !studied(row)); view.redraw(); });
-      const edit = btn("quiz-secondary", "✎ " + L("Edit", "Editar"));
-      edit.disabled = !places.length;
-      edit.addEventListener("click", () => editRow(row, edit, () => view.stale()));
-      const ask = btn("quiz-secondary", "＋ " + L("Question", "Pregunta"));
-      ask.disabled = !places.length;
-      ask.addEventListener("click", () => { view.stale(); newQuestion(row, ask); });
-      tools.append(done, edit, ask);
-      const asked = questionsOf(row);
-      if (asked.length) {
-        const see = btn("quiz-secondary", "👁 " + L(`Its questions (${asked.length})`, `Sus preguntas (${asked.length})`));
-        see.addEventListener("click", () => { view.stale(); browseQuestions(asked, 0, {onEdit: q => editQuestion(row, q)}); });
-        const practise = btn("quiz-secondary", "▶ " + L("Practise", "Practicar"));
-        practise.addEventListener("click", () => practiseDialog(asked, {title: L(`Practice · ${LABEL} · ${row.h}`, `Práctica · ${LABEL} · ${row.h}`)}));
-        tools.append(see, practise);
+        return;
       }
-      page.append(tools);
-      const text = await readText(row);
-      if (row.m && !text) page.append(element("p", "sb-meaning", row.m));
-      const holder = element("div", "se-preview-section browse-sense-text");
-      if (text) {
-        const sense = element("div", "sense");
-        sense.innerHTML = text.html;
-        holder.append(sense);
-      } else holder.append(element("p", "notes-none", L("Could not read this explanation's text.", "No se pudo leer el texto de esta explicación.")));
-      page.append(holder);
-      // Your note comes after the text; opened from "Note", the reader goes straight to it.
-      const notes = noteBox(row, {editNow: noteFirst === row.u});
-      page.append(notes);
-      if (noteFirst === row.u) { noteFirst = null; setTimeout(() => notes.scrollIntoView({block: "start"}), 0); }
-      return `${LABEL} · ${row.h}`;
-    }});
+      area = element("textarea", "qe-text sb-note-text");
+      area.rows = 6;
+      area.value = text;
+      area.placeholder = L("Markdown. The same note study mode shows for this entry.", "Markdown. Es la misma nota que muestra el modo estudio para esta entrada.");
+      const save = btn("quiz-primary", L("Save", "Guardar"));
+      save.title = "Ctrl+Enter";
+      const cancel = btn("quiz-secondary", L("Cancel", "Cancelar"));
+      const store = () => {
+        Study.setNote(row.u, area.value, noteInfo(row));
+        paint(false);
+        draw(true);
+        toast("✓ " + L("Note saved.", "Nota guardada."), [], 2000);
+      };
+      save.addEventListener("click", store);
+      cancel.addEventListener("click", () => { if (area.value === text || confirm(L("Discard the changes?", "¿Descartar los cambios?"))) paint(false); });
+      area.addEventListener("keydown", event => {
+        if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) { event.preventDefault(); store(); }
+        else if (event.key === "Escape" && area.value === text) paint(false);
+        event.stopPropagation();
+      });
+      const tools = element("div", "sb-note-tools");
+      tools.append(mediaButtons(area), element("span", "qe-spacer"), cancel, save);
+      box.append(area, tools);
+      const field = area;
+      setTimeout(() => field.focus({preventScroll: true}), 0);
+    };
+    paint(editNow && !noteOf(row).trim());
+    return {box, dirty: () => !!area && area.value !== noteOf(row)};
   }
+
+  // --- reading full screen --------------------------------------------------------------------------
+  // An entry fills the screen, laid out as on the grammar pages; its note and its editor open in
+  // place. One at a time (← →) or all of them one below another, in the order and with the filters
+  // of the list. The address keeps what is open (#entry=…, #all=…), so Back closes it.
+  const reader = element("section", "reader");
+  reader.hidden = true;
+  const bar = element("div", "reader-bar");
+  const back = btn("reader-back", "← " + L("List", "Lista"), L("Back to the list (Esc)", "Volver a la lista (Esc)"));
+  const title = element("strong", "reader-title", LABEL);
+  const position = element("span", "reader-position");
+  const previous = btn("reader-step", "‹ " + L("Previous", "Anterior"), L("Previous (←)", "Anterior (←)"));
+  const next = btn("reader-step", L("Next", "Siguiente") + " ›", L("Next (→)", "Siguiente (→)"));
+  const modes = element("span", "reader-modes");
+  const oneMode = btn("reader-mode", L("One by one", "Una por una"), L("One entry on the screen", "Una entrada en la pantalla"));
+  const allMode = btn("reader-mode", L("All in a row", "Listado"), L("The entries one below another", "Las entradas una debajo de otra"));
+  modes.append(oneMode, allMode);
+  const furigana = btn("reader-furigana", "ふりがな", L("Show or hide furigana", "Mostrar u ocultar furigana"));
+  furigana.dataset.icon = "1";
+  furiganaButtons.add(furigana);
+  furigana.addEventListener("click", toggleFurigana);
+  setFurigana(document.body.classList.contains("hide-furigana"));
+  bar.append(back, title, position, element("span", "qe-spacer"), previous, next, modes, furigana);
+  const before = btn("quiz-secondary reader-more", "");
+  const stage = element("article", "entry-content");
+  const after = element("div", "reader-end");
+  reader.append(bar, before, stage, after);
+  page.append(reader);
+
+  const CHUNK = 12;
+  let open = null;       // {mode, rows, at} and, in a row, {from, to}: what is drawn
+  let cards = [];
+  let listAt = 0, cameFrom = null, pushed = false, address = "";
+  const dirty = () => cards.some(card => card.dirty());
+  const leaveOk = () => !dirty() || confirm(L("Discard the changes?", "¿Descartar los cambios?"));
+
+  // The text of an entry comes when its card gets near the screen.
+  const near = new IntersectionObserver(found => {
+    for (const {isIntersecting, target} of found) if (isIntersecting) { near.unobserve(target); cards.find(card => card.node === target)?.load(); }
+  }, {rootMargin: "1200px 0px"});
+  const end = new IntersectionObserver(found => { if (found.some(x => x.isIntersecting) && open?.mode === "all" && open.to < open.rows.length) grow(); }, {rootMargin: "1500px 0px"});
+  end.observe(after);
+
+  function entryCard(row, {note = false} = {}) {
+    const node = element("section", "source-section reader-entry");
+    const head = element("div", "source-heading");
+    const body = element("div", "sense");
+    const below = element("div", "reader-below");
+    node.append(head, body, below);
+    let editor = null, notes = null, loaded = false;
+    const card = {row, node, dirty: () => !!(editor && editor.dirty()) || !!(notes && notes.dirty()), editing: () => !!editor, cancel: () => leave(),
+      head: drawHead,
+      async load() {
+        if (editor) return;
+        loaded = true;
+        if (!body.childNodes.length) body.append(element("p", "notes-none", L("Loading…", "Cargando…")));
+        const text = await readText(row);
+        if (editor) return;
+        body.className = "sense" + (editedByYou(row) ? " user-edited" : "");
+        if (text) placeHtml(body, text.html);
+        else body.replaceChildren(element("p", "", row.m || ""), element("p", "notes-none", L("Could not read this explanation's text.", "No se pudo leer el texto de esta explicación.")));
+        if (!body.querySelector(":scope > .sense-heading")) {
+          const name = element("h3", "sense-heading", row.h);
+          if (!/[a-z]{3}/i.test(row.h)) name.lang = "ja";
+          body.prepend(name);
+        }
+        node.classList.add("ready");
+      },
+      // What changed elsewhere: the heading, the questions and, if you are not writing it, the note.
+      refresh(text = false) { drawHead(); if (!notes || !notes.dirty()) drawBelow(); if (text && loaded && !editor) card.load(); }};
+    function drawHead() {
+      const left = element("div");
+      left.append(element("span", "source-number", String(row.n).padStart(2, "0")), whereLine(row));
+      const tools = element("div", "reader-tools");
+      const done = studiedButton(row);
+      const edit = btn("quiz-secondary", "✎ " + L("Edit", "Editar"), L("Edit this explanation here; your version shows on every grammar point where it appears", "Editar esta explicación aquí mismo; tu versión se ve en todas las gramáticas donde aparece"));
+      edit.disabled = !shown(row).length || !!editor;
+      edit.addEventListener("click", () => write(edit));
+      if (editedByYou(row)) tools.append(element("span", "sb-flag", "✎ " + L("edited by you", "editada por ti")));
+      tools.append(done, edit, ...questionButtons(row));
+      head.replaceChildren(left, tools);
+      node.classList.toggle("studied", studied(row));
+    }
+    function drawBelow(editNow = false) {
+      notes = noteBox(row, {editNow});
+      below.replaceChildren(notes.box);
+      const asked = questionBox(row);
+      if (asked) below.append(asked);
+    }
+    const leave = () => {
+      if (!editor) return true;
+      if (editor.dirty() && !confirm(L("Discard your changes to this explanation?", "¿Descartar tus cambios en esta explicación?"))) return false;
+      shut();
+      return true;
+    };
+    function shut() {
+      editor = null;
+      node.classList.remove("writing");
+      document.body.classList.remove("se-wide");
+      body.replaceChildren();
+      card.load();
+      drawHead();
+      if (node.getBoundingClientRect().top < 0) node.scrollIntoView({block: "start"});
+    }
+    async function write(trigger) {
+      const made = await senseForm(row, trigger, {onDone: () => { shut(); draw(true); }, onCancel: leave});
+      if (!made) return;
+      editor = made.editor;
+      node.classList.add("writing");
+      body.className = "sense sb-editor";
+      body.replaceChildren(made.note, editor.form);
+      drawHead();
+    }
+    drawHead();
+    drawBelow(note);
+    return card;
+  }
+
+  const byId = id => ROWS.find(row => row.u === id);
+  // The list as it is now; the whole source when the filters leave the entry out.
+  function listWith(row) {
+    const rows = ordered(ROWS.filter(matches));
+    return !row || rows.includes(row) ? rows : ordered(ROWS);
+  }
+  const hashOf = () => open ? (open.mode === "all" ? "#all=" : "#entry=") + encodeURIComponent(open.rows[open.mode === "all" ? topRow() : open.at].u) : "";
+  // In a row, the entry at the top of the screen.
+  function topRow() {
+    const at = cards.findIndex(card => card.node.getBoundingClientRect().bottom > 90);
+    return open.from + Math.max(0, at);
+  }
+  function clear() {
+    for (const card of cards) near.unobserve(card.node);
+    for (const media of stage.querySelectorAll("audio, video")) media.pause();
+    cards = [];
+    stage.replaceChildren();
+    document.body.classList.remove("se-wide");
+  }
+  function drawBar() {
+    const all = open.mode === "all";
+    position.textContent = all ? L(`${open.rows.length} entries`, `${open.rows.length} entradas`) : L(`${open.at + 1} of ${open.rows.length}`, `${open.at + 1} de ${open.rows.length}`);
+    previous.hidden = next.hidden = all;
+    previous.disabled = open.at === 0;
+    next.disabled = open.at >= open.rows.length - 1;
+    oneMode.setAttribute("aria-pressed", String(!all));
+    allMode.setAttribute("aria-pressed", String(all));
+    before.hidden = !all || open.from === 0;
+    before.textContent = open.from ? L(`Show the ${Math.min(CHUNK, open.from)} before`, `Mostrar las ${Math.min(CHUNK, open.from)} anteriores`) : "";
+    after.textContent = all && open.to >= open.rows.length ? L("End of the list", "Fin de la lista") : "";
+  }
+  function grow() {
+    const more = open.rows.slice(open.to, open.to + CHUNK).map(row => entryCard(row));
+    open.to += more.length;
+    cards.push(...more);
+    stage.append(...more.map(card => card.node));
+    for (const card of more) near.observe(card.node);
+    drawBar();
+    // The end is still near (short entries): it will not be reported again.
+    if (more.length && after.getBoundingClientRect().top < innerHeight + 1500) requestAnimationFrame(() => { if (open?.mode === "all" && open.to < open.rows.length) grow(); });
+  }
+  before.addEventListener("click", () => {
+    const from = Math.max(0, open.from - CHUNK);
+    const more = open.rows.slice(from, open.from).map(row => entryCard(row));
+    const first = cards[0].node, top = first.getBoundingClientRect().top;
+    open.from = from;
+    cards.unshift(...more);
+    stage.prepend(...more.map(card => card.node));
+    drawBar();
+    scrollBy(0, first.getBoundingClientRect().top - top);
+    for (const card of more) near.observe(card.node);
+  });
+  function show(mode, row, {note = false} = {}) {
+    if (!open) { listAt = scrollY; cameFrom = row; }
+    const rows = open && open.rows.includes(row) ? open.rows : listWith(row);
+    if (!rows.length) return;
+    const at = Math.max(0, rows.indexOf(row));
+    clear();
+    open = {mode, rows, at, from: at, to: at};
+    reader.hidden = false;
+    document.body.classList.add("reading");
+    if (mode === "all") {
+      scrollTo(0, 0);
+      grow();
+    } else {
+      const card = entryCard(rows[at], {note});
+      cards = [card];
+      stage.append(card.node);
+      drawBar();
+      const ready = card.load();
+      scrollTo(0, 0);
+      if (note) ready.then(() => { if (cards[0] === card) card.node.querySelector(".sb-note")?.scrollIntoView({block: "center"}); });
+      ready.then(() => { if (rows[at + 1]) readText(rows[at + 1]); });
+    }
+    if (LABEL) document.title = `${mode === "one" ? rows[at].h + " · " : ""}${LABEL} — Shiori`;
+  }
+  function hide() {
+    if (!open) return;
+    const last = open.rows[open.mode === "all" ? topRow() : open.at];
+    clear();
+    open = null;
+    reader.hidden = true;
+    document.body.classList.remove("reading");
+    document.title = pageTitle;
+    draw(true);
+    const li = last !== cameFrom && [...list.children].find(node => node.dataset.row === last.u);
+    if (li) { li.scrollIntoView({block: "center"}); li.classList.add("row-flash"); setTimeout(() => li.classList.remove("row-flash"), 2600); }
+    else scrollTo(0, listAt);
+  }
+  const pageTitle = document.title;
+  // Opens the reader and leaves the list behind in the browser's history.
+  function read(row, {note = false, mode = "one"} = {}) {
+    if (!row) return;
+    show(mode, row, {note});
+    pushed = true;
+    address = hashOf();
+    history.pushState({reader: true}, "", address);
+  }
+  function turn(mode, row) {
+    if (!leaveOk()) return;
+    show(mode, row);
+    address = hashOf();
+    history.replaceState(history.state, "", address);
+  }
+  const step = by => { const row = open.rows[open.at + by]; if (row) turn("one", row); };
+  function close() {
+    if (!leaveOk()) return;
+    for (const card of cards) card.dirty = () => false;
+    if (pushed) { history.back(); return; }
+    history.replaceState(null, "", location.pathname + location.search);
+    hide();
+  }
+  back.addEventListener("click", close);
+  previous.addEventListener("click", () => step(-1));
+  next.addEventListener("click", () => step(1));
+  oneMode.addEventListener("click", () => { if (open.mode !== "one") turn("one", open.rows[topRow()]); });
+  allMode.addEventListener("click", () => { if (open.mode !== "all") turn("all", open.rows[open.at]); });
+  addEventListener("keydown", event => {
+    if (!open || event.altKey || event.ctrlKey || event.metaKey || typing() || document.querySelector(".modal-shade, .runner, .palette-shade")) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      const writing = cards.find(card => card.editing());
+      if (writing) writing.cancel(); else close();
+    }
+    if (open?.mode === "one" && !cards[0]?.editing()) {
+      if (event.key === "ArrowLeft") { event.preventDefault(); step(-1); }
+      if (event.key === "ArrowRight") { event.preventDefault(); step(1); }
+    }
+  });
+  addEventListener("beforeunload", event => { if (open && dirty()) event.preventDefault(); });
+  // The address says what is open: a link to an entry, Back and Forward.
+  function follow() {
+    const [, what, id] = location.hash.match(/^#(entry|note|all)=(.+)$/) || [];
+    const row = id && byId(decodeURIComponent(id));
+    if (!row) {
+      if (open && !leaveOk()) { history.pushState({reader: true}, "", address); return; }
+      pushed = false;
+      hide();
+      return;
+    }
+    if (open && location.hash === address) return;
+    show(what === "all" ? "all" : "one", row, {note: what === "note"});
+    address = location.hash;
+    pushed = !!(history.state && history.state.reader);
+  }
+  addEventListener("popstate", follow);
+  // In a row, the address follows the scroll: coming back from a link returns to the same entry.
+  let settling = 0;
+  addEventListener("scroll", () => {
+    if (open?.mode !== "all") return;
+    clearTimeout(settling);
+    settling = setTimeout(() => { if (open?.mode === "all") { address = hashOf(); history.replaceState(history.state, "", address); } }, 400);
+  }, {passive: true});
 
   // --- questions ------------------------------------------------------------------------------------
   // Asks on which grammar point (if it is on several) and opens the editor for it.
@@ -473,38 +702,43 @@
     }
     return null;
   }
-  // The site's text, read from a grammar page that has it.
+  // The site's text, read once from a grammar page that has it.
+  const pages = new Map();
+  function sensesOn(slug) {
+    if (!pages.has(slug)) {
+      const load = fetch(grammarHref(slug)).then(async response => {
+        if (!response.ok) throw new Error("page");
+        const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+        const own = doc.querySelectorAll(`.source-section[data-source="${CSS.escape(SOURCE)}"] .sense[data-source-row]`);
+        return new Map([...own].map(sense => [sense.dataset.sourceRow, {html: cleanHtml(sense.innerHTML), level: sense.dataset.level || ""}]));
+      });
+      load.catch(() => pages.delete(slug));
+      pages.set(slug, load);
+    }
+    return pages.get(slug);
+  }
   async function originalOf(row) {
     for (const place of placements(row).filter(p => p.builtin)) {
-      const response = await fetch(grammarHref(place.slug));
-      if (!response.ok) continue;
-      const doc = new DOMParser().parseFromString(await response.text(), "text/html");
-      const sense = doc.querySelector(`.sense[data-source-row="${CSS.escape(row.u)}"]`);
-      if (sense) return {html: cleanHtml(sense.innerHTML), level: sense.dataset.level || row.l || ""};
+      const found = (await sensesOn(place.slug).catch(() => new Map())).get(row.u);
+      if (found) return {html: found.html, level: found.level || row.l || ""};
     }
     return null;
   }
-  // Editing one explanation, here: your version is kept on every grammar point that shows it.
-  async function editRow(row, trigger, after = () => {}) {
+  // The editor of one explanation, for its card: your version is kept on every grammar point that shows it.
+  async function senseForm(row, trigger, {onDone, onCancel}) {
     trigger.disabled = true;
     const [original, mine] = [await originalOf(row).catch(() => null), mineOf(row)];
     trigger.disabled = false;
     const start = mine || original;
-    if (!start) { toast(L("Could not read this explanation's text.", "No se pudo leer el texto de esta explicación."), [], 4000); return; }
+    if (!start) { toast(L("Could not read this explanation's text.", "No se pudo leer el texto de esta explicación."), [], 4000); return null; }
     const model = SenseEditor.parse(start.html);
     model.level = start.level || model.level || "";
     if (!model.blocks.length) model.blocks = SenseEditor.blank().blocks;
-    let close = null;
-    const editor = SenseEditor.form({model, original, onCommit: commit, onCancel: () => leave()});
-    const asked = () => !editor.dirty() || confirm(L("Discard your changes to this explanation?", "¿Descartar tus cambios en esta explicación?"));
-    const leave = () => { if (asked()) close(); };
+    const editor = SenseEditor.form({model, original, onCommit: commit, onCancel});
     const where = grammarOf(row).map(place => place.expression).join(", ");
     const note = element("p", "qe-help sb-edit-where", !where ? L("Your version replaces the source's text; you can restore the original at any time.",
                                                                   "Tu versión sustituye el texto de la fuente; puedes restaurar el original cuando quieras.") : L(`Shown on: ${where}. Your version replaces the source's text there; you can restore the original at any time.`,
                                                          `Aparece en: ${where}. Tu versión sustituye el texto de la fuente ahí; puedes restaurar el original cuando quieras.`));
-    const box = element("div", "sb-editor");
-    box.append(note, editor.form);
-    close = modal(`${LABEL} · ${row.h}`, box, {wide: true, canClose: asked, onClose: after});
     function commit() {
       const html = SenseEditor.render(model);
       const level = model.level || "";
@@ -515,10 +749,10 @@
         else edits.rows[row.u] = {html, level, updated: Date.now(), source: SOURCE};
       }
       Edits.save();
-      close();
       toast("✓ " + (same ? L("Back to the original.", "Vuelve a ser el original.") : L("Saved.", "Guardada.")), [], 2500);
-      draw(true);
+      onDone();
     }
+    return {editor, note};
   }
   async function slugOf(expression) {
     const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(expression));
@@ -590,7 +824,10 @@
     input.focus();
   }
 
-  addEventListener("storage", event => { if (event.key === "bees-edits") { Edits.load(); draw(true); } if (event.key === "bees-study") { Study.load(); draw(true); } });
-  document.addEventListener("bees:data-changed", () => draw(true));
+  // Changed from another tab, a dialog or an import.
+  const redraw = () => { draw(true); for (const card of cards) card.refresh(true); };
+  addEventListener("storage", event => { if (event.key === "bees-edits") { Edits.load(); redraw(); } if (event.key === "bees-study") { Study.load(); redraw(); } });
+  document.addEventListener("bees:data-changed", redraw);
   draw();
+  follow();
 })();

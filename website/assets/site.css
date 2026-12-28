@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Noto+Serif+JP:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Noto+Sans+JP:wght@700&family=Noto+Serif+JP:wght@400;500;600&display=swap');
 
 :root{--paper:#faf8f3;--ink:#2b2823;--strong:#14120e;--muted:#6f695f;--green:#94620f;--pale:#f3ede1;--line:#e4ded1;--gold:#d9a441;--white:#ffffff;--serif:'Instrument Serif',Georgia,serif;--sans:'DM Sans',Arial,sans-serif;--japanese:'Noto Serif JP','Yu Mincho',serif;scroll-behavior:smooth;scroll-padding-top:110px}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:5px}button:disabled{cursor:wait}button{color:inherit}img,svg{max-width:100%}h1,h2,h3,h4,p{margin-top:0}h1,h2{font-weight:400}em{font-weight:400}[hidden]{display:none!important}.wrap{width:min(1160px,calc(100% - 80px));margin-inline:auto}.eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;line-height:1.6}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.skip{position:fixed;top:-100px;left:16px;padding:12px 20px;background:var(--green);color:white;z-index:20}.skip:focus{top:12px}
@@ -1395,6 +1395,9 @@ html.dark .q-rate.mid{background:#3a3020;color:#e6c27a}
 .source-layout u.is-dotted{text-decoration-style:dotted;text-decoration-thickness:2px}
 .source-layout .inline-examples li>.example-english:first-child{margin-top:0}
 .source-layout td strong,.source-layout strong .ja-term,.source-layout .ja-term strong,.source-layout .example-japanese strong{font-weight:700}
+/* Japanese in bold is set in gothic, as in the printed books: the bold of a mincho hardly differs from its normal weight */
+.source-layout [lang=ja] strong,.source-layout strong[lang=ja],.source-layout strong [lang=ja]{font-family:'Noto Sans JP','Yu Gothic','Hiragino Kaku Gothic ProN',sans-serif;font-weight:700}
+.source-layout strong rt{font-family:var(--japanese);font-weight:400}
 .source-layout .layout-table strong,.source-layout .layout-table strong .ja-term{color:var(--green)}
 .source-layout a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
 .sense:has(.source-layout)>.upstream-link{display:inline-block;margin-bottom:16px}
@@ -1402,6 +1405,14 @@ html.dark .q-rate.mid{background:#3a3020;color:#e6c27a}
 .source-layout .word-examples li{display:grid;grid-template-columns:minmax(8em,max-content) 1fr;gap:4px 20px;align-items:baseline;padding-top:9px;padding-bottom:9px;margin-bottom:4px}
 .source-layout .word-examples .example-english{margin:0}
 @media(max-width:600px){.source-layout .word-examples li{grid-template-columns:minmax(6em,max-content) 1fr;gap:4px 12px}}
+/* Words under a number that names their group, (a) and (b): the number heads the group and every word below is a row alike. */
+.source-layout .word-groups{display:grid;grid-template-columns:fit-content(55%) 1fr;column-gap:22px}
+.source-layout .word-groups li{grid-column:1/-1;display:grid;grid-template-columns:subgrid;margin:0;padding-top:7px;padding-bottom:7px;border-radius:0;border-top:1px solid var(--line)}
+.source-layout .word-groups li:has(>.example-number){padding-top:0;border-top:0}
+.source-layout .word-groups li:has(>.example-number)~li:has(>.example-number){margin-top:18px}
+.source-layout .word-groups .example-number{grid-column:1/-1;float:none;margin:0 calc(var(--word-pad,18px)*-1) 5px;padding:7px var(--word-pad,18px);background:var(--pale);font:600 13px/1.5 var(--sans);color:var(--strong)}
+.source-layout .word-groups .example-number~*{margin-left:0}
+.example-group{font-weight:500;margin-left:6px}
 /* 絵でわかる日本語: how a form attaches, what it means, and the line that rewords an example. */
 .source-layout .layout-subheading{font:600 14px/1.5 var(--sans);color:var(--strong);margin:26px 0 10px}
 .source-layout .layout-forms{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
@@ -1556,3 +1567,55 @@ html.dark .form-word.is-verb{--kind:#82b7f0}html.dark .form-word.is-noun{--kind:
 .ninjal-entry .ninjal-example{margin-bottom:9px}
 .ninjal-entry .ninjal-example .example-english{font-size:13px;margin-top:4px}
 @media(max-width:600px){.ninjal-entry .ninjal-form{font-size:16.5px;padding:8px 13px}}
+/* Reading a source's entries full screen: each is a card as on the grammar pages, its note and its editor in place. */
+body.reading .site-header,body.reading .site-footer,body.reading .source-browser>:not(.reader){display:none!important}
+body.reading .source-browser{padding-top:0}
+.reader{padding-bottom:90px}
+.reader-bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:26px;font-size:12.5px}
+.reader-title{font-weight:600;color:var(--strong)}
+.reader-position{color:var(--muted);font-variant-numeric:tabular-nums}
+.reader-back,.reader-step,.reader-furigana{background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:12px;color:var(--ink)}
+.reader-back:hover,.reader-step:not(:disabled):hover,.reader-furigana:hover{border-color:var(--green);color:var(--green)}
+.reader-step:disabled{opacity:.4;cursor:default}
+.reader-furigana{font-family:var(--japanese)}
+.reader-furigana[aria-pressed=true]{text-decoration:line-through;color:var(--muted)}
+.reader-modes{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.reader-mode{background:transparent;border:0;padding:5px 13px;font-size:12px;color:var(--muted)}
+.reader-mode[aria-pressed=true]{background:var(--green);color:var(--white)}
+.reader-more{display:block;margin:0 auto 20px}
+.reader-end{text-align:center;color:var(--muted);font-size:12px;min-height:20px;margin-top:18px}
+.reader-entry{scroll-margin-top:74px}
+.reader-entry>.source-heading{flex-wrap:wrap;gap:10px 16px}
+.reader-entry>.source-heading>div:first-child{flex:1 1 320px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.reader-entry>.sense{border-bottom:0;min-height:120px}
+.reader-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.reader-tools .quiz-secondary{font-size:12px;padding:5px 12px;text-decoration:none}
+.sb-note-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.sb-note-head .browse-label{margin:0 auto 0 0}
+.sb-note:not(.empty) .sb-note-head{margin-bottom:8px}
+.reader-below{padding:0 28px 24px}
+.reader-below .sb-note{margin-top:0}
+.reader-below .sb-questions{margin-top:14px}
+.sb-row{cursor:pointer}
+.sb-row:hover{border-color:#cfb88a}
+.sb-row .sb-questions{cursor:default}
+.sb-row.row-flash{box-shadow:0 0 0 2px var(--gold)}
+html.dark .sb-row:hover{border-color:#5a5242}
+/* A pen on each entry of a source, while study mode is open. */
+.sense-pen{display:none;position:absolute;top:8px;right:10px;z-index:1}
+body.notes-open .sense-pen{display:block}
+body.edit-mode .sense-pen{display:none}
+.notes-ctx-source small{display:block;color:var(--muted);font-size:11px}
+/* Notes: one list by entry, one by grammar point. */
+.notes-kinds{display:flex;flex-wrap:wrap;gap:4px 22px;border-bottom:1px solid var(--line);margin:22px 0 0}
+.notes-kind{background:transparent;border:0;border-bottom:2px solid transparent;padding:8px 2px;margin-bottom:-1px;font-size:13.5px;color:var(--muted)}
+.notes-kind:hover{color:var(--ink)}
+.notes-kind[aria-pressed=true]{color:var(--strong);font-weight:600;border-bottom-color:var(--green)}
+.notes-kinds+.notes-toolbar{margin-top:16px}
+.notes-card-source{font-size:12px;color:var(--muted)}
+.notes-card-places{font-size:12px;color:var(--muted);margin:0 0 4px}
+.notes-card-places a{color:var(--green)}
+.notes-card-places a:hover{text-decoration:underline}
+.notes-card-places a[lang=ja]{font-family:var(--japanese)}
+@media(max-width:700px){.reader-bar{padding:8px 0;gap:6px 8px;margin-bottom:16px}.reader-title{flex:1 0 100%;order:-1}.reader-bar .qe-spacer{display:none}.reader-back,.reader-step,.reader-furigana,.reader-mode{padding:5px 10px}.reader-below{padding:0 20px 18px}}
+@media print{.reader-bar,.reader-tools,.sense-pen{display:none!important}}

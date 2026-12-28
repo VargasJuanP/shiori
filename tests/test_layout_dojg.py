@@ -156,7 +156,7 @@ def test_what_the_books_print_in_bold_or_underlined_is_marked():
 
     def japanese(number, block):
         return [[item["ja"] for item in PAGES[f"dojg:post-{number}"][version]["blocks"][block]["examples"]] for version in ("source", "es")]
-    for number, blocks in {1: [12, 23, 83], 230: [12, 15, 57, 60, 91, 116, 122, 135], 231: [4], 438: [3, 6, 43, 75, 125, 131, 140]}.items():
+    for number, blocks in {1: [12, 15, 18, 78], 230: [12, 15, 57, 60, 91, 116, 122, 135], 231: [4], 438: [3, 6, 43, 75, 125, 131, 140]}.items():
         for block in blocks:
             for sentences in japanese(number, block):
                 assert all("**" in sentence for sentence in sentences), (number, block)
@@ -176,3 +176,15 @@ def test_a_long_name_of_a_piece_is_cut_where_its_sense_allows():
     assert label_lines("Tema (sujeto)") == "Tema (sujeto)"
     assert label_lines("Sustantivo (sonido, sabor, etc.)") == "Sustantivo\n(sonido, sabor, etc.)"
     assert label_lines("Objeto directo · Beneficiario") == "Objeto directo\nBeneficiario"
+
+
+def test_words_under_a_number_are_one_group():
+    """(a) and (b) name what the words below them share: each heads its group, and every word is a row alike."""
+    for version, names in (("source", ["occurs only once", "can be repeated continuously"]), ("es", ["Ocurre una sola vez", "Puede repetirse continuamente"])):
+        verbs = next(block for block in PAGES["dojg:post-1"][version]["blocks"] if block.get("examples") and block["examples"][0]["ja"] == "{始|はじ}まる")
+        assert [item["group"] for item in verbs["examples"] if item.get("n")] == names
+        html = blocks_html([verbs], "es", lambda target: "../x/")
+        assert '<ul class="inline-examples word-examples word-groups">' in html
+        assert f'<span class="example-number">(a) <span class="example-group">{names[0]}</span></span>' in html
+    talk = [{"n": "(a)", "ja": "A: 行く？", "tr": "¿Vas?"}, {"ja": "B: うん。", "tr": "Sí."}]
+    assert "word-groups" not in blocks_html([{"examples": talk}], "es", lambda target: "../x/")

@@ -21,6 +21,7 @@ the lessons or posts they cover, the source's own sequence of blocks:
 A block is one of
   {"p": text}  {"h": heading}  {"list": [text, …]}  {"note": text}
   {"examples": [{"ja": text, "tr": translation, "tag": register, "n": number, "parts": parts}, …]}
+     words listed under one number, (a) 始まる · やめる…, are a group; `group` on its first word says what they share
   {"sub": secondary heading}  {"forms": [how it attaches, …]}  {"sense": [meaning, …]}
   {"see": [link, …]}, also a key of an example: other posts that the source embeds there
   {"table": {"head": [cell, …], "rows": [[cell, …], …]}}
@@ -476,6 +477,18 @@ def is_relations(items: list[str]) -> bool:
     return bool(items) and all(_COMPARED.fullmatch(item) for item in items)
 
 
+_SPEAKER = re.compile(r"^[A-Z]\d?[:：]")
+
+
+def word_group(items: list[dict]) -> bool:
+    """Whether a list holds words or phrases under numbers that name their group: (a) 始まる, やめる, …; (b) ける, 跳ぶ, …"""
+    def short(item: dict) -> bool:
+        text = plain_text(item.get("ja") or " " * 99)
+        return (bool(item.get("tr")) and len(text) <= 26 and "\n" not in item["ja"] + item["tr"] and "parts" not in item and "see" not in item
+                and not text.endswith(("。", "？", "！")) and not _SPEAKER.match(text))
+    return bool(items[0].get("n")) and not all(item.get("n") for item in items) and all(map(short, items))
+
+
 def is_english(text: str) -> bool:
     """Whether a line of a Japanese source is the English version it gives next to the Japanese."""
     plain = re.sub(r"[“\"「『（(][^”\"」』）)]*[”\"」』）)]", "", plain_text(text))
@@ -582,11 +595,13 @@ def blocks_html(blocks: list[dict], lang: str, lesson: Callable[[int | str], str
                 translation = f'<p class="example-english" lang="{"en" if lang == "ja" and is_english(item["tr"]) else lang}">{asides(item["tr"], inline)}{tag}</p>' if item.get("tr") else (
                     f'<p class="example-english" lang="{lang}">{tag.strip()}</p>' if tag else "")
                 more = f'<p class="example-see">{see(item["see"])}</p>' if item.get("see") else ""
-                number = f'<span class="example-number">{html.escape(item["n"])}</span>' if item.get("n") else ""
+                group = f' <span class="example-group">{html.escape(item["group"])}</span>' if item.get("group") else ""
+                number = f'<span class="example-number">{html.escape(item["n"])}{group}</span>' if item.get("n") else ""
                 items.append(f"<li>{number}{japanese}{translation}{more}</li>")
             words = len(value) > 2 and all(
                 "tr" in item and len(plain_text(item.get("ja", "")) or " " * 99) <= 12 and "\n" not in item["ja"] + item["tr"] for item in value)
-            parts.append(f'<ul class="inline-examples{" word-examples" if words else ""}">{"".join(items)}</ul>')
+            shape = " word-examples word-groups" if word_group(value) else " word-examples" if words else ""
+            parts.append(f'<ul class="inline-examples{shape}">{"".join(items)}</ul>')
         elif kind == "table" and is_series_table(value):
             title = f'<caption class="series-title">{inline(plain_heading(blocks[index - 1]["sub"]))}</caption>' if titled else ""
             titled = False

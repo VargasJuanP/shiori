@@ -101,23 +101,33 @@
 "n": "(a)",
 "ja": "{私|わたし}はライアンにパーティーに{来|き}て**ほしい**。[い-type auxiliary adjective]",
 "tr": "I want Ryan to come to the party."
+},
+{
+"n": "(b)",
+"ja": "この{辞書|じしょ}は{使|つか}い**やすい**。[い-type auxiliary adjective]",
+"tr": "This dictionary is easy to use."
+},
+{
+"n": "(c)",
+"ja": "{私|わたし}はすしが{食|た}べ**たい**。[い-type auxiliary adjective]",
+"tr": "I want to eat sushi."
+},
+{
+"n": "(d)",
+"ja": "ベスはカナダの{大学|だいがく}を{出|で}た**らしい**。[い-type auxiliary adjective]",
+"tr": "{It seems that / I heard that} Beth graduated from a Canadian university."
+},
+{
+"n": "(e)",
+"ja": "{絵美|えみ}は{忙|いそが}しい**ようだ**。[な-type auxiliary adjective]",
+"tr": "It seems that Emi is busy."
+},
+{
+"n": "(f)",
+"ja": "このケーキはおいし**そうだ**。[な-type auxiliary adjective]",
+"tr": "This cake looks delicious."
 }
 ]
-},
-{
-"p": "(b) この{辞書|じしょ}は{使|つか}い**やすい**。[い-type auxiliary adjective] (This dictionary is easy to use.)"
-},
-{
-"p": "(c) {私|わたし}はすしが{食|た}べ**たい**。[い-type auxiliary adjective] (I want to eat sushi.)"
-},
-{
-"p": "(d) ベスはカナダの{大学|だいがく}を{出|で}た**らしい**。[い-type auxiliary adjective] ({It seems that / I heard that} Beth graduated from a Canadian university.)"
-},
-{
-"p": "(e) {絵美|えみ}は{忙|いそが}しい**ようだ**。[な-type auxiliary adjective] (It seems that Emi is busy.)"
-},
-{
-"p": "(f) このケーキはおいし**そうだ**。[な-type auxiliary adjective] (This cake looks delicious.)"
 },
 {
 "h": "Auxiliary Verb"
@@ -416,7 +426,8 @@
 {
 "n": "(a)",
 "ja": "{始|はじ}まる",
-"tr": "begin"
+"tr": "begin",
+"group": "occurs only once"
 },
 {
 "ja": "やめる",
@@ -445,7 +456,8 @@
 {
 "n": "(b)",
 "ja": "ける",
-"tr": "kick"
+"tr": "kick",
+"group": "can be repeated continuously"
 },
 {
 "ja": "{跳|と}ぶ",
@@ -1084,23 +1096,33 @@
 "n": "(a)",
 "ja": "{私|わたし}はライアンにパーティーに{来|き}て**ほしい**。[adjetivo auxiliar en い]",
 "tr": "Quiero que Ryan venga a la fiesta."
+},
+{
+"n": "(b)",
+"ja": "この{辞書|じしょ}は{使|つか}い**やすい**。[adjetivo auxiliar en い]",
+"tr": "Este diccionario es fácil de usar."
+},
+{
+"n": "(c)",
+"ja": "{私|わたし}はすしが{食|た}べ**たい**。[adjetivo auxiliar en い]",
+"tr": "Quiero comer sushi."
+},
+{
+"n": "(d)",
+"ja": "ベスはカナダの{大学|だいがく}を{出|で}た**らしい**。[adjetivo auxiliar en い]",
+"tr": "{Parece que / Oí que} Beth se graduó de una universidad canadiense."
+},
+{
+"n": "(e)",
+"ja": "{絵美|えみ}は{忙|いそが}しい**ようだ**。[adjetivo auxiliar en な]",
+"tr": "Parece que Emi está ocupada."
+},
+{
+"n": "(f)",
+"ja": "このケーキはおいし**そうだ**。[adjetivo auxiliar en な]",
+"tr": "Esta torta se ve deliciosa."
 }
 ]
-},
-{
-"p": "(b) この{辞書|じしょ}は{使|つか}い**やすい**。[adjetivo auxiliar en い] (Este diccionario es fácil de usar.)"
-},
-{
-"p": "(c) {私|わたし}はすしが{食|た}べ**たい**。[adjetivo auxiliar en い] (Quiero comer sushi.)"
-},
-{
-"p": "(d) ベスはカナダの{大学|だいがく}を{出|で}た**らしい**。[adjetivo auxiliar en い] ({Parece que / Oí que} Beth se graduó de una universidad canadiense.)"
-},
-{
-"p": "(e) {絵美|えみ}は{忙|いそが}しい**ようだ**。[adjetivo auxiliar en な] (Parece que Emi está ocupada.)"
-},
-{
-"p": "(f) このケーキはおいし**そうだ**。[adjetivo auxiliar en な] (Esta torta se ve deliciosa.)"
 },
 {
 "h": "Verbo auxiliar"
@@ -1399,7 +1421,8 @@
 {
 "n": "(a)",
 "ja": "{始|はじ}まる",
-"tr": "comenzar"
+"tr": "comenzar",
+"group": "Ocurre una sola vez"
 },
 {
 "ja": "やめる",
@@ -1428,7 +1451,8 @@
 {
 "n": "(b)",
 "ja": "ける",
-"tr": "patear"
+"tr": "patear",
+"group": "Puede repetirse continuamente"
 },
 {
 "ja": "{跳|と}ぶ",
@@ -128445,7 +128469,8 @@
 {
 "n": "(a)",
 "ja": "**{超|ちょう}**{特急|とっきゅう}",
-"tr": "superexpress"
+"tr": "superexpress",
+"group": "Prefixes"
 },
 {
 "ja": "**{副|ふく}**{大統領|だいとうりょう}",
@@ -128458,7 +128483,8 @@
 {
 "n": "(b)",
 "ja": "{映画|えいが}**{化|か}**",
-"tr": "making into a movie"
+"tr": "making into a movie",
+"group": "Suffixes"
 },
 {
 "ja": "{読|よ}み**{方|かた}**",
@@ -128511,7 +128537,8 @@
 {
 "n": "(a)",
 "ja": "{知|し}る",
-"tr": "to get to know"
+"tr": "to get to know",
+"group": "occurs only once"
 },
 {
 "ja": "{死|し}ぬ",
@@ -128536,7 +128563,8 @@
 {
 "n": "(b)",
 "ja": "{落|お}とす",
-"tr": "to drop"
+"tr": "to drop",
+"group": "can be repeated continuously"
 },
 {
 "ja": "もぎる",
@@ -128661,7 +128689,8 @@
 {
 "n": "(a)",
 "ja": "{勉強|べんきょう}**する**",
-"tr": "to study"
+"tr": "to study",
+"group": "noun + する"
 },
 {
 "ja": "{掃除|そうじ}**する**",
@@ -128674,7 +128703,8 @@
 {
 "n": "(b)",
 "ja": "ノック**する**",
-"tr": "to knock on the door"
+"tr": "to knock on the door",
+"group": "noun + する"
 },
 {
 "ja": "サイン**する**",
@@ -128683,7 +128713,8 @@
 {
 "n": "(c)",
 "ja": "{熱|ねっ}**する**",
-"tr": "to heat"
+"tr": "to heat",
+"group": "single word + する"
 },
 {
 "ja": "{察|さっ}**する**",
@@ -129777,7 +129808,8 @@
 {
 "n": "(a)",
 "ja": "**{超|ちょう}**{特急|とっきゅう}",
-"tr": "superexpreso"
+"tr": "superexpreso",
+"group": "Prefijos"
 },
 {
 "ja": "**{副|ふく}**{大統領|だいとうりょう}",
@@ -129790,7 +129822,8 @@
 {
 "n": "(b)",
 "ja": "{映画|えいが}**{化|か}**",
-"tr": "cinematización"
+"tr": "cinematización",
+"group": "Sufijos"
 },
 {
 "ja": "{読|よ}み**{方|かた}**",
@@ -129843,7 +129876,8 @@
 {
 "n": "(a)",
 "ja": "{知|し}る",
-"tr": "llegar a saber"
+"tr": "llegar a saber",
+"group": "Ocurre una sola vez"
 },
 {
 "ja": "{死|し}ぬ",
@@ -129868,7 +129902,8 @@
 {
 "n": "(b)",
 "ja": "{落|お}とす",
-"tr": "dejar caer"
+"tr": "dejar caer",
+"group": "Puede repetirse continuamente"
 },
 {
 "ja": "もぎる",
@@ -129993,7 +130028,8 @@
 {
 "n": "(a)",
 "ja": "{勉強|べんきょう}**する**",
-"tr": "estudiar"
+"tr": "estudiar",
+"group": "Sustantivo + する"
 },
 {
 "ja": "{掃除|そうじ}**する**",
@@ -130006,7 +130042,8 @@
 {
 "n": "(b)",
 "ja": "ノック**する**",
-"tr": "tocar/llamar a la puerta"
+"tr": "tocar/llamar a la puerta",
+"group": "Sustantivo + する"
 },
 {
 "ja": "サイン**する**",
@@ -130015,7 +130052,8 @@
 {
 "n": "(c)",
 "ja": "{熱|ねっ}**する**",
-"tr": "calentar"
+"tr": "calentar",
+"group": "Una sola palabra + する"
 },
 {
 "ja": "{察|さっ}**する**",
@@ -131912,10 +131950,12 @@
 "p": "In (19) and (20), where the same core assertion is made, the longer the sentence is, the less decisive the expression is or tends to be. When a Japanese speaker disagrees with what his or her superior has said, the speaker's expression definitely has to avoid direct wording. There are some set phrases that can be placed before the statement of the speaker's contrary opinion, as shown in (21)."
 },
 {
-"p": "(21) a. そうかなあ。[informal] (Well, I doubt it. (lit. I wonder if that's so.))"
-},
-{
 "examples": [
+{
+"n": "(21) a.",
+"ja": "そうかなあ。[informal]",
+"tr": "Well, I doubt it. (lit. I wonder if that's so.)"
+},
 {
 "n": "b.",
 "ja": "それでもいい（です）けど。",
@@ -132347,10 +132387,12 @@
 "p": "En (19) y (20), donde se hace la misma afirmación central, cuanto más larga es la oración, menos decisiva es o tiende a ser la expresión. Cuando un hablante japonés se opone a lo que ha dicho su superior, su expresión definitivamente tiene que evitar formulaciones directas. Hay algunas frases fijas que pueden anteponerse a la declaración de una opinión contraria del hablante, como se muestra en (21)."
 },
 {
-"p": "(21) a. そうかなあ。[informal] (Bueno, lo dudo. (lit. Me pregunto si será así.))"
-},
-{
 "examples": [
+{
+"n": "(21) a.",
+"ja": "そうかなあ。[informal]",
+"tr": "Bueno, lo dudo. (lit. Me pregunto si será así.)"
+},
 {
 "n": "b.",
 "ja": "それでもいい（です）けど。",
@@ -132509,14 +132551,12 @@
 "n": "c.",
 "ja": "__{安|やす}いですか__。 [Adj(i) + Prt.]",
 "tr": "Is it cheap?"
-}
-]
 },
 {
-"p": "d. __{便利|べんり}なようだね__。 [Adj(na) + Aux. + Prt.] (It seems convenient, doesn't it?)"
+"n": "d.",
+"ja": "__{便利|べんり}なようだね__。 [Adj(na) + Aux. + Prt.]",
+"tr": "It seems convenient, doesn't it?"
 },
-{
-"examples": [
 {
 "n": "e.",
 "ja": "{彼女|かのじょ}は__{先生|せんせい}だったそうだ__。\\* [N + Cop. + Aux.]",
@@ -133933,14 +133973,12 @@
 "n": "c.",
 "ja": "__{安|やす}いですか__。 [Adj(i) + Prt.]",
 "tr": "¿Es barato?"
-}
-]
 },
 {
-"p": "d. __{便利|べんり}なようだね__。 [Adj(na) + Aux. + Prt.] (Parece conveniente, ¿no?)"
+"n": "d.",
+"ja": "__{便利|べんり}なようだね__。 [Adj(na) + Aux. + Prt.]",
+"tr": "Parece conveniente, ¿no?"
 },
-{
-"examples": [
 {
 "n": "e.",
 "ja": "{彼女|かのじょ}は__{先生|せんせい}だったそうだ__。\\* [N + Cop. + Aux.]",
@@ -243132,7 +243170,8 @@
 {
 "n": "(a)",
 "ja": "**{超|ちょう}**{特急|とっきゅう}",
-"tr": "superexpress"
+"tr": "superexpress",
+"group": "Prefixes"
 },
 {
 "ja": "**{副|ふく}**{大統領|だいとうりょう}",
@@ -243145,7 +243184,8 @@
 {
 "n": "(b)",
 "ja": "{映画|えいが}**{化|か}**",
-"tr": "cinematization"
+"tr": "cinematization",
+"group": "Suffixes"
 },
 {
 "ja": "{読|よ}み**{方|かた}**",
@@ -243289,7 +243329,8 @@
 {
 "n": "(a)",
 "ja": "{勉強|べんきょう}**する**",
-"tr": "to study"
+"tr": "to study",
+"group": "noun + する"
 },
 {
 "ja": "{掃除|そうじ}**する**",
@@ -243302,7 +243343,8 @@
 {
 "n": "(b)",
 "ja": "ノック**する**",
-"tr": "to knock"
+"tr": "to knock",
+"group": "noun + する"
 },
 {
 "ja": "サイン**する**",
@@ -243311,7 +243353,8 @@
 {
 "n": "(c)",
 "ja": "{熱|ねっ}**する**",
-"tr": "to heat"
+"tr": "to heat",
+"group": "single word + する"
 },
 {
 "ja": "{察|さっ}**する**",
@@ -244490,7 +244533,8 @@
 {
 "n": "(a)",
 "ja": "**{超|ちょう}**{特急|とっきゅう}",
-"tr": "superexpreso"
+"tr": "superexpreso",
+"group": "Prefijos"
 },
 {
 "ja": "**{副|ふく}**{大統領|だいとうりょう}",
@@ -244503,7 +244547,8 @@
 {
 "n": "(b)",
 "ja": "{映画|えいが}**{化|か}**",
-"tr": "cinematización"
+"tr": "cinematización",
+"group": "Sufijos"
 },
 {
 "ja": "{読|よ}み**{方|かた}**",
@@ -244647,7 +244692,8 @@
 {
 "n": "(a)",
 "ja": "{勉強|べんきょう}**する**",
-"tr": "estudiar"
+"tr": "estudiar",
+"group": "Sustantivo + する"
 },
 {
 "ja": "{掃除|そうじ}**する**",
@@ -244660,7 +244706,8 @@
 {
 "n": "(b)",
 "ja": "ノック**する**",
-"tr": "tocar/llamar"
+"tr": "tocar/llamar",
+"group": "Sustantivo + する"
 },
 {
 "ja": "サイン**する**",
@@ -244669,7 +244716,8 @@
 {
 "n": "(c)",
 "ja": "{熱|ねっ}**する**",
-"tr": "calentar"
+"tr": "calentar",
+"group": "Una sola palabra + する"
 },
 {
 "ja": "{察|さっ}**する**",
@@ -244937,10 +244985,12 @@
 "p": "Some nouns can also be used as の-type adjectives, as demonstrated in (3) and (4)."
 },
 {
-"p": "(3) a. {病気|びょうき}**の**{母|はは}に{手紙|てがみ}を{書|か}いた。 [の-type adjective] (I wrote a letter to my sick mother.)"
-},
-{
 "examples": [
+{
+"n": "(3) a.",
+"ja": "{病気|びょうき}**の**{母|はは}に{手紙|てがみ}を{書|か}いた。 [の-type adjective]",
+"tr": "I wrote a letter to my sick mother."
+},
 {
 "n": "b.",
 "ja": "{父|ちち}の{病気|びょうき}**が**{悪化|あっか}した。 [noun]",
@@ -245125,10 +245175,12 @@
 "p": "Algunos sustantivos también pueden usarse como adjetivos tipo-の, como se demuestra en (3) y (4)."
 },
 {
-"p": "(3) a. {病気|びょうき}**の**{母|はは}に{手紙|てがみ}を{書|か}いた。 [adjetivo tipo-の] (Le escribí una carta a mi madre enferma.)"
-},
-{
 "examples": [
+{
+"n": "(3) a.",
+"ja": "{病気|びょうき}**の**{母|はは}に{手紙|てがみ}を{書|か}いた。 [adjetivo tipo-の]",
+"tr": "Le escribí una carta a mi madre enferma."
+},
 {
 "n": "b.",
 "ja": "{父|ちち}の{病気|びょうき}**が**{悪化|あっか}した。 [sustantivo]",
