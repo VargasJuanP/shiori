@@ -10,7 +10,7 @@ import zipfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from bugd.source_layout import blocks_html, layouts, plain_text  # noqa: E402
+from bugd.source_layout import blocks_html, inline_html, label_lines, layouts, plain_text  # noqa: E402
 
 JAPANESE = re.compile("[ぁ-ヺー㐀-鿿]")
 PAGES = {key: layout for key, layout in layouts().items() if key.startswith("dojg:")}
@@ -103,10 +103,10 @@ def test_the_pieces_of_a_key_sentence_read_as_the_sentence():
             if "parts" in item:
                 assert re.sub(r"\s", "", said(item["parts"])) == re.sub(r"\s", "", plain_text(item["ja"])), key
                 named += 1
-    assert named == 2962
+    assert named == 2960
     html = blocks_html([{"examples": [{"n": "(A)", "ja": "私は行く", "parts": [["Topic", "私"], ["", "**は**"], ["Clause", [["Verb", "行く"]]]]}]}], "en")
-    assert ('<span class="example-parts"><span class="part" data-label="Topic">私</span><span class="part"><strong>は</strong></span>'
-            '<span class="part is-group" data-label="Clause"><span class="part" data-label="Verb">行く</span></span></span>') in html
+    assert ('<span class="example-parts"><span class="part" data-label="Topic"><span class="part-text">私</span></span><span class="part"><span class="part-text"><strong>は</strong></span></span>'
+            '<span class="part is-group" data-label="Clause"><span class="part-group"><span class="part" data-label="Verb"><span class="part-text">行く</span></span></span></span></span>') in html
 
 
 def test_references_have_a_page_and_an_example_may_have_only_a_tag():
@@ -147,3 +147,32 @@ def test_the_file_is_up_to_date():
     built, missing = layout_dojg.build()
     assert not missing
     assert json.loads(json.dumps(built, ensure_ascii=False)) == PAGES
+
+
+def test_what_the_books_print_in_bold_or_underlined_is_marked():
+    """The explanations point at it: “the words in bold type…”, “marked with double underlines”."""
+    text = json.dumps(PAGES, ensure_ascii=False)
+    assert "<u>" not in text and "</u>" not in text
+
+    def japanese(number, block):
+        return [[item["ja"] for item in PAGES[f"dojg:post-{number}"][version]["blocks"][block]["examples"]] for version in ("source", "es")]
+    for number, blocks in {1: [12, 23, 83], 230: [12, 15, 57, 60, 91, 116, 122, 135], 231: [4], 438: [3, 6, 43, 75, 125, 131, 140]}.items():
+        for block in blocks:
+            for sentences in japanese(number, block):
+                assert all("**" in sentence for sentence in sentences), (number, block)
+    for sentences in japanese(231, 46):
+        assert [sentences[0].count(mark) for mark in ("==", "__")] == [18, 22]
+    # Most of the examples of the notes mark what they are about.
+    notes = [item["ja"] for layout in PAGES.values() for item in examples(layout["source"]) if "parts" not in item]
+    assert sum("**" in sentence for sentence in notes) > 6000
+
+
+def test_the_underlines_of_the_books_are_three():
+    assert inline_html("==ある==と__いる__と::言える::", lang="ja") == '<u class="is-double">ある</u>と<u>いる</u>と<u class="is-dotted">言える</u>'
+    assert plain_text("==ある==と::言える::") == "あると言える"
+
+
+def test_a_long_name_of_a_piece_is_cut_where_its_sense_allows():
+    assert label_lines("Tema (sujeto)") == "Tema (sujeto)"
+    assert label_lines("Sustantivo (sonido, sabor, etc.)") == "Sustantivo\n(sonido, sabor, etc.)"
+    assert label_lines("Objeto directo · Beneficiario") == "Objeto directo\nBeneficiario"

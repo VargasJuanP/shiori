@@ -250,6 +250,12 @@ back in its directory.
 - Attach-only and publication-neutral, after 日本語の森. 27 particles join an existing
   point and 42 are separate senses on existing pages. Reviewed popup aliases cover the
   book's other forms; なぞ, なんぞ, ばかし, ばっかし, よりか and ねぇ are new headwords.
+- The website lays the book out (`scripts/layout_all_about_particles.py`): one card per particle, under
+  the book's number, with the text's page on https://ixrec.neocities.org/all-about-particles as its link.
+  That page also has the preface and the introduction to the sentence-ending particles, which the
+  archive lacks (cards 70 and 71), and the romanization of every example, against which the furigana
+  was checked. Its wording is kept where the archive's differs (three notes) and its evident slips are
+  corrected (a missing が and を that the romanization has, unclosed parentheses).
 
 ### くらべてわかる てにをは日本語助詞辞典 (Kurabete Joshi)
 - Book: 佐伯玲子・影島充紀・井関幸・清島千春・氏原庸子,

@@ -6,7 +6,7 @@ them after it. `source_layouts.json` (Yokubi, `scripts/layout_yokubi.py`) and th
 `scripts/layout_nihongo_net.py`; Bunpro, `scripts/layout_bunpro.py`; 毎日のんびり日本語教師,
 `scripts/layout_nihongo_no_sensei.py`; IMABI, `scripts/layout_imabi.py`; AIUEO,
 `scripts/layout_aiueo.py`; Quartet, とびら and みんなの日本語, `scripts/layout_books.py`; DOJG,
-`scripts/layout_dojg.py`) hold, for
+`scripts/layout_dojg.py`; All About Particles, `scripts/layout_all_about_particles.py`) hold, for
 the lessons or posts they cover, the source's own sequence of blocks:
 
 * `source`: the original text, block by block, with nothing moved or reworded (furigana
@@ -27,7 +27,7 @@ A block is one of
   {"figure": number}, a picture of the version's `figures` ([{"path", "figure", "alt", "caption"}, …])
 The `parts` of a sentence are its pieces with the name the source gives each: [[label, text], …], where a
 piece may have pieces of its own ([label, [[label, text], …]]). Together they read as the sentence.
-Text may hold **bold**, *italics*, __underline__, ~~struck out~~, links (`[lesson 5](lesson:5)`, `[たばかり](entry:たばかり)`) and
+Text may hold **bold**, *italics*, __underline__, ==double underline==, ::dotted underline::, ~~struck out~~, links (`[lesson 5](lesson:5)`, `[たばかり](entry:たばかり)`) and
 furigana written {漢字|かんじ}; ^{superscript}, _{subscript}, the mark of a footnote ^[1] and a picture of
 the source with its width, `![40](https://…)`. `\\*`, `\\_` and `\\~` are those characters.
 """
@@ -122,7 +122,7 @@ def plain_text(text: str) -> str:
     for sign, code in zip("*_~", "\1\2\3"):
         text = text.replace("\\" + sign, code)
     text = re.sub(r"\^\[\d+\]", "", re.sub(r"(?<!_)[_^]\{([^{}|]*)\}", r"\1", text))
-    text = re.sub(r"\*\*|__|~~|\*", "", text)
+    text = re.sub(r"\*\*|__|==|::|~~|\*", "", text)
     return text.replace("\1", "*").replace("\2", "_").replace("\3", "~")
 
 
@@ -236,7 +236,7 @@ def one_card_per_lesson(corpus: dict, *, spanish: bool = False, english: bool = 
 
 
 #: Sources whose records number the rows of a deck or the headings of a book; the layouts say which entry each one is.
-NUMBERED = ("aiueo", "quartet", "tobira", "minna_shokyu", "minna_chukyu", "dojg")
+NUMBERED = ("aiueo", "quartet", "tobira", "minna_shokyu", "minna_chukyu", "dojg", "all_about_particles")
 
 
 def _post(point: dict) -> str:
@@ -281,13 +281,15 @@ OWN_PAGE_OF = {
 
 
 #: Forms that the shared folding of spellings sends to another grammar point, and where they
-#: belong: 行きつ戻りつ is not つつ (while) and しか〜ない (only) is not しかない (no choice but to).
-REFILED = {"つ〜つ": "つ〜つ", "つ…つ": "つ〜つ", "つ...つ": "つ〜つ", "しか〜ない": "しか", "しか～ない": "しか"}
+#: belong: 行きつ戻りつ is not つつ (while), しか〜ない (only) is not しかない (no choice but to) and
+#: 甲斐 (worth) is not かい (the final particle of a question).
+REFILED = {"つ〜つ": "つ〜つ", "つ…つ": "つ〜つ", "つ...つ": "つ〜つ", "しか〜ない": "しか", "しか～ない": "しか",
+           "甲斐": "かいがある"}
 #: The explanations of the other sources that went along with those forms, and 毎 (every), which was under まい (will not).
 REFILED_RECORDS = {
     "nihongo_no_mori:116": "つ〜つ", "hjgp:480": "つ〜つ", "hjgp_en:410": "つ〜つ",
     "ninjal_bunkei:222": "つ〜つ",
-    "ninjal_bunkei:131": "しか", "dojg:587": "毎",
+    "ninjal_bunkei:131": "しか", "dojg:587": "毎", "hjgp:136": "かいがある", "hjgp_en:98": "かいがある",
 }
 
 
@@ -323,6 +325,8 @@ def inline_html(text: str, *, lang: str = "", lesson: Callable[[int | str], str]
     out = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", out)
     out = re.sub(r"\*(.+?)\*", r"<em>\1</em>", out)
     out = re.sub(r"__(.+?)__", r"<u>\1</u>", out)
+    out = re.sub(r"==(.+?)==", r'<u class="is-double">\1</u>', out)
+    out = re.sub(r"::(.+?)::", r'<u class="is-dotted">\1</u>', out)
     out = re.sub(r"~~(.+?)~~", r"<s>\1</s>", out)
     out = re.sub(r"\0(\d+)\0", lambda m: links[int(m[1])], out)
     return out.replace("\n", "<br>")
@@ -480,6 +484,19 @@ def is_english(text: str) -> bool:
     return words > 1 and japanese < words or not re.search("[\u3040-\u30ff\u3400-\u9fff]", text) and bool(re.search("[a-z]{2}", text))
 
 
+def label_lines(label: str) -> str:
+    """The name of a piece of a key sentence: a long one is cut where its sense allows, never between any two words."""
+    if len(label) <= 20:
+        return label
+    lines = [""]
+    for piece in re.split(r" (?=\()| · ", label):
+        if lines[-1] and len(lines[-1]) + len(piece) >= 20:
+            lines.append(piece)
+        else:
+            lines[-1] = f'{lines[-1]} {"" if piece.startswith("(") else "· "}{piece}' if lines[-1] else piece
+    return "\n".join(lines)
+
+
 def blocks_html(blocks: list[dict], lang: str, lesson: Callable[[int | str], str] | None = None) -> str:
     def inline(text: str) -> str:
         return inline_html(text, lang="ja" if lang == "ja" and not is_english(text) else "", lesson=lesson)
@@ -500,10 +517,10 @@ def blocks_html(blocks: list[dict], lang: str, lesson: Callable[[int | str], str
 
     def sentence(item: dict) -> str:
         def part(label: str, text: str | list) -> str:
-            named = f' data-label="{html.escape(label.replace("·", "·\u200b").replace("no pas", "no\u00a0pas"))}"' if label else ""
+            named = f' data-label="{html.escape(label_lines(label))}"' if label else ""
             if isinstance(text, list):
-                return f'<span class="part is-group"{named}>{"".join(part(*piece) for piece in text)}</span>'
-            return f'<span class="part"{named}>{inline_html(text, lang="ja", lesson=lesson)}</span>'
+                return f'<span class="part is-group"{named}><span class="part-group">{"".join(part(*piece) for piece in text)}</span></span>'
+            return f'<span class="part"{named}><span class="part-text">{inline_html(text, lang="ja", lesson=lesson)}</span></span>'
         if "parts" in item:
             return f'<span class="example-parts">{"".join(part(*piece) for piece in item["parts"])}</span>'
         return asides(item["ja"], lambda text: inline_html(text, lang="ja", lesson=lesson))

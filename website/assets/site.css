@@ -1391,8 +1391,10 @@ html.dark .q-rate.mid{background:#3a3020;color:#e6c27a}
 .source-layout .layout-scroll .layout-table{margin:0}
 .source-layout .cell-gloss{display:inline-block;margin-top:2px;font-size:12.5px;line-height:1.45;color:var(--muted)}
 .source-layout u{text-decoration-color:var(--gold);text-underline-offset:3px}
+.source-layout u.is-double{text-decoration-style:double}
+.source-layout u.is-dotted{text-decoration-style:dotted;text-decoration-thickness:2px}
 .source-layout .inline-examples li>.example-english:first-child{margin-top:0}
-.source-layout strong .ja-term,.source-layout .ja-term strong,.source-layout .example-japanese strong{font-weight:700}
+.source-layout td strong,.source-layout strong .ja-term,.source-layout .ja-term strong,.source-layout .example-japanese strong{font-weight:700}
 .source-layout .layout-table strong,.source-layout .layout-table strong .ja-term{color:var(--green)}
 .source-layout a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
 .sense:has(.source-layout)>.upstream-link{display:inline-block;margin-bottom:16px}
@@ -1525,13 +1527,15 @@ html.dark .se-chip,html.dark .se-picker{background:#1f2023}
 .source-layout .source-picture{max-width:calc(100% - 8px);height:auto;vertical-align:middle;border-radius:3px;margin-right:8px}
 html.dark .source-layout .source-picture{background:#fff}
 .source-layout .layout-list.is-marked{list-style:none;padding-left:4px}
-/* DOJG: the pieces of a key sentence, each with its name centred above it; a name longer than its piece breaks into lines */
-.source-layout .example-parts{display:flex;flex-wrap:wrap;align-items:flex-end;align-items:last baseline;gap:12px 5px}
-.source-layout .part{display:inline-block;max-width:100%}
-.source-layout .part[data-label]{border-bottom:2px solid var(--gold);padding:0 3px;text-align:center}
-.source-layout .part[data-label]::before{content:attr(data-label);display:block;width:min-content;min-width:100%;font:500 11px/1.3 var(--sans);color:var(--muted);margin-bottom:2px;text-wrap:balance}
-.source-layout .part.is-group>.part{margin:0 2px}
-.source-layout .part.is-group[data-label]{border-bottom-style:dotted;padding:0 3px 5px}
+/* DOJG: a key sentence as in the books, a row of cells with the name of each piece in a strip above it; the cell is as wide as its name */
+.source-layout .example-parts{display:flex;flex-wrap:wrap;gap:8px 0;padding-left:1px;max-width:100%}
+.source-layout .part{display:flex;flex-direction:column;max-width:100%;box-sizing:border-box;margin-left:-1px;border:1px solid var(--line);text-align:center}
+.source-layout .part::before{content:"";display:flex;align-items:center;justify-content:center;flex:1 0 auto;box-sizing:border-box;min-height:25px;padding:4px 10px;font:500 11.5px/1.4 var(--sans);color:var(--muted);background:var(--pale);border-bottom:1px solid var(--line);white-space:pre-line}
+.source-layout .part[data-label]::before{content:attr(data-label)}
+.source-layout .part-text{box-sizing:border-box;min-height:44px;padding:3px 11px 5px}
+.source-layout .part-group{display:flex;flex-wrap:wrap;flex:1 0 auto}
+.source-layout .part-group>.part{flex-grow:1;border-width:0 0 0 1px}
+@media(max-width:600px){.source-layout .part-text{padding:2px 8px 4px}.source-layout .part::before{padding:4px 8px}}
 .source-layout .illustration.diagram{margin:0 0 24px}
 /* NINJAL: how an expression attaches, one panel per kind of word, and its examples like in every source */
 .ninjal-forms-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin:34px 0 14px}

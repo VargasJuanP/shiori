@@ -31,6 +31,15 @@ DATA = ROOT / "data" / "layouts"
 OUTPUT = ROOT / "src" / "bugd" / "source_layouts" / "dojg.json"
 #: Japanese inside prose that starts with a number, which says how the word after it is read (`10日`, `3本`).
 COUNTED = re.compile(r"(?<![0-9０-９.,ぁ-ゖァ-ヺー㐀-鿿々〆〇ヶ])[0-9０-９][0-9０-９.,]*(?:[ぁ-ゖ]?[㐀-鿿々〆ヶ])[ぁ-ゖァ-ヺー㐀-鿿々〆〇ヶ]*")
+#: The underlines, which take no part in how a sentence is read.
+UNDERLINE = re.compile(r"\*\*|__|==|::")
+
+
+def read(text: str, known: dict[str, str], missing: set[str], *, whole: bool = False) -> str:
+    """The text with its furigana, looked up without its marks: bold and underlines alike."""
+    marks = iter(UNDERLINE.findall(text))
+    out = furigana(UNDERLINE.sub("**", text), known, missing, whole=whole)
+    return re.sub(r"\*\*", lambda _: next(marks), out)
 
 
 def build() -> tuple[dict, set[str]]:
@@ -51,7 +60,7 @@ def build() -> tuple[dict, set[str]]:
             """Every text of a block with its furigana."""
             if isinstance(value, str):
                 counted = COUNTED.sub(lambda match: sentence(match[0]), value)
-                return furigana(counted, known, missing)
+                return read(counted, known, missing)
             if isinstance(value, list):
                 return [ruby(item) for item in value]
             if isinstance(value, dict):
@@ -61,7 +70,7 @@ def build() -> tuple[dict, set[str]]:
             return value
 
         def sentence(text: str) -> str:
-            return furigana(text, known, missing, whole=True)
+            return read(text, known, missing, whole=True)
 
         def pieces(parts: list) -> list:
             return [[label, pieces(text) if isinstance(text, list) else sentence(text)] for label, text in parts]
