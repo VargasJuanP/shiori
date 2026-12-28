@@ -213,6 +213,24 @@ def verify_illustrations(corpus: dict, catalog: dict | None, output: pathlib.Pat
         for form in layout["grammar"]:
             if picture not in (output / grammar_path(form, english=False) / "index.html").read_text():
                 raise ValueError(f"Article does not show its illustration: {form} {key}")
+    # The diagrams of the DOJG stand in the text of its entries, in both editions.
+    drawn = {key: layout for key, layout in layouts().items() if layout["source"].get("figures")}
+    drawn_sources = {key.split(":", 1)[0] for key in drawn}
+    shown: set[str] = set()
+    for key, layout in drawn.items():
+        source = key.split(":", 1)[0]
+        for form in layout["grammar"] or [key]:
+            for english in (False, True):
+                page = (output / grammar_path(form, english=english) / "index.html").read_text()
+                for figure in layout["source"]["figures"]:
+                    picture = f'{source}:{figure["path"]}'
+                    if f'{ILLUSTRATIONS_DIR}/{html.escape(images[picture]["website"]["file"])}"' not in page:
+                        raise ValueError(f"Article does not show its illustration: {form} {picture}")
+                    if f'[Figure {figure["figure"]}' in page:
+                        raise ValueError(f"Article shows a figure line instead of its figure: {form}")
+                    shown.add(picture)
+    if missing := sorted(key for key in images if key.split(":", 1)[0] in drawn_sources and key not in shown):
+        raise ValueError(f"Illustrations that no entry shows: {missing[:5]}")
     records = pictured = 0
     by_source: dict[str, int] = {}
     for entry in corpus["entries"]:
@@ -223,8 +241,8 @@ def verify_illustrations(corpus: dict, catalog: dict | None, output: pathlib.Pat
             records += 1
             by_source[point["source"]] = by_source.get(point["source"], 0) + 1
             for english in (False, True):
-                if not english and point["source"] in laid_sources:
-                    continue   # its lessons are checked below
+                if point["source"] in drawn_sources or not english and point["source"] in laid_sources:
+                    continue   # its lessons are checked above
                 page = (output / grammar_path(entry["expression"], english=english) / "index.html").read_text()
                 for key in keys:
                     if key not in images:

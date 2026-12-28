@@ -1525,6 +1525,14 @@ html.dark .se-chip,html.dark .se-picker{background:#1f2023}
 .source-layout .source-picture{max-width:calc(100% - 8px);height:auto;vertical-align:middle;border-radius:3px;margin-right:8px}
 html.dark .source-layout .source-picture{background:#fff}
 .source-layout .layout-list.is-marked{list-style:none;padding-left:4px}
+/* DOJG: the pieces of a key sentence, each with its name centred above it; a name longer than its piece breaks into lines */
+.source-layout .example-parts{display:flex;flex-wrap:wrap;align-items:flex-end;align-items:last baseline;gap:12px 5px}
+.source-layout .part{display:inline-block;max-width:100%}
+.source-layout .part[data-label]{border-bottom:2px solid var(--gold);padding:0 3px;text-align:center}
+.source-layout .part[data-label]::before{content:attr(data-label);display:block;width:min-content;min-width:100%;font:500 11px/1.3 var(--sans);color:var(--muted);margin-bottom:2px;text-wrap:balance}
+.source-layout .part.is-group>.part{margin:0 2px}
+.source-layout .part.is-group[data-label]{border-bottom-style:dotted;padding:0 3px 5px}
+.source-layout .illustration.diagram{margin:0 0 24px}
 /* NINJAL: how an expression attaches, one panel per kind of word, and its examples like in every source */
 .ninjal-forms-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin:34px 0 14px}
 .ninjal-forms-head .ninjal-label,.ninjal-forms-head .ninjal-label[lang=ja]{font:600 19px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--strong);margin:0}

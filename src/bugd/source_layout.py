@@ -5,7 +5,8 @@ them after it. `source_layouts.json` (Yokubi, `scripts/layout_yokubi.py`) and th
 `source_layouts/` (絵でわかる日本語, `scripts/layout_edewakaru.py`; 日本語NET,
 `scripts/layout_nihongo_net.py`; Bunpro, `scripts/layout_bunpro.py`; 毎日のんびり日本語教師,
 `scripts/layout_nihongo_no_sensei.py`; IMABI, `scripts/layout_imabi.py`; AIUEO,
-`scripts/layout_aiueo.py`; Quartet, とびら and みんなの日本語, `scripts/layout_books.py`) hold, for
+`scripts/layout_aiueo.py`; Quartet, とびら and みんなの日本語, `scripts/layout_books.py`; DOJG,
+`scripts/layout_dojg.py`) hold, for
 the lessons or posts they cover, the source's own sequence of blocks:
 
 * `source`: the original text, block by block, with nothing moved or reworded (furigana
@@ -19,10 +20,13 @@ the lessons or posts they cover, the source's own sequence of blocks:
 
 A block is one of
   {"p": text}  {"h": heading}  {"list": [text, …]}  {"note": text}
-  {"examples": [{"ja": text, "tr": translation, "tag": register, "n": number}, …]}
+  {"examples": [{"ja": text, "tr": translation, "tag": register, "n": number, "parts": parts}, …]}
   {"sub": secondary heading}  {"forms": [how it attaches, …]}  {"sense": [meaning, …]}
   {"see": [link, …]}, also a key of an example: other posts that the source embeds there
   {"table": {"head": [cell, …], "rows": [[cell, …], …]}}
+  {"figure": number}, a picture of the version's `figures` ([{"path", "figure", "alt", "caption"}, …])
+The `parts` of a sentence are its pieces with the name the source gives each: [[label, text], …], where a
+piece may have pieces of its own ([label, [[label, text], …]]). Together they read as the sentence.
 Text may hold **bold**, *italics*, __underline__, ~~struck out~~, links (`[lesson 5](lesson:5)`, `[たばかり](entry:たばかり)`) and
 furigana written {漢字|かんじ}; ^{superscript}, _{subscript}, the mark of a footnote ^[1] and a picture of
 the source with its width, `![40](https://…)`. `\\*`, `\\_` and `\\~` are those characters.
@@ -90,6 +94,7 @@ STANDARD_HEADINGS = {
     "Examples": "Ejemplos", "Standard": "Estándar", "Polite": "Cortés",
     "Notes": "Notas", "Exercises": "Ejercicios", "Keys": "Respuestas", "Example Sentences": "Ejemplos", "More Examples": "Más ejemplos",
     "Usage": "Cómo se forma", "Description": "Explicación", "Relation": "Gramática relacionada",
+    "Key Sentences": "Oraciones clave", "Formation": "Cómo se forma", "Related Expressions": "Expresiones relacionadas",
 }
 _SAME_HEADING = {"余裕があるひとへ": "余裕のある人へ", "余裕がある人へ": "余裕のある人へ", "中級レベル〜上級レベルの人へ": "中級〜上級レベルの人へ",
                  "中級レベル以上の人へ": "中級以上の人へ", "類字文型": "類似文型", "Fun-fact": "Fun Fact", "Fun fact": "Fun Fact"}
@@ -116,7 +121,7 @@ def plain_text(text: str) -> str:
     text = _LINK.sub(r"\1", _IMAGE.sub("", _RUBY.sub(r"\1", text)))
     for sign, code in zip("*_~", "\1\2\3"):
         text = text.replace("\\" + sign, code)
-    text = re.sub(r"\^\[\d+\]", "", re.sub(r"[_^]\{([^{}|]*)\}", r"\1", text))
+    text = re.sub(r"\^\[\d+\]", "", re.sub(r"(?<!_)[_^]\{([^{}|]*)\}", r"\1", text))
     text = re.sub(r"\*\*|__|~~|\*", "", text)
     return text.replace("\1", "*").replace("\2", "_").replace("\3", "~")
 
@@ -134,7 +139,7 @@ NEW_GRAMMAR = ("くは", "の次に", "なん〜か", "って感じ", "弱", "�
                "というには〜すぎる", "ありき", "くそほど", "を彷彿とさせる", "もろとも", "分際で", "はぐれる", "お〜おきくださる", "たっての",
                "しな", "しろ（代）", "暁には", "抜け", "くはある", "ではある", "泣かせ", "でない", "大", "大の", "大〜", "こと〜においては",
                "てい", "もらってあげる", "もらってくれる",
-               "なり（断定）", "たり（断定）", "たり（完了）", "つ（完了）", "ぬ（完了）")
+               "なり（断定）", "たり（断定）", "たり（完了）", "つ（完了）", "ぬ（完了）", "ており")
 #: Pages of 毎日のんびり日本語教師 that the site replaced with another one on the same grammar.
 REPLACED_POSTS = {"3500": "13910", "3650": "13921"}
 #: Old copies of an IMABI lesson that the site still serves, and the lesson.
@@ -169,6 +174,8 @@ def one_card_per_lesson(corpus: dict, *, spanish: bool = False, english: bool = 
                                 "producerLinks": [layout["url"]] if layout["url"] else []}}
         if meaning := _plain_blocks(version["blocks"], "sense"):
             point["meaning"] = meaning
+        if version.get("figures"):
+            point["provenance"]["illustrations"] = version["figures"]
         if "illustration" in layout:
             point["provenance"]["illustration"] = layout["illustration"]
             if not version["blocks"]:
@@ -229,7 +236,7 @@ def one_card_per_lesson(corpus: dict, *, spanish: bool = False, english: bool = 
 
 
 #: Sources whose records number the rows of a deck or the headings of a book; the layouts say which entry each one is.
-NUMBERED = ("aiueo", "quartet", "tobira", "minna_shokyu", "minna_chukyu")
+NUMBERED = ("aiueo", "quartet", "tobira", "minna_shokyu", "minna_chukyu", "dojg")
 
 
 def _post(point: dict) -> str:
@@ -312,7 +319,7 @@ def inline_html(text: str, *, lang: str = "", lesson: Callable[[int | str], str]
         out = pattern.sub(lambda m: f'<span class="ja-term" lang="ja">{m.group(0)}</span>', out)
     out = _RUBY.sub(r"<ruby>\1<rt>\2</rt></ruby>", out)
     out = re.sub(r"\^\{([^{}|]*)\}", r"<sup>\1</sup>", out)
-    out = re.sub(r"_\{([^{}|]*)\}", r"<sub>\1</sub>", out)
+    out = re.sub(r"(?<!_)_\{([^{}|]*)\}", r"<sub>\1</sub>", out)
     out = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", out)
     out = re.sub(r"\*(.+?)\*", r"<em>\1</em>", out)
     out = re.sub(r"__(.+?)__", r"<u>\1</u>", out)
@@ -429,7 +436,7 @@ def references_apart(blocks: list[dict], *, spanish: bool) -> list[dict]:
 
 def _once(links: list[str]) -> list[str]:
     """The links without the ones that repeat an address."""
-    return list({link.rsplit("](", 1)[1]: link for link in reversed(links)}.values())[::-1]
+    return list({link.rsplit("](", 1)[-1]: link for link in reversed(links)}.values())[::-1]
 
 
 #: An item of a series: its link (or its name), its level and what is said about it in brackets.
@@ -491,6 +498,16 @@ def blocks_html(blocks: list[dict], lang: str, lesson: Callable[[int | str], str
     def see(links: list[str]) -> str:
         return f'<span class="see-label">{"復習" if lang == "ja" else "Repaso"}</span> ' + " ".join(map(inline, links))
 
+    def sentence(item: dict) -> str:
+        def part(label: str, text: str | list) -> str:
+            named = f' data-label="{html.escape(label.replace("·", "·\u200b").replace("no pas", "no\u00a0pas"))}"' if label else ""
+            if isinstance(text, list):
+                return f'<span class="part is-group"{named}>{"".join(part(*piece) for piece in text)}</span>'
+            return f'<span class="part"{named}>{inline_html(text, lang="ja", lesson=lesson)}</span>'
+        if "parts" in item:
+            return f'<span class="example-parts">{"".join(part(*piece) for piece in item["parts"])}</span>'
+        return asides(item["ja"], lambda text: inline_html(text, lang="ja", lesson=lesson))
+
     def listed(item: str) -> str:
         text, links = without_references(item, spanish=lang != "ja")
         return said(text) + (f' <span class="item-see">{see(links)}</span>' if links else "")
@@ -543,9 +560,10 @@ def blocks_html(blocks: list[dict], lang: str, lesson: Callable[[int | str], str
             items = []
             for item in value:
                 tag = f' <span class="example-tag">{html.escape(item["tag"])}</span>' if item.get("tag") else ""
-                japanese = (f'<div class="example-japanese" lang="ja">{asides(item["ja"], lambda text: inline_html(text, lang="ja", lesson=lesson))}</div>'
+                japanese = (f'<div class="example-japanese" lang="ja">{sentence(item)}</div>'
                             if item.get("ja") else "")
-                translation = f'<p class="example-english" lang="{"en" if lang == "ja" and is_english(item["tr"]) else lang}">{asides(item["tr"], inline)}{tag}</p>' if item.get("tr") else ""
+                translation = f'<p class="example-english" lang="{"en" if lang == "ja" and is_english(item["tr"]) else lang}">{asides(item["tr"], inline)}{tag}</p>' if item.get("tr") else (
+                    f'<p class="example-english" lang="{lang}">{tag.strip()}</p>' if tag else "")
                 more = f'<p class="example-see">{see(item["see"])}</p>' if item.get("see") else ""
                 number = f'<span class="example-number">{html.escape(item["n"])}</span>' if item.get("n") else ""
                 items.append(f"<li>{number}{japanese}{translation}{more}</li>")
@@ -568,6 +586,8 @@ def blocks_html(blocks: list[dict], lang: str, lesson: Callable[[int | str], str
                                              for n, text in enumerate(row)) + "</tr>" for row in value["rows"])
             parts.append('<div class="layout-scroll"><table class="layout-table">'
                          + (f"<thead><tr>{head}</tr></thead>" if head else "") + f"<tbody>{rows}</tbody></table></div>")
+        elif kind == "figure":   # website.inline_figures puts the picture here
+            parts.append(f'<div>[{"Figura" if lang == "es" else "Figure"} {value}]</div>')
         else:
             raise ValueError(f"Unknown layout block: {kind}")
     return "".join(parts)

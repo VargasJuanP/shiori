@@ -966,7 +966,7 @@ addEventListener("storage", event => {
 // one set of marks, notes, questions and edits. What was kept under the old entry moves to
 // the new one, once per browser, and again after importing an older copy. The same goes for
 // explanations: a Yokubi lesson was listed once per headword and is now one explanation.
-const MOVED_VERSION = 11;
+const MOVED_VERSION = 12;
 const MovedKeys = {
   map: null,
   async load() {
@@ -1120,7 +1120,7 @@ const CLEAN_TAGS = new Set(["P", "BR", "DIV", "SPAN", "RUBY", "RT", "RP", "STRON
   "SUMMARY", "FIGURE", "FIGCAPTION", "IMG", "A", "BLOCKQUOTE", "CODE", "PICTURE", "SOURCE"]);
 const CLEAN_DROP = new Set(["SCRIPT", "STYLE", "IFRAME", "OBJECT", "EMBED", "TEMPLATE", "svg", "MATH", "FORM", "INPUT", "BUTTON", "TEXTAREA", "SELECT"]);
 const CLEAN_ATTRIBUTES = {"*": ["class", "lang"], A: ["href"], IMG: ["src", "srcset", "sizes", "alt", "width", "height", "loading", "decoding", "referrerpolicy"],
-                          SOURCE: ["srcset", "type", "media", "sizes"], TD: ["colspan", "rowspan"], TH: ["colspan", "rowspan"], DETAILS: ["open"]};
+                          SOURCE: ["srcset", "type", "media", "sizes"], TD: ["colspan", "rowspan"], TH: ["colspan", "rowspan"], DETAILS: ["open"], SPAN: ["data-label"]};
 // A link to a grammar page of this site, written for the page you are on (kept text moves
 // between pages at different depths, editions and addresses); "" for any other address.
 function siteLink(href) {

@@ -302,17 +302,17 @@ def test_a_lesson_is_one_explanation_on_the_grammar_it_explains():
     from bugd.website import grouped_entries, main_entries, point_page, source_entries
     record = lambda form, uid: {'source': 'yokubi', 'source_id': f'lesson-36:{form}', 'row_uid': uid,  # noqa: E731
                                 'explanation': 'old', 'examples': []}
-    other = {'source': 'dojg', 'source_id': '1', 'row_uid': 'dojg:1', 'explanation': 'other', 'examples': []}
+    other = {'source': 'donna_toki', 'source_id': '1', 'row_uid': 'donna_toki:1', 'explanation': 'other', 'examples': []}
     corpus = {'entries': [{'expression': form, 'contributions': points} for form, points in [
         ('や', [record('や', 'yokubi:53')]), ('とか', [record('とか', 'yokubi:54')]), ('い', [other, record('い', 'yokubi:7')])]]}
     laid = one_card_per_lesson(corpus)
     groups = grouped_entries(laid)
     rows = source_entries(groups, main_entries(groups), {'yokubi': 'Yokubi'})['yokubi']
     assert [(row['n'], row['u'], [place[0] for place in row['g']]) for row in rows] == [(36, 'yokubi:lesson-36', ['や', 'とか'])]
-    assert [point['source'] for point in groups['い']['contributions']] == ['dojg']
+    assert [point['source'] for point in groups['い']['contributions']] == ['donna_toki']
     page = point_page(groups['や'], {'yokubi': 'Yokubi'}, groups['や'], english=False)
     assert page.count('data-source-row=') == 1 and page.index('スプーン') < page.index('サンドイッチ')
-    books = ('quartet:', 'tobira:', 'minna_shokyu:', 'minna_chukyu:')   # these have no site; three pages of others are no longer on theirs
+    books = ('quartet:', 'tobira:', 'minna_shokyu:', 'minna_chukyu:', 'dojg:')   # these have no site; three pages of others are no longer on theirs
     addresses = [layout['url'] for key, layout in layouts().items() if layout['url'] and not key.startswith(books)]
     assert len(set(addresses)) == len(addresses) >= sum(not key.startswith(books) for key in layouts()) - 3
     # A form left with no explanation would break its published page.
@@ -469,13 +469,13 @@ def test_an_edewakaru_post_is_one_explanation_and_its_spellings_keep_it():
     url = 'https://www.edewakaru.com/archives/27189434.html'   # 〜に至る
     record = lambda form, uid: {'source': 'edewakaru', 'source_id': form, 'row_uid': uid, 'reading': 'にいたる',  # noqa: E731
                                 'explanation': 'old', 'examples': [], 'provenance': {'producerLinks': [url]}}
-    other = {'source': 'dojg', 'source_id': '1', 'row_uid': 'dojg:1', 'explanation': 'other', 'examples': []}
+    other = {'source': 'donna_toki', 'source_id': '1', 'row_uid': 'donna_toki:1', 'explanation': 'other', 'examples': []}
     corpus = {'entries': [{'expression': 'に至る', 'contributions': [record('に至る', 'edewakaru:1'), record('に至る', 'edewakaru:2')]},
                           {'expression': 'にいたる', 'contributions': [record('にいたる', 'edewakaru:3')]},
                           {'expression': 'ない', 'contributions': [other, record('ない', 'edewakaru:4')]}]}
     laid = one_card_per_lesson(corpus, spanish=True)
     shown = {entry['expression']: [point['row_uid'] for point in entry['contributions']] for entry in laid['entries']}
-    assert shown == {'に至る': ['edewakaru:post-27189434'], 'にいたる': ['edewakaru:post-27189434'], 'ない': ['dojg:1']}
+    assert shown == {'に至る': ['edewakaru:post-27189434'], 'にいたる': ['edewakaru:post-27189434'], 'ない': ['donna_toki:1']}
     assert laid['entries'][0]['contributions'][0]['reading'] == 'にいたる'
     group = grouped_entries(laid)['に至る']
     page = point_page(group, {'edewakaru': '絵でわかる日本語'}, group, english=False, spanish=True)

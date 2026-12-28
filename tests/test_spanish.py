@@ -27,12 +27,12 @@ SPANISH = {
 
 
 def corpus():
-    english = GrammarPoint(source='dojg', source_id='1', row_uid='dojg:1', expression='ながら',
+    english = GrammarPoint(source='donna_toki', source_id='1', row_uid='donna_toki:1', expression='ながら',
                            meaning='while; at the same time', explanation=EXPLANATION,
                            examples=(Example('音楽を聞きながら勉強する。', english='I study while listening to music.'),))
     japanese = GrammarPoint(source='hjgp', source_id='2', row_uid='hjgp:2', expression='ながら',
                             meaning='二つの動作を同時に行う。')
-    return {'sourceLabels': {'dojg': 'DOJG', 'hjgp': '日本語文型辞典'},
+    return {'sourceLabels': {'donna_toki': 'DOJG', 'hjgp': '日本語文型辞典'},
             'entries': [entry_to_json(MergedEntry('ながら', contributions=[english, japanese]))]}
 
 

@@ -887,7 +887,7 @@ def point_page(entry: dict, labels: dict, original: dict, *, english: bool, figu
             if layout:
                 layout_title, explanation = layout_html(layout, spanish=spanish, lesson=lambda number, source=source: lesson_href(
                     source, number, root=root, english=english, spanish=spanish))
-                placed = set()
+                explanation, placed = inline_figures(explanation, point, figures or {}, root, spanish)
             elif has_ninjal:
                 explanation, placed = ninjal_html(
                     point, english=english, spanish=spanish,

@@ -112,6 +112,11 @@ back in its directory.
   Vmasu, Vmasu as a Noun) name no Japanese form; `popup-overrides.json` gives them
   reviewed Japanese topic labels (関係節/連体修飾節, 命令形, 反語, 連用中止法/連用形,
   連用形名詞).
+- On the website every entry is one card in the order of the books, 672 in all
+  (`scripts/layout_dojg.py`): the 634 entries, the 33 front and back sections and the five
+  v1.01 entries. The Spanish is the repository owner's own edition of the three books; what
+  it has and v2 lacks (front matter, appendixes, some examples and notes) was translated
+  into English. Where the two print different Japanese, the scanned books decided.
 - Correction overlays A1 and A8 targeted v1.01 text that v2 replaced and are
   retired (`bugd.source_corrections.RETIRED`); overlays v2 makes redundant are
   superseded with v2's wording as evidence.

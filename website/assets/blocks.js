@@ -21,7 +21,7 @@ const LayoutBlocks = (() => {
     "余裕のある人へ", "上級レベルの人へ", "中級〜上級レベルの人へ", "中級以上の人へ", "N１を受ける人へ", "備考", "英訳", "JLPT レベル", "類似文型", "類似表現", "誤用例",
     "解説", "関連文法", "関連", "似ている文法", "似ている文型",
     "注意点", "豆知識", "Structure", "Details", "About", "Caution", "Fun Fact", "Synonyms", "Antonyms", "Related", "Miscellaneous", "Examples", "Standard", "Polite",
-    "Notes", "Exercises", "Keys", "Example Sentences", "More Examples", "Usage", "Description", "Relation", "Ejercicios", "Respuestas", "Más ejemplos",
+    "Notes", "Exercises", "Keys", "Example Sentences", "More Examples", "Usage", "Description", "Relation", "Key Sentences", "Formation", "Related Expressions", "Oraciones clave", "Expresiones relacionadas", "Ejercicios", "Respuestas", "Más ejemplos",
     "Detalles", "Dato curioso", "Sinónimos", "Antónimos", "Gramática relacionada", "Gramática parecida", "Otras relaciones", "Estándar", "Cortés",
     "Cómo se forma", "Significado", "Ejemplos", "Ejemplos básicos", "Explicación", "Cuándo se usa", "Atención", "Ejemplo", "Cómo se usa", "Resumen",
     "Explicación complementaria", "Excepciones", "Ten cuidado", "Para quienes quieran ir más allá", "Para quienes tienen nivel avanzado",
