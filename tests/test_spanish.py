@@ -30,9 +30,9 @@ def corpus():
     english = GrammarPoint(source='donna_toki', source_id='1', row_uid='donna_toki:1', expression='ながら',
                            meaning='while; at the same time', explanation=EXPLANATION,
                            examples=(Example('音楽を聞きながら勉強する。', english='I study while listening to music.'),))
-    japanese = GrammarPoint(source='hjgp', source_id='2', row_uid='hjgp:2', expression='ながら',
+    japanese = GrammarPoint(source='kurabete', source_id='2', row_uid='kurabete:2', expression='ながら',
                             meaning='二つの動作を同時に行う。')
-    return {'sourceLabels': {'donna_toki': 'DOJG', 'hjgp': '日本語文型辞典'},
+    return {'sourceLabels': {'donna_toki': 'DOJG', 'kurabete': 'くらべてわかる'},
             'entries': [entry_to_json(MergedEntry('ながら', contributions=[english, japanese]))]}
 
 
@@ -51,7 +51,7 @@ def test_english_and_japanese_texts_are_sent_as_their_own_kinds():
     assert has_english('Verb［て］+ Phrase', 'bunpro')
     assert has_english('Noun + しか\nNumber + counter + しか', 'nihongo_net')
     assert not has_english('「HelloとThank youしか知らない」ので、話せる程度はすごくない', 'edewakaru')
-    assert not has_english('二つの動作を同時に行う。', 'hjgp')
+    assert not has_english('二つの動作を同時に行う。', 'kurabete')
     requests = collect_requests([p for e in corpus()['entries'] for p in e['contributions']])
     assert {(r['field'], r['kind']) for r in requests.values()} == {
         ('meaning', 'definition'), ('explanation', 'definition'), ('example:0', 'sentence'),

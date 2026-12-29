@@ -46,12 +46,12 @@ def test_a_notation_headword_gives_way_to_a_plain_spelling_it_absorbs():
 
 def test_moved_keys_point_from_old_slugs_to_new_ones():
     moved = json.loads((ASSETS / "moved-keys.json").read_text(encoding="utf-8"))
-    assert moved["v"] == 13 and moved["keys"]
+    assert moved["v"] == 14 and moved["keys"]
     for old, to in moved["keys"].items():
         assert old == grammar_slug(to["was"]) and to["key"] == grammar_slug(to["expression"]) and old != to["key"]
     assert moved["keys"][grammar_slug("ながらにして")]["expression"] == "ながら"
     # Every repeated Yokubi row goes to the lesson that replaced it.
-    from bugd.source_layout import OWN_PAGE_OF, layouts, plain_text
+    from bugd.source_layout import OWN_PAGE_OF, SAME_BOOK, layouts, plain_text
     for was, now in OWN_PAGE_OF.items():
         if grammar_slug(was) in moved["keys"]:
             assert moved["keys"][grammar_slug(was)]["expression"] == now
@@ -59,12 +59,13 @@ def test_moved_keys_point_from_old_slugs_to_new_ones():
             assert moved["keys"][grammar_slug(now)]["expression"] == was
     assert list(moved["rows"])[:132] == [f"yokubi:{n}" for n in range(1, 133)]
     rest = list(moved["rows"])[132:]   # not every number was published
-    assert len(rest) == 1346 + 505 + 964 + 733 + 495 + 761 + 140 + 247 + 242 + 226 + 750 + 69
+    assert len(rest) == 1346 + 505 + 964 + 733 + 495 + 761 + 140 + 247 + 242 + 226 + 750 + 69 + 375 + 924 + 931
     assert all(row.startswith("edewakaru:") for row in rest[:1346]) and all(row.startswith("nihongo_net:") for row in rest[1346:1851])
     assert all(row.startswith("bunpro:") and not row.startswith("bunpro:post-") for row in rest[1851:2815])
     assert all(row.startswith("nihongo_no_sensei:") and not row.startswith("nihongo_no_sensei:post-") for row in rest[2815:3548])
     assert all(re.fullmatch(r"imabi:\d+", row) for row in rest[3548:4043]) and all(re.fullmatch(r"aiueo:\d+", row) for row in rest[4043:4804])
-    assert all(re.fullmatch(r"(quartet|tobira|minna_shokyu|minna_chukyu|dojg|all_about_particles):\d+", row) for row in rest[4804:])
+    assert all(re.fullmatch(r"(quartet|tobira|minna_shokyu|minna_chukyu|dojg|all_about_particles|nihongo_no_mori|hjgp|hjgp_en):\d+", row) for row in rest[4804:])
+    assert moved["sources"] == SAME_BOOK
     assert set(moved["rows"].values()) <= set(moved["lessons"]) == set(layouts())
     for key, lesson in moved["lessons"].items():
         assert lesson["now"] == [[grammar_slug(form), form] for form in layouts()[key]["grammar"]]

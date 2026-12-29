@@ -18,11 +18,11 @@ from bugd.keymap import primary_key
 
 
 def corpus():
-    point = GrammarPoint(source='hjgp', source_id='1', row_uid='hjgp:1', expression='ながら',
+    point = GrammarPoint(source='kurabete', source_id='1', row_uid='kurabete:1', expression='ながら',
                          meaning='二つの動作を同時に行う。', explanation='同じ人の動作に使う。',
                          examples=tuple(Example(f'例文{i}。') for i in range(9)),
                          provenance={'sourceLabel': '日本語文型辞典'})
-    return {'sourceLabels': {'hjgp': '日本語文型辞典'},
+    return {'sourceLabels': {'kurabete': 'くらべてわかる'},
             'entries': [entry_to_json(MergedEntry('ながら', contributions=[point]))]}
 
 
@@ -86,7 +86,7 @@ def test_site_and_dictionary_share_stable_links_and_full_examples(tmp_path):
         assert f'例文{i}。' in english
     assert 'Read the original source text' in english
     assert '二つの動作を同時に行う。' in english
-    row = build_term_entry(MergedEntry('ながら', contributions=[GrammarPoint('hjgp','1','ながら')]), 1)
+    row = build_term_entry(MergedEntry('ながら', contributions=[GrammarPoint('kurabete','1','ながら')]), 1)
     footer = row[5][0]['content']['content'][-1]
     assert footer['content']['href'] == grammar_url('ながら')
     search = json.loads((tmp_path / 'en' / 'search.json').read_text())
@@ -103,7 +103,7 @@ def test_source_html_is_escaped_or_sanitized():
 def test_website_keeps_every_sense_instead_of_the_popup_limit():
     data = corpus()
     entry = data['entries'][0]
-    entry['contributions'] = [dict(entry['contributions'][0], source_id=str(i), row_uid=f'hjgp:{i+1}', notes=f'独立の用法{i}。') for i in range(7)]
+    entry['contributions'] = [dict(entry['contributions'][0], source_id=str(i), row_uid=f'kurabete:{i+1}', notes=f'独立の用法{i}。') for i in range(7)]
     page = point_page(entry, data['sourceLabels'], entry, english=False)
     assert all(f'独立の用法{i}。' in page for i in range(7))
 
@@ -312,7 +312,7 @@ def test_a_lesson_is_one_explanation_on_the_grammar_it_explains():
     assert [point['source'] for point in groups['い']['contributions']] == ['donna_toki']
     page = point_page(groups['や'], {'yokubi': 'Yokubi'}, groups['や'], english=False)
     assert page.count('data-source-row=') == 1 and page.index('スプーン') < page.index('サンドイッチ')
-    books = ('quartet:', 'tobira:', 'minna_shokyu:', 'minna_chukyu:', 'dojg:')   # these have no site; three pages of others are no longer on theirs
+    books = ('quartet:', 'tobira:', 'minna_shokyu:', 'minna_chukyu:', 'dojg:', 'nihongo_no_mori:', 'shin_kanzen:', 'try_jlpt:', 'sou_matome:', 'genki:', 'hjgp_en:')   # these have no site; three pages of others are no longer on theirs
     addresses = [layout['url'] for key, layout in layouts().items() if layout['url'] and not key.startswith(books)]
     assert len(set(addresses)) == len(addresses) >= sum(not key.startswith(books) for key in layouts()) - 3
     # A form left with no explanation would break its published page.
@@ -396,13 +396,13 @@ def test_forms_folded_into_another_grammar_go_back_to_their_own():
     record = lambda source, uid, **more: {'source': source, 'source_id': uid, 'row_uid': uid, 'examples': [], **more}  # noqa: E731
     url = 'https://nihongokyoshi-net.com/2019/02/14/jlptn1-grammar-tsu-tsu/'
     corpus = {'entries': [
-        {'expression': 'つつ', 'contributions': [record('dojg', 'dojg:259'), record('hjgp', 'hjgp:480'),
+        {'expression': 'つつ', 'contributions': [record('dojg', 'dojg:259'), record('hjgp_en', 'hjgp_en:410'),
                                                  record('nihongo_net', 'nihongo_net:31', provenance={'producerLinks': [url]})]},
         {'expression': 'つ〜つ', 'contributions': [record('folded', '', provenance={'aliasOf': 'つつ'})]},
         {'expression': 'つ…つ', 'contributions': [record('folded', '', provenance={'aliasOf': 'つつ'})]}]}
     now = {entry['expression']: entry['contributions'] for entry in one_card_per_lesson(corpus)['entries']}
-    assert 'hjgp:480' not in [point['row_uid'] for point in now['つつ']]
-    assert [point['row_uid'] for point in now['つ〜つ']] == ['hjgp:480', 'nihongo_net:post-6501']
+    assert 'hjgp_en:410' not in [point['row_uid'] for point in now['つつ']]
+    assert [point['row_uid'] for point in now['つ〜つ']] == ['hjgp_en:post-414', 'nihongo_net:post-6501']
     assert now['つ…つ'][0]['provenance']['aliasOf'] == 'つ〜つ'
 
 

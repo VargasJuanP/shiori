@@ -1,0 +1,1089 @@
+# The library entries each entry of the 日本語文型辞典 英語版 explains (reviewed 2026-12-28); `-` when it only points to another one.
+# entry: grammar | grammar < its records in data/sources/hjgp_en and data/sources/hjgp  # its title
+1:間 < hjgp_en:2 hjgp:1 hjgp:2  # あいだ
+2:- < hjgp_en:3 hjgp:3  # あいまって
+3:あえて < hjgp_en:4 hjgp:4  # あえて
+4:あがる < hjgp_en:5 hjgp:5 hjgp:6  # あがる
+5:あくまでも < hjgp_en:6 hjgp:7  # あくまで
+6:あげく < hjgp_en:7 hjgp:8  # あげく
+7:上げる < hjgp_en:8 hjgp:9 hjgp:10  # あげる
+8:あたかも < hjgp_en:9 hjgp:11  # あたかも
+9:あっての < hjgp_en:10 hjgp:12  # あっての
+10:あと < hjgp_en:11 hjgp:13 hjgp:14  # あと¹
+11:あと < hjgp:15  # あと²
+12:あとから < hjgp_en:12 hjgp:16  # あとから
+13:あとで < hjgp_en:13 hjgp:17  # あとで
+14:あとは...だけ < hjgp_en:14 hjgp:18  # あとは…だけ
+15:あまり < hjgp_en:15 hjgp:19  # あまり
+16:あらためる < hjgp_en:16 hjgp:20 hjgp:21  # あらためる
+17:あるいは < hjgp_en:17 hjgp:22  # あるいは
+18:まじき < hjgp_en:18 hjgp:23  # あるまじき…だ
+19:あれで < hjgp_en:19 hjgp:24  # あれで
+20:あれでも < hjgp_en:20 hjgp:25  # あれでも
+21:あまり < hjgp_en:21 hjgp:26  # あんまり
+22:いい < hjgp_en:22 hjgp:27  # いい
+23:いう | という < hjgp_en:23 hjgp:28 hjgp:29  # いう
+24:言うまでもない < hjgp_en:24 hjgp:30 hjgp:31  # いうまでもない
+25:いか < hjgp_en:25 hjgp:32 hjgp:33  # いか
+26:いがい < hjgp_en:30 hjgp:34 hjgp:35  # いがい
+27:いかなる < hjgp_en:26 hjgp:36  # いかなる
+28:いかに < hjgp_en:27 hjgp:37  # いかに
+29:いかにも < hjgp_en:28 hjgp:38  # いかにも
+30:いかん < hjgp_en:29 hjgp:39  # いかん
+31:いくら < hjgp_en:31 hjgp:40  # いくら
+32:- < hjgp_en:32 hjgp:41  # いけない
+33:いご < hjgp_en:33 hjgp:42 hjgp:43  # いご
+34:いささか < hjgp_en:34 hjgp:44  # いささか
+35:ならいざしらず < hjgp_en:35 hjgp:45  # いざしらず
+36:以上 < hjgp_en:36 hjgp:46 hjgp:47  # いじょう
+37:いずれ < hjgp_en:37 hjgp:48  # いずれ¹
+38:いずれ < hjgp:49  # いずれ²
+39:いぜん < hjgp_en:38 hjgp:50 hjgp:51  # いぜん¹
+40:以前 < hjgp:52 hjgp:53  # いぜん²
+41:- < hjgp_en:39 hjgp:54  # いたって
+42:- < hjgp_en:40 hjgp:55  # いたっては
+43:- < hjgp_en:41 hjgp:56  # いたっても
+44:の至り < hjgp_en:42 hjgp:57 hjgp:58  # いたり
+45:- < hjgp_en:43 hjgp:59  # いたる
+46:一概に < hjgp_en:44 hjgp:60 hjgp:61  # いちがいに…ない
+47:いちど < hjgp_en:45 hjgp:62 hjgp:63  # いちど
+48:いつか < hjgp_en:54 hjgp:64  # いつか
+49:いっこうに < hjgp_en:46 hjgp:65  # いっこうに
+50:いっさい < hjgp_en:47 hjgp:66  # いっさい
+51:いつしか < hjgp_en:55 hjgp:67  # いつしか
+52:いっそ < hjgp_en:48 hjgp:68  # いっそ
+53:いったい < hjgp_en:49 hjgp:69  # いったい
+54:- < hjgp_en:50 hjgp:70  # いったらありはしない
+55:- < hjgp_en:51 hjgp:71  # いったらない
+56:一旦 < hjgp_en:52 hjgp:72  # いったん…と
+57:一方 < hjgp_en:53 hjgp:73 hjgp:74  # いっぽう
+58:以内 < hjgp_en:56 hjgp:75 hjgp:76  # いない
+59:いまごろ < hjgp_en:57 hjgp:77 hjgp:78  # いまごろ
+60:いまさら < hjgp_en:58 hjgp:79 hjgp:80  # いまさら
+61:未だに < hjgp_en:59 hjgp:81 hjgp:82  # いまだ
+62:いまでこそ < hjgp_en:60 hjgp:83 hjgp:84  # いまでこそ
+63:いまに < hjgp_en:61 hjgp:85 hjgp:86  # いまに
+64:今にも < hjgp_en:62 hjgp:87 hjgp:88  # いまにも
+65:いまや < hjgp_en:63 hjgp:89 hjgp:90  # いまや
+66:以来 < hjgp_en:64 hjgp:91 hjgp:92  # いらい
+67:いわば < hjgp_en:65 hjgp:93  # いわば
+68:いわゆる < hjgp_en:66 hjgp:94  # いわゆる
+69:上 < hjgp_en:67 hjgp:95 hjgp:96  # うえ
+70:うち | うちに < hjgp_en:68 hjgp:97  # うち
+71:得る < hjgp_en:69 hjgp:98  # うる
+72:得る < hjgp_en:70 hjgp:99  # える
+73:お...いたす < hjgp_en:71 hjgp:100  # お…いたす
+74:お...いただく < hjgp_en:72 hjgp:101  # お…いただく
+75:- < hjgp_en:73 hjgp:102  # お…ください
+76:お...くださる < hjgp_en:74 hjgp:103  # お…くださる
+77:お...する < hjgp_en:75 hjgp:104  # お…する
+78:お...です < hjgp_en:76 hjgp:105  # お…です
+79:- < hjgp_en:77 hjgp:106  # お…なさい
+80:お...なさる < hjgp_en:78 hjgp:107  # お…なさる
+81:お...になる < hjgp_en:79 hjgp:108  # お…になる
+82:お…願う < hjgp_en:80 hjgp:109 hjgp:110  # お…ねがう
+83:おいそれと < hjgp_en:81 hjgp:111  # おいそれと（は）…ない
+84:をおいて < hjgp_en:82 hjgp:112  # おいて
+85:- < hjgp_en:83 hjgp:113  # おうじて
+86:- < hjgp_en:84 hjgp:114  # おかげだ
+87:おかげで < hjgp_en:85 hjgp:115  # おかげで
+88:おきに < hjgp_en:86 hjgp:116  # おきに
+89:おそらく < hjgp_en:87 hjgp:117  # おそらく
+90:おそれがある < hjgp_en:88 hjgp:118  # おそれがある
+91:おなじ < hjgp_en:89 hjgp:119 hjgp:120  # おなじ
+92:おぼえはない < hjgp_en:90 hjgp:121 hjgp:122  # おぼえはない
+93:おまけに < hjgp_en:91 hjgp:123  # おまけに
+94:と思う < hjgp_en:92 hjgp:124 hjgp:125  # おもう
+95:おもえば < hjgp_en:93 hjgp:126 hjgp:127  # おもえば
+96:おもったら < hjgp_en:94 hjgp:128 hjgp:129  # おもったら
+97:および < hjgp_en:95 hjgp:130 hjgp:131  # および
+98:折に < hjgp_en:96 hjgp:132  # おり
+99:か < hjgp_en:97 hjgp:133  # か
+100:が < hjgp_en:154 hjgp:134  # が¹
+101:が < hjgp:135  # が²
+102:かい < hjgp_en:98 hjgp:136  # かい
+103:かえって < hjgp_en:99 hjgp:137  # かえって
+104:かえる < hjgp_en:100 hjgp:138  # かえる
+105:がかり < hjgp_en:155 hjgp:139  # がかり
+106:がかる < hjgp_en:156 hjgp:140  # がかる
+107:限り < hjgp_en:101 hjgp:141 hjgp:142  # かぎり
+108:- < hjgp_en:102 hjgp:143  # かぎりに
+109:限る | に限ったことではない < hjgp_en:103 hjgp:144 hjgp:145  # かぎる
+110:かくして < hjgp_en:104 hjgp:146  # かくして
+111:- < hjgp_en:105 hjgp:147  # かくて
+112:かける < hjgp_en:106 hjgp:148  # かけ
+113:かける < hjgp_en:107 hjgp:149  # かける
+114:たが最後 < hjgp_en:157 hjgp:150 hjgp:151  # がさいご
+115:がたい < hjgp_en:158 hjgp:152  # がたい
+116:かたがた < hjgp_en:108 hjgp:153  # かたがた
+117:かたわら < hjgp_en:109 hjgp:154  # かたわら
+118:がち < hjgp_en:159 hjgp:155  # がち
+119:かつ < hjgp_en:110 hjgp:156  # かつ
+120:かつて < hjgp_en:111 hjgp:157  # かつて
+121:がてら < hjgp_en:160 hjgp:158  # がてら
+122:かというと < hjgp_en:112 hjgp:159  # かというと
+123:- < hjgp_en:113 hjgp:160  # かといえば
+124:かと思うと < hjgp_en:114 hjgp:161  # かとおもうと
+125:かとおもうほど < hjgp_en:115 hjgp:162  # かとおもうほど
+126:- < hjgp_en:116 hjgp:163  # かとおもうまもなく
+127:かと思うと < hjgp_en:117 hjgp:164  # かとおもえば
+128:かと思うと < hjgp_en:118 hjgp:165  # かとおもったら
+129:かな < hjgp_en:119 hjgp:166  # かな
+130:がな < hjgp_en:161 hjgp:167  # がな
+131:- < hjgp_en:120 hjgp:168  # かなにか
+132:かならず < hjgp_en:121 hjgp:169  # かならず
+133:必ずしも < hjgp_en:122 hjgp:170  # かならずしも…ない
+134:- < hjgp_en:123 hjgp:171  # かにみえる
+135:かねない < hjgp_en:124 hjgp:172  # かねない
+136:かねる < hjgp_en:125 hjgp:173  # かねる
+137:- < hjgp_en:126 hjgp:174  # かのごとき
+138:- < hjgp_en:127 hjgp:175  # かのよう
+139:が早いか < hjgp_en:162 hjgp:176  # がはやいか
+140:かもしれない < hjgp_en:128 hjgp:177  # かもしれない
+141:かもわからない < hjgp_en:129 hjgp:178  # かもわからない
+142:- < hjgp_en:163 hjgp:179  # がゆえ
+143:- < hjgp_en:164 hjgp:180  # がよかろう
+144:から < hjgp_en:130 hjgp:181  # から¹
+145:から < hjgp:182  # から²
+146:- < hjgp_en:131 hjgp:183  # からある
+147:からいいようなものの < hjgp_en:132 hjgp:184  # からいい
+148:からいうと < hjgp_en:133 hjgp:185  # からいう
+149:- < hjgp_en:134 hjgp:186  # からいったら
+150:からこそ < hjgp_en:135 hjgp:187  # からこそ
+151:- < hjgp_en:136 hjgp:188  # からしたら
+152:からして < hjgp_en:137 hjgp:189  # からして
+153:からする < hjgp_en:138 hjgp:190  # からする
+154:からといって < hjgp_en:139 hjgp:191  # からって
+155:- < hjgp_en:140 hjgp:192  # からでないと
+156:- < hjgp_en:141 hjgp:193  # からでなければ
+157:からといって < hjgp_en:142 hjgp:194  # からといって
+158:からには < hjgp_en:143 hjgp:195  # からには
+159:- < hjgp_en:144 hjgp:196  # からみたら
+160:からみると < hjgp_en:145 hjgp:197 hjgp:198  # からみる
+161:- < hjgp_en:165 hjgp:199  # がり
+162:かりにも < hjgp_en:146 hjgp:200  # かりそめにも
+163:かりに < hjgp_en:147 hjgp:201 hjgp:202  # かりに
+164:かりにも < hjgp_en:148 hjgp:203  # かりにも
+165:がる < hjgp_en:166 hjgp:204  # がる
+166:かれ < hjgp_en:149 hjgp:205  # かれ
+167:かろう < hjgp_en:150 hjgp:206  # かろう
+168:かろうじて < hjgp_en:151 hjgp:207  # かろうじて
+169:- < hjgp_en:152 hjgp:208  # かわきりに
+170:かわりに < hjgp_en:153 hjgp:209 hjgp:210  # かわりに
+171:- < hjgp_en:167 hjgp:211  # きく
+172:きっかけ < hjgp_en:168 hjgp:212  # きっかけ
+173:きっと < hjgp_en:169 hjgp:213  # きっと
+174:気味 < hjgp_en:177 hjgp:214  # ぎみ
+175:きらいがある < hjgp_en:170 hjgp:215  # きらいがある
+176:きり < hjgp_en:171 hjgp:216  # きり
+177:きる < hjgp_en:172 hjgp:217  # きる
+178:極まる < hjgp_en:173 hjgp:218  # きわまりない
+179:- < hjgp_en:174 hjgp:219  # きわまる
+180:の極み < hjgp_en:175 hjgp:220 hjgp:221  # きわみ
+181:- < hjgp_en:176 hjgp:222  # きんじえない
+182:くさい < hjgp_en:178 hjgp:223 hjgp:224  # くさい
+183:くせに < hjgp_en:179 hjgp:225  # くせ
+184:- < hjgp_en:180 hjgp:226  # ください
+185:- < hjgp_en:181 hjgp:227  # くださる
+186:くらい < hjgp_en:182 hjgp:228  # くらい
+187:- < hjgp_en:183 hjgp:229  # くらべる
+188:- < hjgp_en:184 hjgp:230  # くれ
+189:- < hjgp_en:185 hjgp:231  # くれる
+190:にくわえて < hjgp_en:186 hjgp:232 hjgp:233  # くわえて
+191:げ < hjgp_en:193 hjgp:234  # げ
+192:結果 < hjgp_en:187 hjgp:235  # けっか
+193:けっきょく < hjgp_en:188 hjgp:236 hjgp:237  # けっきょく
+194:決して < hjgp_en:189 hjgp:238  # けっして…ない
+195:けど < hjgp_en:190 hjgp:239  # けど
+196:けど < hjgp_en:191 hjgp:240  # けれど
+197:けど < hjgp_en:192 hjgp:241  # けれども
+198:げんざい < hjgp_en:194 hjgp:242 hjgp:243  # げんざい
+199:ごし < hjgp_en:226 hjgp:244  # ごし
+200:- < hjgp_en:195 hjgp:245  # こしたことはない
+201:こそ < hjgp_en:196 hjgp:246  # こそ
+202:こと < hjgp_en:197 hjgp:247  # こと
+203:ことうけあいだ < hjgp_en:198 hjgp:248 hjgp:249  # ことうけあいだ
+204:ことか < hjgp_en:199 hjgp:250  # ことか
+205:ことがある < hjgp_en:200 hjgp:251  # ことがある
+206:ことができる < hjgp_en:201 hjgp:252  # ことができる
+207:ことこの上ない < hjgp_en:202 hjgp:253 hjgp:254  # ことこのうえない
+208:ごとき < hjgp_en:227 hjgp:255  # ごとし
+209:ことだ < hjgp_en:203 hjgp:256  # ことだ
+210:ことだから < hjgp_en:204 hjgp:257  # ことだから
+211:ことだし < hjgp_en:205 hjgp:258  # ことだし
+212:ことだろう < hjgp_en:206 hjgp:259  # ことだろう
+213:ことで < hjgp_en:207 hjgp:260  # ことで
+214:こととおもう < hjgp_en:208 hjgp:261  # こととおもう
+215:こととて < hjgp_en:209 hjgp:262  # こととて
+216:ことなく < hjgp_en:210 hjgp:263  # ことなく
+217:ことなしに < hjgp_en:211 hjgp:264  # ことなしに
+218:ことに < hjgp_en:212 hjgp:265  # ことに
+219:ごとに < hjgp_en:228 hjgp:266  # ごとに
+220:ことにしている < hjgp_en:213 hjgp:267  # ことにしている
+221:ことにする < hjgp_en:214 hjgp:268  # ことにする
+222:ことになっている < hjgp_en:215 hjgp:269  # ことになっている
+223:ことになる < hjgp_en:216 hjgp:270  # ことになる
+224:ことには < hjgp_en:217 hjgp:271  # ことには
+225:ことは < hjgp_en:218 hjgp:272  # ことは…が
+226:ことはない < hjgp_en:219 hjgp:273  # ことはない
+227:ことはならない < hjgp_en:220 hjgp:274  # ことはならない
+228:このたび < hjgp_en:221 hjgp:275 hjgp:276  # このたび
+229:- < hjgp_en:222 hjgp:277  # このぶんでは
+230:込む < hjgp_en:223 hjgp:278 hjgp:279  # こむ
+231:てごらん < hjgp_en:229 hjgp:280  # ごらん
+232:これでは < hjgp_en:224 hjgp:281  # これだと
+233:これでは < hjgp_en:225 hjgp:282  # これでは
+234:さあ < hjgp_en:230 hjgp:283  # さあ
+235:際 < hjgp_en:231 hjgp:284  # さい
+236:- < hjgp_en:232 hjgp:285  # さいご
+237:最中に < hjgp_en:233 hjgp:286 hjgp:287  # さいちゅう
+238:さえ < hjgp_en:234 hjgp:288  # さえ
+239:- < hjgp_en:235 hjgp:289  # さしあげる
+240:ても差し支えない < hjgp_en:236 hjgp:290  # さしつかえない
+241:さすが < hjgp_en:237 hjgp:291  # さすが
+242:させる < hjgp_en:238 hjgp:292  # させる
+243:- < hjgp_en:239 hjgp:293  # さぞ…ことだろう
+244:さっぱり < hjgp_en:240 hjgp:294  # さっぱり
+245:さて < hjgp_en:241 hjgp:295  # さて
+246:さほど < hjgp_en:242 hjgp:296  # さほど
+247:さも < hjgp_en:243 hjgp:297  # さも
+248:さらに < hjgp_en:244 hjgp:298  # さらに
+249:- < hjgp_en:245 hjgp:299  # さることながら
+250:ざるを得ない < hjgp_en:247 hjgp:300  # ざるをえない
+251:- < hjgp_en:246 hjgp:301  # されている
+252:し < hjgp_en:248 hjgp:302  # し
+253:しいしい < hjgp_en:249 hjgp:303  # しいしい
+254:しか < hjgp_en:250 hjgp:304  # しか
+255:しかし < hjgp_en:251 hjgp:305  # しかし
+256:しかしながら < hjgp_en:252 hjgp:306  # しかしながら
+257:しかたがない | てしかたがない < hjgp_en:253 hjgp:307 hjgp:308  # しかたがない
+258:しかも < hjgp_en:254 hjgp:309  # しかも
+259:次第 < hjgp_en:256 hjgp:310 hjgp:311  # しだい
+260:したがって < hjgp_en:255 hjgp:312  # したがって
+261:じつは < hjgp_en:264 hjgp:313 hjgp:314  # じつは
+262:- < hjgp_en:257 hjgp:315  # して
+263:- < hjgp_en:258 hjgp:316  # しないで
+264:- < hjgp_en:259 hjgp:317  # しなくて
+265:しはする < hjgp_en:260 hjgp:318  # しはする
+266:始末だ < hjgp_en:261 hjgp:319 hjgp:320  # しまつだ
+267:じゃあ < hjgp_en:265 hjgp:321  # じゃあ
+268:じゃない < hjgp_en:266 hjgp:322  # じゃない
+269:じゃないか < hjgp_en:267 hjgp:323  # じゃないか¹
+270:じゃないか < hjgp:324  # じゃないか²
+271:じゃないが < hjgp_en:268 hjgp:325  # じゃないが
+272:じゃないだろうか < hjgp_en:269 hjgp:326  # じゃないだろうか
+273:中 < hjgp_en:270 hjgp:327  # じゅう
+274:しゅんかん < hjgp_en:262 hjgp:328  # しゅんかん
+275:じょう < hjgp_en:271 hjgp:329 hjgp:330  # じょう
+276:しょうがない | てしょうがない < hjgp_en:263 hjgp:331  # しょうがない
+277:ず < hjgp_en:284 hjgp:332  # ず
+278:た末 < hjgp_en:272 hjgp:333 hjgp:334  # すえに
+279:にすぎない < hjgp_en:273 hjgp:335 hjgp:336  # すぎない
+280:すぎる < hjgp_en:274 hjgp:337 hjgp:338  # すぎる
+281:すぐ < hjgp_en:276 hjgp:339  # すぐ
+282:少なくとも < hjgp_en:275 hjgp:340 hjgp:341  # すくなくとも
+283:すぐにでも < hjgp_en:277 hjgp:342  # すぐにでも
+284:ずくめ < hjgp_en:285 hjgp:343  # ずくめ
+285:すこしも < hjgp_en:278 hjgp:344  # すこしも…ない
+286:ずして < hjgp_en:286 hjgp:345  # ずして
+287:ずじまい < hjgp_en:287 hjgp:346  # ずじまいだ
+288:ずつ < hjgp_en:288 hjgp:347  # ずつ
+289:ずとも < hjgp_en:289 hjgp:348  # ずとも
+290:すなわち < hjgp_en:279 hjgp:349  # すなわち
+291:ずに < hjgp_en:290 hjgp:350  # ずに
+292:ずにいる < hjgp_en:291 hjgp:351  # ずにいる
+293:ずにおく < hjgp_en:292 hjgp:352  # ずにおく
+294:ずにすむ < hjgp_en:293 hjgp:353  # ずにすむ
+295:ずにはいられない < hjgp_en:294 hjgp:354  # ずにはいられない
+296:ずにはおかない < hjgp_en:295 hjgp:355  # ずにはおかない
+297:ずにはすまない < hjgp_en:296 hjgp:356  # ずにはすまない
+298:- < hjgp_en:280 hjgp:357  # すまない
+299:すむ | ずにすむ < hjgp_en:281 hjgp:358 hjgp:359  # すむ
+300:すら < hjgp_en:282 hjgp:360  # すら
+301:する < hjgp_en:283 hjgp:361  # する
+302:せい < hjgp_en:297 hjgp:362  # せい
+303:せいぜい < hjgp_en:298 hjgp:363  # せいぜい
+304:- < hjgp_en:299 hjgp:364  # せずに
+305:せっかく < hjgp_en:300 hjgp:365  # せっかく
+306:せつな < hjgp_en:301 hjgp:366  # せつな
+307:ぜひ < hjgp_en:306 hjgp:367 hjgp:368  # ぜひ
+308:せめて < hjgp_en:302 hjgp:369  # せめて
+309:- < hjgp_en:303 hjgp:370  # せよ
+310:せられたい < hjgp_en:304 hjgp:371  # せられたい
+311:- < hjgp_en:305 hjgp:372  # せる
+312:全然 < hjgp_en:307 hjgp:373 hjgp:374  # ぜんぜん…ない
+313:そう...ない < hjgp_en:308 hjgp:375  # そう…ない
+314:そういえば < hjgp_en:309 hjgp:376  # そういえば
+315:そうしたら < hjgp_en:310 hjgp:377  # そうしたら
+316:そうして < hjgp_en:311 hjgp:378  # そうして
+317:そうすると < hjgp_en:312 hjgp:379  # そうすると
+318:そうだ < hjgp_en:313 hjgp:380  # そうだ¹
+319:そうだ < hjgp:381  # そうだ²
+320:そこで < hjgp_en:314 hjgp:382  # そこで
+321:そこへ < hjgp_en:315 hjgp:383  # そこへ
+322:そこへいくと < hjgp_en:316 hjgp:384  # そこへいくと
+323:そうしたら < hjgp_en:317 hjgp:385  # そしたら
+324:そして < hjgp_en:318 hjgp:386  # そして
+325:その...その < hjgp_en:319 hjgp:387  # その…その
+326:そのうえ < hjgp_en:320 hjgp:388  # そのうえ
+327:そのうち < hjgp_en:321 hjgp:389  # そのうち
+328:そのくせ < hjgp_en:322 hjgp:390  # そのくせ
+329:そのもの < hjgp_en:323 hjgp:391  # そのもの
+330:そばから < hjgp_en:324 hjgp:392  # そばから
+331:そもそも < hjgp_en:325 hjgp:393  # そもそも
+332:それが < hjgp_en:327 hjgp:394  # それが
+333:それから < hjgp_en:326 hjgp:395  # それから
+334:それこそ < hjgp_en:328 hjgp:396  # それこそ
+335:それだけ < hjgp_en:329 hjgp:397  # それだけ
+336:それで < hjgp_en:330 hjgp:398  # それで
+337:それでこそ < hjgp_en:331 hjgp:399  # それでこそ
+338:それでは < hjgp_en:332 hjgp:400  # それでは
+339:それでも < hjgp_en:333 hjgp:401  # それでも
+340:それどころか < hjgp_en:335 hjgp:402  # それどころか
+341:それとも < hjgp_en:334 hjgp:403  # それとも
+342:それなら < hjgp_en:336 hjgp:404  # それなら
+343:それに < hjgp_en:337 hjgp:405  # それに
+344:それにしては < hjgp_en:338 hjgp:406  # それにしては
+345:それにしても < hjgp_en:339 hjgp:407  # それにしても
+346:それはそうと < hjgp_en:340 hjgp:408  # それはそうと
+347:それはそれでいい < hjgp_en:341 hjgp:409  # それはそれでいい
+348:それはそれとして < hjgp_en:342 hjgp:410  # それはそれとして
+349:それほど < hjgp_en:343 hjgp:411  # それほど
+350:それまでだ < hjgp_en:344 hjgp:412  # それまでだ
+351:それゆえ < hjgp_en:345 hjgp:413  # それゆえ
+352:それを < hjgp_en:346 hjgp:414  # それを
+353:たい < hjgp_en:347 hjgp:415  # たい
+354:だい < hjgp_en:377 hjgp:416  # だい
+355:たいがい < hjgp_en:348 hjgp:417  # たいがい
+356:たいした < hjgp_en:349 hjgp:418  # たいした
+357:たいして < hjgp_en:350 hjgp:419  # たいして…ない
+358:だいたい < hjgp_en:378 hjgp:420 hjgp:421  # だいたい
+359:たいてい < hjgp_en:351 hjgp:422  # たいてい
+360:たいへん < hjgp_en:352 hjgp:423 hjgp:424  # たいへん
+361:たかが < hjgp_en:353 hjgp:425  # たかが
+362:たかだか < hjgp_en:354 hjgp:426  # たかだか
+363:だから < hjgp_en:379 hjgp:427  # だから
+364:だからこそ < hjgp_en:380 hjgp:428  # だからこそ
+365:だからといって < hjgp_en:381 hjgp:429  # だからといって
+366:たがる < hjgp_en:355 hjgp:430  # たがる
+367:だけ < hjgp_en:382 hjgp:431  # だけ¹
+368:だけ < hjgp:432  # だけ²
+369:だけに | だけのことはある < hjgp:433  # だけ³
+370:だけど < hjgp_en:383 hjgp:434  # だけど
+371:- < hjgp_en:384 hjgp:435  # だけに
+372:ただ < hjgp_en:356 hjgp:436  # ただ
+373:ただし < hjgp_en:357 hjgp:437  # ただし
+374:ただでさえ < hjgp_en:358 hjgp:438  # ただでさえ
+375:っけ < hjgp_en:359 hjgp:439  # たっけ
+376:だったら < hjgp_en:385 hjgp:440  # だったら
+377:たって < hjgp_en:360 hjgp:441  # たって
+378:だって < hjgp_en:386 hjgp:442  # だって¹
+379:だって < hjgp:443  # だって²
+380:だって < hjgp:444  # だって³
+381:たて < hjgp_en:361 hjgp:445  # たて
+382:だと < hjgp_en:387 hjgp:446  # だと
+383:だといい < hjgp_en:388 hjgp:447  # だといい
+384:だといって < hjgp_en:389 hjgp:448  # だといって
+385:たとえ < hjgp_en:362 hjgp:449  # たとえ
+386:たとえば < hjgp_en:363 hjgp:450 hjgp:451  # たとえば
+387:だとすると < hjgp_en:390 hjgp:452  # だとすると
+388:だとすれば < hjgp_en:391 hjgp:453  # だとすれば
+389:だなんて < hjgp_en:392 hjgp:454  # だなんて
+390:だにしない < hjgp_en:393 hjgp:455  # だにしない
+391:だの < hjgp_en:394 hjgp:456  # だの
+392:- < hjgp_en:364 hjgp:457  # たび
+393:たびに < hjgp_en:365 hjgp:458  # たびに
+394:たぶん < hjgp_en:366 hjgp:459  # たぶん
+395:たまらない | てたまらない < hjgp_en:367 hjgp:460  # たまらない
+396:ため < hjgp_en:368 hjgp:461  # ため
+397:たためしがない | ためしに < hjgp_en:369 hjgp:462  # ためし
+398:たら < hjgp_en:370 hjgp:463  # たら¹
+399:ったら < hjgp:464  # たら²
+400:たらいい < hjgp_en:371 hjgp:465  # たらいい
+401:だらけ < hjgp_en:395 hjgp:466  # だらけ
+402:たらどうですか < hjgp_en:372 hjgp:467  # たらどうか
+403:たり < hjgp_en:373 hjgp:468  # たり
+404:たりとも < hjgp_en:374 hjgp:469  # たりとも
+405:たる < hjgp_en:375 hjgp:470  # たる
+406:たろう < hjgp_en:376 hjgp:471  # たろう
+407:だろう < hjgp_en:396 hjgp:472  # だろう
+408:に違いない < hjgp_en:397 hjgp:473  # ちがいない
+409:ちっとも < hjgp_en:398 hjgp:474  # ちっとも…ない
+410:ちなみに < hjgp_en:399 hjgp:475  # ちなみに
+411:ちゃんと < hjgp_en:400 hjgp:476  # ちゃんと
+412:中 < hjgp_en:401 hjgp:477 hjgp:478  # ちゅう
+413:ちょっと < hjgp_en:402 hjgp:479  # ちょっと
+414:つ〜つ < hjgp_en:410 hjgp:480  # つ…つ
+415:つい < hjgp_en:411 hjgp:481  # つい
+416:- < hjgp_en:412 hjgp:482  # ついて
+417:ついでに < hjgp_en:414 hjgp:483  # ついでに
+418:ついては < hjgp_en:413 hjgp:484  # ついては
+419:ついに < hjgp_en:415 hjgp:485  # ついに
+420:つきましては < hjgp_en:416 hjgp:486  # つきましては
+421:きり < hjgp_en:403 hjgp:487  # っきり
+422:っけ < hjgp_en:404 hjgp:488  # っけ
+423:っこない < hjgp_en:405 hjgp:489  # っこない
+424:ったら < hjgp_en:406 hjgp:490  # ったら
+425:つつ | つつある < hjgp_en:417 hjgp:491  # つつ
+426:って < hjgp_en:407 hjgp:492  # って
+427:ってば < hjgp_en:408 hjgp:493  # ってば
+428:っぽい < hjgp_en:409 hjgp:494  # っぽい
+429:つまり < hjgp_en:418 hjgp:495  # つまり
+430:つもり < hjgp_en:419 hjgp:496  # つもり
+431:- < hjgp_en:420 hjgp:497  # つれて
+432:て < hjgp_en:421 hjgp:498  # て
+433:て...て < hjgp_en:422 hjgp:499  # て…て
+434:で < hjgp_en:470 hjgp:500  # で
+435:てあげる < hjgp_en:423 hjgp:501  # てあげる
+436:てある < hjgp_en:424 hjgp:502  # てある
+437:であれ < hjgp_en:471 hjgp:503  # であれ
+438:であろうと < hjgp_en:472 hjgp:504  # であろうと
+439:てもいい < hjgp_en:425 hjgp:505  # ていい
+440:ていく < hjgp_en:426 hjgp:506  # ていく
+441:ていけない < hjgp_en:427 hjgp:507  # ていけない
+442:ていただく < hjgp_en:428 hjgp:508  # ていただく
+443:ていはしまいか < hjgp_en:429 hjgp:509  # ていはしまいか
+444:ている < hjgp_en:430 hjgp:510  # ている
+445:ておく < hjgp_en:431 hjgp:511  # ておく
+446:てから < hjgp_en:432 hjgp:512  # てから
+447:てください < hjgp_en:433 hjgp:513  # てください
+448:てくださる < hjgp_en:434 hjgp:514  # てくださる
+449:てくる < hjgp_en:435 hjgp:515  # てくる
+450:てくれ < hjgp_en:436 hjgp:516  # てくれ
+451:てくれる < hjgp_en:437 hjgp:517  # てくれる
+452:てこそ < hjgp_en:438 hjgp:518  # てこそ
+453:てさしあげる < hjgp_en:439 hjgp:519  # てさしあげる
+454:てしかたがない < hjgp_en:440 hjgp:520  # てしかたがない
+455:- < hjgp_en:473 hjgp:521  # でしかない
+456:てしまう < hjgp_en:441 hjgp:522  # てしまう
+457:- < hjgp_en:474 hjgp:523  # でしょう
+458:てしょうがない < hjgp_en:442 hjgp:524  # てしょうがない
+459:てたまらない < hjgp_en:443 hjgp:525  # てたまらない
+460:てちょうだい < hjgp_en:444 hjgp:526  # てちょうだい
+461:てっきり < hjgp_en:445 hjgp:527  # てっきり…とおもう
+462:てでも < hjgp_en:446 hjgp:528  # てでも
+463:でなくてなんだろう < hjgp_en:475 hjgp:529  # でなくてなんだろう
+464:- < hjgp_en:476 hjgp:530  # でなくては
+465:てならない < hjgp_en:447 hjgp:531  # てならない
+466:てのことだ < hjgp_en:448 hjgp:532  # てのこと
+467:ては < hjgp_en:449 hjgp:533  # ては
+468:では < hjgp_en:477 hjgp:534  # では¹
+469:では < hjgp:535  # では²
+470:ではあるが < hjgp_en:478 hjgp:536  # ではあるが
+471:ではあるまいか < hjgp_en:479 hjgp:537  # ではあるまいか
+472:てはいけない < hjgp_en:450 hjgp:538  # てはいけない
+473:てはいられない < hjgp_en:451 hjgp:539  # てはいられない
+474:てはだめだ < hjgp_en:452 hjgp:540  # てはだめだ
+475:てはどうですか < hjgp_en:453 hjgp:541  # てはどうか
+476:ではない < hjgp_en:480 hjgp:542  # ではない
+477:ではないか < hjgp_en:481 hjgp:543  # ではないか¹
+478:ではないか < hjgp:544  # ではないか²
+479:ではないだろうか < hjgp_en:482 hjgp:545  # ではないだろうか
+480:ではなかったか < hjgp_en:483 hjgp:546  # ではなかったか
+481:ではなかろうか < hjgp_en:484 hjgp:547  # ではなかろうか
+482:ではなく < hjgp_en:485 hjgp:548  # ではなくて
+483:てはならない < hjgp_en:454 hjgp:549  # てはならない
+484:- < hjgp_en:486 hjgp:550  # ではならない
+485:- < hjgp_en:455 hjgp:551  # てほしい
+486:- < hjgp_en:456 hjgp:552  # てまもなく
+487:てみせる < hjgp_en:457 hjgp:553  # てみせる
+488:てみる < hjgp_en:458 hjgp:554  # てみる
+489:ても < hjgp_en:459 hjgp:555  # ても
+490:でも < hjgp_en:487 hjgp:556  # でも¹
+491:でも < hjgp:557  # でも²
+492:でもあり < hjgp_en:488 hjgp:558  # でもあり、でもある
+493:- < hjgp_en:489 hjgp:559  # でもあるまいし
+494:てもいい < hjgp_en:460 hjgp:560  # てもいい
+495:てもかまわない < hjgp_en:461 hjgp:561  # てもかまわない
+496:ても差し支えない < hjgp_en:462 hjgp:562  # てもさしつかえない
+497:てもしかたがない < hjgp_en:463 hjgp:563  # てもしかたがない
+498:でもって < hjgp_en:490 hjgp:564  # でもって
+499:でもない < hjgp_en:491 hjgp:565  # でもない
+500:- < hjgp_en:464 hjgp:566  # てもみない
+501:てもよろしい < hjgp_en:465 hjgp:567  # てもよろしい
+502:てもらう < hjgp_en:466 hjgp:568  # てもらう
+503:てやまない < hjgp_en:467 hjgp:569  # てやまない
+504:てやる < hjgp_en:468 hjgp:570  # てやる
+505:点 < hjgp_en:469 hjgp:571  # てん
+506:と < hjgp_en:492 hjgp:572  # と¹
+507:と < hjgp:573  # と²
+508:とあいまって < hjgp_en:493 hjgp:574  # とあいまって
+509:とあって < hjgp_en:494 hjgp:575  # とあって
+510:といい < hjgp_en:495 hjgp:576  # といい
+511:と いい 〜と いい < hjgp_en:496 hjgp:577  # といい…といい
+512:といいますと < hjgp_en:497 hjgp:578  # といいますと
+513:という < hjgp_en:498 hjgp:579  # という¹
+514:という < hjgp:580  # という²
+515:というか < hjgp_en:499 hjgp:581  # というか
+516:ということ < hjgp_en:500 hjgp:582  # ということ
+517:というと < hjgp_en:501 hjgp:583  # というと
+518:というところだ < hjgp_en:502 hjgp:584  # というところだ
+519:というのは < hjgp_en:503 hjgp:585  # というのは
+520:というのも < hjgp_en:504 hjgp:586  # というのも
+521:というものだ < hjgp_en:505 hjgp:587  # というものだ
+522:というものではない < hjgp_en:506 hjgp:588  # というものではない
+523:というより < hjgp_en:507 hjgp:589  # というより
+524:といえども < hjgp_en:508 hjgp:590  # といえど
+525:といえなくもない < hjgp_en:509 hjgp:591  # といえなくもない
+526:といえば < hjgp_en:510 hjgp:592  # といえば
+527:といけないから < hjgp_en:511 hjgp:593  # といけない
+528:といった < hjgp_en:512 hjgp:594  # といった
+529:といったらありはしない < hjgp_en:513 hjgp:595  # といったらありはしない
+530:といったらありゃしない < hjgp_en:514 hjgp:596  # といったらありゃしない
+531:といったらない < hjgp_en:515 hjgp:597  # といったらない
+532:といって < hjgp_en:516 hjgp:598  # といって
+533:といっては < hjgp_en:517 hjgp:599  # といっては
+534:といっても < hjgp_en:518 hjgp:600  # といっても
+535:といってもまちがいない < hjgp_en:519 hjgp:601  # といってもまちがいない
+536:といわず < hjgp_en:520 hjgp:602  # といわず…といわず
+537:どうしても < hjgp_en:597 hjgp:603  # どうしても
+538:どうじに < hjgp_en:598 hjgp:604  # どうじに
+539:どうせ < hjgp_en:599 hjgp:605  # どうせ
+540:も同然だ < hjgp_en:600 hjgp:606 hjgp:607  # どうぜん
+541:とうてい < hjgp_en:521 hjgp:608  # とうてい…ない
+542:とうとう < hjgp_en:522 hjgp:609  # とうとう
+543:どうにか < hjgp_en:601 hjgp:610  # どうにか
+544:どうにも < hjgp_en:602 hjgp:611  # どうにも
+545:どうも < hjgp_en:603 hjgp:612  # どうも
+546:どうもない < hjgp_en:604 hjgp:613  # どうもない
+547:どうやら < hjgp_en:605 hjgp:614  # どうやら
+548:どうり < hjgp_en:606 hjgp:615 hjgp:616  # どうり
+549:通し < hjgp_en:607 hjgp:617 hjgp:618  # どおし
+550:を通じて | を通して < hjgp_en:523 hjgp:619 hjgp:620  # とおして
+551:通す < hjgp_en:524 hjgp:621 hjgp:622  # とおす
+552:と思う < hjgp_en:525 hjgp:623 hjgp:624  # とおもう
+553:とおり < hjgp_en:526 hjgp:625 hjgp:626  # とおり
+554:とか < hjgp_en:527 hjgp:627  # とか¹
+555:とか < hjgp:628  # とか²
+556:とかく < hjgp_en:528 hjgp:629  # とかく
+557:とかんがえられる < hjgp_en:529 hjgp:630  # とかんがえられる
+558:とき < hjgp_en:530 hjgp:631 hjgp:632  # とき
+559:どき < hjgp_en:608 hjgp:633 hjgp:634  # どき
+560:ときく < hjgp_en:531 hjgp:635 hjgp:636  # ときく
+561:ときたひには < hjgp_en:532 hjgp:637  # ときたひには
+562:ときたら < hjgp_en:533 hjgp:638  # ときたら
+563:ときているから < hjgp_en:534 hjgp:639  # ときているから
+564:ときとして < hjgp_en:535 hjgp:640 hjgp:641  # ときとして
+565:ときに < hjgp_en:536 hjgp:642 hjgp:643  # ときに
+566:ときには < hjgp_en:537 hjgp:644 hjgp:645  # ときには
+567:どこか < hjgp_en:609 hjgp:646  # どこか
+568:どことなく < hjgp_en:610 hjgp:647  # どことなく
+569:ところ < hjgp_en:538 hjgp:648  # ところ¹
+570:ところ < hjgp:649  # ところ²
+571:どころ < hjgp_en:611 hjgp:650  # どころ
+572:ところが < hjgp_en:539 hjgp:651  # ところが
+573:ところだ < hjgp_en:540 hjgp:652  # ところだ
+574:ところで < hjgp_en:541 hjgp:653  # ところで
+575:ところに < hjgp_en:542 hjgp:654  # ところに
+576:ところを < hjgp_en:543 hjgp:655  # ところを
+577:とされている < hjgp_en:544 hjgp:656  # とされている
+578:としたら < hjgp_en:545 hjgp:657  # としたら
+579:として < hjgp_en:546 hjgp:658  # として
+580:と して〜ない < hjgp_en:547 hjgp:659  # として…ない
+581:としては < hjgp_en:548 hjgp:660  # としては
+582:としても < hjgp_en:549 hjgp:661  # としても
+583:とする < hjgp_en:550 hjgp:662  # とする¹
+584:とする < hjgp:663  # とする²
+585:とすると < hjgp_en:551 hjgp:664  # とすると
+586:とすれば < hjgp_en:552 hjgp:665  # とすれば¹
+587:とすれば < hjgp:666  # とすれば²
+588:とたん < hjgp_en:553 hjgp:667  # とたん
+589:と違って < hjgp_en:554 hjgp:668  # とちがって
+590:途中に < hjgp_en:555 hjgp:669 hjgp:670  # とちゅう
+591:どちらかというと < hjgp_en:612 hjgp:671  # どちらかというと
+592:- < hjgp_en:613 hjgp:672  # どちらかといえば
+593:とて < hjgp_en:556 hjgp:673  # とて
+594:とても < hjgp_en:557 hjgp:674  # とても
+595:とでもいう < hjgp_en:558 hjgp:675  # とでもいう
+596:とでもいうべき < hjgp_en:559 hjgp:676  # とでもいうべき
+597:とともに < hjgp_en:560 hjgp:677  # とともに
+598:となく < hjgp_en:561 hjgp:678  # となく
+599:となると < hjgp_en:562 hjgp:679  # となったら
+600:となっては < hjgp_en:563 hjgp:680  # となっては
+601:となる < hjgp_en:564 hjgp:681  # となる
+602:となると < hjgp_en:565 hjgp:682  # となると
+603:となると < hjgp_en:566 hjgp:683  # となれば
+604:とにかく < hjgp_en:567 hjgp:684  # とにかく
+605:との < hjgp_en:568 hjgp:685  # との
+606:とは < hjgp_en:569 hjgp:686  # とは
+607:とはいいながら < hjgp_en:570 hjgp:687  # とはいいながら
+608:とはいうものの < hjgp_en:571 hjgp:688  # とはいうものの
+609:とはいえ < hjgp_en:572 hjgp:689  # とはいえ
+610:とはいっても < hjgp_en:573 hjgp:690  # とはいっても
+611:とはうってかわって < hjgp_en:574 hjgp:691  # とはうってかわって
+612:とは限らない < hjgp_en:575 hjgp:692  # とはかぎらない
+613:とばかりに < hjgp_en:577 hjgp:693  # とばかり
+614:- < hjgp_en:576 hjgp:694  # とはちがって
+615:とみえて < hjgp_en:578 hjgp:695  # とみえて
+616:とも < hjgp_en:579 hjgp:696  # とも
+617:ども < hjgp_en:614 hjgp:697  # ども¹
+618:ども < hjgp:698  # ども²
+619:ともあろうものが < hjgp_en:580 hjgp:699  # ともあろうものが
+620:- < hjgp_en:581 hjgp:700  # ともいうべき
+621:ないとも限らない < hjgp_en:582 hjgp:701  # ともかぎらない
+622:ともかく | はともかく < hjgp_en:583 hjgp:702  # ともかく
+623:ともすると < hjgp_en:584 hjgp:703  # ともすると
+624:- < hjgp_en:585 hjgp:704  # ともなう
+625:ともなく < hjgp_en:586 hjgp:705  # ともなく
+626:- < hjgp_en:587 hjgp:706  # ともなって
+627:ともなると < hjgp_en:588 hjgp:707  # ともなると
+628:ともなると < hjgp_en:589 hjgp:708  # ともなれば
+629:- < hjgp_en:590 hjgp:709  # ともに
+630:- < hjgp_en:591 hjgp:710  # ともよい
+631:とやら < hjgp_en:592 hjgp:711  # とやら
+632:とりわけ < hjgp_en:593 hjgp:712  # とりわけ
+633:- < hjgp_en:594 hjgp:713  # とわず
+634:とんだ < hjgp_en:595 hjgp:714  # とんだ
+635:とんでもない < hjgp_en:596 hjgp:715  # とんでもない
+636:どんな < hjgp_en:615 hjgp:716  # どんな
+637:どんなに < hjgp_en:616 hjgp:717  # どんなに
+638:ないか < hjgp_en:617 hjgp:718  # ないか
+639:ないかしら < hjgp_en:618 hjgp:719  # ないかしら
+640:ないかな < hjgp_en:619 hjgp:720  # ないかな
+641:ないことはない < hjgp_en:620 hjgp:721  # ないことはない
+642:ないことはない < hjgp_en:621 hjgp:722  # ないこともない
+643:ないで < hjgp_en:622 hjgp:723  # ないで
+644:ないである < hjgp_en:623 hjgp:724  # ないである
+645:ないでいる < hjgp_en:624 hjgp:725  # ないでいる
+646:ないでおく < hjgp_en:625 hjgp:726  # ないでおく
+647:ないでくれ < hjgp_en:626 hjgp:727  # ないでくれ
+648:ずにすむ < hjgp_en:627 hjgp:728  # ないですむ
+649:ずにはいられない < hjgp_en:628 hjgp:729  # ないではいられない
+650:ないではおかない < hjgp_en:629 hjgp:730  # ないではおかない
+651:ずにはすまない < hjgp_en:630 hjgp:731  # ないではすまない
+652:ないでもない < hjgp_en:631 hjgp:732  # ないでもない
+653:ないでもよい < hjgp_en:632 hjgp:733  # ないでもよい
+654:ないと < hjgp_en:633 hjgp:734  # ないと
+655:ないといい < hjgp_en:634 hjgp:735  # ないといい
+656:ないとも限らない < hjgp_en:635 hjgp:736  # ないともかぎらない
+657:ないまでも < hjgp_en:636 hjgp:737  # ないまでも
+658:ないものか < hjgp_en:637 hjgp:738  # ないものか
+659:なお < hjgp_en:638 hjgp:739  # なお
+660:直す < hjgp_en:639 hjgp:740 hjgp:741  # なおす
+661:なか < hjgp_en:640 hjgp:742  # なか
+662:ながす < hjgp_en:641 hjgp:743  # ながす
+663:ながら < hjgp_en:642 hjgp:744  # ながら
+664:なきゃ < hjgp_en:643 hjgp:745  # なきゃ
+665:なくして < hjgp_en:644 hjgp:746  # なくしては
+666:なくちゃ < hjgp_en:645 hjgp:747  # なくちゃ
+667:なくて < hjgp_en:646 hjgp:748  # なくて
+668:なくては < hjgp_en:647 hjgp:749  # なくては
+669:なくてはいけない < hjgp_en:648 hjgp:750  # なくてはいけない
+670:- < hjgp_en:649 hjgp:751  # なくてはならない
+671:なくてもいい < hjgp_en:650 hjgp:752  # なくてもいい
+672:なくともよい < hjgp_en:651 hjgp:753  # なくともよい
+673:なくもない < hjgp_en:652 hjgp:754  # なくもない
+674:なければ < hjgp_en:653 hjgp:755  # なけりゃ
+675:なければ | なければならない < hjgp_en:654 hjgp:756  # なければ
+676:なさい < hjgp_en:655 hjgp:757  # なさい
+677:なさんな < hjgp_en:656 hjgp:758  # なさんな
+678:なしでは < hjgp_en:657 hjgp:759  # なしでは…ない
+679:なしに < hjgp_en:658 hjgp:760  # なしに
+680:なぜか < hjgp_en:660 hjgp:761  # なぜか
+681:かというと < hjgp_en:659 hjgp:762  # なぜ…かというと
+682:なぜかというと < hjgp_en:661 hjgp:763  # なぜかというと…からだ
+683:なぜかといえば < hjgp_en:662 hjgp:764  # なぜかといえば…からだ
+684:なぜならば < hjgp_en:663 hjgp:765  # なぜならば…からだ
+685:など < hjgp_en:664 hjgp:766  # など
+686:何…ない < hjgp_en:665 hjgp:767 hjgp:768  # なに…ない
+687:なにか < hjgp_en:666 hjgp:769 hjgp:770  # なにか
+688:なにかしら < hjgp_en:667 hjgp:771  # なにかしら
+689:なにかと < hjgp_en:668 hjgp:772  # なにかと
+690:なにがなんでも < hjgp_en:670 hjgp:773 hjgp:774  # なにがなんでも
+691:なにかにつけて < hjgp_en:669 hjgp:775  # なにかにつけて
+692:なにげない < hjgp_en:671 hjgp:776 hjgp:777  # なにげない
+693:なにしろ < hjgp_en:672 hjgp:778  # なにしろ
+694:なににもまして < hjgp_en:673 hjgp:779  # なににもまして
+695:なにも < hjgp_en:674 hjgp:780 hjgp:781  # なにも
+696:なにやら < hjgp_en:675 hjgp:782 hjgp:783  # なにやら
+697:なにより < hjgp_en:676 hjgp:784  # なにより
+698:なまじ < hjgp_en:677 hjgp:785  # なまじ
+699:なら < hjgp_en:678 hjgp:786  # なら¹
+700:なら < hjgp:787  # なら²
+701:なら < hjgp:788  # なら³
+702:ならいい < hjgp_en:679 hjgp:789  # ならいい
+703:ならでは < hjgp_en:680 hjgp:790  # ならでは
+704:- < hjgp_en:681 hjgp:791  # ならない
+705:ならびに < hjgp_en:682 hjgp:792 hjgp:793  # ならびに
+706:なり < hjgp_en:683 hjgp:794  # なり¹
+707:なり < hjgp:795  # なり²
+708:なり | なりに < hjgp:796  # なり³
+709:なりと < hjgp_en:684 hjgp:797  # なりと
+710:なる < hjgp_en:685 hjgp:798  # なる
+711:なるたけ < hjgp_en:686 hjgp:799  # なるたけ
+712:なるべく < hjgp_en:687 hjgp:800  # なるべく
+713:なるほど < hjgp_en:688 hjgp:801  # なるほど
+714:なれた < hjgp_en:689 hjgp:802  # なれた
+715:- < hjgp_en:690 hjgp:803  # なれば
+716:なんか < hjgp_en:691 hjgp:804 hjgp:805  # なんか
+717:なんか | ものか < hjgp_en:692 hjgp:806  # なんか…ものか
+718:なんだか < hjgp_en:693 hjgp:807  # なんだか
+719:- < hjgp_en:694 hjgp:808  # なんだろう
+720:なんて < hjgp_en:695 hjgp:809 hjgp:810  # なんて¹
+721:なんて < hjgp:811  # なんて²
+722:なんでも < hjgp_en:696 hjgp:812  # なんでも
+723:なんと < hjgp_en:697 hjgp:813 hjgp:814  # なんと
+724:なんという < hjgp_en:698 hjgp:815 hjgp:816  # なんという
+725:なんとか < hjgp_en:699 hjgp:817 hjgp:818  # なんとか
+726:なんとかいう < hjgp_en:700 hjgp:819 hjgp:820  # なんとかいう
+727:なんとしても < hjgp_en:701 hjgp:821  # なんとしても
+728:なんとなく < hjgp_en:702 hjgp:822 hjgp:823  # なんとなく
+729:なんとなく < hjgp_en:703 hjgp:824 hjgp:825  # なんとはなしに
+730:なんとも < hjgp_en:704 hjgp:826 hjgp:827  # なんとも
+731:なんにしても < hjgp_en:705 hjgp:828  # なんにしても
+732:なんにしろ < hjgp_en:706 hjgp:829 hjgp:830  # なんにしろ
+733:何ら < hjgp_en:707 hjgp:831 hjgp:832  # なんら…ない
+734:に < hjgp_en:708 hjgp:833  # に
+735:にあたって < hjgp_en:709 hjgp:834  # にあたって
+736:- < hjgp_en:710 hjgp:835  # にあたらない
+737:にあたって < hjgp_en:711 hjgp:836  # にあたり
+738:にあって < hjgp_en:712 hjgp:837  # にあって
+739:に至る < hjgp_en:713 hjgp:838  # にいたる
+740:にいわせれば < hjgp_en:714 hjgp:839  # にいわせれば
+741:において < hjgp_en:715 hjgp:840  # において
+742:- < hjgp_en:716 hjgp:841  # におうじた
+743:に応じた < hjgp_en:717 hjgp:842  # におうじて
+744:におかれましては < hjgp_en:718 hjgp:843  # におかれましては
+745:において < hjgp_en:719 hjgp:844  # における
+746:- < hjgp_en:720 hjgp:845  # にかかったら
+747:にかかっては < hjgp_en:721 hjgp:846  # にかかっては
+748:- < hjgp_en:722 hjgp:847  # にかかると
+749:にかかわらず < hjgp_en:723 hjgp:848  # にかかわらず
+750:にかかわる < hjgp_en:724 hjgp:849  # にかかわる
+751:- < hjgp_en:725 hjgp:850  # にかぎったことではない
+752:にかけては < hjgp_en:726 hjgp:851  # にかけたら
+753:にかけて < hjgp_en:727 hjgp:852  # にかけて
+754:にかこつけて < hjgp_en:728 hjgp:853  # にかこつけて
+755:にかたくない < hjgp_en:729 hjgp:854  # にかたくない
+756:にかまけて < hjgp_en:730 hjgp:855  # にかまけて
+757:にかわって < hjgp_en:731 hjgp:856  # にかわって
+758:にかわって < hjgp_en:732 hjgp:857  # にかわり
+759:- < hjgp_en:733 hjgp:858  # にかわる
+760:に関して < hjgp_en:734 hjgp:859  # にかんして
+761:- < hjgp_en:735 hjgp:860  # にかんする
+762:に決まっている < hjgp_en:736 hjgp:861  # にきまっている
+763:にくい < hjgp_en:737 hjgp:862  # にくい
+764:に比べて < hjgp_en:738 hjgp:863  # にくらべて
+765:- < hjgp_en:739 hjgp:864  # にくらべると
+766:にくわえて < hjgp_en:740 hjgp:865  # にくわえ
+767:にくわえて < hjgp_en:741 hjgp:866  # にくわえて
+768:に越したことはない < hjgp_en:742 hjgp:867  # にこしたことはない
+769:にこたえて < hjgp_en:743 hjgp:868 hjgp:869  # にこたえ
+770:にこたえて < hjgp_en:744 hjgp:870 hjgp:871  # にこたえて
+771:に際して < hjgp_en:745 hjgp:872 hjgp:873  # にさいし
+772:に際して < hjgp_en:746 hjgp:874 hjgp:875  # にさいして
+773:先立って < hjgp_en:747 hjgp:876 hjgp:877  # にさきだち
+774:先立って < hjgp_en:748 hjgp:878 hjgp:879  # にさきだって
+775:にしたがって < hjgp_en:749 hjgp:880 hjgp:881  # にしたがい
+776:にしたがって < hjgp_en:750 hjgp:882  # にしたがって
+777:にしたって < hjgp_en:751 hjgp:883  # にしたって
+778:にしたら < hjgp_en:752 hjgp:884  # にしたら
+779:にして < hjgp_en:753 hjgp:885  # にして
+780:にしてからが < hjgp_en:754 hjgp:886  # にしてからが
+781:にしては < hjgp_en:755 hjgp:887  # にしては
+782:- < hjgp_en:756 hjgp:888  # にしてみたら
+783:にしたら < hjgp_en:757 hjgp:889  # にしてみれば
+784:にしても < hjgp_en:758 hjgp:890  # にしても
+785:にしろ < hjgp_en:759 hjgp:891  # にしろ
+786:- < hjgp_en:760 hjgp:892  # にすぎない
+787:- < hjgp_en:761 hjgp:893  # にする
+788:にせよ < hjgp_en:762 hjgp:894  # にせよ
+789:に相違ない < hjgp_en:763 hjgp:895  # にそういない
+790:に即して < hjgp_en:764 hjgp:896  # にそくして
+791:- < hjgp_en:765 hjgp:897  # にそった
+792:に沿って < hjgp_en:766 hjgp:898  # にそって
+793:に対して < hjgp_en:767 hjgp:899  # にたいして
+794:に対して < hjgp_en:768 hjgp:900  # にたいする
+795:にたえない < hjgp_en:769 hjgp:901  # にたえない
+796:にたえる < hjgp_en:770 hjgp:902  # にたえる
+797:に足りない < hjgp_en:771 hjgp:903  # にたりない
+798:に足る < hjgp_en:772 hjgp:904  # にたる
+799:- < hjgp_en:773 hjgp:905  # にちがいない
+800:について < hjgp_en:774 hjgp:906  # について
+801:につき < hjgp_en:775 hjgp:907  # につき
+802:につけ < hjgp_en:776 hjgp:908  # につけ
+803:につれて < hjgp_en:777 hjgp:909  # につれて
+804:にて < hjgp_en:778 hjgp:910  # にて
+805:にとって < hjgp_en:779 hjgp:911  # にとって
+806:二度と < hjgp_en:783 hjgp:912 hjgp:913  # にどと…ない
+807:にとどまらず < hjgp_en:780 hjgp:914  # にとどまらず
+808:にともなって < hjgp_en:781 hjgp:915  # にともない
+809:にともなって < hjgp_en:782 hjgp:916  # にともなって
+810:になく < hjgp_en:784 hjgp:917  # になく
+811:- < hjgp_en:785 hjgp:918  # になると
+812:ににあわず < hjgp_en:786 hjgp:919  # ににあわず
+813:には < hjgp_en:787 hjgp:920  # には
+814:にはあたらない < hjgp_en:788 hjgp:921  # にはあたらない
+815:には及ばない < hjgp_en:789 hjgp:922  # にはおよばない
+816:に反して < hjgp_en:790 hjgp:923  # にはんし
+817:に反して < hjgp_en:791 hjgp:924  # にはんして
+818:にひきかえ < hjgp_en:792 hjgp:925 hjgp:926  # にひきかえ
+819:にほかならない < hjgp_en:793 hjgp:927 hjgp:928  # にほかならない
+820:にむかって < hjgp_en:794 hjgp:929 hjgp:930  # にむかって
+821:に向け < hjgp_en:795 hjgp:931 hjgp:932  # にむけて
+822:- < hjgp_en:796 hjgp:933  # にめんした
+823:にめんして < hjgp_en:797 hjgp:934 hjgp:935  # にめんして
+824:にも < hjgp_en:798 hjgp:936  # にも
+825:にもかかわらず < hjgp_en:799 hjgp:937  # にもかかわらず
+826:- < hjgp_en:800 hjgp:938  # にもとづいた
+827:に基づいて < hjgp_en:801 hjgp:939 hjgp:940  # にもとづいて
+828:にもなく < hjgp_en:802 hjgp:941  # にもなく
+829:にもならない < hjgp_en:803 hjgp:942  # にもならない
+830:- < hjgp_en:804 hjgp:943  # によったら
+831:によって < hjgp_en:805 hjgp:944  # によって
+832:によらず < hjgp_en:806 hjgp:945  # によらず
+833:によって < hjgp_en:807 hjgp:946  # により
+834:による < hjgp_en:808 hjgp:947  # による
+835:によると < hjgp_en:809 hjgp:948  # によると
+836:によると < hjgp_en:810 hjgp:949  # によれば
+837:にわたって < hjgp_en:811 hjgp:950  # にわたって
+838:にわたって < hjgp_en:812 hjgp:951  # にわたり
+839:ぬ < hjgp_en:813 hjgp:952  # ぬ
+840:ぬきで < hjgp_en:814 hjgp:953 hjgp:954  # ぬき
+841:ぬく < hjgp_en:815 hjgp:955 hjgp:956  # ぬく
+842:ないまでも < hjgp_en:816 hjgp:957  # ぬまでも
+843:ねばならない < hjgp_en:817 hjgp:958  # ねばならない
+844:ねばならない < hjgp_en:818 hjgp:959  # ねばならぬ
+845:の < hjgp_en:819 hjgp:960  # の¹
+846:の < hjgp:961  # の²
+847:の...の < hjgp_en:820 hjgp:962  # の…の
+848:- < hjgp_en:821 hjgp:963  # のいたり
+849:のか < hjgp_en:822 hjgp:964  # のか
+850:- < hjgp_en:823 hjgp:965  # のきわみ
+851:のだ < hjgp_en:824 hjgp:966  # のだ
+852:のだった < hjgp_en:825 hjgp:967  # のだった
+853:のだったら < hjgp_en:826 hjgp:968  # のだったら
+854:のだろう < hjgp_en:827 hjgp:969  # のだろう
+855:ので < hjgp_en:828 hjgp:970  # ので
+856:のであった < hjgp_en:829 hjgp:971  # のであった
+857:のだ < hjgp_en:830 hjgp:972  # のである
+858:のだ < hjgp_en:831 hjgp:973  # のです
+859:のでは < hjgp_en:832 hjgp:974  # のでは
+860:- < hjgp_en:833 hjgp:975  # のではあるまいか
+861:- < hjgp_en:834 hjgp:976  # のではないか
+862:- < hjgp_en:835 hjgp:977  # のではないだろうか
+863:のではなかったか < hjgp_en:836 hjgp:978  # のではなかったか
+864:- < hjgp_en:837 hjgp:979  # のではなかろうか
+865:のに < hjgp_en:838 hjgp:980  # のに¹
+866:のに < hjgp:981  # のに²
+867:のは...だ < hjgp_en:839 hjgp:982  # のは…だ
+868:のみ < hjgp_en:840 hjgp:983  # のみ
+869:のみならず < hjgp_en:841 hjgp:984  # のみならず
+870:ば < hjgp_en:856 hjgp:985  # ば
+871:は〜で < hjgp_en:842 hjgp:986  # は…で
+872:場合 < hjgp_en:857 hjgp:987 hjgp:988  # ばあい
+873:はい < hjgp_en:843 hjgp:989  # はい
+874:ばいい | ばよかった < hjgp_en:858 hjgp:990  # ばいい
+875:- < hjgp_en:844 hjgp:991  # はいざしらず
+876:はおろか < hjgp_en:845 hjgp:992  # はおろか
+877:ばかり < hjgp_en:859 hjgp:993  # ばかり
+878:ばかりか < hjgp_en:860 hjgp:994  # ばかりか
+879:ばかりでなく < hjgp_en:861 hjgp:995  # ばかりでなく…も
+880:ばこそ < hjgp_en:862 hjgp:996  # ばこそ
+881:をはじめ < hjgp_en:846 hjgp:997 hjgp:998  # はじめ
+882:てはじめて < hjgp_en:847 hjgp:999 hjgp:1000  # はじめて
+883:はずだ | はずがない < hjgp_en:848 hjgp:1001  # はず
+884:たはずみに < hjgp_en:849 hjgp:1002  # はずみ
+885:はたして < hjgp_en:850 hjgp:1003  # はたして
+886:- < hjgp_en:851 hjgp:1004  # はとわず
+887:っぱなし < hjgp_en:863 hjgp:1005 hjgp:1006  # ぱなし
+888:が早いか < hjgp_en:852 hjgp:1007 hjgp:1008  # はやいか
+889:はんいで < hjgp_en:853 hjgp:1009 hjgp:1010  # はんいで
+890:はんたいに < hjgp_en:854 hjgp:1011 hjgp:1012  # はんたいに
+891:反面 < hjgp_en:855 hjgp:1013 hjgp:1014  # はんめん
+892:ひいては < hjgp_en:864 hjgp:1015  # ひいては
+893:を控えて < hjgp_en:865 hjgp:1016 hjgp:1017  # ひかえて
+894:- < hjgp_en:866 hjgp:1018 hjgp:1019  # ひさしぶり
+895:ひじょうに < hjgp_en:867 hjgp:1020 hjgp:1021  # ひじょうに
+896:のひではない < hjgp_en:868 hjgp:1022 hjgp:1023  # ひではない
+897:一つ < hjgp_en:869 hjgp:1024 hjgp:1025  # ひとつ
+898:ひとつまちがえば < hjgp_en:870 hjgp:1026 hjgp:1027  # ひとつまちがえば
+899:ひととおり < hjgp_en:871 hjgp:1028 hjgp:1029  # ひととおり
+900:ひとり…だけでなく < hjgp_en:872 hjgp:1030  # ひとり…だけでなく
+901:ひとり…のみならず < hjgp_en:873 hjgp:1031  # ひとり…のみならず
+902:風 < hjgp_en:874 hjgp:1032 hjgp:1033  # ふう
+903:ふしがある < hjgp_en:875 hjgp:1034  # ふしがある
+904:不足はない < hjgp_en:876 hjgp:1035 hjgp:1036  # ふそくはない
+905:ふと < hjgp_en:877 hjgp:1037  # ふと
+906:ぶり < hjgp_en:878 hjgp:1038  # ぶり
+907:ぶる < hjgp_en:879 hjgp:1039  # ぶる
+908:ぶん < hjgp_en:880 hjgp:1040 hjgp:1041  # ぶん
+909:べからざる < hjgp_en:882 hjgp:1042  # べからざる
+910:べからず < hjgp_en:883 hjgp:1043  # べからず
+911:べき < hjgp_en:884 hjgp:1044  # べき
+912:べく < hjgp_en:885 hjgp:1045  # べく
+913:べし < hjgp_en:886 hjgp:1046  # べし
+914:へた < hjgp_en:881 hjgp:1047 hjgp:1048  # へた
+915:べつだん < hjgp_en:887 hjgp:1049 hjgp:1050  # べつだん
+916:べつとして < hjgp_en:888 hjgp:1051 hjgp:1052  # べつとして
+917:別に < hjgp_en:889 hjgp:1053 hjgp:1054  # べつに
+918:- < hjgp_en:890 hjgp:1055  # べつにして
+919:っぽい < hjgp_en:899 hjgp:1056  # ぽい
+920:ほうが | ほうがいい < hjgp_en:891 hjgp:1057 hjgp:1058  # ほう
+921:放題 < hjgp_en:892 hjgp:1059 hjgp:1060  # ほうだい
+922:ほか | ほかない | よりほかない < hjgp_en:893 hjgp:1061 hjgp:1062  # ほか
+923:ほしい < hjgp_en:894 hjgp:1063 hjgp:1064  # ほしい
+924:ほしがる < hjgp_en:895 hjgp:1065 hjgp:1066  # ほしがる
+925:ほど < hjgp_en:897 hjgp:1067  # ほど
+926:ほどなく < hjgp_en:898 hjgp:1068  # ほどなく
+927:ほとんど < hjgp_en:896 hjgp:1069  # ほとんど
+928:まい < hjgp_en:900 hjgp:1070  # まい
+929:前 < hjgp_en:901 hjgp:1071 hjgp:1072  # まえ
+930:まさか < hjgp_en:902 hjgp:1073  # まさか
+931:まさに < hjgp_en:903 hjgp:1074 hjgp:1075  # まさに
+932:- < hjgp_en:905 hjgp:1076  # まじき
+933:まして < hjgp_en:904 hjgp:1077  # まして
+934:まず < hjgp_en:906 hjgp:1078  # まず
+935:また < hjgp_en:907 hjgp:1079  # また
+936:まだ < hjgp_en:911 hjgp:1080  # まだ
+937:またしても < hjgp_en:908 hjgp:1081  # またしても
+938:または < hjgp_en:909 hjgp:1082  # または
+939:またもや < hjgp_en:910 hjgp:1083  # またもや
+940:まったく < hjgp_en:912 hjgp:1084 hjgp:1085  # まったく
+941:まで < hjgp_en:913 hjgp:1086  # まで
+942:までに < hjgp_en:914 hjgp:1087  # までに
+943:まま < hjgp_en:915 hjgp:1088  # まま
+944:まみれ < hjgp_en:916 hjgp:1089  # まみれ
+945:まもなく < hjgp_en:917 hjgp:1090  # まもなく
+946:まるで < hjgp_en:918 hjgp:1091  # まるで
+947:回る < hjgp_en:919 hjgp:1092  # まわる
+948:まんざら < hjgp_en:920 hjgp:1093  # まんざら
+949:まんまと < hjgp_en:921 hjgp:1094  # まんまと
+950:見える < hjgp_en:922 hjgp:1095 hjgp:1096  # みえる
+951:みこみ < hjgp_en:923 hjgp:1097 hjgp:1098  # みこみ
+952:みこんで < hjgp_en:924 hjgp:1099 hjgp:1100  # みこんで
+953:みせる < hjgp_en:925 hjgp:1101 hjgp:1102  # みせる
+954:みたいだ < hjgp_en:926 hjgp:1103  # みたいだ
+955:みだりに < hjgp_en:927 hjgp:1104  # みだりに
+956:みる < hjgp_en:928 hjgp:1105 hjgp:1106  # みる
+957:みるからに < hjgp_en:929 hjgp:1107  # みるからに
+958:向き < hjgp_en:930 hjgp:1108 hjgp:1109  # むき
+959:むく < hjgp_en:931 hjgp:1110 hjgp:1111  # むく
+960:向け < hjgp_en:932 hjgp:1112 hjgp:1113  # むけ
+961:に向け < hjgp_en:933 hjgp:1114 hjgp:1115  # むけて
+962:むしろ < hjgp_en:934 hjgp:1116  # むしろ
+963:むやみに < hjgp_en:935 hjgp:1117  # むやみに
+964:むり < hjgp_en:936 hjgp:1118 hjgp:1119  # むり
+965:めく < hjgp_en:937 hjgp:1120  # めく
+966:をめぐって < hjgp_en:938 hjgp:1121  # めぐって
+967:めったに < hjgp_en:939 hjgp:1122  # めったに
+968:も < hjgp_en:940 hjgp:1123  # も
+969:もう < hjgp_en:941 hjgp:1124  # もう¹
+970:もう < hjgp:1125  # もう²
+971:もうすぐ < hjgp_en:942 hjgp:1126  # もうすぐ
+972:もかまわず < hjgp_en:943 hjgp:1127  # もかまわず
+973:もくされている < hjgp_en:944 hjgp:1128  # もくされている
+974:もさることながら < hjgp_en:945 hjgp:1129  # もさることながら
+975:もし < hjgp_en:946 hjgp:1130  # もし
+976:もしかしたら < hjgp_en:947 hjgp:1131  # もしかしたら
+977:もしくは < hjgp_en:948 hjgp:1132  # もしくは
+978:もしも < hjgp_en:949 hjgp:1133  # もしも
+979:- < hjgp_en:950 hjgp:1134  # もちまして
+980:もちろん < hjgp_en:951 hjgp:1135  # もちろん
+981:もって < hjgp_en:952 hjgp:1136  # もって¹
+982:をもって < hjgp:1137  # もって²
+983:もっと < hjgp_en:953 hjgp:1138  # もっと
+984:もっとも < hjgp_en:954 hjgp:1139  # もっとも
+985:もっぱら < hjgp_en:955 hjgp:1140  # もっぱら
+986:のもとで < hjgp_en:956 hjgp:1141  # もと
+987:- < hjgp_en:959 hjgp:1142  # もどうぜん
+988:もともと < hjgp_en:957 hjgp:1143  # もともと
+989:もとより | はもとより < hjgp_en:958 hjgp:1144  # もとより
+990:もの < hjgp_en:960 hjgp:1145  # もの
+991:ものか < hjgp_en:961 hjgp:1146  # ものか
+992:ものがある < hjgp_en:962 hjgp:1147  # ものがある
+993:ものだ < hjgp_en:963 hjgp:1148  # ものだ
+994:ものだから < hjgp_en:964 hjgp:1149  # ものだから
+995:ものではない < hjgp_en:965 hjgp:1150  # ものではない
+996:ものでもない < hjgp_en:966 hjgp:1151  # ものでもない
+997:ものとおもう < hjgp_en:967 hjgp:1152  # ものとおもう
+998:ものとする < hjgp_en:968 hjgp:1153  # ものとする
+999:- < hjgp_en:969 hjgp:1154  # ものともせずに
+1000:ものなら < hjgp_en:970 hjgp:1155  # ものなら
+1001:ものの < hjgp_en:971 hjgp:1156  # ものの
+1002:ものを < hjgp_en:972 hjgp:1157  # ものを
+1003:もはや < hjgp_en:973 hjgp:1158  # もはや
+1004:- < hjgp_en:974 hjgp:1159  # もらう
+1005:や < hjgp_en:975 hjgp:1160  # や¹
+1006:やいなや < hjgp:1161  # や²
+1007:やがて < hjgp_en:976 hjgp:1162  # やがて
+1008:やすい < hjgp_en:977 hjgp:1163  # やすい
+1009:やたらに < hjgp_en:978 hjgp:1164  # やたらに
+1010:やっと < hjgp_en:979 hjgp:1165  # やっと
+1011:やなんぞ < hjgp_en:980 hjgp:1166  # やなんぞ
+1012:やむ < hjgp_en:981 hjgp:1167  # やむ
+1013:やら < hjgp_en:982 hjgp:1168  # やら
+1014:- < hjgp_en:983 hjgp:1169  # やる
+1015:ゆえ | がゆえに < hjgp_en:984 hjgp:1170  # ゆえ
+1016:ようがない | ようによっては < hjgp_en:985 hjgp:1171  # よう¹
+1017:よう < hjgp:1172  # よう²
+1018:要するに < hjgp_en:986 hjgp:1173 hjgp:1174  # ようするに
+1019:ようだ < hjgp_en:987 hjgp:1175  # ようだ¹
+1020:ようだ < hjgp:1176  # ようだ²
+1021:ような < hjgp_en:988 hjgp:1177  # ような¹
+1022:ような < hjgp:1178  # ような²
+1023:ように < hjgp_en:989 hjgp:1179  # ように¹
+1024:ように < hjgp:1180  # ように²
+1025:ように | ようにする | ようになる | ように言う < hjgp:1181  # ように³
+1026:ようやく < hjgp_en:990 hjgp:1182  # ようやく
+1027:てよかった | ばよかった < hjgp_en:991 hjgp:1183  # よかった
+1028:よかろう < hjgp_en:992 hjgp:1184  # よかろう
+1029:- < hjgp_en:993 hjgp:1185  # よぎなくさせる
+1030:- < hjgp_en:994 hjgp:1186  # よぎなくされる
+1031:よく < hjgp_en:995 hjgp:1187  # よく
+1032:をよそに < hjgp_en:996 hjgp:1188  # よそに
+1033:よほど < hjgp_en:997 hjgp:1189  # よほど
+1034:よもや < hjgp_en:998 hjgp:1190  # よもや
+1035:より < hjgp_en:999 hjgp:1191  # より
+1036:- < hjgp_en:1000 hjgp:1192  # よる
+1037:らしい < hjgp_en:1001 hjgp:1193  # らしい
+1038:- < hjgp_en:1002 hjgp:1194  # られたい
+1039:られる < hjgp_en:1003 hjgp:1195  # られる¹
+1040:可能形 < hjgp:1196  # られる²
+1041:可能形 < hjgp_en:1004 hjgp:1197  # れる¹
+1042:られる < hjgp:1198  # れる²
+1043:ろく < hjgp_en:1005 hjgp:1199  # ろく
+1044:ろくろく < hjgp_en:1006 hjgp:1200  # ろくろく
+1045:わ〜わ < hjgp_en:1007 hjgp:1201  # わ…わ
+1046:わけがない < hjgp_en:1008 hjgp:1202  # わけがない
+1047:わけだ < hjgp_en:1009 hjgp:1203  # わけだ
+1048:わけではない < hjgp_en:1011 hjgp:1204  # わけではない
+1049:わけても < hjgp_en:1010 hjgp:1205  # わけても
+1050:わけにはいかない < hjgp_en:1012 hjgp:1206  # わけにはいかない
+1051:わざわざ < hjgp_en:1013 hjgp:1207  # わざわざ
+1052:わずか < hjgp_en:1014 hjgp:1208  # わずか
+1053:- < hjgp_en:1015 hjgp:1209  # わたる
+1054:わりに < hjgp_en:1016 hjgp:1210  # わり
+1055:とする < hjgp_en:1017 hjgp:1211  # を…とする
+1056:を控えて < hjgp_en:1018 hjgp:1212  # を…にひかえて
+1057:をおいて < hjgp_en:1019 hjgp:1213  # をおいて
+1058:を限りに < hjgp_en:1020 hjgp:1214  # をかぎりに
+1059:- < hjgp_en:1021 hjgp:1215  # をかわきりとして
+1060:を皮切りに < hjgp_en:1022 hjgp:1216  # をかわきりに
+1061:- < hjgp_en:1023 hjgp:1217  # をかわきりにして
+1062:を禁じ得ない < hjgp_en:1024 hjgp:1218  # をきんじえない
+1063:を契機に < hjgp_en:1025 hjgp:1219  # をけいきとして
+1064:を込めた < hjgp_en:1026 hjgp:1220  # をこめて
+1065:をして...させる < hjgp_en:1027 hjgp:1221  # をして…させる
+1066:をぜんていに < hjgp_en:1028 hjgp:1222  # をぜんていに
+1067:をたよりに < hjgp_en:1029 hjgp:1223  # をたよりに
+1068:を中心に < hjgp_en:1030 hjgp:1224  # をちゅうしんに
+1069:を通じて < hjgp_en:1031 hjgp:1225  # をつうじて
+1070:を問わず < hjgp_en:1032 hjgp:1226 hjgp:1227  # をとわず
+1071:を除いて < hjgp_en:1033 hjgp:1228 hjgp:1229  # をのぞいて
+1072:を踏まえて < hjgp_en:1034 hjgp:1230  # をふまえ
+1073:をもとに < hjgp_en:1035 hjgp:1231  # をもとに
+1074:をものともせず < hjgp_en:1036 hjgp:1232  # をものともせずに
+1075:をよぎなくさせる < hjgp_en:1037 hjgp:1233  # をよぎなくさせる
+1076:を余儀なくされる < hjgp_en:1038 hjgp:1234  # をよぎなくされる
+1077:んじゃ < hjgp_en:1039 hjgp:1235  # んじゃ
+1078:んじゃない < hjgp_en:1040 hjgp:1236  # んじゃない
+1079:んじゃないか < hjgp_en:1041 hjgp:1237  # んじゃないか
+1080:んじゃないだろうか < hjgp_en:1042 hjgp:1238  # んじゃないだろうか
+1081:ではなかったか < hjgp_en:1043 hjgp:1239  # んじゃなかったか
+1082:のだ < hjgp_en:1044 hjgp:1240  # んだ
+1083:んだった < hjgp_en:1045 hjgp:1241  # んだった
+1084:んだって < hjgp_en:1046 hjgp:1242  # んだって
+1085:んだろう < hjgp_en:1047 hjgp:1243  # んだろう
+1086:んで < hjgp_en:1048 hjgp:1244  # んで
+1087:のだ < hjgp_en:1049 hjgp:1245  # んです

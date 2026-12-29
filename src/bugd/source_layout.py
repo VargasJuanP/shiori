@@ -6,7 +6,10 @@ them after it. `source_layouts.json` (Yokubi, `scripts/layout_yokubi.py`) and th
 `scripts/layout_nihongo_net.py`; Bunpro, `scripts/layout_bunpro.py`; 毎日のんびり日本語教師,
 `scripts/layout_nihongo_no_sensei.py`; IMABI, `scripts/layout_imabi.py`; AIUEO,
 `scripts/layout_aiueo.py`; Quartet, とびら and みんなの日本語, `scripts/layout_books.py`; DOJG,
-`scripts/layout_dojg.py`; All About Particles, `scripts/layout_all_about_particles.py`) hold, for
+`scripts/layout_dojg.py`; All About Particles, `scripts/layout_all_about_particles.py`; 日本語の森,
+`scripts/layout_nihongo_no_mori.py`; 新完全マスター, `scripts/layout_shin_kanzen.py`; TRY!,
+`scripts/layout_try_jlpt.py`; 日本語総まとめ, `scripts/layout_sou_matome.py`; GENKI, `scripts/layout_genki.py`;
+日本語文型辞典, `scripts/layout_hjgp.py`) hold, for
 the lessons or posts they cover, the source's own sequence of blocks:
 
 * `source`: the original text, block by block, with nothing moved or reworded (furigana
@@ -140,11 +143,40 @@ NEW_GRAMMAR = ("くは", "の次に", "なん〜か", "って感じ", "弱", "�
                "というには〜すぎる", "ありき", "くそほど", "を彷彿とさせる", "もろとも", "分際で", "はぐれる", "お〜おきくださる", "たっての",
                "しな", "しろ（代）", "暁には", "抜け", "くはある", "ではある", "泣かせ", "でない", "大", "大の", "大〜", "こと〜においては",
                "てい", "もらってあげる", "もらってくれる",
-               "なり（断定）", "たり（断定）", "たり（完了）", "つ（完了）", "ぬ（完了）", "ており")
+               "なり（断定）", "たり（断定）", "たり（完了）", "つ（完了）", "ぬ（完了）", "ており", "お〜にあがる",
+               "それに対して", "その反面", "そうはいっても", "さりとて", "このように", "こうして", "それゆえ", "丁寧形",
+               "こそあれ", "とみると")
+#: Sources that only the website shows: they have layouts and no records, so the dictionaries do not carry them.
+WEBSITE_ONLY = {"shin_kanzen": "新完全マスター 文法", "try_jlpt": "TRY! 日本語能力試験", "sou_matome": "日本語総まとめ 文法",
+                "genki": "GENKI 初級日本語"}
 #: Pages of 毎日のんびり日本語教師 that the site replaced with another one on the same grammar.
 REPLACED_POSTS = {"3500": "13910", "3650": "13921"}
 #: Old copies of an IMABI lesson that the site still serves, and the lesson.
 REPLACED_LESSONS = {"294": "300", "366": "412"}
+
+
+#: Records of a book's front matter: no list shows them, and the pages they had stay where they were.
+FRONT_MATTER = {"hjgp_en:1"}
+
+
+#: Another edition of a book that the website shows once -> the one it shows. The dictionaries keep both.
+SAME_BOOK = {"hjgp": "hjgp_en"}
+
+
+def with_website_sources(corpus: dict) -> dict:
+    """The corpus the website is built from: the published one with the sources that only the website has, and with
+    the records of an edition it does not show as the entry they are in the one it shows."""
+    page = _page_of_record()
+
+    def shown(point: dict) -> dict:
+        if point["source"] not in SAME_BOOK:
+            return point
+        return {"source": SAME_BOOK[point["source"]], "source_id": "post-" + page[point["row_uid"]], "row_uid": point["row_uid"],
+                "expression": point.get("expression", ""), "variants": [], "examples": [], "provenance": {},
+                **({"reading": point["reading"]} if point.get("reading") else {})}
+    labels = {source: label for source, label in corpus["sourceLabels"].items() if source not in SAME_BOOK}
+    return dict(corpus, sourceLabels={**labels, **WEBSITE_ONLY},
+                entries=[dict(entry, contributions=[shown(point) for point in entry["contributions"]]) for entry in corpus["entries"]])
 
 
 def one_card_per_lesson(corpus: dict, *, spanish: bool = False, english: bool = False) -> dict:
@@ -157,7 +189,8 @@ def one_card_per_lesson(corpus: dict, *, spanish: bool = False, english: bool = 
     a source written in Japanese, because only they have its English translation.
     """
     covered = {key.split(":", 1)[0] for key, layout in layouts().items() if not english or layout["language"] == "en"}
-    present = {point["source"] for entry in corpus["entries"] for point in entry["contributions"]} & covered
+    present = {point["source"] for entry in corpus["entries"] for point in entry["contributions"]}
+    present = (present | (WEBSITE_ONLY.keys() & corpus.get("sourceLabels", {}).keys())) & covered
     if not present:
         return corpus
     lessons: dict[str, list[dict]] = {}
@@ -182,7 +215,7 @@ def one_card_per_lesson(corpus: dict, *, spanish: bool = False, english: bool = 
             if not version["blocks"]:
                 point["provenance"]["illustrationOnly"] = True
         if version.get("tags"):
-            point["provenance"]["register"] = " · ".join(version["tags"])
+            point["provenance"]["register"] = " · ".join(map(plain_text, version["tags"]))
         if "level" in layout:
             point["jlpt"] = layout["level"]
         if post := _post(point):
@@ -197,7 +230,7 @@ def one_card_per_lesson(corpus: dict, *, spanish: bool = False, english: bool = 
     for entry in corpus["entries"]:
         for point in entry["contributions"]:
             target = REFILED_RECORDS.get(point["row_uid"])
-            if target in lessons and entry["expression"] != target:
+            if target in lessons and entry["expression"] != target and point["source"] not in present:
                 refiled.setdefault(target, []).append(point)
     for entry in corpus["entries"]:
         form = entry["expression"]
@@ -228,6 +261,9 @@ def one_card_per_lesson(corpus: dict, *, spanish: bool = False, english: bool = 
             reading = next((old["reading"] for old in entry["contributions"] if old["source"] == point["source"] and old.get("reading")), None)
             if reading:
                 kept[number] = dict(point, reading=reading)
+        if entry["contributions"] and not kept and all(point["row_uid"] in FRONT_MATTER for point in entry["contributions"]):
+            entries.append(dict(entry, ownTitle=form.lstrip("0")))
+            continue
         if entry["contributions"] and not kept:
             raise ValueError(f"{form} would lose its only explanation")
         entries.append(dict(entry, contributions=kept))
@@ -237,7 +273,8 @@ def one_card_per_lesson(corpus: dict, *, spanish: bool = False, english: bool = 
 
 
 #: Sources whose records number the rows of a deck or the headings of a book; the layouts say which entry each one is.
-NUMBERED = ("aiueo", "quartet", "tobira", "minna_shokyu", "minna_chukyu", "dojg", "all_about_particles")
+NUMBERED = ("aiueo", "quartet", "tobira", "minna_shokyu", "minna_chukyu", "dojg", "all_about_particles", "nihongo_no_mori",
+            "shin_kanzen", "try_jlpt", "sou_matome", "genki", "hjgp_en")
 
 
 def _post(point: dict) -> str:

@@ -24,6 +24,7 @@ from bugd.imabi_lookup import apply_lookups, load_catalog, restore_lessons
 from bugd.popup_lookup import apply_popup_lookups, load_overrides
 from bugd.pipeline import run_build
 from bugd.retired_headwords import keep_retired, load_catalog as load_retired
+from bugd.source_layout import with_website_sources
 from bugd.website import build_site
 from bugd.site_links import SITE_URL
 
@@ -102,7 +103,7 @@ def main() -> int:
     if args.spanish:
         from bugd.spanish import load_cache
         spanish = load_cache(args.spanish)
-    result = build_site(corpus, args.output, translations=translations,
+    result = build_site(with_website_sources(corpus), args.output, translations=translations,
                         illustrations=catalog, illustrations_dir=pictures,
                         spanish=spanish, spanish_partial=args.spanish_partial)
     # Both dictionaries carry the same pictures the websites show.

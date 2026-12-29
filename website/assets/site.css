@@ -1386,7 +1386,7 @@ html.dark .q-rate.mid{background:#3a3020;color:#e6c27a}
 .source-layout .layout-table .ja-term{white-space:nowrap}
 .source-layout .layout-table thead th{font:600 11.5px/1.5 var(--sans);color:var(--muted);background:var(--pale)}
 .source-layout .layout-table tbody th{font-weight:500}
-@media(max-width:600px){.source-layout .layout-table th,.source-layout .layout-table td{padding:8px 10px}}
+@media(max-width:600px){.source-layout .layout-table th,.source-layout .layout-table td{padding:8px 10px}.source-layout .layout-table:not(.series-table) :is(th,td){overflow-wrap:normal}.source-layout .layout-table:not(.series-table) .ja-term{white-space:normal;word-break:keep-all}}
 .source-layout .layout-scroll{overflow-x:auto;margin:0 0 22px;max-width:100%}
 .source-layout .layout-scroll .layout-table{margin:0}
 .source-layout .cell-gloss{display:inline-block;margin-top:2px;font-size:12.5px;line-height:1.45;color:var(--muted)}

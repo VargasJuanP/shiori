@@ -51,8 +51,8 @@ Every grammar point shows a compact card with progressive disclosure — click t
 | Source | Name | Language | Description |
 |--------|------|----------|-------------|
 | DoJG | 日本語文法辞典 (DOJG v2) | EN | Dictionary of Japanese Grammar (Basic 2nd ed./Intermediate/Advanced) |
-| HJGP | 日本語文型辞典 | JA | A Handbook of Japanese Grammar Patterns — monolingual |
-| HJGP EN | 日本語文型辞典 英語版 | EN | A Handbook of Japanese Grammar Patterns — English edition |
+| HJGP | 日本語文型辞典 | JA | A Handbook of Japanese Grammar Patterns — monolingual. **Dictionaries only**: the website shows the English edition, which has the same entries |
+| HJGP EN | 日本語文型辞典 英語版 | EN | A Handbook of Japanese Grammar Patterns — English edition; 1,087 entries with 9,288 examples on the website |
 | NINJAL | 日本語文型データベース | JA | National Institute for Japanese Language and Linguistics grammar pattern database |
 | 日本語NET | JLPT文法解説まとめ | JA | JLPT grammar explanations from nihongokyoshi-net.com |
 | 絵でわかる | 絵でわかる日本語 | JA | Japanese grammar explained through illustrations |
@@ -66,6 +66,10 @@ Every grammar point shows a compact card with progressive disclosure — click t
 | 日本語の森 | JLPT この一冊で合格する N1–N3 | JA | 375 grammar entries with 1,125 examples from 日本語の森's JLPT books |
 | All About Particles | All About Particles (Naoko Chino) | EN | 69 particles with 279 senses, each with its own translated examples |
 | くらべてわかる 助詞辞典 | くらべてわかる てにをは日本語助詞辞典 | JA | 112 particle & affix entries with 機能/公式 rules, ○/× contrasts and 授業用例文集 (Jリサーチ出版, 2024) |
+| 新完全マスター | 新完全マスター 文法 N4–N1 | JA | 614 entries with 2,566 examples from the four grammar books. **Website only**: it is not in the dictionaries |
+| TRY! | TRY! 日本語能力試験 文法から伸ばす日本語 N5–N1 | JA | 534 entries with 2,490 examples from the five books. **Website only**: it is not in the dictionaries |
+| 日本語総まとめ | 日本語総まとめ 文法 N5–N1 | JA | 677 entries with 1,860 examples from the five books. **Website only**: it is not in the dictionaries |
+| GENKI | GENKI I and II, third edition | EN | 204 entries with 648 examples from the grammar sections and expression notes of the 23 lessons. **Website only**: it is not in the dictionaries |
 
 ### What makes this different from installing them separately?
 

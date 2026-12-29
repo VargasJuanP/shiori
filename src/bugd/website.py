@@ -25,7 +25,7 @@ from .illustrations import (
 )
 from .richtext import html_to_content
 from . import ninjal_entries
-from .source_layout import layout_for, layout_html, layout_key, layouts, one_card_per_lesson
+from .source_layout import FRONT_MATTER, SAME_BOOK, WEBSITE_ONLY, layout_for, layout_html, layout_key, layouts, one_card_per_lesson
 from .site_links import SITE_URL, edition_prefix, grammar_path, grammar_slug
 from .spanish import credit as spanish_credit
 
@@ -1038,7 +1038,7 @@ def source_entries(groups: dict[str, dict], main_of: dict[str, str], labels: dic
             continue
         for point in group["contributions"]:
             uid = point.get("row_uid")
-            if not uid or point["source"] not in labels:
+            if not uid or uid in FRONT_MATTER or point["source"] not in labels:
                 continue
             reviewed = reviewed_forms(uid)
             if reviewed and form not in reviewed:
@@ -1227,6 +1227,8 @@ def build_site(corpus: dict, output: pathlib.Path, *, translations: dict | None 
     entry_count = 0
     listed: dict[bool, dict[str, int]] = {}
     for english, in_spanish, edition in editions:
+        # A source that only the website has is in the original and Spanish editions.
+        shown = {source: label for source, label in labels.items() if not english or source not in WEBSITE_ONLY}
         groups = grouped_entries(one_card_per_lesson(edition, spanish=in_spanish, english=english))
         firsts = main_entries(groups)
         keep_own_explanations(groups, merge_grammar(dict(groups), firsts))
@@ -1246,19 +1248,21 @@ def build_site(corpus: dict, output: pathlib.Path, *, translations: dict | None 
         (base / "search.json").write_text(json.dumps(records, ensure_ascii=False, separators=(",", ":")))
         example_count = sum(sum(not ex.get("ai_generated") for ex in p.get("examples", []))
                             for entry in edition["entries"] for p in entry["contributions"])
+        example_count += sum(len(block.get("examples", ())) for key, layout in layouts().items()
+                             if key.split(":", 1)[0] in WEBSITE_ONLY.keys() & shown.keys() for block in layout["source"]["blocks"])
         if in_spanish:
             translators = "Claude (Sonnet 5.5, Haiku 5.5 y Opus 5.5)"
-            (base / "index.html").write_text(spanish_homepage(records, labels, example_count, translators=translators))
+            (base / "index.html").write_text(spanish_homepage(records, shown, example_count, translators=translators))
             (base / "about").mkdir(exist_ok=True)
-            (base / "about" / "index.html").write_text(spanish_homepage(records, labels, example_count,
+            (base / "about" / "index.html").write_text(spanish_homepage(records, shown, example_count,
                                                                         translators=translators, about=True))
         else:
             translators = credit(edition.get("translationModels", ())) if english else ""
-            (base / "index.html").write_text(homepage(records, labels, example_count, english=english,
+            (base / "index.html").write_text(homepage(records, shown, example_count, english=english,
                                                       translators=translators,
                                                       spanish_page=("../" if english else "") + "es/" if has_spanish else None))
             (base / "about").mkdir(exist_ok=True)
-            (base / "about" / "index.html").write_text(homepage(records, labels, example_count, english=english,
+            (base / "about" / "index.html").write_text(homepage(records, shown, example_count, english=english,
                                                                 translators=translators, about=True,
                                                                 spanish_page="es/" if has_spanish else None))
         (base / "notes").mkdir(exist_ok=True)
@@ -1299,6 +1303,12 @@ def build_site(corpus: dict, output: pathlib.Path, *, translations: dict | None 
                     source, labels.get(source, source), rows, spanish=in_spanish,
                     root="../" * (page_path.count("/")), path=page_path))
                 pages.append(page_path)
+            for old, source in SAME_BOOK.items():   # the list of the edition no longer shown keeps its address
+                if source in entries:
+                    (output / f"{prefix}sources/{old}").mkdir(parents=True, exist_ok=True)
+                    (output / f"{prefix}sources/{old}" / "index.html").write_text(
+                        f'<!doctype html><meta charset="utf-8"><title>{escape(labels[source])}</title><link rel="canonical" href="../{source}/">'
+                        f'<meta http-equiv="refresh" content="0; url=../{source}/"><a href="../{source}/">{escape(labels[source])}</a>')
     def source_card(source: str, label: str, spanish: bool) -> str:
         count = listed.get(spanish, {}).get(source, 0)
         text = (f'{count:,} explicaciones · ver todas →' if spanish else f'{count:,} explanations · see them all →')

@@ -997,7 +997,7 @@ addEventListener("storage", event => {
 // one set of marks, notes, questions and edits. What was kept under the old entry moves to
 // the new one, once per browser, and again after importing an older copy. The same goes for
 // explanations: a Yokubi lesson was listed once per headword and is now one explanation.
-const MOVED_VERSION = 13;
+const MOVED_VERSION = 14;
 const MovedKeys = {
   map: null,
   async load() {
@@ -1010,7 +1010,7 @@ const MovedKeys = {
   },
   hasData() {
     return Object.keys(Study.data.grammars).length || Object.keys(Questions.data.questions).length ||
-      Object.keys(Edits.data.pages).length || Results.data.sessions.length;
+      Object.keys(Edits.data.pages).length || Results.data.sessions.length || Object.keys(SavedFilters.data.filters).length;
   },
   // Joins two texts without repeating one that is the same.
   join(a, b) { a = (a || "").trim(); b = (b || "").trim(); return a && b && a !== b ? `${a}\n\n${b}` : a || b; },
@@ -1086,9 +1086,32 @@ const MovedKeys = {
     }
     return moved;
   },
+  // An edition of a book the site no longer shows: its marks, notes and filters pass to the one it shows.
+  applySources({sources = {}}) {
+    let moved = 0;
+    for (const [old, now] of Object.entries(sources)) {
+      for (const item of Object.values(Study.data.grammars)) {
+        const from = item.sources && item.sources[old];
+        if (!from) continue;
+        const into = item.sources[now];
+        if (!into) { delete from.label; item.sources[now] = from; }
+        else { into.studied ||= from.studied; into.note = this.join(into.note, from.note); }
+        delete item.sources[old];
+        moved++;
+      }
+      for (const {rule = {}} of Object.values(SavedFilters.data.filters)) {
+        for (const part of ["sources", "order"]) {
+          if (!Array.isArray(rule[part]) || !rule[part].includes(old)) continue;
+          rule[part] = [...new Set(rule[part].map(name => name === old ? now : name))];
+          moved++;
+        }
+      }
+    }
+    return moved;
+  },
   apply(data, first = false) {
     const map = data.keys || {};
-    let moved = 0;
+    let moved = this.applySources(data);
     for (const [old, to] of Object.entries(map)) {
       const item = Study.data.grammars[old];
       if (item) {
@@ -1141,7 +1164,7 @@ const MovedKeys = {
     }
     moved += this.applyRows(data);
     if (first) moved += this.applyStudied(data);
-    if (moved) { Study.save(); Questions.save(); Edits.save(); Results.save(); }
+    if (moved) { Study.save(); Questions.save(); Edits.save(); Results.save(); SavedFilters.save(); }
     return moved;
   },
   async run() {

@@ -131,12 +131,20 @@ back in its directory.
   `meaning`, labels included, in 663 records (and was the headline of 316 cards). They
   are aligned on that published text (`alignedAs`), so re-reading them moved nothing.
 - Extraction: 1,245 points, 10,697 examples (8,355 before the prefaces were parsed)
+- Only the dictionaries show it. The website shows the book once, in the English edition, which has the same entries
+  and examples and is newer and slightly fuller: its entry takes the place of the records of this one
+  (`bugd.source_layout.SAME_BOOK`), whose pages and marks pass to it.
 
 ### HJGP EN — 日本語文型辞典 英語版
 - Source: 日本語文型辞典 bilingual Yomitan banks (A Handbook of Japanese Grammar Patterns for Teachers and Learners)
 - English edition with bilingual examples (Japanese + English translations)
 - CommunityBankExtractor with line-based text parsing
 - Extraction: 1,049 points, 932 with examples (all with English translations)
+- On the website every entry is one card in the order of the book, 1,087 in all with 9,288 examples
+  (`scripts/layout_hjgp.py`). They were checked on 2026-12-28 against the printed pages (くろしお出版, 2015), which are
+  not committed: the numbering of the uses, the examples the records had lost and their misread characters come from the
+  print. 116 entries only point to another one and have a page of their own. The record of the User's Guide is no entry:
+  it keeps its published page and no list shows it (`bugd.source_layout.FRONT_MATTER`).
 
 ### NINJAL — 日本語文型データベース
 - Source: NINJAL (National Institute for Japanese Language and Linguistics), version 2026.01.26,
@@ -233,6 +241,72 @@ back in its directory.
   (`bugd.keymap.ATTACH_ONLY_ORDER`, `PUBLICATION_NEUTRAL_SOURCES`): it attaches
   after くらべてわかる, never moves an existing point, and may add lookup forms and
   redirect targets but never changes ones an earlier release published.
+- The website lays the books out (`scripts/layout_nihongo_no_mori.py`): one card per entry, N3, then N2,
+  then N1, each in the book's order with its chapter and section headings, which the transcription
+  lacks. The furigana are
+  the ones the books print (昨年 is read さくねん, printed きょねん). The formulas of N2-121 and N2-132
+  and the table under N3-79 are laid out as printed, where the transcription has their pieces one after
+  another. In Spanish the symbols of the formulas are spelled out and every short sample is translated.
+  The books' exercises and their page of symbols are not included.
+
+### 新完全マスター 文法 日本語能力試験 N4, N3, N2 and N1 (website only)
+- Books: 『新完全マスター 文法 日本語能力試験 N4』, 『N3』, 『N2』 and 『N1』, スリーエーネットワーク.
+- Only the website shows this source, in the original and Spanish editions (`bugd.source_layout.WEBSITE_ONLY`). It has
+  no extractor and no records: it is not in the publication snapshot, the two Yomitan dictionaries or
+  the English edition.
+- Input: `data/layouts/shin_kanzen_entries.json`, transcribed on 2026-12-28 from scans of the printed pages. The
+  scans are not committed.
+- 614 entries (N4 108, N3 159, N2 185, N1 162) with 2,566 examples, one card per form, in the books'
+  order with their part and lesson headings (`scripts/layout_shin_kanzen.py`). 32 pages about no single
+  form (tables of forms by their origin, conjunctions, style) have a page of their own.
+- The English the N4 and N3 books print is kept beside the Japanese. Their other translations, the exercises, the mock
+  exams, the title pages of the parts, the drawings and the index are not included.
+- JLPT is the level of the book.
+
+### TRY! 日本語能力試験 文法から伸ばす日本語 N5, N4, N3, N2 and N1 (website only)
+- Books: 『TRY! 日本語能力試験 文法から伸ばす日本語』 N5, N4, N3, N2 and N1, アスク出版.
+- Only the website shows this source, in the original and Spanish editions, like 新完全マスター
+  (`bugd.source_layout.WEBSITE_ONLY`).
+- Input: `data/layouts/try_jlpt_entries.json`, transcribed on 2026-12-28 from scans of the printed pages. The
+  scans are not committed.
+- 534 entries (N5 61, N4 98, N3 113, N2 139, N1 123) with 2,490 examples, one card per numbered point, in the
+  books' order with their chapters, importance stars and usage icons (`scripts/layout_try_jlpt.py`). The boxes and
+  tables between the points are entries too; 6 about no grammar point have a page of their own.
+- The English of the N5 to N2 books is kept beside the Japanese. The scan of N1 is the Chinese edition, whose
+  Chinese repeats the text and is left out. The sample texts that open the chapters, the exercises, the mock
+  exams, the drawings and the indexes are not included. The list of similar patterns of N2 is kept as references.
+- One misprint is corrected: 消化器 for 消火器 in N1-60.
+- JLPT is the level of the book.
+
+### 日本語総まとめ 文法 N5, N4, N3, N2 and N1 (website only)
+- Books: 『日本語総まとめ』 N5, N4, and 『日本語総まとめ 文法』 N3, N2 and N1, アスク出版.
+- Only the website shows this source, in the original and Spanish editions, like 新完全マスター
+  (`bugd.source_layout.WEBSITE_ONLY`).
+- Input: `data/layouts/sou_matome_entries.json`, transcribed on 2026-12-28 from scans of the printed pages. The
+  scans are not committed.
+- 677 entries (N5 60, N4 87, N3 138, N2 199, N1 193) with 1,860 examples, one card per heading of the lessons, in the
+  books' order with their weeks, days and usage marks (`scripts/layout_sou_matome.py`). The boxes of the seventh days
+  (respectful language, conjunctions) are entries too; 2 about no grammar point have a page of their own.
+- Of the N5 and N4 books only the grammar is included. The English, Chinese and Korean translations, which repeat the
+  text, the exercises, the mock exams, the drawings and the indexes are not included. The scan of N5 lacks the
+  printed pages 50 and 51 (week 3, day 2).
+- Two misprints of N1 are corrected: 休めると思ったが for 休める思ったが, and ついちゃった for ついちゃた.
+- JLPT is the level of the book.
+
+### GENKI I and II (website only)
+- Books: Eri Banno et al., 『初級日本語 げんき』 *GENKI: An Integrated Course in Elementary Japanese* I and II, third
+  edition, The Japan Times.
+- Only the website shows this source (`bugd.source_layout.WEBSITE_ONLY`): the original in English and the Spanish
+  edition, which follows the books' own Spanish translation with its misprints corrected and its gaps filled.
+- Input: `data/layouts/genki_entries.json`, transcribed on 2026-12-28 from the pages of both editions, which are not
+  committed.
+- 204 entries (lessons 0-12 as N5, 13-23 as N4) with 648 examples, one card per point of the Grammar sections and per
+  item of the Expression Notes, in the books' order (`scripts/layout_genki.py`), with the greetings, the numbers and the
+  pages of useful expressions, kinship terms and gestures that the grammar index cites; 14 about no grammar point have
+  a page of their own.
+- The dialogues, vocabulary lists, exercises, readings, other culture notes, drawings, the reading and writing part and
+  the indexes are not included. The romanization of lessons 1 and 2 is replaced by furigana.
+- The books give no JLPT level; the site's is the usual equivalence.
 
 ### All About Particles (Naoko Chino)
 - Book: Naoko Chino, *All About Particles: A Handbook of Japanese Function Words*. English,
