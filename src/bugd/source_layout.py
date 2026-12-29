@@ -10,7 +10,8 @@ them after it. `source_layouts.json` (Yokubi, `scripts/layout_yokubi.py`) and th
 `scripts/layout_nihongo_no_mori.py`; 新完全マスター, `scripts/layout_shin_kanzen.py`; TRY!,
 `scripts/layout_try_jlpt.py`; 日本語総まとめ, `scripts/layout_sou_matome.py`; GENKI, `scripts/layout_genki.py`;
 日本語文型辞典, `scripts/layout_hjgp.py`; どんなときどう使う, `scripts/layout_donna_toki.py`; くらべてわかる,
-`scripts/layout_kurabete.py`, `scripts/layout_kurabete_joshi.py`; Tae Kim's guide, `scripts/layout_tae_kim.py`) hold, for
+`scripts/layout_kurabete.py`, `scripts/layout_kurabete_joshi.py`; Tae Kim's guide, `scripts/layout_tae_kim.py`;
+Tobira: Beginning Japanese, `scripts/layout_tobira_beginning.py`) hold, for
 the lessons or posts they cover, the source's own sequence of blocks:
 
 * `source`: the original text, block by block, with nothing moved or reworded (furigana
@@ -101,6 +102,7 @@ STANDARD_HEADINGS = {
     "Notes": "Notas", "Exercises": "Ejercicios", "Keys": "Respuestas", "Example Sentences": "Ejemplos", "More Examples": "Más ejemplos",
     "Vocabulary": "Vocabulario", "Summary": "Resumen", "Note": "Nota", "Exceptions": "Excepciones",
     "Usage": "Cómo se forma", "Description": "Explicación", "Relation": "Gramática relacionada",
+    "FYI": "Explicación complementaria",
     "Key Sentences": "Oraciones clave", "Formation": "Cómo se forma", "Related Expressions": "Expresiones relacionadas",
 }
 _SAME_HEADING = {"余裕があるひとへ": "余裕のある人へ", "余裕がある人へ": "余裕のある人へ", "中級レベル〜上級レベルの人へ": "中級〜上級レベルの人へ",
@@ -152,7 +154,8 @@ NEW_GRAMMAR = ("くは", "の次に", "なん〜か", "って感じ", "弱", "�
                "約", "といっしょに", "の近くに", "のそばに", "た瞬間", "とは言えない")
 #: Sources that only the website shows: they have layouts and no records, so the dictionaries do not carry them.
 WEBSITE_ONLY = {"shin_kanzen": "新完全マスター 文法", "try_jlpt": "TRY! 日本語能力試験", "sou_matome": "日本語総まとめ 文法",
-                "genki": "GENKI 初級日本語", "tae_kim": "Tae Kim's Guide to Learning Japanese"}
+                "genki": "GENKI 初級日本語", "tae_kim": "Tae Kim's Guide to Learning Japanese",
+                "tobira_beginning": "Tobira: Beginning Japanese"}
 #: Pages of 毎日のんびり日本語教師 that the site replaced with another one on the same grammar.
 REPLACED_POSTS = {"3500": "13910", "3650": "13921"}
 #: Old copies of an IMABI lesson that the site still serves, and the lesson.
@@ -279,7 +282,7 @@ def one_card_per_lesson(corpus: dict, *, spanish: bool = False, english: bool = 
 #: Sources whose records number the rows of a deck or the headings of a book; the layouts say which entry each one is.
 NUMBERED = ("aiueo", "quartet", "tobira", "minna_shokyu", "minna_chukyu", "dojg", "all_about_particles", "nihongo_no_mori",
             "shin_kanzen", "try_jlpt", "sou_matome", "genki", "hjgp_en", "donna_toki", "kurabete",
-            "kurabete_joshi", "tae_kim")
+            "kurabete_joshi", "tae_kim", "tobira_beginning")
 
 
 def _post(point: dict) -> str:

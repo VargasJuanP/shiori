@@ -322,7 +322,7 @@ def test_a_lesson_is_one_explanation_on_the_grammar_it_explains():
     assert [point['source'] for point in groups['い']['contributions']] == ['ninjal_bunkei']
     page = point_page(groups['や'], {'yokubi': 'Yokubi'}, groups['や'], english=False)
     assert page.count('data-source-row=') == 1 and page.index('スプーン') < page.index('サンドイッチ')
-    books = ('quartet:', 'tobira:', 'minna_shokyu:', 'minna_chukyu:', 'dojg:', 'nihongo_no_mori:', 'shin_kanzen:', 'try_jlpt:', 'sou_matome:', 'genki:', 'hjgp_en:', 'donna_toki:', 'kurabete:', 'kurabete_joshi:')   # these have no site; three pages of others are no longer on theirs
+    books = ('quartet:', 'tobira:', 'minna_shokyu:', 'minna_chukyu:', 'tobira_beginning:', 'dojg:', 'nihongo_no_mori:', 'shin_kanzen:', 'try_jlpt:', 'sou_matome:', 'genki:', 'hjgp_en:', 'donna_toki:', 'kurabete:', 'kurabete_joshi:')   # these have no site; three pages of others are no longer on theirs
     addresses = [layout['url'] for key, layout in layouts().items() if layout['url'] and not key.startswith(books)]
     assert len(set(addresses)) == len(addresses) >= sum(not key.startswith(books) for key in layouts()) - 3
     # A form left with no explanation would break its published page.

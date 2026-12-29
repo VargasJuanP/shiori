@@ -71,6 +71,7 @@ Every grammar point shows a compact card with progressive disclosure — click t
 | 日本語総まとめ | 日本語総まとめ 文法 N5–N1 | JA | 681 entries with 1,875 examples from the five books. **Website only**: it is not in the dictionaries |
 | GENKI | GENKI I and II, third edition | EN | 204 entries with 648 examples from the grammar sections and expression notes of the 23 lessons. **Website only**: it is not in the dictionaries |
 | Tae Kim | Tae Kim's Guide to Learning Japanese | EN | The 56 lessons of the grammar guide with their vocabulary and 974 examples (CC BY-NC-SA 3.0 US). **Website only**: it is not in the dictionaries |
+| Tobira: Beginning Japanese | とびら 初級日本語 | EN | The 148 grammar points, language notes and culture notes of lessons 1–20. **Website only**: it is not in the dictionaries |
 
 ### What makes this different from installing them separately?
 

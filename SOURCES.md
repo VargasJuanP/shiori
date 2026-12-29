@@ -332,6 +332,17 @@ back in its directory.
 - The videos, the recordings, the pages of exercises and the links that no longer work are not included. The kana
   charts, printed from right to left, are set from left to right.
 
+### とびら 初級日本語 Tobira: Beginning Japanese (website only)
+- Authors: Mayumi Oka, Junko Kondo, et al. Kurosio Publishers.
+- Only the website shows this source (`bugd.source_layout.WEBSITE_ONLY`): the original in English and the Spanish
+  edition. It is not on the web, so its cards have no link.
+- Input: `data/layouts/tobira_beginning_entries.json`, transcribed on 2026-12-29 from the printed pages.
+- 148 entries in the order of the books (`scripts/layout_tobira_beginning.py`): the grammar sections of volume I
+  (lessons 1-10) and of volume II (lessons 11-20) with their Language Notes and Culture Notes. The Culture Note of
+  lesson 18 is left out: it is an activity for listening to a song whose lyrics the book does not print.
+- The dialogues, vocabulary, kanji, readings, activities and drawings are not included.
+- The books give no JLPT level; the site's is the usual equivalence.
+
 ### All About Particles (Naoko Chino)
 - Book: Naoko Chino, *All About Particles: A Handbook of Japanese Function Words*. English,
   with a translation for every example.
