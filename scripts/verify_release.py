@@ -18,7 +18,7 @@ from bugd.imabi_lookup import load_catalog
 from bugd.package import referenced_media
 from bugd.popup_lookup import load_overrides, lookup_plan
 from bugd.site_links import grammar_path, grammar_url
-from bugd.source_layout import REFILED_RECORDS, layouts
+from bugd.source_layout import FRONT_MATTER, REFILED_RECORDS, SAME_BOOK, layouts
 from bugd.sources import source_names
 from bugd.sources.base import load_source_lock
 from bugd.sources.imabi import ImabiExtractor
@@ -121,7 +121,9 @@ def verify(snapshot: pathlib.Path, output: pathlib.Path, *, write_lock: bool = F
             raise ValueError(f"Missing IMABI lookups in {filename}: {sorted(lookup_terms - imabi_terms)}")
         lessons = {key: layout for key, layout in layouts().items() if not english or layout["language"] == "en"}
         laid_sources = {key.split(":", 1)[0] for key in lessons}
-        laid = {row_uid for source, row_uid in plan if source in laid_sources}
+        laid_sources |= {old for old, kept in SAME_BOOK.items() if kept in laid_sources}
+        # The front matter of a book is no lesson: its record is checked below, on its own page.
+        laid = {row_uid for source, row_uid in plan if source in laid_sources} - FRONT_MATTER
         refiled = {row_uid for source, row_uid in plan if source == "ninjal_bunkei" or row_uid in REFILED_RECORDS} - laid
         if unmapped := sorted(laid - set(moved)):
             raise ValueError(f"Records without a lesson: {unmapped[:10]}")
