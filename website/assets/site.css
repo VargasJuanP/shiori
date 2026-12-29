@@ -899,7 +899,8 @@ body.quiz-open .study-bar.floating{left:calc((100vw - 420px) / 2)}
 .study-bar-step{background:transparent;border:0;border-radius:999px;width:28px;height:28px;padding:0;color:var(--muted);font-size:14px}
 .study-bar-step:hover{background:var(--pale);color:var(--ink)}
 .study-bar-name{background:transparent;border:0;font-family:var(--japanese);font-size:16px;padding:0 6px;color:var(--ink);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-body.edit-mode .study-bar.floating{position:static;transform:none;box-shadow:none;border:0;background:none;padding:0}
+body.edit-mode .study-bar-room{display:none}
+body.edit-mode .study-bar.floating{position:static;margin-top:16px;flex-wrap:wrap;transform:none;box-shadow:none;border:0;background:none;padding:0}
 body.edit-mode .study-bar.floating .study-bar-extra{display:none}
 @media(max-width:760px){body.notes-open .study-bar.floating,body.quiz-open .study-bar.floating{left:50%}.study-bar.floating{top:6px;gap:4px}.study-bar.floating .study-toggle{padding-left:9px;padding-right:9px}.study-bar-name{max-width:90px}}
 .grammar-card{position:relative}

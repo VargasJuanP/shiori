@@ -3659,8 +3659,12 @@ if (quizPage) {
   // (back to the top) and the previous and next grammar points.
   const studyBar = document.querySelector(".study-bar");
   if (studyBar && "IntersectionObserver" in window) {
+    // The spot says when the bar goes off the screen; the room keeps its place while it floats. They are two
+    // elements because the room must not move or resize what is measured: the bar would dock and undock forever.
     const spot = element("div", "study-bar-spot");
-    studyBar.before(spot);
+    const room = element("div", "study-bar-room");
+    room.hidden = true;
+    studyBar.before(spot, room);
     const extra = element("span", "study-bar-extra");
     const previous = btn("study-bar-step", "←", L("Previous grammar (Shift+K)", "Gramática anterior (Mayús+K)"), true);
     const next = btn("study-bar-step", "→", L("Next grammar (Shift+J)", "Gramática siguiente (Mayús+J)"), true);
@@ -3674,7 +3678,11 @@ if (quizPage) {
     new IntersectionObserver(([entry]) => {
       const floating = !entry.isIntersecting && entry.boundingClientRect.top < 0;
       if (floating === studyBar.classList.contains("floating")) return;
-      spot.style.height = floating ? studyBar.offsetHeight + "px" : "";
+      if (floating) {
+        room.style.height = studyBar.offsetHeight + "px";
+        room.style.marginTop = getComputedStyle(studyBar).marginTop;
+      }
+      room.hidden = !floating;
       studyBar.classList.toggle("floating", floating);
     }).observe(spot);
   }
