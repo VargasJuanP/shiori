@@ -224,8 +224,12 @@ back in its directory.
   and their paths are recorded in provenance. Japanese.
 - Attach-only in the keymap (`bugd.keymap.ATTACH_ONLY_SOURCES`): it joins a point only
   where the existing alignment is unambiguous, and never changes existing points.
-- On the website it is one card per entry in the order of the book (`scripts/layout_kurabete.py`).
-- The diagrams are tables or a line of text. The introductions and the indexes are not included. Misprints are corrected.
+- On the website the source is three books of the same publisher, one card per entry in the order of each, by level
+  (`scripts/layout_kurabete.py`): 初級編 (entries 1-76) and 初中級編 (77-147), which compare
+  two to four patterns each and have English, and the dictionary of 2008 (148-510, the 363 patterns above). The first two
+  were transcribed from the printed pages, which are not committed; they are only on the website.
+- The diagrams are tables or a line of text. The Vietnamese and the romaji, which repeat the text, the introductions and
+  the indexes are not included. Misprints are corrected.
 
 ### 日本語の森 JLPT この一冊で合格する (Nihongo no Mori)
 - Books: 『JLPT N1 この一冊で合格する』, 『JLPT N2 この1冊で合格する』 and 『JLPT N3

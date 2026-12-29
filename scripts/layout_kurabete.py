@@ -3,12 +3,13 @@
     python scripts/layout_kurabete.py            # rebuild the layouts
     python scripts/layout_kurabete.py --check    # fail if the file is not up to date
 
-『くらべてわかる 日本語表現文型辞典』 (Ｊリサーチ出版, 2008), 363 entries. Inputs, in `data/layouts`:
+『くらべてわかる 日本語表現文型辞典』 (Ｊリサーチ出版) is one source made of three books, by level: 初級編 (entries 1–76),
+初中級編 (77–147) and the dictionary of 2008 (148–510). Inputs, in `data/layouts`:
 * `kurabete_entries.json`: every entry in the order of its book, with its blocks (see `bugd.source_layout`) in the book's
-  Japanese and in Spanish, from `data/sources/kurabete`; its diagrams are tables or a line of text. `id`, which never
-  changes, names the entry (`post-N`, `lesson:N`); `number` is its place in the book;
+  Japanese, with the English of the first two, and in Spanish. The first two come from the printed pages, the third from
+  `data/sources/kurabete`; its diagrams are tables or a line of text;
 * `kurabete_grammar.txt`: the grammar points each entry is filed under, reviewed, and its record in
-  `data/sources/kurabete`.
+  `data/sources/kurabete`. The entries of 初級編 and 初中級編 compare several patterns, and have no records.
 """
 
 from __future__ import annotations
@@ -33,8 +34,8 @@ def build() -> dict:
     grammar = read_table("kurabete_grammar.txt", ":")
     layouts = {}
     for entry in entries:
-        forms, _, records = re.split(r"\s{2,}#", grammar[str(entry["id"])])[0].partition(" <")
-        layouts[f"kurabete:post-{entry['id']}"] = {
+        forms, _, records = re.split(r"\s{2,}#", grammar[str(entry["number"])])[0].partition(" <")
+        layouts[f"kurabete:post-{entry['number']}"] = {
             "number": entry["number"], "url": "", "grammar": forms.strip().split(" | "),
             "records": records.split(), "language": "ja", "source": entry["source"], "es": entry["es"]}
     return standardised(layouts, only_bare=True, lead="sense")

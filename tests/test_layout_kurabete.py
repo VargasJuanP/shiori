@@ -31,7 +31,7 @@ def examples(version):
     return [item for block in version["blocks"] for item in block.get("examples", [])]
 
 
-@pytest.mark.parametrize("source, entries, count", [("kurabete", 363, 4018), ("kurabete_joshi", 112, 3327)])
+@pytest.mark.parametrize("source, entries, count", [("kurabete", 510, 6048), ("kurabete_joshi", 112, 3327)])
 def test_the_entries_are_in_the_order_of_the_books(source, entries, count):
     assert [layout["number"] for layout in BOOKS[source].values()] == list(range(1, entries + 1))
     assert all(layout["grammar"] for layout in BOOKS[source].values())

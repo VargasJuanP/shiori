@@ -62,7 +62,7 @@ Every grammar point shows a compact card with progressive disclosure — click t
 | IMABI | IMABI | EN | Comprehensive Japanese grammar lessons (modern + classical) |
 | Yokubi | Yokubi | EN | The Common Grammar Guide (yoku.bi) |
 | AIUEO | AIUEO JLPT Grammar | EN/JA | 761 grammar records with 3,805 bilingual examples from the AIUEO Anki deck |
-| くらべてわかる | くらべてわかる日本語表現文型辞典 | JA | 363 patterns compared with similar expressions, with ○/× example pairs (Jリサーチ出版, 2008) |
+| くらべてわかる | くらべてわかる日本語表現文型辞典 | JA/EN | 363 patterns compared with similar expressions, with ○/× example pairs (Jリサーチ出版, 2008); on the website with the 147 entries of 初級編 and 初中級編, 510 in all |
 | 日本語の森 | JLPT この一冊で合格する N1–N3 | JA | 375 grammar entries with 1,125 examples from 日本語の森's JLPT books |
 | All About Particles | All About Particles (Naoko Chino) | EN | 69 particles with 279 senses, each with its own translated examples |
 | くらべてわかる 助詞辞典 | くらべてわかる てにをは日本語助詞辞典 | JA | 112 particle & affix entries with 機能/公式 rules, ○/× contrasts and 授業用例文集 (Jリサーチ出版, 2024) |
