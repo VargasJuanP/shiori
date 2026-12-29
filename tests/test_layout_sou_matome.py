@@ -24,8 +24,8 @@ def examples(version):
 
 
 def test_the_books_go_from_the_easiest_to_the_hardest():
-    assert [layout["number"] for layout in PAGES.values()] == list(range(1, 678))
-    assert [layout["level"] for layout in PAGES.values()] == ["N5"] * 60 + ["N4"] * 87 + ["N3"] * 138 + ["N2"] * 199 + ["N1"] * 193
+    assert [layout["number"] for layout in PAGES.values()] == list(range(1, 682))
+    assert [layout["level"] for layout in PAGES.values()] == ["N5"] * 64 + ["N4"] * 87 + ["N3"] * 138 + ["N2"] * 199 + ["N1"] * 193
     assert not any(layout["url"] or "records" in layout for layout in PAGES.values())
     assert sum(not layout["grammar"] for layout in PAGES.values()) == 2
 
@@ -39,7 +39,7 @@ def test_the_spanish_has_everything_in_the_same_order():
         for kind in ("forms", "table", "list", "examples"):
             assert [len(block[kind]) for block in source["blocks"] if kind in block] == [
                 len(block[kind]) for block in spanish["blocks"] if kind in block], (key, kind)
-    assert sum(len(examples(layout["es"])) for layout in PAGES.values()) == 1860
+    assert sum(len(examples(layout["es"])) for layout in PAGES.values()) == 1875
 
 
 def test_every_kanji_has_its_reading():

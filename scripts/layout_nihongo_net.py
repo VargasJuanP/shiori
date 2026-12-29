@@ -114,6 +114,8 @@ def points_together(blocks: list[dict]) -> list[dict]:
 
 def heading_in_spanish(text: str, labels: dict[str, str]) -> str | None:
     """The Spanish of a heading that the site repeats; None for one of its own."""
+    if text == "対比":   # a meaning of は, not the section of くらべてわかる that compares patterns
+        return None
     if name := standard_heading(text):
         return name.replace("１", "1").replace("２", "2")
     number, name = re.fullmatch(r"(\d\. )?(.*)", text).groups()

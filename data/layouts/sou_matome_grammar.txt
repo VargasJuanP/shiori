@@ -1,5 +1,5 @@
 # The library entries each entry of 日本語総まとめ 文法 explains (reviewed 2026-12-28); none for a page about no grammar point.
-# entry: grammar | grammar
+# entry (its id, which never changes; 678-681 are week 3, day 2 of N5): grammar | grammar
 1:い形容詞
 2:いい
 3:な形容詞
@@ -677,3 +677,7 @@
 675:をものともせず
 676:じゃあるまいし | ではあるまいし
 677:あるまじき
+678:い形容詞 | な形容詞 | の
+679:の
+680:がある | がいる
+681:がある | がいる

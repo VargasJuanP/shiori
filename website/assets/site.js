@@ -997,7 +997,7 @@ addEventListener("storage", event => {
 // one set of marks, notes, questions and edits. What was kept under the old entry moves to
 // the new one, once per browser, and again after importing an older copy. The same goes for
 // explanations: a Yokubi lesson was listed once per headword and is now one explanation.
-const MOVED_VERSION = 14;
+const MOVED_VERSION = 16;
 const MovedKeys = {
   map: null,
   async load() {

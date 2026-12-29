@@ -1435,6 +1435,7 @@ html.dark .q-rate.mid{background:#3a3020;color:#e6c27a}
 .source-layout>.layout-see:first-child{margin-top:0}
 .see-label{font:600 10.5px/1.6 var(--sans);letter-spacing:.9px;text-transform:uppercase;color:var(--muted);margin-right:2px}
 .example-see a,.source-layout .layout-see a,.source-layout .item-see a{display:inline-block;max-width:100%;border:1px solid var(--line);border-radius:999px;background:var(--white);padding:2px 12px;text-decoration:none}
+.example-see a:has(rt),.source-layout .layout-see a:has(rt),.source-layout .item-see a:has(rt){padding-top:8px}
 .example-see a:hover,.source-layout .layout-see a:hover,.source-layout .item-see a:hover{border-color:var(--green)}
 .source-layout .example-see .ja-term,.source-layout .layout-see .ja-term,.source-layout .item-see .ja-term,.source-layout .layout-series .ja-term{font-size:1em;color:inherit;word-break:normal}
 .source-layout .item-see{font-size:13px;margin-left:6px}
@@ -1533,6 +1534,7 @@ html.dark .se-chip,html.dark .se-picker{background:#1f2023}
 /* IMABI: the numbers of its examples, its footnotes and its pictures */
 .source-layout .example-number{float:left;min-width:26px;margin-right:10px;font:600 12px/2.9 var(--sans);color:var(--muted)}
 .source-layout .example-number~*{margin-left:36px}
+.source-layout .example-mark{font:700 17px/2.05 "Noto Sans JP","Yu Gothic",sans-serif;color:var(--strong);margin-left:-3px}
 .source-layout sup,.source-layout sub{font-size:.7em;line-height:0}
 .source-layout .note-mark{color:var(--green);font-weight:600;padding-left:1px;font-family:var(--sans)}
 .source-layout .source-picture{max-width:calc(100% - 8px);height:auto;vertical-align:middle;border-radius:3px;margin-right:8px}

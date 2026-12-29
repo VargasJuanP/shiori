@@ -19,6 +19,7 @@ const LayoutBlocks = (() => {
   // Headings that say what a part is: they look the same in every source (STANDARD_HEADINGS in source_layout.py).
   const STANDARD = new Set(["本文", "文型", "En el texto", "Ref.", "Referencia", "接続", "意味", "例文", "基本例文", "説明", "使う時", "注意", "例", "使い方", "まとめ", "補足説明", "補足", "例外", "注意しましょう",
     "余裕のある人へ", "上級レベルの人へ", "中級〜上級レベルの人へ", "中級以上の人へ", "N１を受ける人へ", "備考", "英訳", "JLPT レベル", "類似文型", "類似表現", "誤用例",
+    "対比", "基本の形", "くらべてみよう", "考えよう", "公式", "授業用例文", "Comparación", "Comparemos", "Pensemos", "Regla", "Ejemplos para la clase",
     "解説", "関連文法", "関連", "似ている文法", "似ている文型",
     "注意点", "豆知識", "Structure", "Details", "About", "Caution", "Fun Fact", "Synonyms", "Antonyms", "Related", "Miscellaneous", "Examples", "Standard", "Polite",
     "Notes", "Exercises", "Keys", "Example Sentences", "More Examples", "Usage", "Description", "Relation", "Key Sentences", "Formation", "Related Expressions", "Oraciones clave", "Expresiones relacionadas", "Ejercicios", "Respuestas", "Más ejemplos",
@@ -26,8 +27,8 @@ const LayoutBlocks = (() => {
     "Cómo se forma", "Significado", "Ejemplos", "Ejemplos básicos", "Explicación", "Cuándo se usa", "Atención", "Ejemplo", "Cómo se usa", "Resumen",
     "Explicación complementaria", "Excepciones", "Ten cuidado", "Para quienes quieran ir más allá", "Para quienes tienen nivel avanzado",
     "Para quienes tienen nivel intermedio o avanzado", "Para quienes tienen nivel intermedio o superior", "Para quienes se presentan al N1",
-    "Notas", "Traducción al inglés", "Nivel del JLPT", "Estructuras parecidas", "Expresiones parecidas", "Usos incorrectos"]);
-  const isStandard = text => { const m = /^[【［[]?(.+?)[】］\]]?\s*(?:[①-⑳]*|[1-3１-３])[】］\]]?$/u.exec(text.trim()); return !!m && STANDARD.has(m[1]); };
+    "Notas", "Nota", "Note", "Vocabulary", "Vocabulario", "Summary", "Exceptions", "Traducción al inglés", "Nivel del JLPT", "Estructuras parecidas", "Expresiones parecidas", "Usos incorrectos"]);
+  const isStandard = text => { const m = /^[【［[]?(.+?)[】］\]]?\s*(?:[①-⑳]*|[1-9１-９][0-9]?)[】］\]]?$/u.exec(text.trim()); return !!m && STANDARD.has(m[1]); };
   // Typed text, with its Japanese marked as Japanese where the text around it is not.
   const marked = (text, lang) => (lang === "ja" ? esc(text)
     : esc(text).replace(/[぀-ヿ㐀-鿿々〆〜～]+(?:[（）、。！？・]*[぀-ヿ㐀-鿿々〆〜～]+)*[。！？]?/g, run => `<span class="ja-term" lang="ja">${run}</span>`));

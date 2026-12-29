@@ -490,8 +490,452 @@
 ]
 }
 },
-"sou_matome:post-5": {
+"sou_matome:post-678": {
 "number": 5,
+"url": "",
+"grammar": [
+"い形容詞",
+"な形容詞",
+"の"
+],
+"language": "ja",
+"level": "N5",
+"source": {
+"title": "{大|おお}きい　{車|くるま}を　{買|か}いました。",
+"tags": [
+"第3週　ぶんぽうと　読む　れんしゅうを　しましょう①",
+"2日目　きょうだいが　いますか。"
+],
+"blocks": [
+{
+"examples": [
+{
+"ja": "**{大|おお}きい　{車|くるま}**を　{買|か}いました。"
+}
+]
+},
+{
+"forms": [
+"{形容詞|けいようし}＋{名詞|めいし}"
+]
+},
+{
+"p": "※{形|かたち}に　{注意|ちゅうい}。"
+},
+{
+"examples": [
+{
+"ja": "__**きれいな　いろ**__ですね。"
+}
+]
+},
+{
+"p": "× きれい　いろ"
+},
+{
+"p": "× {大|おお}きい~~の~~　{車|くるま}"
+},
+{
+"forms": [
+"{名詞|めいし}＋{名詞|めいし}"
+]
+},
+{
+"examples": [
+{
+"ja": "__**{日本|にほん}の　{車|くるま}**__を　{買|か}いました。"
+},
+{
+"ja": "これは　__**きのうの　しんぶん**__です。"
+}
+]
+}
+]
+},
+"es": {
+"title": "Compré un coche grande",
+"tags": [
+"Semana 3: Practiquemos la gramática y la lectura (1)",
+"Día 2: ¿Tienes hermanos?"
+],
+"blocks": [
+{
+"examples": [
+{
+"ja": "**{大|おお}きい　{車|くるま}**を　{買|か}いました。",
+"tr": "Compré un coche grande."
+}
+]
+},
+{
+"h": "1. Un adjetivo delante de un sustantivo"
+},
+{
+"sub": "Cómo se forma"
+},
+{
+"forms": [
+"Adjetivo + sustantivo"
+]
+},
+{
+"p": "※ Cuidado con la forma del adjetivo."
+},
+{
+"sub": "Ejemplos"
+},
+{
+"examples": [
+{
+"ja": "__**きれいな　いろ**__ですね。",
+"tr": "Qué color tan bonito, ¿verdad?"
+}
+]
+},
+{
+"p": "× きれい　いろ"
+},
+{
+"p": "× {大|おお}きい~~の~~　{車|くるま}"
+},
+{
+"h": "2. Un sustantivo que describe a otro"
+},
+{
+"sub": "Cómo se forma"
+},
+{
+"forms": [
+"Sustantivo + の + sustantivo"
+]
+},
+{
+"sub": "Ejemplos"
+},
+{
+"examples": [
+{
+"ja": "__**{日本|にほん}の　{車|くるま}**__を　{買|か}いました。",
+"tr": "Compré un coche japonés."
+},
+{
+"ja": "これは　__**きのうの　しんぶん**__です。",
+"tr": "Este es el periódico de ayer."
+}
+]
+}
+]
+}
+},
+"sou_matome:post-679": {
+"number": 6,
+"url": "",
+"grammar": [
+"の"
+],
+"language": "ja",
+"level": "N5",
+"source": {
+"title": "A「だれの　かさですか。」B「わたしのです。」",
+"tags": [
+"第3週　ぶんぽうと　読む　れんしゅうを　しましょう①",
+"2日目　きょうだいが　いますか。"
+],
+"blocks": [
+{
+"examples": [
+{
+"ja": "A「だれの　かさですか。」\nB「**わたしの**です。」"
+}
+]
+},
+{
+"forms": [
+"〜の"
+]
+},
+{
+"p": "{名詞|めいし}の　{代|か}わりを　{表|あらわ}す。"
+},
+{
+"examples": [
+{
+"ja": "A「この　ペンは　__あなた**の**__ですか。　__{田中|たなか}さん**の**__ですか。」\nB「__{田中|たなか}さん**の**__です。__わたし**の**__は　__あおい**の**__です。」"
+},
+{
+"ja": "A「その　バッグを　{見|み}せて　ください。」\nB「__{大|おお}きい**の**__ですか。__{小|ちい}さい**の**__ですか。」"
+},
+{
+"ja": "A「いい　とけいですね。__どこ**の**__ですか。」\nB「__{日本|にほん}**の**__です。」"
+}
+]
+}
+]
+},
+"es": {
+"title": "—¿De quién es el paraguas? —Es mío",
+"tags": [
+"Semana 3: Practiquemos la gramática y la lectura (1)",
+"Día 2: ¿Tienes hermanos?"
+],
+"blocks": [
+{
+"examples": [
+{
+"ja": "A「だれの　かさですか。」\nB「**わたしの**です。」",
+"tr": "A: ¿De quién es el paraguas?\nB: Es mío."
+}
+]
+},
+{
+"sub": "Cómo se forma"
+},
+{
+"forms": [
+"〜の"
+]
+},
+{
+"sub": "Cómo se usa"
+},
+{
+"p": "Se usa en lugar de un sustantivo."
+},
+{
+"sub": "Ejemplos"
+},
+{
+"examples": [
+{
+"ja": "A「この　ペンは　__あなた**の**__ですか。　__{田中|たなか}さん**の**__ですか。」\nB「__{田中|たなか}さん**の**__です。__わたし**の**__は　__あおい**の**__です。」",
+"tr": "A: ¿Este bolígrafo es tuyo o de Tanaka?\nB: Es de Tanaka. El mío es el azul."
+},
+{
+"ja": "A「その　バッグを　{見|み}せて　ください。」\nB「__{大|おお}きい**の**__ですか。__{小|ちい}さい**の**__ですか。」",
+"tr": "A: Enséñeme ese bolso, por favor.\nB: ¿El grande o el pequeño?"
+},
+{
+"ja": "A「いい　とけいですね。__どこ**の**__ですか。」\nB「__{日本|にほん}**の**__です。」",
+"tr": "A: Qué buen reloj. ¿De dónde es?\nB: Es japonés."
+}
+]
+}
+]
+}
+},
+"sou_matome:post-680": {
+"number": 7,
+"url": "",
+"grammar": [
+"がある",
+"がいる"
+],
+"language": "ja",
+"level": "N5",
+"source": {
+"title": "ペンが　ありますか。",
+"tags": [
+"第3週　ぶんぽうと　読む　れんしゅうを　しましょう①",
+"2日目　きょうだいが　いますか。"
+],
+"blocks": [
+{
+"examples": [
+{
+"ja": "ペンが　**あります**か。"
+}
+]
+},
+{
+"forms": [
+"あります",
+"います"
+]
+},
+{
+"p": "「あります」は　「{物|もの}」に、「います」は　「{人|ひと}や　{動物|どうぶつ}」に　{使|つか}う。"
+},
+{
+"examples": [
+{
+"ja": "{雨|あめ}ですよ。かさが　__**あります**__か（＝かさを　もって　いますか）。"
+},
+{
+"ja": "わたしは　きょうだいが　__**いません**__。"
+}
+]
+},
+{
+"p": "× わたしは　きょうだいを　もって　いません。"
+}
+]
+},
+"es": {
+"title": "¿Tienes un bolígrafo?",
+"tags": [
+"Semana 3: Practiquemos la gramática y la lectura (1)",
+"Día 2: ¿Tienes hermanos?"
+],
+"blocks": [
+{
+"examples": [
+{
+"ja": "ペンが　**あります**か。",
+"tr": "¿Tienes un bolígrafo?"
+}
+]
+},
+{
+"sub": "Cómo se forma"
+},
+{
+"forms": [
+"あります",
+"います"
+]
+},
+{
+"sub": "Cómo se usa"
+},
+{
+"p": "Tener. あります se usa con cosas; います, con personas y animales."
+},
+{
+"sub": "Ejemplos"
+},
+{
+"examples": [
+{
+"ja": "{雨|あめ}ですよ。かさが　__**あります**__か（＝かさを　もって　いますか）。",
+"tr": "Está lloviendo. ¿Tienes paraguas? (= ¿Llevas paraguas?)"
+},
+{
+"ja": "わたしは　きょうだいが　__**いません**__。",
+"tr": "No tengo hermanos."
+}
+]
+},
+{
+"p": "× わたしは　きょうだいを　もって　いません。"
+}
+]
+}
+},
+"sou_matome:post-681": {
+"number": 8,
+"url": "",
+"grammar": [
+"がある",
+"がいる"
+],
+"language": "ja",
+"level": "N5",
+"source": {
+"title": "いすの　{上|うえ}に　ねこが　います。",
+"tags": [
+"第3週　ぶんぽうと　読む　れんしゅうを　しましょう①",
+"2日目　きょうだいが　いますか。"
+],
+"blocks": [
+{
+"examples": [
+{
+"ja": "**いすの　{上|うえ}に　ねこが　います**。"
+}
+]
+},
+{
+"forms": [
+"（{場所|ばしょ}）に…が　あります",
+"（{場所|ばしょ}）に…が　います"
+]
+},
+{
+"p": "「あります」は　{物|もの}の　{存在|そんざい}、「います」は　{人|ひと}や　{動物|どうぶつ}の　{存在|そんざい}を　{表|あらわ}す。"
+},
+{
+"examples": [
+{
+"ja": "__れいぞうこの　{中|なか}**に**　ケーキ**が**　**あります**__。"
+},
+{
+"ja": "__この　クラス**に**　{中国人|ちゅうごくじん}**が**　5{人|にん}　**います**__。"
+}
+]
+},
+{
+"p": "※{否定|ひてい}に　なると、「が」は「は」に　なることが　{多|おお}い。"
+},
+{
+"examples": [
+{
+"ja": "__ここに　キムさん**は**　**いません**__。"
+}
+]
+}
+]
+},
+"es": {
+"title": "Hay un gato en la silla",
+"tags": [
+"Semana 3: Practiquemos la gramática y la lectura (1)",
+"Día 2: ¿Tienes hermanos?"
+],
+"blocks": [
+{
+"examples": [
+{
+"ja": "**いすの　{上|うえ}に　ねこが　います**。",
+"tr": "Hay un gato en la silla."
+}
+]
+},
+{
+"sub": "Cómo se forma"
+},
+{
+"forms": [
+"(Lugar) + に … が あります",
+"(Lugar) + に … が います"
+]
+},
+{
+"sub": "Cómo se usa"
+},
+{
+"p": "あります expresa que existe una cosa; います, que existe una persona o un animal."
+},
+{
+"sub": "Ejemplos"
+},
+{
+"examples": [
+{
+"ja": "__れいぞうこの　{中|なか}**に**　ケーキ**が**　**あります**__。",
+"tr": "Hay un pastel en el refrigerador."
+},
+{
+"ja": "__この　クラス**に**　{中国人|ちゅうごくじん}**が**　5{人|にん}　**います**__。",
+"tr": "En esta clase hay cinco chinos."
+}
+]
+},
+{
+"p": "※ En las oraciones negativas, が suele pasar a ser は."
+},
+{
+"examples": [
+{
+"ja": "__ここに　キムさん**は**　**いません**__。",
+"tr": "Kim no está aquí."
+}
+]
+}
+]
+}
+},
+"sou_matome:post-5": {
+"number": 9,
 "url": "",
 "grammar": [
 "は",
@@ -639,7 +1083,7 @@
 }
 },
 "sou_matome:post-6": {
-"number": 6,
+"number": 10,
 "url": "",
 "grammar": [
 "が"
@@ -721,7 +1165,7 @@
 }
 },
 "sou_matome:post-7": {
-"number": 7,
+"number": 11,
 "url": "",
 "grammar": [
 "を"
@@ -824,7 +1268,7 @@
 }
 },
 "sou_matome:post-8": {
-"number": 8,
+"number": 12,
 "url": "",
 "grammar": [
 "と"
@@ -927,7 +1371,7 @@
 }
 },
 "sou_matome:post-9": {
-"number": 9,
+"number": 13,
 "url": "",
 "grammar": [
 "に"
@@ -1023,7 +1467,7 @@
 }
 },
 "sou_matome:post-10": {
-"number": 10,
+"number": 14,
 "url": "",
 "grammar": [
 "に"
@@ -1134,7 +1578,7 @@
 }
 },
 "sou_matome:post-11": {
-"number": 11,
+"number": 15,
 "url": "",
 "grammar": [
 "で"
@@ -1286,7 +1730,7 @@
 }
 },
 "sou_matome:post-12": {
-"number": 12,
+"number": 16,
 "url": "",
 "grammar": [
 "も"
@@ -1383,7 +1827,7 @@
 }
 },
 "sou_matome:post-13": {
-"number": 13,
+"number": 17,
 "url": "",
 "grammar": [
 "か",
@@ -1501,7 +1945,7 @@
 }
 },
 "sou_matome:post-14": {
-"number": 14,
+"number": 18,
 "url": "",
 "grammar": [
 "から〜まで"
@@ -1583,7 +2027,7 @@
 }
 },
 "sou_matome:post-15": {
-"number": 15,
+"number": 19,
 "url": "",
 "grammar": [
 "ごろ",
@@ -1712,7 +2156,7 @@
 }
 },
 "sou_matome:post-16": {
-"number": 16,
+"number": 20,
 "url": "",
 "grammar": [
 "だけ"
@@ -1801,7 +2245,7 @@
 }
 },
 "sou_matome:post-17": {
-"number": 17,
+"number": 21,
 "url": "",
 "grammar": [
 "には",
@@ -1886,7 +2330,7 @@
 }
 },
 "sou_matome:post-18": {
-"number": 18,
+"number": 22,
 "url": "",
 "grammar": [
 "だれ",
@@ -2128,7 +2572,7 @@
 }
 },
 "sou_matome:post-19": {
-"number": 19,
+"number": 23,
 "url": "",
 "grammar": [
 "いくつ",
@@ -2230,7 +2674,7 @@
 }
 },
 "sou_matome:post-20": {
-"number": 20,
+"number": 24,
 "url": "",
 "grammar": [
 "こちら"
@@ -2305,7 +2749,7 @@
 }
 },
 "sou_matome:post-21": {
-"number": 21,
+"number": 25,
 "url": "",
 "grammar": [
 "なにか"
@@ -2443,7 +2887,7 @@
 }
 },
 "sou_matome:post-22": {
-"number": 22,
+"number": 26,
 "url": "",
 "grammar": [
 "なにも"
@@ -2602,7 +3046,7 @@
 }
 },
 "sou_matome:post-23": {
-"number": 23,
+"number": 27,
 "url": "",
 "grammar": [
 "でも"
@@ -2764,7 +3208,7 @@
 }
 },
 "sou_matome:post-24": {
-"number": 24,
+"number": 28,
 "url": "",
 "grammar": [
 "どう",
@@ -2889,7 +3333,7 @@
 }
 },
 "sou_matome:post-25": {
-"number": 25,
+"number": 29,
 "url": "",
 "grammar": [
 "て",
@@ -3060,7 +3504,7 @@
 }
 },
 "sou_matome:post-26": {
-"number": 26,
+"number": 30,
 "url": "",
 "grammar": [
 "て",
@@ -3220,7 +3664,7 @@
 }
 },
 "sou_matome:post-27": {
-"number": 27,
+"number": 31,
 "url": "",
 "grammar": [
 "それから",
@@ -3316,7 +3760,7 @@
 }
 },
 "sou_matome:post-28": {
-"number": 28,
+"number": 32,
 "url": "",
 "grammar": [
 "がほしい",
@@ -3461,7 +3905,7 @@
 }
 },
 "sou_matome:post-29": {
-"number": 29,
+"number": 33,
 "url": "",
 "grammar": [
 "ている"
@@ -3585,7 +4029,7 @@
 }
 },
 "sou_matome:post-30": {
-"number": 30,
+"number": 34,
 "url": "",
 "grammar": [
 "てください",
@@ -3716,7 +4160,7 @@
 }
 },
 "sou_matome:post-31": {
-"number": 31,
+"number": 35,
 "url": "",
 "grammar": [
 "ね",
@@ -3855,7 +4299,7 @@
 }
 },
 "sou_matome:post-32": {
-"number": 32,
+"number": 36,
 "url": "",
 "grammar": [
 "もらう",
@@ -4033,7 +4477,7 @@
 }
 },
 "sou_matome:post-33": {
-"number": 33,
+"number": 37,
 "url": "",
 "grammar": [
 "ましょう"
@@ -4122,7 +4566,7 @@
 }
 },
 "sou_matome:post-34": {
-"number": 34,
+"number": 38,
 "url": "",
 "grammar": [
 "ましょうか"
@@ -4211,7 +4655,7 @@
 }
 },
 "sou_matome:post-35": {
-"number": 35,
+"number": 39,
 "url": "",
 "grammar": [
 "ませんか"
@@ -4306,7 +4750,7 @@
 }
 },
 "sou_matome:post-36": {
-"number": 36,
+"number": 40,
 "url": "",
 "grammar": [
 "名詞修飾"
@@ -4511,7 +4955,7 @@
 }
 },
 "sou_matome:post-37": {
-"number": 37,
+"number": 41,
 "url": "",
 "grammar": [
 "どう"
@@ -4614,7 +5058,7 @@
 }
 },
 "sou_matome:post-38": {
-"number": 38,
+"number": 42,
 "url": "",
 "grammar": [
 "から",
@@ -4784,7 +5228,7 @@
 }
 },
 "sou_matome:post-39": {
-"number": 39,
+"number": 43,
 "url": "",
 "grammar": [
 "けど",
@@ -4933,7 +5377,7 @@
 }
 },
 "sou_matome:post-40": {
-"number": 40,
+"number": 44,
 "url": "",
 "grammar": [
 "それでは",
@@ -5037,7 +5481,7 @@
 }
 },
 "sou_matome:post-41": {
-"number": 41,
+"number": 45,
 "url": "",
 "grammar": [
 "とても"
@@ -5178,7 +5622,7 @@
 }
 },
 "sou_matome:post-42": {
-"number": 42,
+"number": 46,
 "url": "",
 "grammar": [
 "あまり",
@@ -5317,7 +5761,7 @@
 }
 },
 "sou_matome:post-43": {
-"number": 43,
+"number": 47,
 "url": "",
 "grammar": [
 "副詞"
@@ -5455,7 +5899,7 @@
 }
 },
 "sou_matome:post-44": {
-"number": 44,
+"number": 48,
 "url": "",
 "grammar": [
 "副詞"
@@ -5671,7 +6115,7 @@
 }
 },
 "sou_matome:post-45": {
-"number": 45,
+"number": 49,
 "url": "",
 "grammar": [
 "もう",
@@ -5799,7 +6243,7 @@
 }
 },
 "sou_matome:post-46": {
-"number": 46,
+"number": 50,
 "url": "",
 "grammar": [
 "よく"
@@ -5904,7 +6348,7 @@
 }
 },
 "sou_matome:post-47": {
-"number": 47,
+"number": 51,
 "url": "",
 "grammar": [
 "く",
@@ -6003,7 +6447,7 @@
 }
 },
 "sou_matome:post-48": {
-"number": 48,
+"number": 52,
 "url": "",
 "grammar": [
 "になる"
@@ -6144,7 +6588,7 @@
 }
 },
 "sou_matome:post-49": {
-"number": 49,
+"number": 53,
 "url": "",
 "grammar": [
 "にする"
@@ -6244,7 +6688,7 @@
 }
 },
 "sou_matome:post-50": {
-"number": 50,
+"number": 54,
 "url": "",
 "grammar": [
 "という"
@@ -6339,7 +6783,7 @@
 }
 },
 "sou_matome:post-51": {
-"number": 51,
+"number": 55,
 "url": "",
 "grammar": [
 "とき"
@@ -6449,7 +6893,7 @@
 }
 },
 "sou_matome:post-52": {
-"number": 52,
+"number": 56,
 "url": "",
 "grammar": [
 "まえに"
@@ -6567,7 +7011,7 @@
 }
 },
 "sou_matome:post-53": {
-"number": 53,
+"number": 57,
 "url": "",
 "grammar": [
 "あとで"
@@ -6671,7 +7115,7 @@
 }
 },
 "sou_matome:post-54": {
-"number": 54,
+"number": 58,
 "url": "",
 "grammar": [
 "に行く"
@@ -6769,7 +7213,7 @@
 }
 },
 "sou_matome:post-55": {
-"number": 55,
+"number": 59,
 "url": "",
 "grammar": [
 "より",
@@ -6947,7 +7391,7 @@
 }
 },
 "sou_matome:post-56": {
-"number": 56,
+"number": 60,
 "url": "",
 "grammar": [
 "いちばん"
@@ -7036,7 +7480,7 @@
 }
 },
 "sou_matome:post-57": {
-"number": 57,
+"number": 61,
 "url": "",
 "grammar": [
 "たり"
@@ -7125,7 +7569,7 @@
 }
 },
 "sou_matome:post-58": {
-"number": 58,
+"number": 62,
 "url": "",
 "grammar": [
 "こと",
@@ -7280,7 +7724,7 @@
 }
 },
 "sou_matome:post-59": {
-"number": 59,
+"number": 63,
 "url": "",
 "grammar": [
 "ことができる"
@@ -7392,7 +7836,7 @@
 }
 },
 "sou_matome:post-60": {
-"number": 60,
+"number": 64,
 "url": "",
 "grammar": [
 "可能形"
@@ -7485,7 +7929,7 @@
 }
 },
 "sou_matome:post-61": {
-"number": 61,
+"number": 65,
 "url": "",
 "grammar": [
 "で",
@@ -7751,7 +8195,7 @@
 }
 },
 "sou_matome:post-62": {
-"number": 62,
+"number": 66,
 "url": "",
 "grammar": [
 "ほど"
@@ -7867,7 +8311,7 @@
 }
 },
 "sou_matome:post-63": {
-"number": 63,
+"number": 67,
 "url": "",
 "grammar": [
 "には",
@@ -7945,7 +8389,7 @@
 }
 },
 "sou_matome:post-64": {
-"number": 64,
+"number": 68,
 "url": "",
 "grammar": [
 "名詞修飾"
@@ -8035,7 +8479,7 @@
 }
 },
 "sou_matome:post-65": {
-"number": 65,
+"number": 69,
 "url": "",
 "grammar": [
 "でも",
@@ -8393,7 +8837,7 @@
 }
 },
 "sou_matome:post-66": {
-"number": 66,
+"number": 70,
 "url": "",
 "grammar": [
 "しか"
@@ -8482,7 +8926,7 @@
 }
 },
 "sou_matome:post-67": {
-"number": 67,
+"number": 71,
 "url": "",
 "grammar": [
 "まで",
@@ -8620,7 +9064,7 @@
 }
 },
 "sou_matome:post-68": {
-"number": 68,
+"number": 72,
 "url": "",
 "grammar": [
 "たり"
@@ -8723,7 +9167,7 @@
 }
 },
 "sou_matome:post-69": {
-"number": 69,
+"number": 73,
 "url": "",
 "grammar": [
 "し"
@@ -8812,7 +9256,7 @@
 }
 },
 "sou_matome:post-70": {
-"number": 70,
+"number": 74,
 "url": "",
 "grammar": [
 "ばかり",
@@ -8928,7 +9372,7 @@
 }
 },
 "sou_matome:post-71": {
-"number": 71,
+"number": 75,
 "url": "",
 "grammar": [
 "ところだ"
@@ -9099,7 +9543,7 @@
 }
 },
 "sou_matome:post-72": {
-"number": 72,
+"number": 76,
 "url": "",
 "grammar": [
 "間に"
@@ -9190,7 +9634,7 @@
 }
 },
 "sou_matome:post-73": {
-"number": 73,
+"number": 77,
 "url": "",
 "grammar": [
 "とき"
@@ -9318,7 +9762,7 @@
 }
 },
 "sou_matome:post-74": {
-"number": 74,
+"number": 78,
 "url": "",
 "grammar": [
 "中"
@@ -9413,7 +9857,7 @@
 }
 },
 "sou_matome:post-75": {
-"number": 75,
+"number": 79,
 "url": "",
 "grammar": [
 "て",
@@ -9574,7 +10018,7 @@
 }
 },
 "sou_matome:post-76": {
-"number": 76,
+"number": 80,
 "url": "",
 "grammar": [
 "まま"
@@ -9670,7 +10114,7 @@
 }
 },
 "sou_matome:post-77": {
-"number": 77,
+"number": 81,
 "url": "",
 "grammar": [
 "ながら"
@@ -9772,7 +10216,7 @@
 }
 },
 "sou_matome:post-78": {
-"number": 78,
+"number": 82,
 "url": "",
 "grammar": [
 "たことがある",
@@ -9915,7 +10359,7 @@
 }
 },
 "sou_matome:post-79": {
-"number": 79,
+"number": 83,
 "url": "",
 "grammar": [
 "ことにする",
@@ -10085,7 +10529,7 @@
 }
 },
 "sou_matome:post-80": {
-"number": 80,
+"number": 84,
 "url": "",
 "grammar": [
 "にする",
@@ -10182,7 +10626,7 @@
 }
 },
 "sou_matome:post-81": {
-"number": 81,
+"number": 85,
 "url": "",
 "grammar": [
 "なければならない",
@@ -10344,7 +10788,7 @@
 }
 },
 "sou_matome:post-82": {
-"number": 82,
+"number": 86,
 "url": "",
 "grammar": [
 "てもいい",
@@ -10527,7 +10971,7 @@
 }
 },
 "sou_matome:post-83": {
-"number": 83,
+"number": 87,
 "url": "",
 "grammar": [
 "といい",
@@ -10629,7 +11073,7 @@
 }
 },
 "sou_matome:post-84": {
-"number": 84,
+"number": 88,
 "url": "",
 "grammar": [
 "ておく",
@@ -10754,7 +11198,7 @@
 }
 },
 "sou_matome:post-85": {
-"number": 85,
+"number": 89,
 "url": "",
 "grammar": [
 "てしまう",
@@ -10888,7 +11332,7 @@
 }
 },
 "sou_matome:post-86": {
-"number": 86,
+"number": 90,
 "url": "",
 "grammar": [
 "てみる"
@@ -10984,7 +11428,7 @@
 }
 },
 "sou_matome:post-87": {
-"number": 87,
+"number": 91,
 "url": "",
 "grammar": [
 "あげる",
@@ -11284,7 +11728,7 @@
 }
 },
 "sou_matome:post-88": {
-"number": 88,
+"number": 92,
 "url": "",
 "grammar": [
 "敬語",
@@ -11417,7 +11861,7 @@
 }
 },
 "sou_matome:post-89": {
-"number": 89,
+"number": 93,
 "url": "",
 "grammar": [
 "ため"
@@ -11563,7 +12007,7 @@
 }
 },
 "sou_matome:post-90": {
-"number": 90,
+"number": 94,
 "url": "",
 "grammar": [
 "ように"
@@ -11652,7 +12096,7 @@
 }
 },
 "sou_matome:post-91": {
-"number": 91,
+"number": 95,
 "url": "",
 "grammar": [
 "ようになる",
@@ -11795,7 +12239,7 @@
 }
 },
 "sou_matome:post-92": {
-"number": 92,
+"number": 96,
 "url": "",
 "grammar": [
 "ように言う"
@@ -11891,7 +12335,7 @@
 }
 },
 "sou_matome:post-93": {
-"number": 93,
+"number": 97,
 "url": "",
 "grammar": [
 "こんな",
@@ -12077,7 +12521,7 @@
 }
 },
 "sou_matome:post-94": {
-"number": 94,
+"number": 98,
 "url": "",
 "grammar": [
 "という",
@@ -12214,7 +12658,7 @@
 }
 },
 "sou_matome:post-95": {
-"number": 95,
+"number": 99,
 "url": "",
 "grammar": [
 "ほうがいい",
@@ -12345,7 +12789,7 @@
 }
 },
 "sou_matome:post-96": {
-"number": 96,
+"number": 100,
 "url": "",
 "grammar": [
 "命令形",
@@ -12524,7 +12968,7 @@
 }
 },
 "sou_matome:post-97": {
-"number": 97,
+"number": 101,
 "url": "",
 "grammar": [
 "なさい"
@@ -12620,7 +13064,7 @@
 }
 },
 "sou_matome:post-98": {
-"number": 98,
+"number": 102,
 "url": "",
 "grammar": [
 "かどうか"
@@ -12716,7 +13160,7 @@
 }
 },
 "sou_matome:post-99": {
-"number": 99,
+"number": 103,
 "url": "",
 "grammar": [
 "か"
@@ -12803,7 +13247,7 @@
 }
 },
 "sou_matome:post-100": {
-"number": 100,
+"number": 104,
 "url": "",
 "grammar": [
 "の",
@@ -12929,7 +13373,7 @@
 }
 },
 "sou_matome:post-101": {
-"number": 101,
+"number": 105,
 "url": "",
 "grammar": [
 "のに"
@@ -13025,7 +13469,7 @@
 }
 },
 "sou_matome:post-102": {
-"number": 102,
+"number": 106,
 "url": "",
 "grammar": [
 "可能形",
@@ -13123,7 +13567,7 @@
 }
 },
 "sou_matome:post-103": {
-"number": 103,
+"number": 107,
 "url": "",
 "grammar": [
 "聞こえる",
@@ -13277,7 +13721,7 @@
 }
 },
 "sou_matome:post-104": {
-"number": 104,
+"number": 108,
 "url": "",
 "grammar": [
 "の"
@@ -13372,7 +13816,7 @@
 }
 },
 "sou_matome:post-105": {
-"number": 105,
+"number": 109,
 "url": "",
 "grammar": [
 "ので",
@@ -13501,7 +13945,7 @@
 }
 },
 "sou_matome:post-106": {
-"number": 106,
+"number": 110,
 "url": "",
 "grammar": [
 "のに"
@@ -13602,7 +14046,7 @@
 }
 },
 "sou_matome:post-107": {
-"number": 107,
+"number": 111,
 "url": "",
 "grammar": [
 "ても",
@@ -13704,7 +14148,7 @@
 }
 },
 "sou_matome:post-108": {
-"number": 108,
+"number": 112,
 "url": "",
 "grammar": [
 "ても",
@@ -13801,7 +14245,7 @@
 }
 },
 "sou_matome:post-109": {
-"number": 109,
+"number": 113,
 "url": "",
 "grammar": [
 "それに",
@@ -14007,7 +14451,7 @@
 }
 },
 "sou_matome:post-110": {
-"number": 110,
+"number": 114,
 "url": "",
 "grammar": [
 "さ"
@@ -14093,7 +14537,7 @@
 }
 },
 "sou_matome:post-111": {
-"number": 111,
+"number": 115,
 "url": "",
 "grammar": [
 "方"
@@ -14188,7 +14632,7 @@
 }
 },
 "sou_matome:post-112": {
-"number": 112,
+"number": 116,
 "url": "",
 "grammar": [
 "てくれませんか",
@@ -14305,7 +14749,7 @@
 }
 },
 "sou_matome:post-113": {
-"number": 113,
+"number": 117,
 "url": "",
 "grammar": [
 "てほしい",
@@ -14414,7 +14858,7 @@
 }
 },
 "sou_matome:post-114": {
-"number": 114,
+"number": 118,
 "url": "",
 "grammar": [
 "たらどうですか"
@@ -14503,7 +14947,7 @@
 }
 },
 "sou_matome:post-115": {
-"number": 115,
+"number": 119,
 "url": "",
 "grammar": [
 "が",
@@ -14600,7 +15044,7 @@
 }
 },
 "sou_matome:post-116": {
-"number": 116,
+"number": 120,
 "url": "",
 "grammar": [
 "という",
@@ -14742,7 +15186,7 @@
 }
 },
 "sou_matome:post-117": {
-"number": 117,
+"number": 121,
 "url": "",
 "grammar": [
 "よう"
@@ -14854,7 +15298,7 @@
 }
 },
 "sou_matome:post-118": {
-"number": 118,
+"number": 122,
 "url": "",
 "grammar": [
 "ようと思う"
@@ -14943,7 +15387,7 @@
 }
 },
 "sou_matome:post-119": {
-"number": 119,
+"number": 123,
 "url": "",
 "grammar": [
 "つもり"
@@ -15057,7 +15501,7 @@
 }
 },
 "sou_matome:post-120": {
-"number": 120,
+"number": 124,
 "url": "",
 "grammar": [
 "たら",
@@ -15329,7 +15773,7 @@
 }
 },
 "sou_matome:post-121": {
-"number": 121,
+"number": 125,
 "url": "",
 "grammar": [
 "たら",
@@ -15413,7 +15857,7 @@
 }
 },
 "sou_matome:post-122": {
-"number": 122,
+"number": 126,
 "url": "",
 "grammar": [
 "ようだ",
@@ -15503,7 +15947,7 @@
 }
 },
 "sou_matome:post-123": {
-"number": 123,
+"number": 127,
 "url": "",
 "grammar": [
 "そうだ"
@@ -15649,7 +16093,7 @@
 }
 },
 "sou_matome:post-124": {
-"number": 124,
+"number": 128,
 "url": "",
 "grammar": [
 "でしょう",
@@ -15739,7 +16183,7 @@
 }
 },
 "sou_matome:post-125": {
-"number": 125,
+"number": 129,
 "url": "",
 "grammar": [
 "かもしれない"
@@ -15841,7 +16285,7 @@
 }
 },
 "sou_matome:post-126": {
-"number": 126,
+"number": 130,
 "url": "",
 "grammar": [
 "すぎる"
@@ -15936,7 +16380,7 @@
 }
 },
 "sou_matome:post-127": {
-"number": 127,
+"number": 131,
 "url": "",
 "grammar": [
 "やすい",
@@ -16121,7 +16565,7 @@
 }
 },
 "sou_matome:post-128": {
-"number": 128,
+"number": 132,
 "url": "",
 "grammar": [
 "出す",
@@ -16295,7 +16739,7 @@
 }
 },
 "sou_matome:post-129": {
-"number": 129,
+"number": 133,
 "url": "",
 "grammar": [
 "られる"
@@ -16419,7 +16863,7 @@
 }
 },
 "sou_matome:post-130": {
-"number": 130,
+"number": 134,
 "url": "",
 "grammar": [
 "させる",
@@ -16594,7 +17038,7 @@
 }
 },
 "sou_matome:post-131": {
-"number": 131,
+"number": 135,
 "url": "",
 "grammar": [
 "させてください"
@@ -16690,7 +17134,7 @@
 }
 },
 "sou_matome:post-132": {
-"number": 132,
+"number": 136,
 "url": "",
 "grammar": [
 "自他動詞"
@@ -16834,7 +17278,7 @@
 }
 },
 "sou_matome:post-133": {
-"number": 133,
+"number": 137,
 "url": "",
 "grammar": [
 "ている",
@@ -17005,7 +17449,7 @@
 }
 },
 "sou_matome:post-134": {
-"number": 134,
+"number": 138,
 "url": "",
 "grammar": [
 "てくる",
@@ -17130,7 +17574,7 @@
 }
 },
 "sou_matome:post-135": {
-"number": 135,
+"number": 139,
 "url": "",
 "grammar": [
 "のだ",
@@ -17236,7 +17680,7 @@
 }
 },
 "sou_matome:post-136": {
-"number": 136,
+"number": 140,
 "url": "",
 "grammar": [
 "なあ",
@@ -17430,7 +17874,7 @@
 }
 },
 "sou_matome:post-137": {
-"number": 137,
+"number": 141,
 "url": "",
 "grammar": [
 "かな",
@@ -17541,7 +17985,7 @@
 }
 },
 "sou_matome:post-138": {
-"number": 138,
+"number": 142,
 "url": "",
 "grammar": [],
 "language": "ja",
@@ -17635,7 +18079,7 @@
 }
 },
 "sou_matome:post-139": {
-"number": 139,
+"number": 143,
 "url": "",
 "grammar": [
 "じゃない",
@@ -17763,7 +18207,7 @@
 }
 },
 "sou_matome:post-140": {
-"number": 140,
+"number": 144,
 "url": "",
 "grammar": [],
 "language": "ja",
@@ -17948,7 +18392,7 @@
 }
 },
 "sou_matome:post-141": {
-"number": 141,
+"number": 145,
 "url": "",
 "grammar": [
 "可能形"
@@ -18249,7 +18693,7 @@
 }
 },
 "sou_matome:post-142": {
-"number": 142,
+"number": 146,
 "url": "",
 "grammar": [
 "よう"
@@ -18550,7 +18994,7 @@
 }
 },
 "sou_matome:post-143": {
-"number": 143,
+"number": 147,
 "url": "",
 "grammar": [
 "ば"
@@ -19021,7 +19465,7 @@
 }
 },
 "sou_matome:post-144": {
-"number": 144,
+"number": 148,
 "url": "",
 "grammar": [
 "られる"
@@ -19282,7 +19726,7 @@
 }
 },
 "sou_matome:post-145": {
-"number": 145,
+"number": 149,
 "url": "",
 "grammar": [
 "させる"
@@ -19523,7 +19967,7 @@
 }
 },
 "sou_matome:post-146": {
-"number": 146,
+"number": 150,
 "url": "",
 "grammar": [
 "させられる"
@@ -19784,7 +20228,7 @@
 }
 },
 "sou_matome:post-147": {
-"number": 147,
+"number": 151,
 "url": "",
 "grammar": [
 "自他動詞"
@@ -20017,7 +20461,7 @@
 }
 },
 "sou_matome:post-148": {
-"number": 148,
+"number": 152,
 "url": "",
 "grammar": [
 "られる"
@@ -20105,7 +20549,7 @@
 }
 },
 "sou_matome:post-149": {
-"number": 149,
+"number": 153,
 "url": "",
 "grammar": [
 "られる"
@@ -20202,7 +20646,7 @@
 }
 },
 "sou_matome:post-150": {
-"number": 150,
+"number": 154,
 "url": "",
 "grammar": [
 "させてください",
@@ -20284,7 +20728,7 @@
 }
 },
 "sou_matome:post-151": {
-"number": 151,
+"number": 155,
 "url": "",
 "grammar": [
 "ないと",
@@ -20370,7 +20814,7 @@
 }
 },
 "sou_matome:post-152": {
-"number": 152,
+"number": 156,
 "url": "",
 "grammar": [
 "ちゃう"
@@ -20477,7 +20921,7 @@
 }
 },
 "sou_matome:post-153": {
-"number": 153,
+"number": 157,
 "url": "",
 "grammar": [
 "とく"
@@ -20588,7 +21032,7 @@
 }
 },
 "sou_matome:post-154": {
-"number": 154,
+"number": 158,
 "url": "",
 "grammar": [
 "みたいだ"
@@ -20685,7 +21129,7 @@
 }
 },
 "sou_matome:post-155": {
-"number": 155,
+"number": 159,
 "url": "",
 "grammar": [
 "らしい"
@@ -20770,7 +21214,7 @@
 }
 },
 "sou_matome:post-156": {
-"number": 156,
+"number": 160,
 "url": "",
 "grammar": [
 "っぽい"
@@ -20865,7 +21309,7 @@
 }
 },
 "sou_matome:post-157": {
-"number": 157,
+"number": 161,
 "url": "",
 "grammar": [
 "ようにする"
@@ -20939,7 +21383,7 @@
 }
 },
 "sou_matome:post-158": {
-"number": 158,
+"number": 162,
 "url": "",
 "grammar": [
 "ように",
@@ -21026,7 +21470,7 @@
 }
 },
 "sou_matome:post-159": {
-"number": 159,
+"number": 163,
 "url": "",
 "grammar": [
 "ようになる"
@@ -21091,7 +21535,7 @@
 }
 },
 "sou_matome:post-160": {
-"number": 160,
+"number": 164,
 "url": "",
 "grammar": [
 "ように"
@@ -21192,7 +21636,7 @@
 }
 },
 "sou_matome:post-161": {
-"number": 161,
+"number": 165,
 "url": "",
 "grammar": [
 "ように"
@@ -21284,7 +21728,7 @@
 }
 },
 "sou_matome:post-162": {
-"number": 162,
+"number": 166,
 "url": "",
 "grammar": [
 "ように"
@@ -21385,7 +21829,7 @@
 }
 },
 "sou_matome:post-163": {
-"number": 163,
+"number": 167,
 "url": "",
 "grammar": [
 "ようと思う"
@@ -21459,7 +21903,7 @@
 }
 },
 "sou_matome:post-164": {
-"number": 164,
+"number": 168,
 "url": "",
 "grammar": [
 "ようとする"
@@ -21531,7 +21975,7 @@
 }
 },
 "sou_matome:post-165": {
-"number": 165,
+"number": 169,
 "url": "",
 "grammar": [
 "ようとしない"
@@ -21605,7 +22049,7 @@
 }
 },
 "sou_matome:post-166": {
-"number": 166,
+"number": 170,
 "url": "",
 "grammar": [
 "敬語"
@@ -21669,7 +22113,7 @@
 }
 },
 "sou_matome:post-167": {
-"number": 167,
+"number": 171,
 "url": "",
 "grammar": [
 "ばかり"
@@ -21743,7 +22187,7 @@
 }
 },
 "sou_matome:post-168": {
-"number": 168,
+"number": 172,
 "url": "",
 "grammar": [
 "だけしか"
@@ -21837,7 +22281,7 @@
 }
 },
 "sou_matome:post-169": {
-"number": 169,
+"number": 173,
 "url": "",
 "grammar": [
 "さえ"
@@ -21902,7 +22346,7 @@
 }
 },
 "sou_matome:post-170": {
-"number": 170,
+"number": 174,
 "url": "",
 "grammar": [
 "こそ",
@@ -21979,7 +22423,7 @@
 }
 },
 "sou_matome:post-171": {
-"number": 171,
+"number": 175,
 "url": "",
 "grammar": [
 "に関して"
@@ -22044,7 +22488,7 @@
 }
 },
 "sou_matome:post-172": {
-"number": 172,
+"number": 176,
 "url": "",
 "grammar": [
 "について"
@@ -22109,7 +22553,7 @@
 }
 },
 "sou_matome:post-173": {
-"number": 173,
+"number": 177,
 "url": "",
 "grammar": [
 "によると"
@@ -22174,7 +22618,7 @@
 }
 },
 "sou_matome:post-174": {
-"number": 174,
+"number": 178,
 "url": "",
 "grammar": [
 "によって",
@@ -22256,7 +22700,7 @@
 }
 },
 "sou_matome:post-175": {
-"number": 175,
+"number": 179,
 "url": "",
 "grammar": [
 "さ"
@@ -22356,7 +22800,7 @@
 }
 },
 "sou_matome:post-176": {
-"number": 176,
+"number": 180,
 "url": "",
 "grammar": [
 "み"
@@ -22458,7 +22902,7 @@
 }
 },
 "sou_matome:post-177": {
-"number": 177,
+"number": 181,
 "url": "",
 "grammar": [
 "こと"
@@ -22525,7 +22969,7 @@
 }
 },
 "sou_matome:post-178": {
-"number": 178,
+"number": 182,
 "url": "",
 "grammar": [
 "の"
@@ -22614,7 +23058,7 @@
 }
 },
 "sou_matome:post-179": {
-"number": 179,
+"number": 183,
 "url": "",
 "grammar": [
 "という",
@@ -22712,7 +23156,7 @@
 }
 },
 "sou_matome:post-180": {
-"number": 180,
+"number": 184,
 "url": "",
 "grammar": [
 "というのは"
@@ -22804,7 +23248,7 @@
 }
 },
 "sou_matome:post-181": {
-"number": 181,
+"number": 185,
 "url": "",
 "grammar": [
 "ということ",
@@ -22886,7 +23330,7 @@
 }
 },
 "sou_matome:post-182": {
-"number": 182,
+"number": 186,
 "url": "",
 "grammar": [
 "というより",
@@ -22959,7 +23403,7 @@
 }
 },
 "sou_matome:post-183": {
-"number": 183,
+"number": 187,
 "url": "",
 "grammar": [
 "というと",
@@ -23033,7 +23477,7 @@
 }
 },
 "sou_matome:post-184": {
-"number": 184,
+"number": 188,
 "url": "",
 "grammar": [
 "といっても"
@@ -23110,7 +23554,7 @@
 }
 },
 "sou_matome:post-185": {
-"number": 185,
+"number": 189,
 "url": "",
 "grammar": [
 "てごらん"
@@ -23184,7 +23628,7 @@
 }
 },
 "sou_matome:post-186": {
-"number": 186,
+"number": 190,
 "url": "",
 "grammar": [
 "ように言う"
@@ -23249,7 +23693,7 @@
 }
 },
 "sou_matome:post-187": {
-"number": 187,
+"number": 191,
 "url": "",
 "grammar": [
 "な",
@@ -23332,7 +23776,7 @@
 }
 },
 "sou_matome:post-188": {
-"number": 188,
+"number": 192,
 "url": "",
 "grammar": [
 "という",
@@ -23398,7 +23842,7 @@
 }
 },
 "sou_matome:post-189": {
-"number": 189,
+"number": 193,
 "url": "",
 "grammar": [
 "敬語"
@@ -23443,7 +23887,7 @@
 }
 },
 "sou_matome:post-190": {
-"number": 190,
+"number": 194,
 "url": "",
 "grammar": [
 "ても",
@@ -23520,7 +23964,7 @@
 }
 },
 "sou_matome:post-191": {
-"number": 191,
+"number": 195,
 "url": "",
 "grammar": [
 "ても",
@@ -23617,7 +24061,7 @@
 }
 },
 "sou_matome:post-192": {
-"number": 192,
+"number": 196,
 "url": "",
 "grammar": [
 "ずに"
@@ -23690,7 +24134,7 @@
 }
 },
 "sou_matome:post-193": {
-"number": 193,
+"number": 197,
 "url": "",
 "grammar": [
 "として",
@@ -23757,7 +24201,7 @@
 }
 },
 "sou_matome:post-194": {
-"number": 194,
+"number": 198,
 "url": "",
 "grammar": [
 "にしては",
@@ -23843,7 +24287,7 @@
 }
 },
 "sou_matome:post-195": {
-"number": 195,
+"number": 199,
 "url": "",
 "grammar": [
 "にしても",
@@ -23913,7 +24357,7 @@
 }
 },
 "sou_matome:post-196": {
-"number": 196,
+"number": 200,
 "url": "",
 "grammar": [
 "としたら",
@@ -23979,7 +24423,7 @@
 }
 },
 "sou_matome:post-197": {
-"number": 197,
+"number": 201,
 "url": "",
 "grammar": [
 "つもりだった"
@@ -24044,7 +24488,7 @@
 }
 },
 "sou_matome:post-198": {
-"number": 198,
+"number": 202,
 "url": "",
 "grammar": [
 "はずだ",
@@ -24123,7 +24567,7 @@
 }
 },
 "sou_matome:post-199": {
-"number": 199,
+"number": 203,
 "url": "",
 "grammar": [
 "べき"
@@ -24190,7 +24634,7 @@
 }
 },
 "sou_matome:post-200": {
-"number": 200,
+"number": 204,
 "url": "",
 "grammar": [
 "ものだ"
@@ -24264,7 +24708,7 @@
 }
 },
 "sou_matome:post-201": {
-"number": 201,
+"number": 205,
 "url": "",
 "grammar": [
 "ついでに"
@@ -24329,7 +24773,7 @@
 }
 },
 "sou_matome:post-202": {
-"number": 202,
+"number": 206,
 "url": "",
 "grammar": [
 "たびに"
@@ -24402,7 +24846,7 @@
 }
 },
 "sou_matome:post-203": {
-"number": 203,
+"number": 207,
 "url": "",
 "grammar": [
 "とたん"
@@ -24475,7 +24919,7 @@
 }
 },
 "sou_matome:post-204": {
-"number": 204,
+"number": 208,
 "url": "",
 "grammar": [
 "最中に"
@@ -24540,7 +24984,7 @@
 }
 },
 "sou_matome:post-205": {
-"number": 205,
+"number": 209,
 "url": "",
 "grammar": [
 "とおり"
@@ -24614,7 +25058,7 @@
 }
 },
 "sou_matome:post-206": {
-"number": 206,
+"number": 210,
 "url": "",
 "grammar": [
 "まま"
@@ -24689,7 +25133,7 @@
 }
 },
 "sou_matome:post-207": {
-"number": 207,
+"number": 211,
 "url": "",
 "grammar": [
 "っぱなし"
@@ -24756,7 +25200,7 @@
 }
 },
 "sou_matome:post-208": {
-"number": 208,
+"number": 212,
 "url": "",
 "grammar": [
 "きり",
@@ -24849,7 +25293,7 @@
 }
 },
 "sou_matome:post-209": {
-"number": 209,
+"number": 213,
 "url": "",
 "grammar": [
 "がる"
@@ -24969,7 +25413,7 @@
 }
 },
 "sou_matome:post-210": {
-"number": 210,
+"number": 214,
 "url": "",
 "grammar": [
 "てほしい",
@@ -25055,7 +25499,7 @@
 }
 },
 "sou_matome:post-211": {
-"number": 211,
+"number": 215,
 "url": "",
 "grammar": [
 "ふりをする"
@@ -25122,7 +25566,7 @@
 }
 },
 "sou_matome:post-212": {
-"number": 212,
+"number": 216,
 "url": "",
 "grammar": [
 "敬語",
@@ -25182,7 +25626,7 @@
 }
 },
 "sou_matome:post-213": {
-"number": 213,
+"number": 217,
 "url": "",
 "grammar": [
 "にとって"
@@ -25247,7 +25691,7 @@
 }
 },
 "sou_matome:post-214": {
-"number": 214,
+"number": 218,
 "url": "",
 "grammar": [
 "わりに"
@@ -25341,7 +25785,7 @@
 }
 },
 "sou_matome:post-215": {
-"number": 215,
+"number": 219,
 "url": "",
 "grammar": [
 "くせに"
@@ -25437,7 +25881,7 @@
 }
 },
 "sou_matome:post-216": {
-"number": 216,
+"number": 220,
 "url": "",
 "grammar": [
 "なんか",
@@ -25531,7 +25975,7 @@
 }
 },
 "sou_matome:post-217": {
-"number": 217,
+"number": 221,
 "url": "",
 "grammar": [
 "おかげで"
@@ -25607,7 +26051,7 @@
 }
 },
 "sou_matome:post-218": {
-"number": 218,
+"number": 222,
 "url": "",
 "grammar": [
 "せいで"
@@ -25685,7 +26129,7 @@
 }
 },
 "sou_matome:post-219": {
-"number": 219,
+"number": 223,
 "url": "",
 "grammar": [
 "かわりに"
@@ -25754,7 +26198,7 @@
 }
 },
 "sou_matome:post-220": {
-"number": 220,
+"number": 224,
 "url": "",
 "grammar": [
 "にかわって"
@@ -25837,7 +26281,7 @@
 }
 },
 "sou_matome:post-221": {
-"number": 221,
+"number": 225,
 "url": "",
 "grammar": [
 "くらい",
@@ -25931,7 +26375,7 @@
 }
 },
 "sou_matome:post-222": {
-"number": 222,
+"number": 226,
 "url": "",
 "grammar": [
 "ほど"
@@ -25998,7 +26442,7 @@
 }
 },
 "sou_matome:post-223": {
-"number": 223,
+"number": 227,
 "url": "",
 "grammar": [
 "ば〜ほど"
@@ -26067,7 +26511,7 @@
 }
 },
 "sou_matome:post-224": {
-"number": 224,
+"number": 228,
 "url": "",
 "grammar": [
 "くらい",
@@ -26135,7 +26579,7 @@
 }
 },
 "sou_matome:post-225": {
-"number": 225,
+"number": 229,
 "url": "",
 "grammar": [
 "ことはない"
@@ -26200,7 +26644,7 @@
 }
 },
 "sou_matome:post-226": {
-"number": 226,
+"number": 230,
 "url": "",
 "grammar": [
 "ということだ"
@@ -26288,7 +26732,7 @@
 }
 },
 "sou_matome:post-227": {
-"number": 227,
+"number": 231,
 "url": "",
 "grammar": [
 "ことだ"
@@ -26362,7 +26806,7 @@
 }
 },
 "sou_matome:post-228": {
-"number": 228,
+"number": 232,
 "url": "",
 "grammar": [
 "ことか"
@@ -26427,7 +26871,7 @@
 }
 },
 "sou_matome:post-229": {
-"number": 229,
+"number": 233,
 "url": "",
 "grammar": [
 "っけ"
@@ -26506,7 +26950,7 @@
 }
 },
 "sou_matome:post-230": {
-"number": 230,
+"number": 234,
 "url": "",
 "grammar": [
 "しかない"
@@ -26571,7 +27015,7 @@
 }
 },
 "sou_matome:post-231": {
-"number": 231,
+"number": 235,
 "url": "",
 "grammar": [
 "って",
@@ -26656,7 +27100,7 @@
 }
 },
 "sou_matome:post-232": {
-"number": 232,
+"number": 236,
 "url": "",
 "grammar": [
 "もの"
@@ -26752,7 +27196,7 @@
 }
 },
 "sou_matome:post-233": {
-"number": 233,
+"number": 237,
 "url": "",
 "grammar": [
 "つまり"
@@ -26826,7 +27270,7 @@
 }
 },
 "sou_matome:post-234": {
-"number": 234,
+"number": 238,
 "url": "",
 "grammar": [
 "そのため"
@@ -26891,7 +27335,7 @@
 }
 },
 "sou_matome:post-235": {
-"number": 235,
+"number": 239,
 "url": "",
 "grammar": [
 "その結果"
@@ -26956,7 +27400,7 @@
 }
 },
 "sou_matome:post-236": {
-"number": 236,
+"number": 240,
 "url": "",
 "grammar": [
 "なぜなら",
@@ -27047,7 +27491,7 @@
 }
 },
 "sou_matome:post-237": {
-"number": 237,
+"number": 241,
 "url": "",
 "grammar": [
 "敬語"
@@ -27102,7 +27546,7 @@
 }
 },
 "sou_matome:post-238": {
-"number": 238,
+"number": 242,
 "url": "",
 "grammar": [
 "はもちろん"
@@ -27169,7 +27613,7 @@
 }
 },
 "sou_matome:post-239": {
-"number": 239,
+"number": 243,
 "url": "",
 "grammar": [
 "ばかりか",
@@ -27237,7 +27681,7 @@
 }
 },
 "sou_matome:post-240": {
-"number": 240,
+"number": 244,
 "url": "",
 "grammar": [
 "に比べて"
@@ -27318,7 +27762,7 @@
 }
 },
 "sou_matome:post-241": {
-"number": 241,
+"number": 245,
 "url": "",
 "grammar": [
 "に対して"
@@ -27399,7 +27843,7 @@
 }
 },
 "sou_matome:post-242": {
-"number": 242,
+"number": 246,
 "url": "",
 "grammar": [
 "上げる",
@@ -27492,7 +27936,7 @@
 }
 },
 "sou_matome:post-243": {
-"number": 243,
+"number": 247,
 "url": "",
 "grammar": [
 "きる",
@@ -27603,7 +28047,7 @@
 }
 },
 "sou_matome:post-244": {
-"number": 244,
+"number": 248,
 "url": "",
 "grammar": [
 "かける"
@@ -27686,7 +28130,7 @@
 }
 },
 "sou_matome:post-245": {
-"number": 245,
+"number": 249,
 "url": "",
 "grammar": [
 "たて"
@@ -27779,7 +28223,7 @@
 }
 },
 "sou_matome:post-246": {
-"number": 246,
+"number": 250,
 "url": "",
 "grammar": [
 "といい",
@@ -27859,7 +28303,7 @@
 }
 },
 "sou_matome:post-247": {
-"number": 247,
+"number": 251,
 "url": "",
 "grammar": [
 "ばよかった"
@@ -27933,7 +28377,7 @@
 }
 },
 "sou_matome:post-248": {
-"number": 248,
+"number": 252,
 "url": "",
 "grammar": [
 "ばよかった",
@@ -28028,7 +28472,7 @@
 }
 },
 "sou_matome:post-249": {
-"number": 249,
+"number": 253,
 "url": "",
 "grammar": [
 "かな",
@@ -28114,7 +28558,7 @@
 }
 },
 "sou_matome:post-250": {
-"number": 250,
+"number": 254,
 "url": "",
 "grammar": [
 "まで"
@@ -28179,7 +28623,7 @@
 }
 },
 "sou_matome:post-251": {
-"number": 251,
+"number": 255,
 "url": "",
 "grammar": [
 "まで"
@@ -28253,7 +28697,7 @@
 }
 },
 "sou_matome:post-252": {
-"number": 252,
+"number": 256,
 "url": "",
 "grammar": [
 "にかけて"
@@ -28327,7 +28771,7 @@
 }
 },
 "sou_matome:post-253": {
-"number": 253,
+"number": 257,
 "url": "",
 "grammar": [
 "において"
@@ -28403,7 +28847,7 @@
 }
 },
 "sou_matome:post-254": {
-"number": 254,
+"number": 258,
 "url": "",
 "grammar": [
 "たとえ"
@@ -28468,7 +28912,7 @@
 }
 },
 "sou_matome:post-255": {
-"number": 255,
+"number": 259,
 "url": "",
 "grammar": [
 "もしかしたら",
@@ -28536,7 +28980,7 @@
 }
 },
 "sou_matome:post-256": {
-"number": 256,
+"number": 260,
 "url": "",
 "grammar": [
 "とは限らない",
@@ -28604,7 +29048,7 @@
 }
 },
 "sou_matome:post-257": {
-"number": 257,
+"number": 261,
 "url": "",
 "grammar": [
 "まるで"
@@ -28714,7 +29158,7 @@
 }
 },
 "sou_matome:post-258": {
-"number": 258,
+"number": 262,
 "url": "",
 "grammar": [
 "だけど"
@@ -28790,7 +29234,7 @@
 }
 },
 "sou_matome:post-259": {
-"number": 259,
+"number": 263,
 "url": "",
 "grammar": [
 "だから"
@@ -28864,7 +29308,7 @@
 }
 },
 "sou_matome:post-260": {
-"number": 260,
+"number": 264,
 "url": "",
 "grammar": [
 "ところが"
@@ -28929,7 +29373,7 @@
 }
 },
 "sou_matome:post-261": {
-"number": 261,
+"number": 265,
 "url": "",
 "grammar": [
 "ところで"
@@ -29003,7 +29447,7 @@
 }
 },
 "sou_matome:post-262": {
-"number": 262,
+"number": 266,
 "url": "",
 "grammar": [
 "敬語"
@@ -29050,7 +29494,7 @@
 }
 },
 "sou_matome:post-263": {
-"number": 263,
+"number": 267,
 "url": "",
 "grammar": [
 "たら",
@@ -29132,7 +29576,7 @@
 }
 },
 "sou_matome:post-264": {
-"number": 264,
+"number": 268,
 "url": "",
 "grammar": [
 "としても",
@@ -29215,7 +29659,7 @@
 }
 },
 "sou_matome:post-265": {
-"number": 265,
+"number": 269,
 "url": "",
 "grammar": [
 "もし",
@@ -29356,7 +29800,7 @@
 }
 },
 "sou_matome:post-266": {
-"number": 266,
+"number": 270,
 "url": "",
 "grammar": [
 "ことになる",
@@ -29422,7 +29866,7 @@
 }
 },
 "sou_matome:post-267": {
-"number": 267,
+"number": 271,
 "url": "",
 "grammar": [
 "ことにする",
@@ -29488,7 +29932,7 @@
 }
 },
 "sou_matome:post-268": {
-"number": 268,
+"number": 272,
 "url": "",
 "grammar": [
 "ことは"
@@ -29553,7 +29997,7 @@
 }
 },
 "sou_matome:post-269": {
-"number": 269,
+"number": 273,
 "url": "",
 "grammar": [
 "ないことはない"
@@ -29618,7 +30062,7 @@
 }
 },
 "sou_matome:post-270": {
-"number": 270,
+"number": 274,
 "url": "",
 "grammar": [
 "たところ"
@@ -29683,7 +30127,7 @@
 }
 },
 "sou_matome:post-271": {
-"number": 271,
+"number": 275,
 "url": "",
 "grammar": [
 "ところだった"
@@ -29766,7 +30210,7 @@
 }
 },
 "sou_matome:post-272": {
-"number": 272,
+"number": 276,
 "url": "",
 "grammar": [
 "てはじめて"
@@ -29831,7 +30275,7 @@
 }
 },
 "sou_matome:post-273": {
-"number": 273,
+"number": 277,
 "url": "",
 "grammar": [
 "うちに"
@@ -29903,7 +30347,7 @@
 }
 },
 "sou_matome:post-274": {
-"number": 274,
+"number": 278,
 "url": "",
 "grammar": [
 "わけだ"
@@ -29976,7 +30420,7 @@
 }
 },
 "sou_matome:post-275": {
-"number": 275,
+"number": 279,
 "url": "",
 "grammar": [
 "わけではない"
@@ -30049,7 +30493,7 @@
 }
 },
 "sou_matome:post-276": {
-"number": 276,
+"number": 280,
 "url": "",
 "grammar": [
 "わけがない"
@@ -30122,7 +30566,7 @@
 }
 },
 "sou_matome:post-277": {
-"number": 277,
+"number": 281,
 "url": "",
 "grammar": [
 "わけにはいかない",
@@ -30188,7 +30632,7 @@
 }
 },
 "sou_matome:post-278": {
-"number": 278,
+"number": 282,
 "url": "",
 "grammar": [
 "決して"
@@ -30253,7 +30697,7 @@
 }
 },
 "sou_matome:post-279": {
-"number": 279,
+"number": 283,
 "url": "",
 "grammar": [
 "まったく"
@@ -30339,7 +30783,7 @@
 }
 },
 "sou_matome:post-280": {
-"number": 280,
+"number": 284,
 "url": "",
 "grammar": [
 "めったに"
@@ -30415,7 +30859,7 @@
 }
 },
 "sou_matome:post-281": {
-"number": 281,
+"number": 285,
 "url": "",
 "grammar": [
 "ちっとも"
@@ -30510,7 +30954,7 @@
 }
 },
 "sou_matome:post-282": {
-"number": 282,
+"number": 286,
 "url": "",
 "grammar": [
 "それと",
@@ -30614,7 +31058,7 @@
 }
 },
 "sou_matome:post-283": {
-"number": 283,
+"number": 287,
 "url": "",
 "grammar": [
 "それとも"
@@ -30695,7 +31139,7 @@
 }
 },
 "sou_matome:post-284": {
-"number": 284,
+"number": 288,
 "url": "",
 "grammar": [
 "そのうえ"
@@ -30769,7 +31213,7 @@
 }
 },
 "sou_matome:post-285": {
-"number": 285,
+"number": 289,
 "url": "",
 "grammar": [
 "敬語",
@@ -30834,7 +31278,7 @@
 }
 },
 "sou_matome:post-286": {
-"number": 286,
+"number": 290,
 "url": "",
 "grammar": [
 "げ"
@@ -30923,7 +31367,7 @@
 }
 },
 "sou_matome:post-287": {
-"number": 287,
+"number": 291,
 "url": "",
 "grammar": [
 "がち"
@@ -31010,7 +31454,7 @@
 }
 },
 "sou_matome:post-288": {
-"number": 288,
+"number": 292,
 "url": "",
 "grammar": [
 "っぽい"
@@ -31103,7 +31547,7 @@
 }
 },
 "sou_matome:post-289": {
-"number": 289,
+"number": 293,
 "url": "",
 "grammar": [
 "気味"
@@ -31190,7 +31634,7 @@
 }
 },
 "sou_matome:post-290": {
-"number": 290,
+"number": 294,
 "url": "",
 "grammar": [
 "ものなら"
@@ -31275,7 +31719,7 @@
 }
 },
 "sou_matome:post-291": {
-"number": 291,
+"number": 295,
 "url": "",
 "grammar": [
 "ものだから"
@@ -31364,7 +31808,7 @@
 }
 },
 "sou_matome:post-292": {
-"number": 292,
+"number": 296,
 "url": "",
 "grammar": [
 "もの"
@@ -31466,7 +31910,7 @@
 }
 },
 "sou_matome:post-293": {
-"number": 293,
+"number": 297,
 "url": "",
 "grammar": [
 "ものの"
@@ -31549,7 +31993,7 @@
 }
 },
 "sou_matome:post-294": {
-"number": 294,
+"number": 298,
 "url": "",
 "grammar": [
 "はもとより"
@@ -31625,7 +32069,7 @@
 }
 },
 "sou_matome:post-295": {
-"number": 295,
+"number": 299,
 "url": "",
 "grammar": [
 "はともかく"
@@ -31706,7 +32150,7 @@
 }
 },
 "sou_matome:post-296": {
-"number": 296,
+"number": 300,
 "url": "",
 "grammar": [
 "ならまだしも"
@@ -31771,7 +32215,7 @@
 }
 },
 "sou_matome:post-297": {
-"number": 297,
+"number": 301,
 "url": "",
 "grammar": [
 "ぬきで",
@@ -31846,7 +32290,7 @@
 }
 },
 "sou_matome:post-298": {
-"number": 298,
+"number": 302,
 "url": "",
 "grammar": [
 "てたまらない"
@@ -31938,7 +32382,7 @@
 }
 },
 "sou_matome:post-299": {
-"number": 299,
+"number": 303,
 "url": "",
 "grammar": [
 "てしょうがない",
@@ -32033,7 +32477,7 @@
 }
 },
 "sou_matome:post-300": {
-"number": 300,
+"number": 304,
 "url": "",
 "grammar": [
 "てかなわない"
@@ -32111,7 +32555,7 @@
 }
 },
 "sou_matome:post-301": {
-"number": 301,
+"number": 305,
 "url": "",
 "grammar": [
 "てならない"
@@ -32209,7 +32653,7 @@
 }
 },
 "sou_matome:post-302": {
-"number": 302,
+"number": 306,
 "url": "",
 "grammar": [
 "ないことはない"
@@ -32274,7 +32718,7 @@
 }
 },
 "sou_matome:post-303": {
-"number": 303,
+"number": 307,
 "url": "",
 "grammar": [
 "ないことはない"
@@ -32339,7 +32783,7 @@
 }
 },
 "sou_matome:post-304": {
-"number": 304,
+"number": 308,
 "url": "",
 "grammar": [
 "ずにはいられない"
@@ -32404,7 +32848,7 @@
 }
 },
 "sou_matome:post-305": {
-"number": 305,
+"number": 309,
 "url": "",
 "grammar": [
 "ずにはいられない"
@@ -32482,7 +32926,7 @@
 }
 },
 "sou_matome:post-306": {
-"number": 306,
+"number": 310,
 "url": "",
 "grammar": [
 "ねばならない"
@@ -32551,7 +32995,7 @@
 }
 },
 "sou_matome:post-307": {
-"number": 307,
+"number": 311,
 "url": "",
 "grammar": [
 "てはならない"
@@ -32627,7 +33071,7 @@
 }
 },
 "sou_matome:post-308": {
-"number": 308,
+"number": 312,
 "url": "",
 "grammar": [
 "てはいられない"
@@ -32696,7 +33140,7 @@
 }
 },
 "sou_matome:post-309": {
-"number": 309,
+"number": 313,
 "url": "",
 "grammar": [
 "てばかりはいられない"
@@ -32761,7 +33205,7 @@
 }
 },
 "sou_matome:post-310": {
-"number": 310,
+"number": 314,
 "url": "",
 "grammar": [
 "敬語"
@@ -32813,7 +33257,7 @@
 }
 },
 "sou_matome:post-311": {
-"number": 311,
+"number": 315,
 "url": "",
 "grammar": [
 "かいがあって",
@@ -32879,7 +33323,7 @@
 }
 },
 "sou_matome:post-312": {
-"number": 312,
+"number": 316,
 "url": "",
 "grammar": [
 "かいもなく",
@@ -32945,7 +33389,7 @@
 }
 },
 "sou_matome:post-313": {
-"number": 313,
+"number": 317,
 "url": "",
 "grammar": [
 "がい"
@@ -33030,7 +33474,7 @@
 }
 },
 "sou_matome:post-314": {
-"number": 314,
+"number": 318,
 "url": "",
 "grammar": [
 "てまで",
@@ -33114,7 +33558,7 @@
 }
 },
 "sou_matome:post-315": {
-"number": 315,
+"number": 319,
 "url": "",
 "grammar": [
 "かける"
@@ -33204,7 +33648,7 @@
 }
 },
 "sou_matome:post-316": {
-"number": 316,
+"number": 320,
 "url": "",
 "grammar": [
 "きる",
@@ -33281,7 +33725,7 @@
 }
 },
 "sou_matome:post-317": {
-"number": 317,
+"number": 321,
 "url": "",
 "grammar": [
 "得る"
@@ -33369,7 +33813,7 @@
 }
 },
 "sou_matome:post-318": {
-"number": 318,
+"number": 322,
 "url": "",
 "grammar": [
 "ぬく"
@@ -33473,7 +33917,7 @@
 }
 },
 "sou_matome:post-319": {
-"number": 319,
+"number": 323,
 "url": "",
 "grammar": [
 "うちに",
@@ -33539,7 +33983,7 @@
 }
 },
 "sou_matome:post-320": {
-"number": 320,
+"number": 324,
 "url": "",
 "grammar": [
 "ないかのうちに"
@@ -33604,7 +34048,7 @@
 }
 },
 "sou_matome:post-321": {
-"number": 321,
+"number": 325,
 "url": "",
 "grammar": [
 "限り",
@@ -33728,7 +34172,7 @@
 }
 },
 "sou_matome:post-322": {
-"number": 322,
+"number": 326,
 "url": "",
 "grammar": [
 "に限り",
@@ -33834,7 +34278,7 @@
 }
 },
 "sou_matome:post-323": {
-"number": 323,
+"number": 327,
 "url": "",
 "grammar": [
 "さえ 〜ば"
@@ -33901,7 +34345,7 @@
 }
 },
 "sou_matome:post-324": {
-"number": 324,
+"number": 328,
 "url": "",
 "grammar": [
 "からこそ",
@@ -33985,7 +34429,7 @@
 }
 },
 "sou_matome:post-325": {
-"number": 325,
+"number": 329,
 "url": "",
 "grammar": [
 "てこそ"
@@ -34059,7 +34503,7 @@
 }
 },
 "sou_matome:post-326": {
-"number": 326,
+"number": 330,
 "url": "",
 "grammar": [
 "ばかりだ",
@@ -34158,7 +34602,7 @@
 }
 },
 "sou_matome:post-327": {
-"number": 327,
+"number": 331,
 "url": "",
 "grammar": [
 "にしたら"
@@ -34232,7 +34676,7 @@
 }
 },
 "sou_matome:post-328": {
-"number": 328,
+"number": 332,
 "url": "",
 "grammar": [
 "としたら",
@@ -34298,7 +34742,7 @@
 }
 },
 "sou_matome:post-329": {
-"number": 329,
+"number": 333,
 "url": "",
 "grammar": [
 "としても",
@@ -34370,7 +34814,7 @@
 }
 },
 "sou_matome:post-330": {
-"number": 330,
+"number": 334,
 "url": "",
 "grammar": [
 "として"
@@ -34442,7 +34886,7 @@
 }
 },
 "sou_matome:post-331": {
-"number": 331,
+"number": 335,
 "url": "",
 "grammar": [
 "とともに"
@@ -34516,7 +34960,7 @@
 }
 },
 "sou_matome:post-332": {
-"number": 332,
+"number": 336,
 "url": "",
 "grammar": [
 "にともなって"
@@ -34590,7 +35034,7 @@
 }
 },
 "sou_matome:post-333": {
-"number": 333,
+"number": 337,
 "url": "",
 "grammar": [
 "につれて"
@@ -34655,7 +35099,7 @@
 }
 },
 "sou_matome:post-334": {
-"number": 334,
+"number": 338,
 "url": "",
 "grammar": [
 "にしたがって"
@@ -34755,7 +35199,7 @@
 }
 },
 "sou_matome:post-335": {
-"number": 335,
+"number": 339,
 "url": "",
 "grammar": [
 "敬語"
@@ -34821,7 +35265,7 @@
 }
 },
 "sou_matome:post-336": {
-"number": 336,
+"number": 340,
 "url": "",
 "grammar": [
 "とおり"
@@ -34911,7 +35355,7 @@
 }
 },
 "sou_matome:post-337": {
-"number": 337,
+"number": 341,
 "url": "",
 "grammar": [
 "まま",
@@ -34977,7 +35421,7 @@
 }
 },
 "sou_matome:post-338": {
-"number": 338,
+"number": 342,
 "url": "",
 "grammar": [
 "ことに",
@@ -35065,7 +35509,7 @@
 }
 },
 "sou_matome:post-339": {
-"number": 339,
+"number": 343,
 "url": "",
 "grammar": [
 "あまり"
@@ -35152,7 +35596,7 @@
 }
 },
 "sou_matome:post-340": {
-"number": 340,
+"number": 344,
 "url": "",
 "grammar": [
 "わけだ"
@@ -35225,7 +35669,7 @@
 }
 },
 "sou_matome:post-341": {
-"number": 341,
+"number": 345,
 "url": "",
 "grammar": [
 "わけではない"
@@ -35298,7 +35742,7 @@
 }
 },
 "sou_matome:post-342": {
-"number": 342,
+"number": 346,
 "url": "",
 "grammar": [
 "わけがない"
@@ -35371,7 +35815,7 @@
 }
 },
 "sou_matome:post-343": {
-"number": 343,
+"number": 347,
 "url": "",
 "grammar": [
 "わけにはいかない"
@@ -35436,7 +35880,7 @@
 }
 },
 "sou_matome:post-344": {
-"number": 344,
+"number": 348,
 "url": "",
 "grammar": [
 "とたん"
@@ -35509,7 +35953,7 @@
 }
 },
 "sou_matome:post-345": {
-"number": 345,
+"number": 349,
 "url": "",
 "grammar": [
 "あげく"
@@ -35598,7 +36042,7 @@
 }
 },
 "sou_matome:post-346": {
-"number": 346,
+"number": 350,
 "url": "",
 "grammar": [
 "た末"
@@ -35663,7 +36107,7 @@
 }
 },
 "sou_matome:post-347": {
-"number": 347,
+"number": 351,
 "url": "",
 "grammar": [
 "かと思うと",
@@ -35729,7 +36173,7 @@
 }
 },
 "sou_matome:post-348": {
-"number": 348,
+"number": 352,
 "url": "",
 "grammar": [
 "ところ",
@@ -35813,7 +36257,7 @@
 }
 },
 "sou_matome:post-349": {
-"number": 349,
+"number": 353,
 "url": "",
 "grammar": [
 "たところ"
@@ -35878,7 +36322,7 @@
 }
 },
 "sou_matome:post-350": {
-"number": 350,
+"number": 354,
 "url": "",
 "grammar": [
 "どころではない"
@@ -35961,7 +36405,7 @@
 }
 },
 "sou_matome:post-351": {
-"number": 351,
+"number": 355,
 "url": "",
 "grammar": [
 "どころか"
@@ -36021,7 +36465,7 @@
 }
 },
 "sou_matome:post-352": {
-"number": 352,
+"number": 356,
 "url": "",
 "grammar": [
 "だらけ"
@@ -36117,7 +36561,7 @@
 }
 },
 "sou_matome:post-353": {
-"number": 353,
+"number": 357,
 "url": "",
 "grammar": [
 "きり",
@@ -36257,7 +36701,7 @@
 }
 },
 "sou_matome:post-354": {
-"number": 354,
+"number": 358,
 "url": "",
 "grammar": [
 "っぱなし"
@@ -36355,7 +36799,7 @@
 }
 },
 "sou_matome:post-355": {
-"number": 355,
+"number": 359,
 "url": "",
 "grammar": [
 "に反して"
@@ -36438,7 +36882,7 @@
 }
 },
 "sou_matome:post-356": {
-"number": 356,
+"number": 360,
 "url": "",
 "grammar": [
 "反面"
@@ -36503,7 +36947,7 @@
 }
 },
 "sou_matome:post-357": {
-"number": 357,
+"number": 361,
 "url": "",
 "grammar": [
 "一方"
@@ -36589,7 +37033,7 @@
 }
 },
 "sou_matome:post-358": {
-"number": 358,
+"number": 362,
 "url": "",
 "grammar": [
 "一方だ"
@@ -36719,7 +37163,7 @@
 }
 },
 "sou_matome:post-359": {
-"number": 359,
+"number": 363,
 "url": "",
 "grammar": [
 "敬語",
@@ -36786,7 +37230,7 @@
 }
 },
 "sou_matome:post-360": {
-"number": 360,
+"number": 364,
 "url": "",
 "grammar": [
 "上に"
@@ -36853,7 +37297,7 @@
 }
 },
 "sou_matome:post-361": {
-"number": 361,
+"number": 365,
 "url": "",
 "grammar": [
 "上で"
@@ -36936,7 +37380,7 @@
 }
 },
 "sou_matome:post-362": {
-"number": 362,
+"number": 366,
 "url": "",
 "grammar": [
 "上は"
@@ -37030,7 +37474,7 @@
 }
 },
 "sou_matome:post-363": {
-"number": 363,
+"number": 367,
 "url": "",
 "grammar": [
 "の上では"
@@ -37119,7 +37563,7 @@
 }
 },
 "sou_matome:post-364": {
-"number": 364,
+"number": 368,
 "url": "",
 "grammar": [
 "向け",
@@ -37207,7 +37651,7 @@
 }
 },
 "sou_matome:post-365": {
-"number": 365,
+"number": 369,
 "url": "",
 "grammar": [
 "次第で",
@@ -37273,7 +37717,7 @@
 }
 },
 "sou_matome:post-366": {
-"number": 366,
+"number": 370,
 "url": "",
 "grammar": [
 "次第"
@@ -37347,7 +37791,7 @@
 }
 },
 "sou_matome:post-367": {
-"number": 367,
+"number": 371,
 "url": "",
 "grammar": [
 "次第だ"
@@ -37412,7 +37856,7 @@
 }
 },
 "sou_matome:post-368": {
-"number": 368,
+"number": 372,
 "url": "",
 "grammar": [
 "にこたえて"
@@ -37506,7 +37950,7 @@
 }
 },
 "sou_matome:post-369": {
-"number": 369,
+"number": 373,
 "url": "",
 "grammar": [
 "に対して"
@@ -37571,7 +38015,7 @@
 }
 },
 "sou_matome:post-370": {
-"number": 370,
+"number": 374,
 "url": "",
 "grammar": [
 "によって",
@@ -37654,7 +38098,7 @@
 }
 },
 "sou_matome:post-371": {
-"number": 371,
+"number": 375,
 "url": "",
 "grammar": [
 "にかかわる"
@@ -37757,7 +38201,7 @@
 }
 },
 "sou_matome:post-372": {
-"number": 372,
+"number": 376,
 "url": "",
 "grammar": [
 "ながら",
@@ -37841,7 +38285,7 @@
 }
 },
 "sou_matome:post-373": {
-"number": 373,
+"number": 377,
 "url": "",
 "grammar": [
 "つつ"
@@ -37971,7 +38415,7 @@
 }
 },
 "sou_matome:post-374": {
-"number": 374,
+"number": 378,
 "url": "",
 "grammar": [
 "つつある"
@@ -38036,7 +38480,7 @@
 }
 },
 "sou_matome:post-375": {
-"number": 375,
+"number": 379,
 "url": "",
 "grammar": [
 "くせに"
@@ -38122,7 +38566,7 @@
 }
 },
 "sou_matome:post-376": {
-"number": 376,
+"number": 380,
 "url": "",
 "grammar": [
 "べきではない",
@@ -38198,7 +38642,7 @@
 }
 },
 "sou_matome:post-377": {
-"number": 377,
+"number": 381,
 "url": "",
 "grammar": [
 "ざるを得ない"
@@ -38274,7 +38718,7 @@
 }
 },
 "sou_matome:post-378": {
-"number": 378,
+"number": 382,
 "url": "",
 "grammar": [
 "ことになっている"
@@ -38339,7 +38783,7 @@
 }
 },
 "sou_matome:post-379": {
-"number": 379,
+"number": 383,
 "url": "",
 "grammar": [
 "にすぎない"
@@ -38439,7 +38883,7 @@
 }
 },
 "sou_matome:post-380": {
-"number": 380,
+"number": 384,
 "url": "",
 "grammar": [
 "にあたって"
@@ -38506,7 +38950,7 @@
 }
 },
 "sou_matome:post-381": {
-"number": 381,
+"number": 385,
 "url": "",
 "grammar": [
 "に沿って"
@@ -38571,7 +39015,7 @@
 }
 },
 "sou_matome:post-382": {
-"number": 382,
+"number": 386,
 "url": "",
 "grammar": [
 "先立って"
@@ -38638,7 +39082,7 @@
 }
 },
 "sou_matome:post-383": {
-"number": 383,
+"number": 387,
 "url": "",
 "grammar": [
 "にわたって"
@@ -38712,7 +39156,7 @@
 }
 },
 "sou_matome:post-384": {
-"number": 384,
+"number": 388,
 "url": "",
 "grammar": [
 "敬語"
@@ -38764,7 +39208,7 @@
 }
 },
 "sou_matome:post-385": {
-"number": 385,
+"number": 389,
 "url": "",
 "grammar": [
 "っこない"
@@ -38833,7 +39277,7 @@
 }
 },
 "sou_matome:post-386": {
-"number": 386,
+"number": 390,
 "url": "",
 "grammar": [
 "かねない"
@@ -38915,7 +39359,7 @@
 }
 },
 "sou_matome:post-387": {
-"number": 387,
+"number": 391,
 "url": "",
 "grammar": [
 "かねる"
@@ -38991,7 +39435,7 @@
 }
 },
 "sou_matome:post-388": {
-"number": 388,
+"number": 392,
 "url": "",
 "grammar": [
 "がたい"
@@ -39089,7 +39533,7 @@
 }
 },
 "sou_matome:post-389": {
-"number": 389,
+"number": 393,
 "url": "",
 "grammar": [
 "ことから"
@@ -39156,7 +39600,7 @@
 }
 },
 "sou_matome:post-390": {
-"number": 390,
+"number": 394,
 "url": "",
 "grammar": [
 "ことだから"
@@ -39221,7 +39665,7 @@
 }
 },
 "sou_matome:post-391": {
-"number": 391,
+"number": 395,
 "url": "",
 "grammar": [
 "ことなく"
@@ -39286,7 +39730,7 @@
 }
 },
 "sou_matome:post-392": {
-"number": 392,
+"number": 396,
 "url": "",
 "grammar": [
 "ないことには"
@@ -39351,7 +39795,7 @@
 }
 },
 "sou_matome:post-393": {
-"number": 393,
+"number": 397,
 "url": "",
 "grammar": [
 "て当然だ"
@@ -39416,7 +39860,7 @@
 }
 },
 "sou_matome:post-394": {
-"number": 394,
+"number": 398,
 "url": "",
 "grammar": [
 "のももっともだ"
@@ -39506,7 +39950,7 @@
 }
 },
 "sou_matome:post-395": {
-"number": 395,
+"number": 399,
 "url": "",
 "grammar": [
 "も同然だ"
@@ -39571,7 +40015,7 @@
 }
 },
 "sou_matome:post-396": {
-"number": 396,
+"number": 400,
 "url": "",
 "grammar": [
 "だけましだ"
@@ -39645,7 +40089,7 @@
 }
 },
 "sou_matome:post-397": {
-"number": 397,
+"number": 401,
 "url": "",
 "grammar": [
 "だけあって",
@@ -39721,7 +40165,7 @@
 }
 },
 "sou_matome:post-398": {
-"number": 398,
+"number": 402,
 "url": "",
 "grammar": [
 "ばかりか",
@@ -39791,7 +40235,7 @@
 }
 },
 "sou_matome:post-399": {
-"number": 399,
+"number": 403,
 "url": "",
 "grammar": [
 "ばかりに"
@@ -39867,7 +40311,7 @@
 }
 },
 "sou_matome:post-400": {
-"number": 400,
+"number": 404,
 "url": "",
 "grammar": [
 "のみならず"
@@ -39952,7 +40396,7 @@
 }
 },
 "sou_matome:post-401": {
-"number": 401,
+"number": 405,
 "url": "",
 "grammar": [
 "ではないか",
@@ -40035,7 +40479,7 @@
 }
 },
 "sou_matome:post-402": {
-"number": 402,
+"number": 406,
 "url": "",
 "grammar": [
 "ようがない"
@@ -40100,7 +40544,7 @@
 }
 },
 "sou_matome:post-403": {
-"number": 403,
+"number": 407,
 "url": "",
 "grammar": [
 "かのようだ"
@@ -40167,7 +40611,7 @@
 }
 },
 "sou_matome:post-404": {
-"number": 404,
+"number": 408,
 "url": "",
 "grammar": [
 "そうにない"
@@ -40250,7 +40694,7 @@
 }
 },
 "sou_matome:post-405": {
-"number": 405,
+"number": 409,
 "url": "",
 "grammar": [
 "に際して"
@@ -40351,7 +40795,7 @@
 }
 },
 "sou_matome:post-406": {
-"number": 406,
+"number": 410,
 "url": "",
 "grammar": [
 "に基づいて"
@@ -40436,7 +40880,7 @@
 }
 },
 "sou_matome:post-407": {
-"number": 407,
+"number": 411,
 "url": "",
 "grammar": [
 "に応じた"
@@ -40523,7 +40967,7 @@
 }
 },
 "sou_matome:post-408": {
-"number": 408,
+"number": 412,
 "url": "",
 "grammar": [
 "のもとで"
@@ -40610,7 +41054,7 @@
 }
 },
 "sou_matome:post-409": {
-"number": 409,
+"number": 413,
 "url": "",
 "grammar": [
 "敬語"
@@ -40662,7 +41106,7 @@
 }
 },
 "sou_matome:post-410": {
-"number": 410,
+"number": 414,
 "url": "",
 "grammar": [
 "て以来",
@@ -40728,7 +41172,7 @@
 }
 },
 "sou_matome:post-411": {
-"number": 411,
+"number": 415,
 "url": "",
 "grammar": [
 "以上"
@@ -40818,7 +41262,7 @@
 }
 },
 "sou_matome:post-412": {
-"number": 412,
+"number": 416,
 "url": "",
 "grammar": [
 "からには"
@@ -40928,7 +41372,7 @@
 }
 },
 "sou_matome:post-413": {
-"number": 413,
+"number": 417,
 "url": "",
 "grammar": [
 "折に"
@@ -40995,7 +41439,7 @@
 }
 },
 "sou_matome:post-414": {
-"number": 414,
+"number": 418,
 "url": "",
 "grammar": [
 "からいうと"
@@ -41077,7 +41521,7 @@
 }
 },
 "sou_matome:post-415": {
-"number": 415,
+"number": 419,
 "url": "",
 "grammar": [
 "からすると"
@@ -41142,7 +41586,7 @@
 }
 },
 "sou_matome:post-416": {
-"number": 416,
+"number": 420,
 "url": "",
 "grammar": [
 "からして"
@@ -41216,7 +41660,7 @@
 }
 },
 "sou_matome:post-417": {
-"number": 417,
+"number": 421,
 "url": "",
 "grammar": [
 "からみると"
@@ -41287,7 +41731,7 @@
 }
 },
 "sou_matome:post-418": {
-"number": 418,
+"number": 422,
 "url": "",
 "grammar": [
 "からといって"
@@ -41352,7 +41796,7 @@
 }
 },
 "sou_matome:post-419": {
-"number": 419,
+"number": 423,
 "url": "",
 "grammar": [
 "てからでないと"
@@ -41417,7 +41861,7 @@
 }
 },
 "sou_matome:post-420": {
-"number": 420,
+"number": 424,
 "url": "",
 "grammar": [
 "にかけて"
@@ -41491,7 +41935,7 @@
 }
 },
 "sou_matome:post-421": {
-"number": 421,
+"number": 425,
 "url": "",
 "grammar": [
 "にかけては"
@@ -41556,7 +42000,7 @@
 }
 },
 "sou_matome:post-422": {
-"number": 422,
+"number": 426,
 "url": "",
 "grammar": [
 "とか"
@@ -41632,7 +42076,7 @@
 }
 },
 "sou_matome:post-423": {
-"number": 423,
+"number": 427,
 "url": "",
 "grammar": [
 "まい"
@@ -41723,7 +42167,7 @@
 }
 },
 "sou_matome:post-424": {
-"number": 424,
+"number": 428,
 "url": "",
 "grammar": [
 "まい",
@@ -41818,7 +42262,7 @@
 }
 },
 "sou_matome:post-425": {
-"number": 425,
+"number": 429,
 "url": "",
 "grammar": [
 "まいか"
@@ -41893,7 +42337,7 @@
 }
 },
 "sou_matome:post-426": {
-"number": 426,
+"number": 430,
 "url": "",
 "grammar": [
 "に決まっている",
@@ -41969,7 +42413,7 @@
 }
 },
 "sou_matome:post-427": {
-"number": 427,
+"number": 431,
 "url": "",
 "grammar": [
 "とは限らない"
@@ -42034,7 +42478,7 @@
 }
 },
 "sou_matome:post-428": {
-"number": 428,
+"number": 432,
 "url": "",
 "grammar": [
 "ほかない",
@@ -42105,7 +42549,7 @@
 }
 },
 "sou_matome:post-429": {
-"number": 429,
+"number": 433,
 "url": "",
 "grammar": [
 "にほかならない"
@@ -42172,7 +42616,7 @@
 }
 },
 "sou_matome:post-430": {
-"number": 430,
+"number": 434,
 "url": "",
 "grammar": [
 "をはじめ",
@@ -42238,7 +42682,7 @@
 }
 },
 "sou_matome:post-431": {
-"number": 431,
+"number": 435,
 "url": "",
 "grammar": [
 "をめぐって"
@@ -42321,7 +42765,7 @@
 }
 },
 "sou_matome:post-432": {
-"number": 432,
+"number": 436,
 "url": "",
 "grammar": [
 "において"
@@ -42404,7 +42848,7 @@
 }
 },
 "sou_matome:post-433": {
-"number": 433,
+"number": 437,
 "url": "",
 "grammar": [
 "にて"
@@ -42487,7 +42931,7 @@
 }
 },
 "sou_matome:post-434": {
-"number": 434,
+"number": 438,
 "url": "",
 "grammar": [
 "敬語",
@@ -42546,7 +42990,7 @@
 }
 },
 "sou_matome:post-435": {
-"number": 435,
+"number": 439,
 "url": "",
 "grammar": [
 "もかまわず"
@@ -42620,7 +43064,7 @@
 }
 },
 "sou_matome:post-436": {
-"number": 436,
+"number": 440,
 "url": "",
 "grammar": [
 "にもかかわらず"
@@ -42687,7 +43131,7 @@
 }
 },
 "sou_matome:post-437": {
-"number": 437,
+"number": 441,
 "url": "",
 "grammar": [
 "にかかわらず",
@@ -42775,7 +43219,7 @@
 }
 },
 "sou_matome:post-438": {
-"number": 438,
+"number": 442,
 "url": "",
 "grammar": [
 "を問わず"
@@ -42885,7 +43329,7 @@
 }
 },
 "sou_matome:post-439": {
-"number": 439,
+"number": 443,
 "url": "",
 "grammar": [
 "やら 〜やら"
@@ -42954,7 +43398,7 @@
 }
 },
 "sou_matome:post-440": {
-"number": 440,
+"number": 444,
 "url": "",
 "grammar": [
 "につけ",
@@ -43038,7 +43482,7 @@
 }
 },
 "sou_matome:post-441": {
-"number": 441,
+"number": 445,
 "url": "",
 "grammar": [
 "にしろ",
@@ -43110,7 +43554,7 @@
 }
 },
 "sou_matome:post-442": {
-"number": 442,
+"number": 446,
 "url": "",
 "grammar": [
 "も〜ば〜も"
@@ -43203,7 +43647,7 @@
 }
 },
 "sou_matome:post-443": {
-"number": 443,
+"number": 447,
 "url": "",
 "grammar": [
 "ものだ"
@@ -43315,7 +43759,7 @@
 }
 },
 "sou_matome:post-444": {
-"number": 444,
+"number": 448,
 "url": "",
 "grammar": [
 "ものではない"
@@ -43399,7 +43843,7 @@
 }
 },
 "sou_matome:post-445": {
-"number": 445,
+"number": 449,
 "url": "",
 "grammar": [
 "というものだ"
@@ -43464,7 +43908,7 @@
 }
 },
 "sou_matome:post-446": {
-"number": 446,
+"number": 450,
 "url": "",
 "grammar": [
 "ものか"
@@ -43565,7 +44009,7 @@
 }
 },
 "sou_matome:post-447": {
-"number": 447,
+"number": 451,
 "url": "",
 "grammar": [
 "を中心に"
@@ -43640,7 +44084,7 @@
 }
 },
 "sou_matome:post-448": {
-"number": 448,
+"number": 452,
 "url": "",
 "grammar": [
 "を込めた"
@@ -43754,7 +44198,7 @@
 }
 },
 "sou_matome:post-449": {
-"number": 449,
+"number": 453,
 "url": "",
 "grammar": [
 "を通じて",
@@ -43827,7 +44271,7 @@
 }
 },
 "sou_matome:post-450": {
-"number": 450,
+"number": 454,
 "url": "",
 "grammar": [
 "を頼りに"
@@ -43892,7 +44336,7 @@
 }
 },
 "sou_matome:post-451": {
-"number": 451,
+"number": 455,
 "url": "",
 "grammar": [
 "おそれがある"
@@ -43977,7 +44421,7 @@
 }
 },
 "sou_matome:post-452": {
-"number": 452,
+"number": 456,
 "url": "",
 "grammar": [
 "ものがある"
@@ -44044,7 +44488,7 @@
 }
 },
 "sou_matome:post-453": {
-"number": 453,
+"number": 457,
 "url": "",
 "grammar": [
 "というものでもない",
@@ -44112,7 +44556,7 @@
 }
 },
 "sou_matome:post-454": {
-"number": 454,
+"number": 458,
 "url": "",
 "grammar": [
 "ないものか"
@@ -44199,7 +44643,7 @@
 }
 },
 "sou_matome:post-455": {
-"number": 455,
+"number": 459,
 "url": "",
 "grammar": [
 "をもとに"
@@ -44282,7 +44726,7 @@
 }
 },
 "sou_matome:post-456": {
-"number": 456,
+"number": 460,
 "url": "",
 "grammar": [
 "につき"
@@ -44358,7 +44802,7 @@
 }
 },
 "sou_matome:post-457": {
-"number": 457,
+"number": 461,
 "url": "",
 "grammar": [
 "をきっかけに",
@@ -44438,7 +44882,7 @@
 }
 },
 "sou_matome:post-458": {
-"number": 458,
+"number": 462,
 "url": "",
 "grammar": [
 "際"
@@ -44542,7 +44986,7 @@
 }
 },
 "sou_matome:post-459": {
-"number": 459,
+"number": 463,
 "url": "",
 "grammar": [
 "敬語",
@@ -44595,7 +45039,7 @@
 }
 },
 "sou_matome:post-460": {
-"number": 460,
+"number": 464,
 "url": "",
 "grammar": [
 "それなのに"
@@ -44663,7 +45107,7 @@
 }
 },
 "sou_matome:post-461": {
-"number": 461,
+"number": 465,
 "url": "",
 "grammar": [
 "それでも"
@@ -44731,7 +45175,7 @@
 }
 },
 "sou_matome:post-462": {
-"number": 462,
+"number": 466,
 "url": "",
 "grammar": [
 "それなら"
@@ -44799,7 +45243,7 @@
 }
 },
 "sou_matome:post-463": {
-"number": 463,
+"number": 467,
 "url": "",
 "grammar": [
 "それで"
@@ -44909,7 +45353,7 @@
 }
 },
 "sou_matome:post-464": {
-"number": 464,
+"number": 468,
 "url": "",
 "grammar": [
 "それが"
@@ -45005,7 +45449,7 @@
 }
 },
 "sou_matome:post-465": {
-"number": 465,
+"number": 469,
 "url": "",
 "grammar": [
 "そこで"
@@ -45085,7 +45529,7 @@
 }
 },
 "sou_matome:post-466": {
-"number": 466,
+"number": 470,
 "url": "",
 "grammar": [
 "そういえば"
@@ -45150,7 +45594,7 @@
 }
 },
 "sou_matome:post-467": {
-"number": 467,
+"number": 471,
 "url": "",
 "grammar": [
 "それはそうと"
@@ -45230,7 +45674,7 @@
 }
 },
 "sou_matome:post-468": {
-"number": 468,
+"number": 472,
 "url": "",
 "grammar": [
 "すなわち"
@@ -45324,7 +45768,7 @@
 }
 },
 "sou_matome:post-469": {
-"number": 469,
+"number": 473,
 "url": "",
 "grammar": [
 "あるいは"
@@ -45406,7 +45850,7 @@
 }
 },
 "sou_matome:post-470": {
-"number": 470,
+"number": 474,
 "url": "",
 "grammar": [
 "だが"
@@ -45482,7 +45926,7 @@
 }
 },
 "sou_matome:post-471": {
-"number": 471,
+"number": 475,
 "url": "",
 "grammar": [
 "だって"
@@ -45586,7 +46030,7 @@
 }
 },
 "sou_matome:post-472": {
-"number": 472,
+"number": 476,
 "url": "",
 "grammar": [
 "ということは"
@@ -45654,7 +46098,7 @@
 }
 },
 "sou_matome:post-473": {
-"number": 473,
+"number": 477,
 "url": "",
 "grammar": [
 "というのは"
@@ -45722,7 +46166,7 @@
 }
 },
 "sou_matome:post-474": {
-"number": 474,
+"number": 478,
 "url": "",
 "grammar": [
 "したがって"
@@ -45792,7 +46236,7 @@
 }
 },
 "sou_matome:post-475": {
-"number": 475,
+"number": 479,
 "url": "",
 "grammar": [
 "ただし",
@@ -45916,7 +46360,7 @@
 }
 },
 "sou_matome:post-476": {
-"number": 476,
+"number": 480,
 "url": "",
 "grammar": [
 "もっとも"
@@ -45996,7 +46440,7 @@
 }
 },
 "sou_matome:post-477": {
-"number": 477,
+"number": 481,
 "url": "",
 "grammar": [
 "なお"
@@ -46070,7 +46514,7 @@
 }
 },
 "sou_matome:post-478": {
-"number": 478,
+"number": 482,
 "url": "",
 "grammar": [
 "さて"
@@ -46144,7 +46588,7 @@
 }
 },
 "sou_matome:post-479": {
-"number": 479,
+"number": 483,
 "url": "",
 "grammar": [
 "すると"
@@ -46235,7 +46679,7 @@
 }
 },
 "sou_matome:post-480": {
-"number": 480,
+"number": 484,
 "url": "",
 "grammar": [
 "要するに"
@@ -46315,7 +46759,7 @@
 }
 },
 "sou_matome:post-481": {
-"number": 481,
+"number": 485,
 "url": "",
 "grammar": [
 "しかも"
@@ -46383,7 +46827,7 @@
 }
 },
 "sou_matome:post-482": {
-"number": 482,
+"number": 486,
 "url": "",
 "grammar": [
 "おまけに"
@@ -46465,7 +46909,7 @@
 }
 },
 "sou_matome:post-483": {
-"number": 483,
+"number": 487,
 "url": "",
 "grammar": [
 "ちなみに"
@@ -46539,7 +46983,7 @@
 }
 },
 "sou_matome:post-484": {
-"number": 484,
+"number": 488,
 "url": "",
 "grammar": [
 "敬語"
@@ -46591,7 +47035,7 @@
 }
 },
 "sou_matome:post-485": {
-"number": 485,
+"number": 489,
 "url": "",
 "grammar": [
 "てこそ"
@@ -46683,7 +47127,7 @@
 }
 },
 "sou_matome:post-486": {
-"number": 486,
+"number": 490,
 "url": "",
 "grammar": [
 "こそあれ"
@@ -46750,7 +47194,7 @@
 }
 },
 "sou_matome:post-487": {
-"number": 487,
+"number": 491,
 "url": "",
 "grammar": [
 "こそすれ"
@@ -46828,7 +47272,7 @@
 }
 },
 "sou_matome:post-488": {
-"number": 488,
+"number": 492,
 "url": "",
 "grammar": [
 "こそ～が",
@@ -46903,7 +47347,7 @@
 }
 },
 "sou_matome:post-489": {
-"number": 489,
+"number": 493,
 "url": "",
 "grammar": [
 "くらいなら"
@@ -46999,7 +47443,7 @@
 }
 },
 "sou_matome:post-490": {
-"number": 490,
+"number": 494,
 "url": "",
 "grammar": [
 "のは"
@@ -47064,7 +47508,7 @@
 }
 },
 "sou_matome:post-491": {
-"number": 491,
+"number": 495,
 "url": "",
 "grammar": [
 "ものとして"
@@ -47133,7 +47577,7 @@
 }
 },
 "sou_matome:post-492": {
-"number": 492,
+"number": 496,
 "url": "",
 "grammar": [
 "ものとする"
@@ -47209,7 +47653,7 @@
 }
 },
 "sou_matome:post-493": {
-"number": 493,
+"number": 497,
 "url": "",
 "grammar": [
 "ことのないよう"
@@ -47274,7 +47718,7 @@
 }
 },
 "sou_matome:post-494": {
-"number": 494,
+"number": 498,
 "url": "",
 "grammar": [
 "ことなしに"
@@ -47341,7 +47785,7 @@
 }
 },
 "sou_matome:post-495": {
-"number": 495,
+"number": 499,
 "url": "",
 "grammar": [
 "ことだから",
@@ -47447,7 +47891,7 @@
 }
 },
 "sou_matome:post-496": {
-"number": 496,
+"number": 500,
 "url": "",
 "grammar": [
 "ことにする",
@@ -47522,7 +47966,7 @@
 }
 },
 "sou_matome:post-497": {
-"number": 497,
+"number": 501,
 "url": "",
 "grammar": [
 "とされている"
@@ -47587,7 +48031,7 @@
 }
 },
 "sou_matome:post-498": {
-"number": 498,
+"number": 502,
 "url": "",
 "grammar": [
 "られる"
@@ -47685,7 +48129,7 @@
 }
 },
 "sou_matome:post-499": {
-"number": 499,
+"number": 503,
 "url": "",
 "grammar": [
 "させられる"
@@ -47768,7 +48212,7 @@
 }
 },
 "sou_matome:post-500": {
-"number": 500,
+"number": 504,
 "url": "",
 "grammar": [
 "に言わせると"
@@ -47844,7 +48288,7 @@
 }
 },
 "sou_matome:post-501": {
-"number": 501,
+"number": 505,
 "url": "",
 "grammar": [
 "とみえて",
@@ -47910,7 +48354,7 @@
 }
 },
 "sou_matome:post-502": {
-"number": 502,
+"number": 506,
 "url": "",
 "grammar": [
 "とみられる"
@@ -47975,7 +48419,7 @@
 }
 },
 "sou_matome:post-503": {
-"number": 503,
+"number": 507,
 "url": "",
 "grammar": [
 "とみると"
@@ -48047,7 +48491,7 @@
 }
 },
 "sou_matome:post-504": {
-"number": 504,
+"number": 508,
 "url": "",
 "grammar": [
 "とすれば",
@@ -48116,7 +48560,7 @@
 }
 },
 "sou_matome:post-505": {
-"number": 505,
+"number": 509,
 "url": "",
 "grammar": [
 "ところを"
@@ -48181,7 +48625,7 @@
 }
 },
 "sou_matome:post-506": {
-"number": 506,
+"number": 510,
 "url": "",
 "grammar": [
 "というところだ",
@@ -48256,7 +48700,7 @@
 }
 },
 "sou_matome:post-507": {
-"number": 507,
+"number": 511,
 "url": "",
 "grammar": [
 "たところで"
@@ -48350,7 +48794,7 @@
 }
 },
 "sou_matome:post-508": {
-"number": 508,
+"number": 512,
 "url": "",
 "grammar": [
 "としたって",
@@ -48416,7 +48860,7 @@
 }
 },
 "sou_matome:post-509": {
-"number": 509,
+"number": 513,
 "url": "",
 "grammar": [
 "敬語",
@@ -48558,7 +49002,7 @@
 }
 },
 "sou_matome:post-510": {
-"number": 510,
+"number": 514,
 "url": "",
 "grammar": [
 "なり 〜なり",
@@ -48669,7 +49113,7 @@
 }
 },
 "sou_matome:post-511": {
-"number": 511,
+"number": 515,
 "url": "",
 "grammar": [
 "なりに"
@@ -48770,7 +49214,7 @@
 }
 },
 "sou_matome:post-512": {
-"number": 512,
+"number": 516,
 "url": "",
 "grammar": [
 "なり"
@@ -48835,7 +49279,7 @@
 }
 },
 "sou_matome:post-513": {
-"number": 513,
+"number": 517,
 "url": "",
 "grammar": [
 "であれ"
@@ -48924,7 +49368,7 @@
 }
 },
 "sou_matome:post-514": {
-"number": 514,
+"number": 518,
 "url": "",
 "grammar": [
 "ようが"
@@ -49023,7 +49467,7 @@
 }
 },
 "sou_matome:post-515": {
-"number": 515,
+"number": 519,
 "url": "",
 "grammar": [
 "ようが",
@@ -49127,7 +49571,7 @@
 }
 },
 "sou_matome:post-516": {
-"number": 516,
+"number": 520,
 "url": "",
 "grammar": [
 "というか"
@@ -49194,7 +49638,7 @@
 }
 },
 "sou_matome:post-517": {
-"number": 517,
+"number": 521,
 "url": "",
 "grammar": [
 "まいが"
@@ -49271,7 +49715,7 @@
 }
 },
 "sou_matome:post-518": {
-"number": 518,
+"number": 522,
 "url": "",
 "grammar": [
 "まいか"
@@ -49346,7 +49790,7 @@
 }
 },
 "sou_matome:post-519": {
-"number": 519,
+"number": 523,
 "url": "",
 "grammar": [
 "にせよ",
@@ -49451,7 +49895,7 @@
 }
 },
 "sou_matome:post-520": {
-"number": 520,
+"number": 524,
 "url": "",
 "grammar": [
 "だの"
@@ -49540,7 +49984,7 @@
 }
 },
 "sou_matome:post-521": {
-"number": 521,
+"number": 525,
 "url": "",
 "grammar": [
 "といい〜といい"
@@ -49605,7 +50049,7 @@
 }
 },
 "sou_matome:post-522": {
-"number": 522,
+"number": 526,
 "url": "",
 "grammar": [
 "も〜ば〜も"
@@ -49672,7 +50116,7 @@
 }
 },
 "sou_matome:post-523": {
-"number": 523,
+"number": 527,
 "url": "",
 "grammar": [
 "といわず"
@@ -49744,7 +50188,7 @@
 }
 },
 "sou_matome:post-524": {
-"number": 524,
+"number": 528,
 "url": "",
 "grammar": [
 "ては"
@@ -49813,7 +50257,7 @@
 }
 },
 "sou_matome:post-525": {
-"number": 525,
+"number": 529,
 "url": "",
 "grammar": [
 "ては"
@@ -49887,7 +50331,7 @@
 }
 },
 "sou_matome:post-526": {
-"number": 526,
+"number": 530,
 "url": "",
 "grammar": [
 "ては 〜ては",
@@ -49955,7 +50399,7 @@
 }
 },
 "sou_matome:post-527": {
-"number": 527,
+"number": 531,
 "url": "",
 "grammar": [
 "つ〜つ"
@@ -50029,7 +50473,7 @@
 }
 },
 "sou_matome:post-528": {
-"number": 528,
+"number": 532,
 "url": "",
 "grammar": [
 "ともつかない"
@@ -50114,7 +50558,7 @@
 }
 },
 "sou_matome:post-529": {
-"number": 529,
+"number": 533,
 "url": "",
 "grammar": [
 "たら〜で"
@@ -50196,7 +50640,7 @@
 }
 },
 "sou_matome:post-530": {
-"number": 530,
+"number": 534,
 "url": "",
 "grammar": [
 "のやら"
@@ -50287,7 +50731,7 @@
 }
 },
 "sou_matome:post-531": {
-"number": 531,
+"number": 535,
 "url": "",
 "grammar": [
 "のやら"
@@ -50381,7 +50825,7 @@
 }
 },
 "sou_matome:post-532": {
-"number": 532,
+"number": 536,
 "url": "",
 "grammar": [
 "敬語",
@@ -50535,7 +50979,7 @@
 }
 },
 "sou_matome:post-533": {
-"number": 533,
+"number": 537,
 "url": "",
 "grammar": [
 "までだ",
@@ -50617,7 +51061,7 @@
 }
 },
 "sou_matome:post-534": {
-"number": 534,
+"number": 538,
 "url": "",
 "grammar": [
 "ないまでも",
@@ -50716,7 +51160,7 @@
 }
 },
 "sou_matome:post-535": {
-"number": 535,
+"number": 539,
 "url": "",
 "grammar": [
 "までもない"
@@ -50788,7 +51232,7 @@
 }
 },
 "sou_matome:post-536": {
-"number": 536,
+"number": 540,
 "url": "",
 "grammar": [
 "限りだ"
@@ -50879,7 +51323,7 @@
 }
 },
 "sou_matome:post-537": {
-"number": 537,
+"number": 541,
 "url": "",
 "grammar": [
 "を限りに",
@@ -51001,7 +51445,7 @@
 }
 },
 "sou_matome:post-538": {
-"number": 538,
+"number": 542,
 "url": "",
 "grammar": [
 "に限る"
@@ -51084,7 +51528,7 @@
 }
 },
 "sou_matome:post-539": {
-"number": 539,
+"number": 543,
 "url": "",
 "grammar": [
 "に限ったことではない"
@@ -51160,7 +51604,7 @@
 }
 },
 "sou_matome:post-540": {
-"number": 540,
+"number": 544,
 "url": "",
 "grammar": [
 "とは"
@@ -51256,7 +51700,7 @@
 }
 },
 "sou_matome:post-541": {
-"number": 541,
+"number": 545,
 "url": "",
 "grammar": [
 "とはいえ"
@@ -51323,7 +51767,7 @@
 }
 },
 "sou_matome:post-542": {
-"number": 542,
+"number": 546,
 "url": "",
 "grammar": [
 "といえども"
@@ -51431,7 +51875,7 @@
 }
 },
 "sou_matome:post-543": {
-"number": 543,
+"number": 547,
 "url": "",
 "grammar": [
 "との",
@@ -51516,7 +51960,7 @@
 }
 },
 "sou_matome:post-544": {
-"number": 544,
+"number": 548,
 "url": "",
 "grammar": [
 "を皮切りに"
@@ -51583,7 +52027,7 @@
 }
 },
 "sou_matome:post-545": {
-"number": 545,
+"number": 549,
 "url": "",
 "grammar": [
 "をもって"
@@ -51744,7 +52188,7 @@
 }
 },
 "sou_matome:post-546": {
-"number": 546,
+"number": 550,
 "url": "",
 "grammar": [
 "というもの",
@@ -51839,7 +52283,7 @@
 }
 },
 "sou_matome:post-547": {
-"number": 547,
+"number": 551,
 "url": "",
 "grammar": [
 "やいなや",
@@ -51914,7 +52358,7 @@
 }
 },
 "sou_matome:post-548": {
-"number": 548,
+"number": 552,
 "url": "",
 "grammar": [
 "が早いか"
@@ -51979,7 +52423,7 @@
 }
 },
 "sou_matome:post-549": {
-"number": 549,
+"number": 553,
 "url": "",
 "grammar": [
 "たが最後"
@@ -52046,7 +52490,7 @@
 }
 },
 "sou_matome:post-550": {
-"number": 550,
+"number": 554,
 "url": "",
 "grammar": [
 "かと思いきや"
@@ -52111,7 +52555,7 @@
 }
 },
 "sou_matome:post-551": {
-"number": 551,
+"number": 555,
 "url": "",
 "grammar": [
 "そばから"
@@ -52189,7 +52633,7 @@
 }
 },
 "sou_matome:post-552": {
-"number": 552,
+"number": 556,
 "url": "",
 "grammar": [
 "かたわら"
@@ -52281,7 +52725,7 @@
 }
 },
 "sou_matome:post-553": {
-"number": 553,
+"number": 557,
 "url": "",
 "grammar": [
 "がてら"
@@ -52364,7 +52808,7 @@
 }
 },
 "sou_matome:post-554": {
-"number": 554,
+"number": 558,
 "url": "",
 "grammar": [
 "かたがた"
@@ -52453,7 +52897,7 @@
 }
 },
 "sou_matome:post-555": {
-"number": 555,
+"number": 559,
 "url": "",
 "grammar": [
 "敬語",
@@ -52536,7 +52980,7 @@
 }
 },
 "sou_matome:post-556": {
-"number": 556,
+"number": 560,
 "url": "",
 "grammar": [
 "なくして"
@@ -52619,7 +53063,7 @@
 }
 },
 "sou_matome:post-557": {
-"number": 557,
+"number": 561,
 "url": "",
 "grammar": [
 "なしに",
@@ -52695,7 +53139,7 @@
 }
 },
 "sou_matome:post-558": {
-"number": 558,
+"number": 562,
 "url": "",
 "grammar": [
 "ともなく"
@@ -52798,7 +53242,7 @@
 }
 },
 "sou_matome:post-559": {
-"number": 559,
+"number": 563,
 "url": "",
 "grammar": [
 "ものを"
@@ -52883,7 +53327,7 @@
 }
 },
 "sou_matome:post-560": {
-"number": 560,
+"number": 564,
 "url": "",
 "grammar": [
 "すら",
@@ -52960,7 +53404,7 @@
 }
 },
 "sou_matome:post-561": {
-"number": 561,
+"number": 565,
 "url": "",
 "grammar": [
 "にして"
@@ -53034,7 +53478,7 @@
 }
 },
 "sou_matome:post-562": {
-"number": 562,
+"number": 566,
 "url": "",
 "grammar": [
 "ともあろう",
@@ -53133,7 +53577,7 @@
 }
 },
 "sou_matome:post-563": {
-"number": 563,
+"number": 567,
 "url": "",
 "grammar": [
 "ともなると",
@@ -53241,7 +53685,7 @@
 }
 },
 "sou_matome:post-564": {
-"number": 564,
+"number": 568,
 "url": "",
 "grammar": [
 "ずくめ"
@@ -53361,7 +53805,7 @@
 }
 },
 "sou_matome:post-565": {
-"number": 565,
+"number": 569,
 "url": "",
 "grammar": [
 "まみれ"
@@ -53455,7 +53899,7 @@
 }
 },
 "sou_matome:post-566": {
-"number": 566,
+"number": 570,
 "url": "",
 "grammar": [
 "ぐるみ"
@@ -53554,7 +53998,7 @@
 }
 },
 "sou_matome:post-567": {
-"number": 567,
+"number": 571,
 "url": "",
 "grammar": [
 "並み"
@@ -53657,7 +54101,7 @@
 }
 },
 "sou_matome:post-568": {
-"number": 568,
+"number": 572,
 "url": "",
 "grammar": [
 "とあって"
@@ -53733,7 +54177,7 @@
 }
 },
 "sou_matome:post-569": {
-"number": 569,
+"number": 573,
 "url": "",
 "grammar": [
 "とあれば"
@@ -53809,7 +54253,7 @@
 }
 },
 "sou_matome:post-570": {
-"number": 570,
+"number": 574,
 "url": "",
 "grammar": [
 "にあって",
@@ -53877,7 +54321,7 @@
 }
 },
 "sou_matome:post-571": {
-"number": 571,
+"number": 575,
 "url": "",
 "grammar": [
 "あっての"
@@ -53942,7 +54386,7 @@
 }
 },
 "sou_matome:post-572": {
-"number": 572,
+"number": 576,
 "url": "",
 "grammar": [
 "からする",
@@ -54029,7 +54473,7 @@
 }
 },
 "sou_matome:post-573": {
-"number": 573,
+"number": 577,
 "url": "",
 "grammar": [
 "たりとも"
@@ -54127,7 +54571,7 @@
 }
 },
 "sou_matome:post-574": {
-"number": 574,
+"number": 578,
 "url": "",
 "grammar": [
 "なりとも"
@@ -54209,7 +54653,7 @@
 }
 },
 "sou_matome:post-575": {
-"number": 575,
+"number": 579,
 "url": "",
 "grammar": [
 "ならでは"
@@ -54314,7 +54758,7 @@
 }
 },
 "sou_matome:post-576": {
-"number": 576,
+"number": 580,
 "url": "",
 "grammar": [
 "なくはない",
@@ -54400,7 +54844,7 @@
 }
 },
 "sou_matome:post-577": {
-"number": 577,
+"number": 581,
 "url": "",
 "grammar": [
 "ないでもない"
@@ -54476,7 +54920,7 @@
 }
 },
 "sou_matome:post-578": {
-"number": 578,
+"number": 582,
 "url": "",
 "grammar": [
 "とは比べものにならない"
@@ -54541,7 +54985,7 @@
 }
 },
 "sou_matome:post-579": {
-"number": 579,
+"number": 583,
 "url": "",
 "grammar": [
 "ないものか"
@@ -54608,7 +55052,7 @@
 }
 },
 "sou_matome:post-580": {
-"number": 580,
+"number": 584,
 "url": "",
 "grammar": [
 "ずにすむ"
@@ -54684,7 +55128,7 @@
 }
 },
 "sou_matome:post-581": {
-"number": 581,
+"number": 585,
 "url": "",
 "grammar": [
 "ずにはすまない"
@@ -54762,7 +55206,7 @@
 }
 },
 "sou_matome:post-582": {
-"number": 582,
+"number": 586,
 "url": "",
 "grammar": [
 "では済まされない"
@@ -54838,7 +55282,7 @@
 }
 },
 "sou_matome:post-583": {
-"number": 583,
+"number": 587,
 "url": "",
 "grammar": [
 "ずにはおかない",
@@ -54917,7 +55361,7 @@
 }
 },
 "sou_matome:post-584": {
-"number": 584,
+"number": 588,
 "url": "",
 "grammar": [
 "そうにない"
@@ -54982,7 +55426,7 @@
 }
 },
 "sou_matome:post-585": {
-"number": 585,
+"number": 589,
 "url": "",
 "grammar": [
 "ようがない"
@@ -55063,7 +55507,7 @@
 }
 },
 "sou_matome:post-586": {
-"number": 586,
+"number": 590,
 "url": "",
 "grammar": [
 "よう"
@@ -55165,7 +55609,7 @@
 }
 },
 "sou_matome:post-587": {
-"number": 587,
+"number": 591,
 "url": "",
 "grammar": [
 "ようにも"
@@ -55288,7 +55732,7 @@
 }
 },
 "sou_matome:post-588": {
-"number": 588,
+"number": 592,
 "url": "",
 "grammar": [
 "ときたら"
@@ -55362,7 +55806,7 @@
 }
 },
 "sou_matome:post-589": {
-"number": 589,
+"number": 593,
 "url": "",
 "grammar": [
 "ときている",
@@ -55430,7 +55874,7 @@
 }
 },
 "sou_matome:post-590": {
-"number": 590,
+"number": 594,
 "url": "",
 "grammar": [
 "ごとき",
@@ -55520,7 +55964,7 @@
 }
 },
 "sou_matome:post-591": {
-"number": 591,
+"number": 595,
 "url": "",
 "grammar": [
 "ごとき"
@@ -55598,7 +56042,7 @@
 }
 },
 "sou_matome:post-592": {
-"number": 592,
+"number": 596,
 "url": "",
 "grammar": [
 "に至る",
@@ -55673,7 +56117,7 @@
 }
 },
 "sou_matome:post-593": {
-"number": 593,
+"number": 597,
 "url": "",
 "grammar": [
 "に至るまで"
@@ -55749,7 +56193,7 @@
 }
 },
 "sou_matome:post-594": {
-"number": 594,
+"number": 598,
 "url": "",
 "grammar": [
 "いかんでは",
@@ -55821,7 +56265,7 @@
 }
 },
 "sou_matome:post-595": {
-"number": 595,
+"number": 599,
 "url": "",
 "grammar": [
 "いかんにかかわらず",
@@ -55898,7 +56342,7 @@
 }
 },
 "sou_matome:post-596": {
-"number": 596,
+"number": 600,
 "url": "",
 "grammar": [
 "によらず"
@@ -55970,7 +56414,7 @@
 }
 },
 "sou_matome:post-597": {
-"number": 597,
+"number": 601,
 "url": "",
 "grammar": [
 "にとどまらず"
@@ -56046,7 +56490,7 @@
 }
 },
 "sou_matome:post-598": {
-"number": 598,
+"number": 602,
 "url": "",
 "grammar": [
 "とあいまって"
@@ -56122,7 +56566,7 @@
 }
 },
 "sou_matome:post-599": {
-"number": 599,
+"number": 603,
 "url": "",
 "grammar": [
 "べく"
@@ -56191,7 +56635,7 @@
 }
 },
 "sou_matome:post-600": {
-"number": 600,
+"number": 604,
 "url": "",
 "grammar": [
 "べくもない"
@@ -56260,7 +56704,7 @@
 }
 },
 "sou_matome:post-601": {
-"number": 601,
+"number": 605,
 "url": "",
 "grammar": [
 "べからず"
@@ -56364,7 +56808,7 @@
 }
 },
 "sou_matome:post-602": {
-"number": 602,
+"number": 606,
 "url": "",
 "grammar": [
 "べからざる"
@@ -56431,7 +56875,7 @@
 }
 },
 "sou_matome:post-603": {
-"number": 603,
+"number": 607,
 "url": "",
 "grammar": [
 "ゆえに",
@@ -56581,7 +57025,7 @@
 }
 },
 "sou_matome:post-604": {
-"number": 604,
+"number": 608,
 "url": "",
 "grammar": [
 "に先駆け"
@@ -56646,7 +57090,7 @@
 }
 },
 "sou_matome:post-605": {
-"number": 605,
+"number": 609,
 "url": "",
 "grammar": [
 "にもまして"
@@ -56740,7 +57184,7 @@
 }
 },
 "sou_matome:post-606": {
-"number": 606,
+"number": 610,
 "url": "",
 "grammar": [
 "にひきかえ"
@@ -56805,7 +57249,7 @@
 }
 },
 "sou_matome:post-607": {
-"number": 607,
+"number": 611,
 "url": "",
 "grammar": [
 "に即して"
@@ -56896,7 +57340,7 @@
 }
 },
 "sou_matome:post-608": {
-"number": 608,
+"number": 612,
 "url": "",
 "grammar": [
 "つもりで",
@@ -56978,7 +57422,7 @@
 }
 },
 "sou_matome:post-609": {
-"number": 609,
+"number": 613,
 "url": "",
 "grammar": [
 "ままに"
@@ -57059,7 +57503,7 @@
 }
 },
 "sou_matome:post-610": {
-"number": 610,
+"number": 614,
 "url": "",
 "grammar": [
 "ずとも"
@@ -57121,7 +57565,7 @@
 }
 },
 "sou_matome:post-611": {
-"number": 611,
+"number": 615,
 "url": "",
 "grammar": [
 "ずじまい"
@@ -57219,7 +57663,7 @@
 }
 },
 "sou_matome:post-612": {
-"number": 612,
+"number": 616,
 "url": "",
 "grammar": [
 "ながらに",
@@ -57312,7 +57756,7 @@
 }
 },
 "sou_matome:post-613": {
-"number": 613,
+"number": 617,
 "url": "",
 "grammar": [
 "ながらも",
@@ -57406,7 +57850,7 @@
 }
 },
 "sou_matome:post-614": {
-"number": 614,
+"number": 618,
 "url": "",
 "grammar": [
 "もさることながら"
@@ -57473,7 +57917,7 @@
 }
 },
 "sou_matome:post-615": {
-"number": 615,
+"number": 619,
 "url": "",
 "grammar": [
 "手前"
@@ -57540,7 +57984,7 @@
 }
 },
 "sou_matome:post-616": {
-"number": 616,
+"number": 620,
 "url": "",
 "grammar": [
 "ゆえに"
@@ -57636,7 +58080,7 @@
 }
 },
 "sou_matome:post-617": {
-"number": 617,
+"number": 621,
 "url": "",
 "grammar": [
 "んがために"
@@ -57714,7 +58158,7 @@
 }
 },
 "sou_matome:post-618": {
-"number": 618,
+"number": 622,
 "url": "",
 "grammar": [
 "んばかりに"
@@ -57801,7 +58245,7 @@
 }
 },
 "sou_matome:post-619": {
-"number": 619,
+"number": 623,
 "url": "",
 "grammar": [
 "とばかりに",
@@ -57910,7 +58354,7 @@
 }
 },
 "sou_matome:post-620": {
-"number": 620,
+"number": 624,
 "url": "",
 "grammar": [
 "をおいて",
@@ -57976,7 +58420,7 @@
 }
 },
 "sou_matome:post-621": {
-"number": 621,
+"number": 625,
 "url": "",
 "grammar": [
 "をよそに"
@@ -58065,7 +58509,7 @@
 }
 },
 "sou_matome:post-622": {
-"number": 622,
+"number": 626,
 "url": "",
 "grammar": [
 "を経て"
@@ -58146,7 +58590,7 @@
 }
 },
 "sou_matome:post-623": {
-"number": 623,
+"number": 627,
 "url": "",
 "grammar": [
 "をかねて"
@@ -58213,7 +58657,7 @@
 }
 },
 "sou_matome:post-624": {
-"number": 624,
+"number": 628,
 "url": "",
 "grammar": [
 "を踏まえて"
@@ -58304,7 +58748,7 @@
 }
 },
 "sou_matome:post-625": {
-"number": 625,
+"number": 629,
 "url": "",
 "grammar": [
 "をぜんていに"
@@ -58373,7 +58817,7 @@
 }
 },
 "sou_matome:post-626": {
-"number": 626,
+"number": 630,
 "url": "",
 "grammar": [
 "を境に"
@@ -58438,7 +58882,7 @@
 }
 },
 "sou_matome:post-627": {
-"number": 627,
+"number": 631,
 "url": "",
 "grammar": [
 "折に"
@@ -58505,7 +58949,7 @@
 }
 },
 "sou_matome:post-628": {
-"number": 628,
+"number": 632,
 "url": "",
 "grammar": [
 "を機に"
@@ -58570,7 +59014,7 @@
 }
 },
 "sou_matome:post-629": {
-"number": 629,
+"number": 633,
 "url": "",
 "grammar": [
 "および",
@@ -58702,7 +59146,7 @@
 }
 },
 "sou_matome:post-630": {
-"number": 630,
+"number": 634,
 "url": "",
 "grammar": [
 "に"
@@ -58767,7 +59211,7 @@
 }
 },
 "sou_matome:post-631": {
-"number": 631,
+"number": 635,
 "url": "",
 "grammar": [
 "にて"
@@ -58895,7 +59339,7 @@
 }
 },
 "sou_matome:post-632": {
-"number": 632,
+"number": 636,
 "url": "",
 "grammar": [
 "や"
@@ -58987,7 +59431,7 @@
 }
 },
 "sou_matome:post-633": {
-"number": 633,
+"number": 637,
 "url": "",
 "grammar": [
 "という"
@@ -59084,7 +59528,7 @@
 }
 },
 "sou_matome:post-634": {
-"number": 634,
+"number": 638,
 "url": "",
 "grammar": [
 "にして"
@@ -59158,7 +59602,7 @@
 }
 },
 "sou_matome:post-635": {
-"number": 635,
+"number": 639,
 "url": "",
 "grammar": [
 "もしない"
@@ -59250,7 +59694,7 @@
 }
 },
 "sou_matome:post-636": {
-"number": 636,
+"number": 640,
 "url": "",
 "grammar": [
 "だに"
@@ -59326,7 +59770,7 @@
 }
 },
 "sou_matome:post-637": {
-"number": 637,
+"number": 641,
 "url": "",
 "grammar": [
 "こととて"
@@ -59397,7 +59841,7 @@
 }
 },
 "sou_matome:post-638": {
-"number": 638,
+"number": 642,
 "url": "",
 "grammar": [
 "めく"
@@ -59486,7 +59930,7 @@
 }
 },
 "sou_matome:post-639": {
-"number": 639,
+"number": 643,
 "url": "",
 "grammar": [
 "びる"
@@ -59583,7 +60027,7 @@
 }
 },
 "sou_matome:post-640": {
-"number": 640,
+"number": 644,
 "url": "",
 "grammar": [
 "ぶる"
@@ -59677,7 +60121,7 @@
 }
 },
 "sou_matome:post-641": {
-"number": 641,
+"number": 645,
 "url": "",
 "grammar": [
 "ぶり",
@@ -59776,7 +60220,7 @@
 }
 },
 "sou_matome:post-642": {
-"number": 642,
+"number": 646,
 "url": "",
 "grammar": [
 "にたえる"
@@ -59874,7 +60318,7 @@
 }
 },
 "sou_matome:post-643": {
-"number": 643,
+"number": 647,
 "url": "",
 "grammar": [
 "にたえない"
@@ -59959,7 +60403,7 @@
 }
 },
 "sou_matome:post-644": {
-"number": 644,
+"number": 648,
 "url": "",
 "grammar": [
 "に足る"
@@ -60046,7 +60490,7 @@
 }
 },
 "sou_matome:post-645": {
-"number": 645,
+"number": 649,
 "url": "",
 "grammar": [
 "に足りない",
@@ -60151,7 +60595,7 @@
 }
 },
 "sou_matome:post-646": {
-"number": 646,
+"number": 650,
 "url": "",
 "grammar": [
 "てみせる"
@@ -60216,7 +60660,7 @@
 }
 },
 "sou_matome:post-647": {
-"number": 647,
+"number": 651,
 "url": "",
 "grammar": [
 "くもなんともない",
@@ -60313,7 +60757,7 @@
 }
 },
 "sou_matome:post-648": {
-"number": 648,
+"number": 652,
 "url": "",
 "grammar": [
 "といったらない",
@@ -60410,7 +60854,7 @@
 }
 },
 "sou_matome:post-649": {
-"number": 649,
+"number": 653,
 "url": "",
 "grammar": [
 "やしない"
@@ -60495,7 +60939,7 @@
 }
 },
 "sou_matome:post-650": {
-"number": 650,
+"number": 654,
 "url": "",
 "grammar": [
 "ざる"
@@ -60560,7 +61004,7 @@
 }
 },
 "sou_matome:post-651": {
-"number": 651,
+"number": 655,
 "url": "",
 "grammar": [
 "ざるを得ない"
@@ -60629,7 +61073,7 @@
 }
 },
 "sou_matome:post-652": {
-"number": 652,
+"number": 656,
 "url": "",
 "grammar": [
 "には及ばない"
@@ -60743,7 +61187,7 @@
 }
 },
 "sou_matome:post-653": {
-"number": 653,
+"number": 657,
 "url": "",
 "grammar": [
 "には及ばない"
@@ -60838,7 +61282,7 @@
 }
 },
 "sou_matome:post-654": {
-"number": 654,
+"number": 658,
 "url": "",
 "grammar": [
 "はさておき"
@@ -60912,7 +61356,7 @@
 }
 },
 "sou_matome:post-655": {
-"number": 655,
+"number": 659,
 "url": "",
 "grammar": [
 "であれ"
@@ -60999,7 +61443,7 @@
 }
 },
 "sou_matome:post-656": {
-"number": 656,
+"number": 660,
 "url": "",
 "grammar": [
 "はおろか"
@@ -61082,7 +61526,7 @@
 }
 },
 "sou_matome:post-657": {
-"number": 657,
+"number": 661,
 "url": "",
 "grammar": [
 "ならいざしらず",
@@ -61150,7 +61594,7 @@
 }
 },
 "sou_matome:post-658": {
-"number": 658,
+"number": 662,
 "url": "",
 "grammar": [
 "にはあたらない",
@@ -61236,7 +61680,7 @@
 }
 },
 "sou_matome:post-659": {
-"number": 659,
+"number": 663,
 "url": "",
 "grammar": [
 "にかたくない"
@@ -61319,7 +61763,7 @@
 }
 },
 "sou_matome:post-660": {
-"number": 660,
+"number": 664,
 "url": "",
 "grammar": [
 "てやまない"
@@ -61404,7 +61848,7 @@
 }
 },
 "sou_matome:post-661": {
-"number": 661,
+"number": 665,
 "url": "",
 "grammar": [
 "でなくてなんだろう"
@@ -61478,7 +61922,7 @@
 }
 },
 "sou_matome:post-662": {
-"number": 662,
+"number": 666,
 "url": "",
 "grammar": [
 "ても差し支えない"
@@ -61570,7 +62014,7 @@
 }
 },
 "sou_matome:post-663": {
-"number": 663,
+"number": 667,
 "url": "",
 "grammar": [
 "に越したことはない"
@@ -61701,7 +62145,7 @@
 }
 },
 "sou_matome:post-664": {
-"number": 664,
+"number": 668,
 "url": "",
 "grammar": [
 "たらきりがない"
@@ -61805,7 +62249,7 @@
 }
 },
 "sou_matome:post-665": {
-"number": 665,
+"number": 669,
 "url": "",
 "grammar": [
 "を禁じ得ない"
@@ -61892,7 +62336,7 @@
 }
 },
 "sou_matome:post-666": {
-"number": 666,
+"number": 670,
 "url": "",
 "grammar": [
 "を余儀なくされる"
@@ -61959,7 +62403,7 @@
 }
 },
 "sou_matome:post-667": {
-"number": 667,
+"number": 671,
 "url": "",
 "grammar": [
 "きらいがある"
@@ -62063,7 +62507,7 @@
 }
 },
 "sou_matome:post-668": {
-"number": 668,
+"number": 672,
 "url": "",
 "grammar": [
 "始末だ"
@@ -62155,7 +62599,7 @@
 }
 },
 "sou_matome:post-669": {
-"number": 669,
+"number": 673,
 "url": "",
 "grammar": [
 "極まる"
@@ -62272,7 +62716,7 @@
 }
 },
 "sou_matome:post-670": {
-"number": 670,
+"number": 674,
 "url": "",
 "grammar": [
 "極まる"
@@ -62348,7 +62792,7 @@
 }
 },
 "sou_matome:post-671": {
-"number": 671,
+"number": 675,
 "url": "",
 "grammar": [
 "の極み"
@@ -62444,7 +62888,7 @@
 }
 },
 "sou_matome:post-672": {
-"number": 672,
+"number": 676,
 "url": "",
 "grammar": [
 "の至り"
@@ -62535,7 +62979,7 @@
 }
 },
 "sou_matome:post-673": {
-"number": 673,
+"number": 677,
 "url": "",
 "grammar": [
 "かれ"
@@ -62616,7 +63060,7 @@
 }
 },
 "sou_matome:post-674": {
-"number": 674,
+"number": 678,
 "url": "",
 "grammar": [
 "につけ〜につけ"
@@ -62683,7 +63127,7 @@
 }
 },
 "sou_matome:post-675": {
-"number": 675,
+"number": 679,
 "url": "",
 "grammar": [
 "をものともせず"
@@ -62775,7 +63219,7 @@
 }
 },
 "sou_matome:post-676": {
-"number": 676,
+"number": 680,
 "url": "",
 "grammar": [
 "じゃあるまいし",
@@ -62843,7 +63287,7 @@
 }
 },
 "sou_matome:post-677": {
-"number": 677,
+"number": 681,
 "url": "",
 "grammar": [
 "あるまじき"

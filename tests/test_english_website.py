@@ -17,6 +17,16 @@ from bugd.website import build_site, point_page, prose
 from bugd.keymap import primary_key
 
 
+@pytest.fixture
+def no_layouts(monkeypatch):
+    """The records of the test stand for a source whose entries are not laid out."""
+    from bugd import source_layout
+    source_layout._page_of_record.cache_clear()
+    monkeypatch.setattr(source_layout, '_layouts', {})
+    yield
+    source_layout._page_of_record.cache_clear()
+
+
 def corpus():
     point = GrammarPoint(source='kurabete', source_id='1', row_uid='kurabete:1', expression='ながら',
                          meaning='二つの動作を同時に行う。', explanation='同じ人の動作に使う。',
@@ -75,7 +85,7 @@ def test_bilingual_prose_and_ruby_survive_unified_round_trip():
     assert projected.examples == point.examples
 
 
-def test_site_and_dictionary_share_stable_links_and_full_examples(tmp_path):
+def test_site_and_dictionary_share_stable_links_and_full_examples(tmp_path, no_layouts):
     data = corpus()
     result = build_site(data, tmp_path, translations=translations(data))
     assert result['editions'] == 2
@@ -108,7 +118,7 @@ def test_website_keeps_every_sense_instead_of_the_popup_limit():
     assert all(f'独立の用法{i}。' in page for i in range(7))
 
 
-def test_alias_links_open_all_explanations_without_an_extra_click(tmp_path):
+def test_alias_links_open_all_explanations_without_an_extra_click(tmp_path, no_layouts):
     data = corpus()
     alias = GrammarPoint('folded', 'alias', '〜ながら', provenance={'aliasOf': 'ながら'})
     data['entries'].append(entry_to_json(MergedEntry('〜ながら', contributions=[alias])))
@@ -121,7 +131,7 @@ def test_alias_links_open_all_explanations_without_an_extra_click(tmp_path):
     assert data['entries'][1]['contributions'][0]['meaning'] is None
 
 
-def test_library_lists_each_grammar_point_once_with_its_spellings(tmp_path):
+def test_library_lists_each_grammar_point_once_with_its_spellings(tmp_path, no_layouts):
     data = corpus()
     for form, source in (('〜ながら', 'folded'), ('乍ら', 'declared')):
         alias = GrammarPoint(source, form, form, provenance={'aliasOf': 'ながら'})
@@ -302,17 +312,17 @@ def test_a_lesson_is_one_explanation_on_the_grammar_it_explains():
     from bugd.website import grouped_entries, main_entries, point_page, source_entries
     record = lambda form, uid: {'source': 'yokubi', 'source_id': f'lesson-36:{form}', 'row_uid': uid,  # noqa: E731
                                 'explanation': 'old', 'examples': []}
-    other = {'source': 'donna_toki', 'source_id': '1', 'row_uid': 'donna_toki:1', 'explanation': 'other', 'examples': []}
+    other = {'source': 'ninjal_bunkei', 'source_id': '1', 'row_uid': 'ninjal_bunkei:1', 'explanation': 'other', 'examples': []}
     corpus = {'entries': [{'expression': form, 'contributions': points} for form, points in [
         ('や', [record('や', 'yokubi:53')]), ('とか', [record('とか', 'yokubi:54')]), ('い', [other, record('い', 'yokubi:7')])]]}
     laid = one_card_per_lesson(corpus)
     groups = grouped_entries(laid)
     rows = source_entries(groups, main_entries(groups), {'yokubi': 'Yokubi'})['yokubi']
     assert [(row['n'], row['u'], [place[0] for place in row['g']]) for row in rows] == [(36, 'yokubi:lesson-36', ['や', 'とか'])]
-    assert [point['source'] for point in groups['い']['contributions']] == ['donna_toki']
+    assert [point['source'] for point in groups['い']['contributions']] == ['ninjal_bunkei']
     page = point_page(groups['や'], {'yokubi': 'Yokubi'}, groups['や'], english=False)
     assert page.count('data-source-row=') == 1 and page.index('スプーン') < page.index('サンドイッチ')
-    books = ('quartet:', 'tobira:', 'minna_shokyu:', 'minna_chukyu:', 'dojg:', 'nihongo_no_mori:', 'shin_kanzen:', 'try_jlpt:', 'sou_matome:', 'genki:', 'hjgp_en:')   # these have no site; three pages of others are no longer on theirs
+    books = ('quartet:', 'tobira:', 'minna_shokyu:', 'minna_chukyu:', 'dojg:', 'nihongo_no_mori:', 'shin_kanzen:', 'try_jlpt:', 'sou_matome:', 'genki:', 'hjgp_en:', 'donna_toki:', 'kurabete:', 'kurabete_joshi:')   # these have no site; three pages of others are no longer on theirs
     addresses = [layout['url'] for key, layout in layouts().items() if layout['url'] and not key.startswith(books)]
     assert len(set(addresses)) == len(addresses) >= sum(not key.startswith(books) for key in layouts()) - 3
     # A form left with no explanation would break its published page.
@@ -469,13 +479,13 @@ def test_an_edewakaru_post_is_one_explanation_and_its_spellings_keep_it():
     url = 'https://www.edewakaru.com/archives/27189434.html'   # 〜に至る
     record = lambda form, uid: {'source': 'edewakaru', 'source_id': form, 'row_uid': uid, 'reading': 'にいたる',  # noqa: E731
                                 'explanation': 'old', 'examples': [], 'provenance': {'producerLinks': [url]}}
-    other = {'source': 'donna_toki', 'source_id': '1', 'row_uid': 'donna_toki:1', 'explanation': 'other', 'examples': []}
+    other = {'source': 'ninjal_bunkei', 'source_id': '1', 'row_uid': 'ninjal_bunkei:1', 'explanation': 'other', 'examples': []}
     corpus = {'entries': [{'expression': 'に至る', 'contributions': [record('に至る', 'edewakaru:1'), record('に至る', 'edewakaru:2')]},
                           {'expression': 'にいたる', 'contributions': [record('にいたる', 'edewakaru:3')]},
                           {'expression': 'ない', 'contributions': [other, record('ない', 'edewakaru:4')]}]}
     laid = one_card_per_lesson(corpus, spanish=True)
     shown = {entry['expression']: [point['row_uid'] for point in entry['contributions']] for entry in laid['entries']}
-    assert shown == {'に至る': ['edewakaru:post-27189434'], 'にいたる': ['edewakaru:post-27189434'], 'ない': ['donna_toki:1']}
+    assert shown == {'に至る': ['edewakaru:post-27189434'], 'にいたる': ['edewakaru:post-27189434'], 'ない': ['ninjal_bunkei:1']}
     assert laid['entries'][0]['contributions'][0]['reading'] == 'にいたる'
     group = grouped_entries(laid)['に至る']
     page = point_page(group, {'edewakaru': '絵でわかる日本語'}, group, english=False, spanish=True)
@@ -508,8 +518,9 @@ def test_standard_sections_have_one_name_and_look():
     assert 'class="layout-heading is-standard"' in blocks_html([{'h': 'Significado'}], 'es')
     assert 'class="layout-heading"' in blocks_html([{'h': 'Dónde se colocan'}], 'es')
     names = {}
-    for layout in layouts().values():
-        if 'blocks' not in layout['source'] or layout.get('language') != 'ja':
+    for key, layout in layouts().items():
+        # 対比 there is a meaning of は, the contrast, not a section that compares patterns.
+        if 'blocks' not in layout['source'] or layout.get('language') != 'ja' or key == 'nihongo_net:post-7878':
             continue
         for kind in ('h', 'sub'):
             ours, theirs = ([block[kind] for block in layout[version]['blocks'] if kind in block] for version in ('source', 'es'))

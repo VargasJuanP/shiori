@@ -31,9 +31,10 @@ OUTPUT = ROOT / "src" / "bugd" / "source_layouts" / "sou_matome.json"
 def build() -> dict:
     entries = json.loads((DATA / "sou_matome_entries.json").read_text(encoding="utf-8"))
     grammar = read_table("sou_matome_grammar.txt", ":")
-    return {f"sou_matome:post-{entry['number']}": {
+    # `number` is the place in the books; `id` names the entry for good, so that nothing saved under it moves.
+    return {f"sou_matome:post-{entry.get('id', entry['number'])}": {
         "number": entry["number"], "url": "",
-        "grammar": [name for name in grammar[str(entry["number"])].strip().split(" | ") if name],
+        "grammar": [name for name in grammar[str(entry.get("id", entry["number"]))].strip().split(" | ") if name],
         "language": "ja", "level": entry["level"], "source": entry["source"], "es": entry["es"]} for entry in entries}
 
 

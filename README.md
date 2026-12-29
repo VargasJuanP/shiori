@@ -56,7 +56,7 @@ Every grammar point shows a compact card with progressive disclosure — click t
 | NINJAL | 日本語文型データベース | JA | National Institute for Japanese Language and Linguistics grammar pattern database |
 | 日本語NET | JLPT文法解説まとめ | JA | JLPT grammar explanations from nihongokyoshi-net.com |
 | 絵でわかる | 絵でわかる日本語 | JA | Japanese grammar explained through illustrations |
-| Donna Toki | どんなときどう使う 日本語表現文型辞典 | EN/JA | "When and How to Use" expression pattern dictionary |
+| Donna Toki | どんなときどう使う 日本語表現文型辞典 | EN/JA | "When and How to Use" expression pattern dictionary; 633 entries with 2,725 examples on the website |
 | 日本語教師 | 毎日のんびり日本語教師 | JA/ZH | Grammar explanations for Japanese teachers |
 | Bunpro | Bunpro Grammar Reference | EN | SRS-based grammar reference |
 | IMABI | IMABI | EN | Comprehensive Japanese grammar lessons (modern + classical) |
@@ -68,8 +68,9 @@ Every grammar point shows a compact card with progressive disclosure — click t
 | くらべてわかる 助詞辞典 | くらべてわかる てにをは日本語助詞辞典 | JA | 112 particle & affix entries with 機能/公式 rules, ○/× contrasts and 授業用例文集 (Jリサーチ出版, 2024) |
 | 新完全マスター | 新完全マスター 文法 N4–N1 | JA | 614 entries with 2,566 examples from the four grammar books. **Website only**: it is not in the dictionaries |
 | TRY! | TRY! 日本語能力試験 文法から伸ばす日本語 N5–N1 | JA | 534 entries with 2,490 examples from the five books. **Website only**: it is not in the dictionaries |
-| 日本語総まとめ | 日本語総まとめ 文法 N5–N1 | JA | 677 entries with 1,860 examples from the five books. **Website only**: it is not in the dictionaries |
+| 日本語総まとめ | 日本語総まとめ 文法 N5–N1 | JA | 681 entries with 1,875 examples from the five books. **Website only**: it is not in the dictionaries |
 | GENKI | GENKI I and II, third edition | EN | 204 entries with 648 examples from the grammar sections and expression notes of the 23 lessons. **Website only**: it is not in the dictionaries |
+| Tae Kim | Tae Kim's Guide to Learning Japanese | EN | The 56 lessons of the grammar guide with their vocabulary and 974 examples (CC BY-NC-SA 3.0 US). **Website only**: it is not in the dictionaries |
 
 ### What makes this different from installing them separately?
 

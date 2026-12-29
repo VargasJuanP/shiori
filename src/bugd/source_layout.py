@@ -9,7 +9,8 @@ them after it. `source_layouts.json` (Yokubi, `scripts/layout_yokubi.py`) and th
 `scripts/layout_dojg.py`; All About Particles, `scripts/layout_all_about_particles.py`; 日本語の森,
 `scripts/layout_nihongo_no_mori.py`; 新完全マスター, `scripts/layout_shin_kanzen.py`; TRY!,
 `scripts/layout_try_jlpt.py`; 日本語総まとめ, `scripts/layout_sou_matome.py`; GENKI, `scripts/layout_genki.py`;
-日本語文型辞典, `scripts/layout_hjgp.py`) hold, for
+日本語文型辞典, `scripts/layout_hjgp.py`; どんなときどう使う, `scripts/layout_donna_toki.py`; くらべてわかる,
+`scripts/layout_kurabete.py`, `scripts/layout_kurabete_joshi.py`; Tae Kim's guide, `scripts/layout_tae_kim.py`) hold, for
 the lessons or posts they cover, the source's own sequence of blocks:
 
 * `source`: the original text, block by block, with nothing moved or reworded (furigana
@@ -90,19 +91,21 @@ STANDARD_HEADINGS = {
     "中級以上の人へ": "Para quienes tienen nivel intermedio o superior", "N１を受ける人へ": "Para quienes se presentan al N1",
     "本文": "En el texto", "文型": "Cómo se forma", "Ref.": "Referencia",
     "備考": "Notas", "英訳": "Traducción al inglés", "JLPT レベル": "Nivel del JLPT", "類似文型": "Estructuras parecidas",
-    "類似表現": "Expresiones parecidas", "誤用例": "Usos incorrectos",
+    "類似表現": "Expresiones parecidas", "誤用例": "Usos incorrectos", "対比": "Comparación", "基本の形": "Cómo se forma",
+    "くらべてみよう": "Comparemos", "考えよう": "Pensemos", "公式": "Regla", "授業用例文": "Ejemplos para la clase",
     "解説": "Explicación", "関連文法": "Gramática relacionada", "関連": "Gramática relacionada", "似ている文法": "Gramática parecida",
     "似ている文型": "Estructuras parecidas", "注意点": "Atención", "豆知識": "Dato curioso",
     "Structure": "Cómo se forma", "Details": "Detalles", "About": "Explicación", "Caution": "Atención", "Fun Fact": "Dato curioso",
     "Synonyms": "Sinónimos", "Antonyms": "Antónimos", "Related": "Gramática relacionada", "Miscellaneous": "Otras relaciones",
     "Examples": "Ejemplos", "Standard": "Estándar", "Polite": "Cortés",
     "Notes": "Notas", "Exercises": "Ejercicios", "Keys": "Respuestas", "Example Sentences": "Ejemplos", "More Examples": "Más ejemplos",
+    "Vocabulary": "Vocabulario", "Summary": "Resumen", "Note": "Nota", "Exceptions": "Excepciones",
     "Usage": "Cómo se forma", "Description": "Explicación", "Relation": "Gramática relacionada",
     "Key Sentences": "Oraciones clave", "Formation": "Cómo se forma", "Related Expressions": "Expresiones relacionadas",
 }
 _SAME_HEADING = {"余裕があるひとへ": "余裕のある人へ", "余裕がある人へ": "余裕のある人へ", "中級レベル〜上級レベルの人へ": "中級〜上級レベルの人へ",
                  "中級レベル以上の人へ": "中級以上の人へ", "類字文型": "類似文型", "Fun-fact": "Fun Fact", "Fun fact": "Fun Fact"}
-_HEADING = re.compile(r"^[【［\[]?(.+?)[】］\]]?(\s*[①-⑳😀-🙏]*|\s*[1-3１-３])[】］\]]?$")
+_HEADING = re.compile(r"^[【［\[]?(.+?)[】］\]]?(\s*[①-⑳😀-🙏]*|\s*[1-9１-９][0-9]?(?:[，～][1-9])*)[】］\]]?$")
 
 
 def standard_heading(text: str) -> str | None:
@@ -145,10 +148,11 @@ NEW_GRAMMAR = ("くは", "の次に", "なん〜か", "って感じ", "弱", "�
                "てい", "もらってあげる", "もらってくれる",
                "なり（断定）", "たり（断定）", "たり（完了）", "つ（完了）", "ぬ（完了）", "ており", "お〜にあがる",
                "それに対して", "その反面", "そうはいっても", "さりとて", "このように", "こうして", "それゆえ", "丁寧形",
-               "こそあれ", "とみると")
+               "こそあれ", "とみると", "を〜として",
+               "約", "といっしょに", "の近くに", "のそばに", "た瞬間", "とは言えない")
 #: Sources that only the website shows: they have layouts and no records, so the dictionaries do not carry them.
 WEBSITE_ONLY = {"shin_kanzen": "新完全マスター 文法", "try_jlpt": "TRY! 日本語能力試験", "sou_matome": "日本語総まとめ 文法",
-                "genki": "GENKI 初級日本語"}
+                "genki": "GENKI 初級日本語", "tae_kim": "Tae Kim's Guide to Learning Japanese"}
 #: Pages of 毎日のんびり日本語教師 that the site replaced with another one on the same grammar.
 REPLACED_POSTS = {"3500": "13910", "3650": "13921"}
 #: Old copies of an IMABI lesson that the site still serves, and the lesson.
@@ -274,7 +278,8 @@ def one_card_per_lesson(corpus: dict, *, spanish: bool = False, english: bool = 
 
 #: Sources whose records number the rows of a deck or the headings of a book; the layouts say which entry each one is.
 NUMBERED = ("aiueo", "quartet", "tobira", "minna_shokyu", "minna_chukyu", "dojg", "all_about_particles", "nihongo_no_mori",
-            "shin_kanzen", "try_jlpt", "sou_matome", "genki", "hjgp_en")
+            "shin_kanzen", "try_jlpt", "sou_matome", "genki", "hjgp_en", "donna_toki", "kurabete",
+            "kurabete_joshi", "tae_kim")
 
 
 def _post(point: dict) -> str:
@@ -443,8 +448,11 @@ def references_apart(blocks: list[dict], *, spanish: bool) -> list[dict]:
             out.append({"see": _once(links)})
     for block in blocks:
         (kind, value), = block.items()
-        if kind == "see":
-            add(value)
+        if kind == "see":   # a block of its own is about the whole entry, not about the example above it
+            if out and "see" in out[-1]:
+                out[-1] = {"see": _once(out[-1]["see"] + value)}
+            else:
+                out.append({"see": _once(value)})
         elif kind == "p":
             text, links = without_references(value, spanish=spanish)
             if text:
@@ -514,6 +522,8 @@ def is_relations(items: list[str]) -> bool:
     return bool(items) and all(_COMPARED.fullmatch(item) for item in items)
 
 
+#: Whether a sentence is right (○), wrong (×) or doubtful (△), written where others have their number.
+_JUDGED = re.compile("[(（]?[○◯◎×△？！][)）]?")
 _SPEAKER = re.compile(r"^[A-Z]\d?[:：]")
 
 
@@ -633,10 +643,13 @@ def blocks_html(blocks: list[dict], lang: str, lesson: Callable[[int | str], str
                     f'<p class="example-english" lang="{lang}">{tag.strip()}</p>' if tag else "")
                 more = f'<p class="example-see">{see(item["see"])}</p>' if item.get("see") else ""
                 group = f' <span class="example-group">{html.escape(item["group"])}</span>' if item.get("group") else ""
-                number = f'<span class="example-number">{html.escape(item["n"])}{group}</span>' if item.get("n") else ""
+                name = html.escape(item.get("n") or "")
+                if _JUDGED.fullmatch(name):
+                    name = f'<span class="example-mark">{name}</span>'
+                number = f'<span class="example-number">{name}{group}</span>' if name else ""
                 items.append(f"<li>{number}{japanese}{translation}{more}</li>")
             words = len(value) > 2 and all(
-                "tr" in item and len(plain_text(item.get("ja", "")) or " " * 99) <= 12 and "\n" not in item["ja"] + item["tr"] for item in value)
+                "tr" in item and not item.get("n") and len(plain_text(item.get("ja", "")) or " " * 99) <= 12 and "\n" not in item["ja"] + item["tr"] for item in value)
             shape = " word-examples word-groups" if word_group(value) else " word-examples" if words else ""
             parts.append(f'<ul class="inline-examples{shape}">{"".join(items)}</ul>')
         elif kind == "table" and is_series_table(value):

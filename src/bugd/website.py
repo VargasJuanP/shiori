@@ -471,7 +471,7 @@ def spanish_homepage(records: list[dict], labels: dict, example_count: int, *, t
     count = f"{len(records):,}"
     hero = f'''<section class="hero hero-plain wrap"><div class="hero-copy"><h2>Acerca de Shiori</h2>
 <p class="hero-description">Shiori reúne en una página, para cada punto gramatical, las explicaciones y los ejemplos de {len(labels)} fuentes de gramática japonesa. En esta edición el texto de las fuentes está traducido al español; las explicaciones escritas en japonés se mantienen en japonés y el original sigue a mano.</p>
-<p class="hero-credit">Basado en Bee’s Ultimate Grammar Dictionary, de bee-san. Cada explicación pertenece a la fuente que la acompaña.</p>
+<p class="hero-credit">Basado en Bee’s Ultimate Grammar Dictionary, de bee-san. Cada explicación pertenece a la fuente que la acompaña. La guía de gramática japonesa de Tae Kim (<a href="https://guidetojapanese.org/learn/grammar">guidetojapanese.org</a>) se comparte con licencia <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/us/">CC BY-NC-SA 3.0 US</a>; aquí lleva furigana y traducción al español, con la misma licencia.</p>
 <a class="primary" href="../#library">Ir a la biblioteca <span aria-hidden="true">→</span></a>
 <div class="hero-stats"><div><strong>{count}</strong><span>entradas gramaticales</span></div><div><strong>{len(labels)}</strong><span>fuentes</span></div><div><strong>{example_count:,}</strong><span>ejemplos</span></div></div></div></section>'''
     body = f'''<section class="library wrap" id="library"><div class="section-heading"><h1>Biblioteca de gramática</h1><p>Busca por forma, lectura o significado. Para filtrar por nivel, fuente o estudio, usa ★ Mis filtros.</p></div>

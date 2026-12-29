@@ -1,0 +1,635 @@
+# The library entries each entry of どんなときどう使う 日本語表現文型辞典 explains (reviewed 2026-12-28); `-` for the tables at the end of the book.
+# entry: grammar | grammar < its records in data/sources/donna_toki  # its title
+1:間 < donna_toki:1  # あいだ
+2:間に < donna_toki:2  # あいだに
+3:あげく < donna_toki:4  # あげく
+4:あげる < donna_toki:5 donna_toki:221 donna_toki:969  # あげる
+5:あっての < donna_toki:9  # あっての
+6:あとで < donna_toki:10 donna_toki:11  # あとで
+7:あまり < donna_toki:12  # あまり
+8:あまりの < donna_toki:13  # あまりの～に
+9:いかんで < donna_toki:14 donna_toki:15 donna_toki:18 donna_toki:19  # いかんで
+10:いかんでは < donna_toki:16 donna_toki:20  # いかんでは
+11:いかんにかかわらず < donna_toki:17  # いかんにかかわらず
+12:いかんによらず < donna_toki:21  # いかんによらず
+13:以上 < donna_toki:23  # いじょう（は）
+14:一方 < donna_toki:31  # いっぽう（で）
+15:一方だ < donna_toki:32  # いっぽうだ
+16:上 < donna_toki:35  # うえ（に）
+17:上で < donna_toki:36  # うえで〈事後〉
+18:上で < donna_toki:37  # うえで〈目的〉
+19:上は < donna_toki:39  # うえは
+20:うちに < donna_toki:40  # うちに〈時間幅〉
+21:うちに < donna_toki:41 donna_toki:609  # うちに〈事前〉
+22:得る < donna_toki:42 donna_toki:43 donna_toki:44  # うる
+23:お < donna_toki:45 donna_toki:173  # お～・ご～
+24:おかげで < donna_toki:51 donna_toki:52  # おかげで
+25:お...くださる < donna_toki:53  # お～ください
+26:お...する < donna_toki:46 donna_toki:55  # お～する
+27:おそれがある < donna_toki:56  # おそれがある
+28:お〜だ < donna_toki:57  # お～だ
+29:お...になる < donna_toki:58  # お～になる
+30:折に < donna_toki:59 donna_toki:60  # おり（に）
+31:終わる < donna_toki:62  # おわる
+32:が < donna_toki:63  # が〈逆接〉
+33:が < donna_toki:64  # が〈前置き・和らげ〉
+34:かいがある < donna_toki:65 donna_toki:66 donna_toki:68  # かいがあって
+35:いちばん < donna_toki:30 donna_toki:67  # がいちばん
+36:限り < donna_toki:74  # かぎり（は）〈条件の範囲〉
+37:限り < donna_toki:75  # かぎり〈限界〉
+38:限りだ < donna_toki:78  # かぎりだ
+39:限りでは < donna_toki:79  # かぎりでは
+40:かける < donna_toki:82 donna_toki:84  # かける
+41:がする < donna_toki:86  # がする
+42:がたい < donna_toki:87  # がたい
+43:かたがた < donna_toki:88  # かたがた
+44:だけに < donna_toki:90  # が～だけに
+45:かたわら < donna_toki:91  # かたわら
+46:がち < donna_toki:92  # がち
+47:がてら < donna_toki:93  # がてら
+48:かと思うと < donna_toki:94 donna_toki:95 donna_toki:97 donna_toki:542  # （か）とおもうと
+49:かとおもうほど < donna_toki:96  # かとおもうほど
+50:ないかのうちに < donna_toki:98 donna_toki:99 donna_toki:612  # か～ないかのうちに
+51:かねない < donna_toki:100  # かねない
+52:かねる < donna_toki:101  # かねる
+53:かのようだ < donna_toki:102 donna_toki:103 donna_toki:104  # かのように
+54:が早いか < donna_toki:105 donna_toki:882  # がはやいか
+55:がほしい < donna_toki:106  # がほしい
+56:かもしれない < donna_toki:108  # かもしれない
+57:から < donna_toki:109  # から〈原因・理由〉
+58:から < donna_toki:110  # から〈原因〉
+59:からある < donna_toki:111 donna_toki:112 donna_toki:121 donna_toki:129  # からある
+60:からいうと < donna_toki:113 donna_toki:114 donna_toki:115 donna_toki:116  # からいうと
+61:からこそ < donna_toki:117  # からこそ
+62:からして < donna_toki:118  # からして
+63:からすると < donna_toki:119 donna_toki:120 donna_toki:122 donna_toki:123  # からすると
+64:からといって < donna_toki:124 donna_toki:126  # からといって
+65:にかけて < donna_toki:127  # から～にかけて
+66:からには < donna_toki:128  # からには
+67:がる < donna_toki:130  # がる
+68:かわりに < donna_toki:133  # かわりに〈代償〉
+69:かわりに < donna_toki:134  # かわりに〈代理〉
+70:気味 < donna_toki:139  # ぎみ
+71:きらいがある < donna_toki:140  # きらいがある
+72:きり < donna_toki:141 donna_toki:142  # きり
+73:きる < donna_toki:143  # きる
+74:きれる < donna_toki:144 donna_toki:145  # きれる
+75:極まる < donna_toki:146 donna_toki:147  # きわまる
+76:くする < donna_toki:151 donna_toki:736  # くする
+77:くせに < donna_toki:152 donna_toki:153  # くせに
+78:くなる < donna_toki:157 donna_toki:682 donna_toki:761  # くなる
+79:くらい < donna_toki:158 donna_toki:160  # くらい〈程度〉
+80:くらい < donna_toki:159  # くらい〈軽視〉
+81:くらいなら < donna_toki:161 donna_toki:162  # くらいなら
+82:くらい～はない < donna_toki:163  # くらい～はない
+83:くれる < donna_toki:156 donna_toki:165  # くれる
+84:げ < donna_toki:168  # げ
+85:けど < donna_toki:170 donna_toki:171  # けれど（も）〈逆接〉
+86:けど < donna_toki:172  # けれど（も）〈前置き・和らげ〉
+87:こそ < donna_toki:177  # こそ
+88:こと < donna_toki:181  # こと
+89:ことか < donna_toki:182  # ことか
+90:ことがある < donna_toki:183 donna_toki:613  # ことがある
+91:ことができる < donna_toki:184 donna_toki:427  # ことができる
+92:ことから < donna_toki:185 donna_toki:554  # ことから
+93:ごとき < donna_toki:186 donna_toki:189  # ごとき
+94:ごとき < donna_toki:187 donna_toki:188  # ごとく
+95:ことだ < donna_toki:190  # ことだ〈感慨〉
+96:ことだ < donna_toki:191  # ことだ〈助言・忠告〉
+97:ことだし < donna_toki:194  # ことだし
+98:ことだろう < donna_toki:195  # ことだろう
+99:こととて < donna_toki:196  # こととて
+100:ことになると < donna_toki:198  # こととなると
+101:ことなく < donna_toki:199  # ことなく
+102:ことに < donna_toki:201  # ことに（は）
+103:ことにする < donna_toki:202 donna_toki:614  # ことにする
+104:ことになっている < donna_toki:197 donna_toki:203  # ことになっている
+105:ことになる < donna_toki:204 donna_toki:615  # ことになる〈決定〉
+106:ことになる < donna_toki:205  # ことになる〈結局〉
+107:ことは < donna_toki:207  # ことは～が
+108:ことはない < donna_toki:208  # ことはない
+109:際 < donna_toki:212 donna_toki:213  # さい（に）
+110:最中に < donna_toki:215 donna_toki:216  # さいちゅう（に）
+111:さえ < donna_toki:217 donna_toki:442  # さえ
+112:さえ 〜ば < donna_toki:218  # さえ～ば
+113:させてください < donna_toki:223  # させてください
+114:させてくれませんか < donna_toki:224  # させてくれませんか
+115:させてもらえませんか < donna_toki:222 donna_toki:225  # させてもらえませんか
+116:させられる < donna_toki:226  # させられる
+117:させる < donna_toki:227  # させる〈強制の使役〉
+118:させる < donna_toki:228  # させる〈誘発の使役〉
+119:させる < donna_toki:229  # させる〈許可・恩恵の使役〉
+120:させる < donna_toki:230  # させる〈責任の使役〉
+121:させる < donna_toki:231  # させる〈他動詞化の使役〉
+122:ざるを得ない < donna_toki:234  # ざるをえない
+123:し < donna_toki:235  # し
+124:しかない < donna_toki:237  # しかない
+125:次第 < donna_toki:238  # しだい
+126:次第だ < donna_toki:239 donna_toki:240  # しだいだ
+127:次第で < donna_toki:241 donna_toki:242  # しだいで
+128:次第では < donna_toki:243  # しだいでは
+129:始末だ < donna_toki:253  # しまつだ
+130:命令形 < donna_toki:259  # しろ〈命令〉
+131:命令形 < donna_toki:262  # しろ〈命令〉と（言う）
+132:た末 < donna_toki:264  # すえ（に）
+133:すぎる < donna_toki:266  # すぎる
+134:ずくめ < donna_toki:267  # ずくめ
+135:ずじまい < donna_toki:268  # ずじまい
+136:ずに < donna_toki:269  # ずに
+137:ずにはいられない < donna_toki:270 donna_toki:271  # ずにはいられない
+138:ずにはおかない < donna_toki:272 donna_toki:627  # ずにはおかない〈自発的作用〉
+139:ずにはおかない < donna_toki:273  # ずにはおかない〈必ずする〉
+140:ずにはすまない < donna_toki:274 donna_toki:628  # ずにはすまない
+141:すら < donna_toki:275 donna_toki:451  # すら〈強調〉
+142:せいで < donna_toki:278 donna_toki:279  # せいで
+143:そうだ < donna_toki:285  # そうだ〈伝聞〉
+144:そうだ < donna_toki:286 donna_toki:289 donna_toki:290  # そうだ〈様子〉
+145:そうだ < donna_toki:287  # そうだ〈直前〉
+146:そうだ < donna_toki:288  # そうだ〈予想・判断〉
+147:そばから < donna_toki:294  # そばから
+148:たい < donna_toki:296  # たい
+149:たいものだ < donna_toki:299 donna_toki:300 donna_toki:301 donna_toki:302  # たいものだ〈願望〉
+150:だけ < donna_toki:307  # だけ
+151:だけあって < donna_toki:308 donna_toki:309 donna_toki:314  # だけあって
+152:だけに < donna_toki:311  # だけに〈ふさわしく〉
+153:だけに < donna_toki:312  # だけに〈反予想〉
+154:だけの < donna_toki:313  # だけの
+155:だけまし < donna_toki:315 donna_toki:890  # だけまし
+156:たことがある < donna_toki:316  # たことがある〈経験〉
+157:たことがある < donna_toki:317  # たことがある〈過去の特別なこと〉
+158:出す < donna_toki:318  # だす
+159:だけでなく < donna_toki:310 donna_toki:319 donna_toki:322 donna_toki:861 donna_toki:862  # ただ～だけでなく
+160:ただ〜のみ < donna_toki:320 donna_toki:321 donna_toki:816  # ただ～のみ
+161:たって < donna_toki:323  # たって
+162:たとえ < donna_toki:325  # たとえ～ても
+163:たところ | たところが < donna_toki:326 donna_toki:551  # たところ
+164:たところで < donna_toki:328  # たところで
+165:とたん < donna_toki:329 donna_toki:577  # たとたん（に）
+166:だに < donna_toki:331  # だに
+167:たばかり < donna_toki:332 donna_toki:832  # たばかりだ
+168:たびに < donna_toki:333  # たび（に）
+169:ほうがいい < donna_toki:334 donna_toki:632 donna_toki:871  # たほうがいい
+170:ため < donna_toki:335  # ため（に）〈目的〉
+171:ため < donna_toki:336  # ため（に）〈恩恵〉
+172:ため < donna_toki:337  # ため（に）〈原因〉
+173:たら < donna_toki:338  # たら〈その後で〉
+174:たら < donna_toki:339  # たら〈条件〉
+175:たら < donna_toki:341  # たら～（のに）
+176:たらいい < donna_toki:342  # たらいい〈勧め〉
+177:たらいい < donna_toki:343  # たらいい〈希望〉
+178:たらいいですか < donna_toki:345  # たらいいですか
+179:だらけ < donna_toki:346  # だらけ
+180:たが最後 < donna_toki:85 donna_toki:305 donna_toki:347  # たらさいご
+181:たら < donna_toki:330 donna_toki:349 donna_toki:350 donna_toki:846  # たら～だろう（に）
+182:たらどうですか < donna_toki:340 donna_toki:348 donna_toki:351  # たらどうですか
+183:たり < donna_toki:352  # たり～たりする〈複数の行為〉
+184:たり < donna_toki:353  # たり～たりする〈不定〉
+185:たり < donna_toki:354  # たり～たりする〈反復〉
+186:たりとも < donna_toki:355  # たりとも～ない
+187:たる < donna_toki:356  # たる
+188:だろう < donna_toki:358 donna_toki:449 donna_toki:1078  # だろう〈推量〉
+189:だろう < donna_toki:359 donna_toki:805  # だろう〈気持ちの強調〉
+190:だろうと思う < donna_toki:361  # だろうとおもう
+191:ついでに < donna_toki:371  # ついでに
+192:っけ < donna_toki:167 donna_toki:374  # っけ
+193:っこない < donna_toki:210 donna_toki:376  # っこない
+194:つつ < donna_toki:378 donna_toki:383  # つつ〈逆接〉
+195:つつ < donna_toki:379  # つつ〈同時進行〉
+196:つ〜つ < donna_toki:380  # つ～つ
+197:つつある < donna_toki:381  # つつある
+198:つづける < donna_toki:382  # つづける
+199:って < donna_toki:384  # って〈伝聞〉
+200:って < donna_toki:385  # って〈主題〉
+201:って < donna_toki:386 donna_toki:388  # って〈名前〉
+202:っぱなし < donna_toki:393  # っぱなし
+203:っぽい < donna_toki:394  # っぽい
+204:つもり < donna_toki:395 donna_toki:621  # つもりだ〈意志〉
+205:つもり < donna_toki:396  # つもりだ〈意図と実際の不一致〉
+206:て < donna_toki:398 donna_toki:399  # て〈並列・対比〉
+207:て < donna_toki:400  # て〈順次・前段階〉
+208:て < donna_toki:401  # て〈方法・状態〉
+209:て < donna_toki:402 donna_toki:404  # て〈理由・原因〉
+210:て < donna_toki:403  # て〈緩い連結〉
+211:てあげる < donna_toki:405 donna_toki:443 donna_toki:491  # てあげる
+212:てある < donna_toki:406  # てある
+213:であれ < donna_toki:407 donna_toki:409  # であれ
+214:であれ < donna_toki:408  # であれ～であれ
+215:ていない < donna_toki:412 donna_toki:454  # ていない
+216:て以来 < donna_toki:34 donna_toki:413  # ていらい
+217:ている < donna_toki:414 donna_toki:492  # ている〈進行・継続〉
+218:ている < donna_toki:415  # ている〈習慣・反復・職業・身分〉
+219:ている < donna_toki:416  # ている〈変化の結果の残存〉
+220:ている < donna_toki:417  # ている〈初めからの外見、状態〉
+221:ている < donna_toki:418  # ている〈経歴・経験〉
+222:ておく < donna_toki:420 donna_toki:550  # ておく
+223:てから < donna_toki:421  # てから〈動作の順序〉
+224:てから < donna_toki:422  # てから〈起点〉
+225:てからでないと < donna_toki:125 donna_toki:423 donna_toki:424  # てからでないと
+226:てからというもの < donna_toki:425  # てからというもの（は）
+227:てから < donna_toki:426  # てからは
+228:てください < donna_toki:428 donna_toki:624  # てください
+229:てくださいませんか < donna_toki:429  # てくださいませんか
+230:てくる < donna_toki:410 donna_toki:431  # てくる〈行って戻る〉
+231:てくる < donna_toki:432  # てくる〈順次〉
+232:てくる < donna_toki:433  # てくる〈変化〉
+233:てくる < donna_toki:434  # てくる〈継続〉
+234:てくる < donna_toki:435  # てくる〈移動の状態〉
+235:てくる < donna_toki:436  # てくる〈方向性〉
+236:てくる < donna_toki:437  # てくる〈話者への接近・離反〉
+237:てくる < donna_toki:438  # てくる〈話者への接近〉
+238:てくる < donna_toki:439  # てくる〈変化の出現〉
+239:てくれる < donna_toki:430 donna_toki:440  # てくれる
+240:てこそ < donna_toki:441  # てこそ
+241:てしかたがない < donna_toki:444 donna_toki:445  # てしかたがない
+242:てしまう < donna_toki:256 donna_toki:366 donna_toki:446  # てしまう〈完了〉
+243:てしまう < donna_toki:447  # てしまう〈残念〉
+244:でしょう < donna_toki:360 donna_toki:448  # でしょう〈同意求め・確認〉
+245:てしょうがない < donna_toki:450  # てしょうがない
+246:てたまらない < donna_toki:452  # てたまらない
+247:てでも < donna_toki:453  # てでも
+248:でなくてなんだろう < donna_toki:455  # でなくてなんだろう
+249:てならない < donna_toki:456  # てならない
+250:ては < donna_toki:363 donna_toki:457  # ては
+251:ではあるまいし < donna_toki:459  # ではあるまいし
+252:てはいけない < donna_toki:254 donna_toki:255 donna_toki:364 donna_toki:365 donna_toki:460 donna_toki:461  # てはいけない
+253:てはかなわない < donna_toki:257 donna_toki:367 donna_toki:368 donna_toki:464 donna_toki:465 donna_toki:466 donna_toki:467  # てはかなわない
+254:てはじめて < donna_toki:468  # てはじめて
+255:ではないか < donna_toki:258 donna_toki:469  # ではないか〈感動〉
+256:ではないか < donna_toki:470  # ではないか〈判断〉
+257:てほしい < donna_toki:471  # てほしい
+258:てほしいものだ < donna_toki:472 donna_toki:473  # てほしいものだ
+259:手前 < donna_toki:474  # てまえ
+260:てまで < donna_toki:475  # てまで
+261:てみせる < donna_toki:476  # てみせる
+262:てみる < donna_toki:477  # てみる
+263:ても < donna_toki:324 donna_toki:478 donna_toki:479  # ても
+264:てもいい < donna_toki:480 donna_toki:482  # てもいい〈許可〉
+265:てもいい < donna_toki:481  # てもいい〈譲歩〉
+266:てもかまわない < donna_toki:483 donna_toki:485  # てもかまわない〈許可〉
+267:てもかまわない < donna_toki:484  # てもかまわない〈譲歩〉
+268:ても差し支えない < donna_toki:486 donna_toki:487  # てもさしつかえない
+269:てもらう < donna_toki:411 donna_toki:489  # てもらう
+270:てやまない < donna_toki:490  # てやまない
+271:と < donna_toki:494 donna_toki:630  # と〈条件〉
+272:と < donna_toki:495  # と〈継起〉
+273:と < donna_toki:387 donna_toki:496  # と〈直接話法〉
+274:と < donna_toki:497  # と〈間接話法〉
+275:と < donna_toki:498 donna_toki:499 donna_toki:813  # と～（のに）〈反実仮想〉
+276:とあいまって < donna_toki:3 donna_toki:500  # とあいまって
+277:とあって < donna_toki:501  # とあって
+278:とあれば < donna_toki:502  # とあれば
+279:といい < donna_toki:344 donna_toki:503  # といい〈希望〉
+280:といい < donna_toki:504  # といい〈勧め〉
+281:と いい 〜と いい < donna_toki:505  # といい～といい
+282:という < donna_toki:506  # という〈名前の紹介〉
+283:という < donna_toki:507  # という〈名前〉
+284:という < donna_toki:508  # という〈内容説明〉
+285:というか < donna_toki:509  # というか～というか
+286:ということだ < donna_toki:510 donna_toki:590  # ということだ〈伝聞〉
+287:ということだ < donna_toki:511  # ということだ〈結論〉
+288:というと < donna_toki:513  # というと〈連想〉
+289:というと < donna_toki:514  # というと〈確認〉
+290:というところだ < donna_toki:516 donna_toki:530  # というところだ
+291:というのは < donna_toki:390 donna_toki:517  # というのは
+292:というもの < donna_toki:518  # というもの
+293:というものだ < donna_toki:519  # というものだ
+294:というものではない < donna_toki:520 donna_toki:521 donna_toki:522 donna_toki:523  # というものではない
+295:というものは < donna_toki:389 donna_toki:392 donna_toki:512 donna_toki:524  # というものは
+296:というより < donna_toki:525  # というより
+297:といえども < donna_toki:526  # といえども
+298:といえども < donna_toki:527  # といえども～ない
+299:といえば < donna_toki:391 donna_toki:528  # といえば
+300:といった < donna_toki:529  # といった
+301:といったら < donna_toki:531  # といったら
+302:といったらない < donna_toki:377 donna_toki:532 donna_toki:533 donna_toki:534 donna_toki:535 donna_toki:536 donna_toki:537  # といったらない
+303:といっても < donna_toki:538  # といっても
+304:といわず < donna_toki:539  # といわず～といわず
+305:かと思いきや < donna_toki:541  # とおもいきや
+306:とおり < donna_toki:543 donna_toki:544 donna_toki:545  # とおり（に）
+307:とか < donna_toki:546  # とか
+308:とか < donna_toki:547  # とか～とか
+309:とき < donna_toki:548  # とき
+310:ときたら < donna_toki:549  # ときたら
+311:どころか < donna_toki:552  # どころか〈正反対〉
+312:どころか < donna_toki:553  # どころか〈程度の対比〉
+313:ところだ < donna_toki:327 donna_toki:419 donna_toki:493 donna_toki:555  # ところだ
+314:ところだった < donna_toki:556  # ところだった
+315:どころではない < donna_toki:557 donna_toki:558 donna_toki:559 donna_toki:560  # どころではない
+316:ところを < donna_toki:561  # ところを
+317:ところをみると < donna_toki:562  # ところをみると
+318:としたら < donna_toki:566  # としたら
+319:として < donna_toki:567  # として
+320:と して〜ない < donna_toki:568  # として～ない
+321:としても < donna_toki:563 donna_toki:569  # としても
+322:とすると < donna_toki:572  # とすると
+323:とすれば < donna_toki:573  # とすれば
+324:と～た < donna_toki:574  # と～た〈きっかけ〉
+325:と～た < donna_toki:575  # と～た〈発見〉
+326:と～た < donna_toki:576  # と～た〈偶然〉
+327:どちら < donna_toki:578 donna_toki:579 donna_toki:581 donna_toki:582  # と～とどちら
+328:とともに < donna_toki:584  # とともに〈いっしょに〉
+329:とともに < donna_toki:585  # とともに〈相関関係〉
+330:とともに < donna_toki:586  # とともに〈同時〉
+331:とともに < donna_toki:587  # とともに〈付加〉
+332:となると < donna_toki:588  # となると〈新事態の仮定・確定〉
+333:となると < donna_toki:589  # となると〈話題〉
+334:とは < donna_toki:591  # とは〈定義〉
+335:とは < donna_toki:592  # とは〈驚き〉
+336:とはいうものの < donna_toki:593  # とはいうものの
+337:とはいえ < donna_toki:594  # とはいえ
+338:とは限らない < donna_toki:595  # とはかぎらない
+339:とばかりに < donna_toki:596  # とばかり（に）
+340:とみえて < donna_toki:597 donna_toki:598 donna_toki:910  # とみえて
+341:ともあろう < donna_toki:599  # ともあろう
+342:ともなく < donna_toki:601 donna_toki:602  # ともなく
+343:ともなると < donna_toki:604 donna_toki:605  # ともなると
+344:な < donna_toki:607  # な〈禁止〉
+345:な < donna_toki:608  # な〈禁止〉と（言う）
+346:ない限り < donna_toki:76 donna_toki:611  # ないかぎり
+347:ないことには < donna_toki:206 donna_toki:616  # ないことには
+348:ないことはない < donna_toki:209 donna_toki:617 donna_toki:618 donna_toki:619 donna_toki:620  # ないことはない
+349:ないで < donna_toki:622  # ないで
+350:ないでおく < donna_toki:623 donna_toki:631  # ないでおく
+351:ずにはいられない < donna_toki:462 donna_toki:463 donna_toki:625 donna_toki:626  # ないではいられない
+352:ないでもない < donna_toki:488 donna_toki:629  # ないでもない
+353:ないまでも < donna_toki:633 donna_toki:905  # ないまでも
+354:ないものか < donna_toki:634 donna_toki:939  # ないものか
+355:ないでもない < donna_toki:635 donna_toki:636 donna_toki:637 donna_toki:638 donna_toki:948 donna_toki:949 donna_toki:963  # ないものでもない
+356:ないわけにはいかない < donna_toki:641 donna_toki:642  # ないわけにはいかない
+357:ながら < donna_toki:643  # ながら〈同時進行〉
+358:ながら < donna_toki:644  # ながら〈逆接〉
+359:ながら < donna_toki:645 donna_toki:646 donna_toki:647 donna_toki:648  # ながら〈そのまま〉
+360:ながらも < donna_toki:649  # ながらも
+361:なくして < donna_toki:653  # なくして（は）
+362:なくて < donna_toki:658  # なくて〈並列・理由〉
+363:なくて < donna_toki:659  # なくて〈理由〉
+364:なくてはならない < donna_toki:656 donna_toki:660 donna_toki:661  # なくてはならない
+365:なくてもいい < donna_toki:654 donna_toki:655 donna_toki:657 donna_toki:662 donna_toki:664  # なくてもいい〈不必要〉
+366:なくてもいい < donna_toki:663  # なくてもいい〈譲歩〉
+367:なくもない < donna_toki:666  # なくもない
+368:なければいけない < donna_toki:650 donna_toki:651 donna_toki:668  # なければいけない
+369:なければならない < donna_toki:652 donna_toki:667 donna_toki:669  # なければならない
+370:なさい < donna_toki:670  # なさい
+371:なしに < donna_toki:200 donna_toki:671  # なしに
+372:など < donna_toki:672 donna_toki:686  # など
+373:なら < donna_toki:673  # なら
+374:ならでは < donna_toki:678  # ならでは
+375:なり < donna_toki:679  # なり
+376:なり 〜なり < donna_toki:680  # なり～なり
+377:なりに < donna_toki:681  # なりに
+378:なんか < donna_toki:684  # なんか
+379:なんて < donna_toki:685  # なんて
+380:に < donna_toki:687  # に
+381:にあたって < donna_toki:6 donna_toki:689  # にあたって
+382:にあって < donna_toki:8 donna_toki:691  # にあって
+383:に至って < donna_toki:25 donna_toki:692  # にいたって
+384:にいたっては < donna_toki:26 donna_toki:693  # にいたっては
+385:に至る < donna_toki:28 donna_toki:694  # にいたる
+386:に至るまで < donna_toki:29 donna_toki:695  # にいたるまで
+387:において < donna_toki:47 donna_toki:54 donna_toki:696 donna_toki:699  # において
+388:に応じた < donna_toki:49 donna_toki:50 donna_toki:697 donna_toki:698  # におうじて
+389:にかかわらず < donna_toki:69 donna_toki:700  # にかかわらず
+390:にかかわりなく < donna_toki:70 donna_toki:701 donna_toki:765  # にかかわりなく
+391:にかかわる < donna_toki:71 donna_toki:702  # にかかわる
+392:に限って < donna_toki:72 donna_toki:703  # にかぎって
+393:に限らず < donna_toki:73 donna_toki:704  # にかぎらず
+394:に限り < donna_toki:77 donna_toki:705  # にかぎり
+395:に限る < donna_toki:81 donna_toki:706  # にかぎる
+396:にかけては < donna_toki:83 donna_toki:707  # にかけては
+397:にかたくない < donna_toki:89 donna_toki:708  # にかたくない
+398:にかわって < donna_toki:132 donna_toki:709  # にかわって
+399:に関して < donna_toki:135 donna_toki:136 donna_toki:710 donna_toki:711  # にかんして
+400:に決まっている < donna_toki:138 donna_toki:712  # にきまっている
+401:にくい < donna_toki:713  # にくい
+402:に比べて < donna_toki:164 donna_toki:714  # にくらべて
+403:にくわえて < donna_toki:166 donna_toki:715  # にくわえて
+404:に越したことはない < donna_toki:174 donna_toki:175 donna_toki:176 donna_toki:716  # にこしたことはない
+405:にこたえて < donna_toki:179 donna_toki:180 donna_toki:717 donna_toki:718  # にこたえて
+406:に際して < donna_toki:214 donna_toki:719  # にさいして
+407:先立って < donna_toki:219 donna_toki:220 donna_toki:720 donna_toki:721  # にさきだって
+408:にしたがって < donna_toki:244 donna_toki:722  # にしたがって
+409:にしたところで < donna_toki:245 donna_toki:246 donna_toki:564 donna_toki:565 donna_toki:723 donna_toki:724 donna_toki:725  # にしたところで
+410:にしたら < donna_toki:247 donna_toki:250 donna_toki:251 donna_toki:277 donna_toki:726 donna_toki:738  # にしたら
+411:にして < donna_toki:727  # にして〈程度強調〉
+412:にしては < donna_toki:249 donna_toki:728  # にしては
+413:にしても < donna_toki:729 donna_toki:733  # にしても〈逆接仮定〉
+414:にしても < donna_toki:730  # にしても〈譲歩〉
+415:にしても < donna_toki:731  # にしても～にしても
+416:にしろ < donna_toki:260 donna_toki:261 donna_toki:263 donna_toki:732  # にしろ
+417:にしろ < donna_toki:734  # にしろ～にしろ
+418:にすぎない < donna_toki:265 donna_toki:735  # にすぎない
+419:にする < donna_toki:276 donna_toki:737  # にする
+420:にせよ < donna_toki:280 donna_toki:281 donna_toki:282 donna_toki:739  # にせよ
+421:にせよ < donna_toki:740  # にせよ～にせよ
+422:に相違ない < donna_toki:284 donna_toki:742  # にそういない
+423:に即して < donna_toki:291 donna_toki:292 donna_toki:743 donna_toki:744  # にそくして
+424:に沿って < donna_toki:283 donna_toki:293 donna_toki:741 donna_toki:745 donna_toki:746  # にそって
+425:に対して < donna_toki:297 donna_toki:298 donna_toki:747 donna_toki:749  # にたいして〈対象〉
+426:に対して < donna_toki:748  # にたいして〈対比〉
+427:にたえない < donna_toki:303 donna_toki:750  # にたえない
+428:にたえる < donna_toki:304 donna_toki:751  # にたえる
+429:に足る < donna_toki:357 donna_toki:752  # にたる
+430:に違いない < donna_toki:362 donna_toki:753  # にちがいない
+431:について < donna_toki:370 donna_toki:754  # について
+432:につき < donna_toki:373 donna_toki:755  # につき
+433:につけて < donna_toki:375 donna_toki:756  # につけ（て）
+434:につれて < donna_toki:397 donna_toki:757  # につれて
+435:にとって < donna_toki:580 donna_toki:758  # にとって
+436:にとどまらず < donna_toki:583 donna_toki:759  # にとどまらず
+437:にともなって < donna_toki:603 donna_toki:760  # にともなって
+438:になる < donna_toki:683 donna_toki:762  # になる
+439:にはあたらない < donna_toki:7 donna_toki:690 donna_toki:763 donna_toki:764  # に（は）あたらない
+440:に反して < donna_toki:766 donna_toki:767 donna_toki:856 donna_toki:857 donna_toki:858  # にはんして
+441:にひきかえ < donna_toki:768 donna_toki:860  # にひきかえ
+442:にほかならない < donna_toki:769 donna_toki:875 donna_toki:876  # にほかならない
+443:にもかかわらず < donna_toki:770  # にもかかわらず
+444:に基づいて < donna_toki:771 donna_toki:772 donna_toki:773 donna_toki:927 donna_toki:928 donna_toki:929  # にもとづいて
+445:にもまして < donna_toki:774 donna_toki:892  # にもまして
+446:によって < donna_toki:775 donna_toki:780 donna_toki:781 donna_toki:1005 donna_toki:1006 donna_toki:1011  # によって〈原因・理由〉
+447:によって < donna_toki:776  # によって〈手段・方法〉
+448:によって < donna_toki:777  # によって〈受け身の動作主〉
+449:によって < donna_toki:778  # によって〈対応〉
+450:によっては < donna_toki:779  # によっては
+451:によると < donna_toki:782 donna_toki:783 donna_toki:1012 donna_toki:1013  # によると
+452:にわたって < donna_toki:784 donna_toki:785 donna_toki:786 donna_toki:787 donna_toki:1029 donna_toki:1030 donna_toki:1031 donna_toki:1032  # にわたって
+453:ぬきで < donna_toki:788 donna_toki:789 donna_toki:791  # ぬきで
+454:ぬく < donna_toki:792  # ぬく
+455:の至り < donna_toki:27 donna_toki:793  # のいたり
+456:の上で < donna_toki:38 donna_toki:794  # のうえで
+457:の極み < donna_toki:148 donna_toki:795  # のきわみ
+458:のことだから < donna_toki:192 donna_toki:193 donna_toki:796 donna_toki:797  # のことだから
+459:のだ < donna_toki:798 donna_toki:1075  # のだ〈説明〉
+460:のだ < donna_toki:799  # のだ〈言い換え〉
+461:のだ < donna_toki:800  # のだ〈主張〉
+462:のだ < donna_toki:801  # のだ〈納得〉
+463:のだから < donna_toki:306 donna_toki:802  # のだから
+464:のだった < donna_toki:803  # のだった〈感慨〉
+465:ので < donna_toki:806  # ので
+466:のだ < donna_toki:807 donna_toki:1079  # のですか
+467:のに < donna_toki:810  # のに〈逆接・不満・予想外〉
+468:のに < donna_toki:811  # のに〈対比〉
+469:のに < donna_toki:688 donna_toki:812  # のに〈用途〉
+470:のは...だ < donna_toki:814  # のは～だ
+471:のみならず < donna_toki:817  # のみならず
+472:のもとで < donna_toki:818 donna_toki:819 donna_toki:930 donna_toki:931  # のもとで
+473:ば < donna_toki:674 donna_toki:820  # ば〈条件〉
+474:ば < donna_toki:821 donna_toki:822  # ば～（のに）〈反実仮想〉
+475:ばいい < donna_toki:823  # ばいい〈勧め〉
+476:ばいい < donna_toki:676 donna_toki:824  # ばいい〈希望〉
+477:ばいいですか < donna_toki:825  # ばいいですか
+478:はいざしらず < donna_toki:22 donna_toki:677 donna_toki:826  # はいざしらず
+479:はおろか < donna_toki:61 donna_toki:827  # はおろか
+480:は〜が < donna_toki:828  # は～が～
+481:は < donna_toki:829  # は～が、～は
+482:ばかりか < donna_toki:830  # ばかりか
+483:ばかりだ < donna_toki:831  # ばかりだ
+484:ばかりでなく < donna_toki:833  # ばかりでなく
+485:ばかりに < donna_toki:834  # ばかりに
+486:ばこそ < donna_toki:178 donna_toki:835  # ばこそ
+487:はさておき < donna_toki:232 donna_toki:836  # はさておき
+488:始める < donna_toki:840  # はじめる
+489:はずがない < donna_toki:841 donna_toki:844  # はずがない
+490:はずだ < donna_toki:842  # はずだ〈必然的帰結〉
+491:はずだ < donna_toki:843  # はずだ〈当然〉
+492:ばそれまでだ < donna_toki:295 donna_toki:845  # ばそれまでだ
+493:はというと < donna_toki:515 donna_toki:847  # はというと
+494:はともかく < donna_toki:600 donna_toki:848  # はともかく（として）
+495:は別として < donna_toki:850 donna_toki:869  # はべつとして
+496:ば〜ほど < donna_toki:675 donna_toki:851 donna_toki:852  # ば～ほど
+497:はもちろん < donna_toki:853 donna_toki:925  # はもちろん
+498:はもとより < donna_toki:854 donna_toki:935  # はもとより
+499:より < donna_toki:855 donna_toki:1007  # は～より
+500:反面 < donna_toki:859  # はんめん
+501:べからざる < donna_toki:864  # べからざる
+502:べからず < donna_toki:865  # べからず
+503:べき < donna_toki:866 donna_toki:867  # べきだ
+504:べく < donna_toki:868  # べく
+505:ほかない < donna_toki:236 donna_toki:872 donna_toki:873 donna_toki:874 donna_toki:1009 donna_toki:1010  # ほかない
+506:ほど < donna_toki:877 donna_toki:879  # ほど〈程度〉
+507:ほど < donna_toki:878  # ほど〈相関関係〉
+508:ほど〜ない < donna_toki:880  # ほど～ない
+509:ほど〜はない < donna_toki:881  # ほど～はない
+510:まい < donna_toki:883  # まい〈否定の意志〉
+511:まい < donna_toki:884  # まい〈否定の推量〉
+512:まいか < donna_toki:885  # まいか
+513:まえに < donna_toki:889  # まえに
+514:まじき < donna_toki:891  # まじき
+515:ましょう < donna_toki:893 donna_toki:971  # ましょう
+516:ましょうか < donna_toki:894 donna_toki:973  # ましょうか〈申し出〉
+517:ましょうか < donna_toki:895  # ましょうか〈誘い〉
+518:ませんか < donna_toki:610 donna_toki:896  # ませんか〈勧め〉
+519:ませんか < donna_toki:897  # ませんか〈誘い〉
+520:まで < donna_toki:898  # まで
+521:までして < donna_toki:899  # までして
+522:までだ < donna_toki:900 donna_toki:902  # までだ〈軽い気持ち〉
+523:までだ < donna_toki:901  # までだ〈覚悟〉
+524:までもない < donna_toki:903 donna_toki:904 donna_toki:906 donna_toki:907  # までもない
+525:まま < donna_toki:908  # まま
+526:まみれ < donna_toki:909  # まみれ
+527:みたいだ < donna_toki:911  # みたいだ〈推量〉
+528:みたいだ < donna_toki:912  # みたいだ〈比況〉
+529:向き < donna_toki:913 donna_toki:914  # むきに
+530:向け < donna_toki:915 donna_toki:916  # むけに
+531:めく < donna_toki:917 donna_toki:918  # めく
+532:もかまわず < donna_toki:107 donna_toki:921  # もかまわず
+533:もさることながら < donna_toki:233 donna_toki:922  # もさることながら
+534:もしない < donna_toki:923  # もしない
+535:し < donna_toki:924  # も～し、～も
+536:もの < donna_toki:937 donna_toki:957  # もの
+537:ものか < donna_toki:938 donna_toki:958  # ものか
+538:ものがある < donna_toki:940  # ものがある
+539:ものだ < donna_toki:941 donna_toki:960  # ものだ〈回想〉
+540:ものだ < donna_toki:942  # ものだ〈感慨〉
+541:ものだ < donna_toki:943  # ものだ〈忠告〉
+542:ものだから < donna_toki:944 donna_toki:945 donna_toki:961 donna_toki:962  # ものだから
+543:ものではない < donna_toki:946 donna_toki:947 donna_toki:959  # ものではない
+544:ものなら < donna_toki:951  # ものなら
+545:ものの < donna_toki:953  # ものの
+546:ものを < donna_toki:954  # ものを
+547:も〜ば〜も < donna_toki:936 donna_toki:955  # も～ば、～も
+548:もらう < donna_toki:24 donna_toki:956  # もらう
+549:やいなや < donna_toki:33 donna_toki:964 donna_toki:965  # やいなや
+550:やすい < donna_toki:966  # やすい
+551:やら < donna_toki:967  # やら
+552:やら 〜やら < donna_toki:968  # やら～やら
+553:ゆえに < donna_toki:970  # ゆえ（に）
+554:よう < donna_toki:972  # よう〈意志〉
+555:ようが < donna_toki:974  # ようが
+556:ようがない < donna_toki:975 donna_toki:998 donna_toki:999  # ようがない
+557:ようか < donna_toki:886 donna_toki:976  # ようか～まいか
+558:まいが < donna_toki:887 donna_toki:977  # ようが～まいが
+559:ようだ < donna_toki:978  # ようだ〈比況〉
+560:ようだ < donna_toki:979  # ようだ〈推量〉
+561:ようだ < donna_toki:980  # ようだ〈婉曲〉
+562:ようではないか < donna_toki:981  # ようではないか
+563:ようと < donna_toki:982  # ようと（も）
+564:ようと思う < donna_toki:983  # ようとおもう
+565:ようとしている < donna_toki:984  # ようとしている
+566:ようとしない < donna_toki:570 donna_toki:985  # ようとしない
+567:ようとする < donna_toki:571 donna_toki:986  # ようとする
+568:まいと < donna_toki:888 donna_toki:987  # ようと～まいと
+569:ような < donna_toki:988 donna_toki:993  # ような
+570:ように < donna_toki:639 donna_toki:990  # ように〈期待〉
+571:ように < donna_toki:989 donna_toki:991  # ように〈同様〉
+572:ように言う < donna_toki:992  # ように〈間接話法〉（と言う）
+573:ようにして < donna_toki:994  # ようにして
+574:ようにする < donna_toki:640 donna_toki:995  # ようにする
+575:ようになる < donna_toki:665 donna_toki:996  # ようになる
+576:ようにも < donna_toki:997  # ようにも～ない
+577:ようものなら < donna_toki:952 donna_toki:1000  # ようものなら
+578:よし < donna_toki:1003  # よし
+579:のほうが < donna_toki:815 donna_toki:870 donna_toki:1008  # より～のほう
+580:らしい < donna_toki:1014  # らしい〈推量〉
+581:らしい < donna_toki:1015  # らしい〈典型〉
+582:可能形 < donna_toki:1016  # られる〈可能〉
+583:可能形 < donna_toki:1017  # られる〈性能評価〉
+584:られる < donna_toki:1018  # られる〈受け身〉
+585:られる < donna_toki:1019  # られる〈非情の受け身〉
+586:られる < donna_toki:1020  # られる〈持ち主の受け身〉
+587:られる < donna_toki:1021  # られる〈被害の受け身〉
+588:られる < donna_toki:1022  # られる〈尊敬〉
+589:られる < donna_toki:1023  # られる〈自発〉
+590:わけがない < donna_toki:1024 donna_toki:1028  # わけがない
+591:わけだ < donna_toki:1025  # わけだ
+592:わけではない < donna_toki:1026  # わけではない
+593:わけにはいかない < donna_toki:1027  # わけにはいかない
+594:わりに < donna_toki:1033  # わりに（は）
+595:をおいて < donna_toki:48 donna_toki:1034  # をおいて
+596:を限りに < donna_toki:80 donna_toki:1035  # をかぎりに
+597:を皮切りに < donna_toki:131 donna_toki:1036  # をかわきりに（して）
+598:をきっかけに < donna_toki:137 donna_toki:1037  # をきっかけに（して）
+599:を禁じ得ない < donna_toki:149 donna_toki:150 donna_toki:1038  # をきんじえない
+600:をください < donna_toki:154 donna_toki:1039  # をください
+601:をください < donna_toki:155 donna_toki:1040  # をくださいませんか
+602:を契機に < donna_toki:169 donna_toki:1041  # をけいきに（して）
+603:を込めた < donna_toki:211 donna_toki:1042  # をこめて
+604:をしている < donna_toki:248 donna_toki:252 donna_toki:1043  # をしている
+605:を中心に < donna_toki:369 donna_toki:1044 donna_toki:1045 donna_toki:1046 donna_toki:1047  # をちゅうしんとして
+606:を通じて < donna_toki:372 donna_toki:1048  # をつうじて〈継続期間〉
+607:を通じて < donna_toki:1049  # をつうじて〈手段・媒介〉
+608:を通して < donna_toki:540 donna_toki:1050  # をとおして〈継続期間〉
+609:を通して < donna_toki:1051  # をとおして〈手段･媒介〉
+610:を〜として < donna_toki:1052 donna_toki:1053 donna_toki:1055  # を～として
+611:を問わず < donna_toki:606 donna_toki:849 donna_toki:1054  # をとわず
+612:を抜きにして < donna_toki:1056  # をぬきにして
+613:ぬきにしては < donna_toki:790 donna_toki:1057  # をぬきにしては
+614:をはじめ < donna_toki:837 donna_toki:1058  # をはじめ
+615:をはじめとして < donna_toki:838 donna_toki:839 donna_toki:1059 donna_toki:1060  # をはじめとして
+616:を踏まえて < donna_toki:863 donna_toki:1061  # をふまえて
+617:をめぐって < donna_toki:919 donna_toki:920 donna_toki:1062 donna_toki:1063  # をめぐって
+618:をもって < donna_toki:926 donna_toki:1064  # をもって〈手段〉
+619:をもって < donna_toki:1065  # をもって〈期限〉
+620:をもとに < donna_toki:932 donna_toki:933 donna_toki:934 donna_toki:1066 donna_toki:1067  # をもとに（して）
+621:をものともせず < donna_toki:950 donna_toki:1068  # をものともせず（に）
+622:をよぎなくさせる < donna_toki:1001 donna_toki:1069  # をよぎなくさせる
+623:を余儀なくされる < donna_toki:1002 donna_toki:1070  # をよぎなくされる
+624:をよそに < donna_toki:1004 donna_toki:1071  # をよそに
+625:んがために < donna_toki:1072  # んがため（に）
+626:んじゃない < donna_toki:458 donna_toki:809 donna_toki:1073  # んじゃない
+627:のだ < donna_toki:1074  # んだ
+628:んだった < donna_toki:804 donna_toki:1076  # んだった〈後悔〉
+629:んだって < donna_toki:1077  # んだって
+630:んだけど < donna_toki:808 donna_toki:1080  # んですが
+631:んばかりに < donna_toki:1081 donna_toki:1082  # んばかりに
+632:-  # 動詞の活用表
+633:-  # 敬語

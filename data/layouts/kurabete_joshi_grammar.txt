@@ -1,0 +1,114 @@
+# The library entries each entry of くらべてわかる てにをは日本語助詞辞典 explains (reviewed 2026-12-29).
+# entry: grammar | grammar < its record in data/sources/kurabete_joshi  # its title
+1:が < kurabete_joshi:1  # 〜が
+2:を < kurabete_joshi:2  # 〜を
+3:に < kurabete_joshi:3  # 〜に
+4:へ < kurabete_joshi:4  # 〜へ
+5:で < kurabete_joshi:5  # 〜で
+6:の < kurabete_joshi:6  # 〜の
+7:と < kurabete_joshi:7  # 〜と
+8:から < kurabete_joshi:8  # 〜から
+9:まで < kurabete_joshi:9  # 〜まで
+10:より < kurabete_joshi:10  # 〜より
+11:と < kurabete_joshi:11  # 〜と
+12:や < kurabete_joshi:12  # 〜や
+13:か < kurabete_joshi:13  # 〜か
+14:も < kurabete_joshi:14  # 〜も
+15:し < kurabete_joshi:15  # 〜し
+16:とか < kurabete_joshi:16  # 〜とか
+17:なり < kurabete_joshi:17  # 〜なり
+18:たり < kurabete_joshi:18  # 〜たり
+19:だの < kurabete_joshi:19  # 〜だの
+20:やら < kurabete_joshi:20  # 〜やら
+21:て < kurabete_joshi:21  # 〜て、〜で
+22:と < kurabete_joshi:22  # 〜と
+23:ば < kurabete_joshi:23  # 〜ば
+24:ので < kurabete_joshi:24  # 〜ので
+25:から < kurabete_joshi:25  # 〜から
+26:が | けど < kurabete_joshi:26  # 〜が／〜けれど／〜けれども
+27:のに < kurabete_joshi:27  # 〜のに
+28:ても < kurabete_joshi:28  # 〜ても
+29:なら < kurabete_joshi:29  # 〜なら
+30:たら < kurabete_joshi:30  # 〜たら
+31:ながら < kurabete_joshi:31  # 〜ながら
+32:ものの < kurabete_joshi:32  # 〜ものの
+33:たところで < kurabete_joshi:33  # 〜ところで
+34:は < kurabete_joshi:34  # 〜は
+35:も < kurabete_joshi:35  # 〜も
+36:か < kurabete_joshi:36  # 〜か
+37:だけ < kurabete_joshi:37  # 〜だけ
+38:しか < kurabete_joshi:38  # 〜しか
+39:のみ < kurabete_joshi:39  # 〜のみ
+40:ばかり < kurabete_joshi:40  # 〜ばかり
+41:さえ < kurabete_joshi:41  # 〜さえ
+42:すら < kurabete_joshi:42  # 〜すら
+43:こそ < kurabete_joshi:43  # 〜こそ
+44:でも < kurabete_joshi:44  # 〜でも
+45:まで < kurabete_joshi:45  # 〜まで
+46:だって < kurabete_joshi:46  # 〜だって
+47:ほど < kurabete_joshi:47  # 〜ほど
+48:くらい < kurabete_joshi:48  # 〜くらい（ぐらい）
+49:なら < kurabete_joshi:49  # 〜なら
+50:など < kurabete_joshi:50  # 〜など
+51:なんか < kurabete_joshi:51  # 〜なんか
+52:なんて < kurabete_joshi:52  # 〜なんて
+53:か < kurabete_joshi:53  # 〜か
+54:ね < kurabete_joshi:54  # 〜ね（ねえ）
+55:よ < kurabete_joshi:55  # 〜よ
+56:の < kurabete_joshi:56  # 〜の
+57:な < kurabete_joshi:57  # 〜な
+58:ぞ < kurabete_joshi:58  # 〜ぞ
+59:わ < kurabete_joshi:59  # 〜わ
+60:なあ < kurabete_joshi:60  # 〜なあ
+61:ね < kurabete_joshi:61  # 〜ねえ
+62:とも < kurabete_joshi:62  # 〜とも
+63:には < kurabete_joshi:63  # 〜には
+64:にも < kurabete_joshi:64  # 〜にも ①
+65:ようにも | に〜ない < kurabete_joshi:65  # 〜にも ②
+66:にさえ < kurabete_joshi:66  # 〜にさえ
+67:にしか < kurabete_joshi:67  # 〜にしか
+68:にすら < kurabete_joshi:68  # 〜にすら
+69:にのみ < kurabete_joshi:69  # 〜にのみ
+70:にばかり < kurabete_joshi:70  # 〜にばかり
+71:にまで < kurabete_joshi:71  # 〜にまで
+72:までに < kurabete_joshi:72  # 〜までに
+73:との < kurabete_joshi:73  # 〜との ①
+74:との < kurabete_joshi:74  # 〜との ②
+75:との < kurabete_joshi:75  # 〜との ③
+76:とは < kurabete_joshi:76  # 〜とは
+77:かと < kurabete_joshi:77  # 〜かと
+78:のと < kurabete_joshi:78  # 〜のと
+79:へと < kurabete_joshi:79  # 〜へと
+80:のか < kurabete_joshi:80  # 〜のか
+81:のと < kurabete_joshi:81  # 〜のと
+82:のに < kurabete_joshi:82  # 〜のに
+83:のは < kurabete_joshi:83  # 〜のは
+84:のも < kurabete_joshi:84  # 〜のも
+85:かは < kurabete_joshi:85  # 〜かは
+86:ては < kurabete_joshi:86  # 〜ては、〜では ①
+87:ては 〜ては < kurabete_joshi:87  # 〜ては、〜では ②
+88:ては < kurabete_joshi:88  # 〜ては、〜では ③
+89:では < kurabete_joshi:89  # 〜では
+90:とは < kurabete_joshi:90  # 〜とは
+91:には < kurabete_joshi:91  # 〜には
+92:のは < kurabete_joshi:92  # 〜のは
+93:からは < kurabete_joshi:93  # 〜からは
+94:よりは < kurabete_joshi:94  # 〜よりは
+95:とも < kurabete_joshi:95  # 〜とも
+96:をも < kurabete_joshi:96  # 〜をも
+97:よりも < kurabete_joshi:97  # 〜よりも
+98:かな < kurabete_joshi:98  # 〜かな
+99:かな < kurabete_joshi:99  # 〜かなあ
+100:かね < kurabete_joshi:100  # 〜かね
+101:かね < kurabete_joshi:101  # 〜かねえ
+102:よね < kurabete_joshi:102  # 〜よね
+103:のか < kurabete_joshi:103  # 〜のか
+104:のね < kurabete_joshi:104  # 〜のね
+105:として < kurabete_joshi:105  # 〜として
+106:について < kurabete_joshi:106  # 〜について
+107:によって < kurabete_joshi:107  # 〜によって
+108:をもって < kurabete_joshi:108  # 〜をもって
+109:からには < kurabete_joshi:109  # 〜からには
+110:からこそ < kurabete_joshi:110  # 〜からこそ
+111:お | ご < kurabete_joshi:111  # お〜、ご〜
+112:さ | み < kurabete_joshi:112  # 〜さ、〜み

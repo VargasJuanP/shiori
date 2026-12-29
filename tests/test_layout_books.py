@@ -95,7 +95,7 @@ def test_an_entry_without_grammar_has_a_page_of_its_own():
     from bugd.website import grouped_entries, lesson_href, main_entries, point_page, search_record, source_entries
     key = "minna_shokyu:post-14"   # そうですか
     assert not layouts()[key]["grammar"]
-    assert {k for k, layout in layouts().items() if not layout["grammar"] and not k.startswith(("dojg:", "all_about_particles:", "shin_kanzen:", "try_jlpt:", "sou_matome:", "genki:", "hjgp_en:"))} == {
+    assert {k for k, layout in layouts().items() if not layout["grammar"] and not k.startswith(("dojg:", "all_about_particles:", "shin_kanzen:", "try_jlpt:", "sou_matome:", "genki:", "hjgp_en:", "donna_toki:"))} == {
         "quartet:post-85", "quartet:post-130", "quartet:post-132", key, "minna_shokyu:post-33", "minna_shokyu:post-55", "minna_shokyu:post-66"}
     record = {"source": "minna_shokyu", "source_id": "L1-1", "row_uid": "minna_shokyu:1", "explanation": "old", "examples": [], "provenance": {}}
     groups = grouped_entries(one_card_per_lesson({"entries": [{"expression": "です", "contributions": [record]}]}, spanish=True))

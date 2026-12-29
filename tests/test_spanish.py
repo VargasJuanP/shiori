@@ -16,7 +16,17 @@ from bugd.spanish import (
     problems,
     request_key, reviewed_by, spanish_corpus, text_hash,
 )
+from bugd import source_layout
 from bugd.website import build_site
+
+
+@pytest.fixture(autouse=True)
+def no_layouts(monkeypatch):
+    """The records of these tests stand for a source whose entries are not laid out."""
+    source_layout._page_of_record.cache_clear()
+    monkeypatch.setattr(source_layout, "_layouts", {})
+    yield
+    source_layout._page_of_record.cache_clear()
 
 EXPLANATION = 'ながら attaches to the <i>ます</i> stem. 音楽を聞きながら勉強する is a typical use.'
 SPANISH = {

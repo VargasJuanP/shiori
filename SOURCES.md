@@ -191,6 +191,15 @@ back in its directory.
 ### Donna Toki — どんなときどう使う 日本語表現文型辞典
 - Source: donna_v1.04 Yomitan banks
 - "When and How to Use" expression pattern dictionary, English/Japanese
+- On the website every entry is one card in the order of the book, 633 in all with 2,725 examples
+  (`scripts/layout_donna_toki.py`): the 631 of the dictionary and the two tables at its end that the entries cite, the
+  conjugations and respectful language, which have a page of their own. The text was checked on 2026-12-28 against the
+  pages of the book (友松悦子・宮本淳・和栗雅子, アルク), which are not committed: the numbered examples, the marked words,
+  the wrong sentences, the diagrams and the usage labels come from there.
+- The level is the one the book gives, of the former JLPT (4級-1級), and is shown as a label; it is not a level of the
+  current test.
+- The Chinese and Korean, which repeat the explanations, and the indexes are not included. A few misprints are
+  corrected (暗くならならない, いたただいて, ～まい＋まいが for ～ない＋まいが).
 
 ### 毎日のんびり日本語教師 (Nihongo no Sensei)
 - Source: aiko-tanaka/Grammar-Dictionaries, `nihongo_no_sensei/`
@@ -215,6 +224,8 @@ back in its directory.
   and their paths are recorded in provenance. Japanese.
 - Attach-only in the keymap (`bugd.keymap.ATTACH_ONLY_SOURCES`): it joins a point only
   where the existing alignment is unambiguous, and never changes existing points.
+- On the website it is one card per entry in the order of the book (`scripts/layout_kurabete.py`).
+- The diagrams are tables or a line of text. The introductions and the indexes are not included. Misprints are corrected.
 
 ### 日本語の森 JLPT この一冊で合格する (Nihongo no Mori)
 - Books: 『JLPT N1 この一冊で合格する』, 『JLPT N2 この1冊で合格する』 and 『JLPT N3
@@ -284,12 +295,12 @@ back in its directory.
   (`bugd.source_layout.WEBSITE_ONLY`).
 - Input: `data/layouts/sou_matome_entries.json`, transcribed on 2026-12-28 from scans of the printed pages. The
   scans are not committed.
-- 677 entries (N5 60, N4 87, N3 138, N2 199, N1 193) with 1,860 examples, one card per heading of the lessons, in the
+- 681 entries (N5 64, N4 87, N3 138, N2 199, N1 193) with 1,875 examples, one card per heading of the lessons, in the
   books' order with their weeks, days and usage marks (`scripts/layout_sou_matome.py`). The boxes of the seventh days
   (respectful language, conjunctions) are entries too; 2 about no grammar point have a page of their own.
 - Of the N5 and N4 books only the grammar is included. The English, Chinese and Korean translations, which repeat the
-  text, the exercises, the mock exams, the drawings and the indexes are not included. The scan of N5 lacks the
-  printed pages 50 and 51 (week 3, day 2).
+  text, the exercises, the mock exams, the drawings and the indexes are not included. Week 3, day 2 of N5
+  (printed pages 50 and 51), missing in the first scan, was added on 2026-12-29 from pictures of the pages.
 - Two misprints of N1 are corrected: 休めると思ったが for 休める思ったが, and ついちゃった for ついちゃた.
 - JLPT is the level of the book.
 
@@ -307,6 +318,19 @@ back in its directory.
 - The dialogues, vocabulary lists, exercises, readings, other culture notes, drawings, the reading and writing part and
   the indexes are not included. The romanization of lessons 1 and 2 is replaced by furigana.
 - The books give no JLPT level; the site's is the usual equivalence.
+
+### Tae Kim's Guide to Learning Japanese (website only)
+- Author: Tae Kim. https://guidetojapanese.org/learn/grammar, licence CC BY-NC-SA 3.0 US
+  (https://creativecommons.org/licenses/by-nc-sa/3.0/us/). The furigana and the Spanish translation are changes made
+  here, under the same licence.
+- Only the website shows this source (`bugd.source_layout.WEBSITE_ONLY`): the original in English and the Spanish
+  edition. Each card links its lesson.
+- Input: `data/layouts/tae_kim_entries.json`, made on 2026-12-29 from the site's pages.
+- 56 lessons in the order of the guide's table of contents (`scripts/layout_tae_kim.py`), each one card, with their 974
+  examples and dialogues, 3,125 vocabulary items, tables and summary boxes. The Chapter Overview is titled after the section
+  it introduces, The Writing System.
+- The videos, the recordings, the pages of exercises and the links that no longer work are not included. The kana
+  charts, printed from right to left, are set from left to right.
 
 ### All About Particles (Naoko Chino)
 - Book: Naoko Chino, *All About Particles: A Handbook of Japanese Function Words*. English,
@@ -349,6 +373,9 @@ back in its directory.
   point, 70 are separate senses on existing pages, and 21 create new points (adding 15 compound-
   particle headwords: かと, かなあ, かね, かねえ, にさえ, にしか, にすら, にのみ, にばかり, ねえ,
   のね, のも, へと, よりは, をも). No published headword, URL or redirect changed.
+- On the website each of the 112 entries is one card in the order of the book, with the class examples (授業用例文集) of
+  the entry at its end (`scripts/layout_kurabete_joshi.py`). The text, the marks and the bold were checked against the printed
+  pages; misprints are corrected (BWM, 子どもだけなく, 使われること多い…).
 
 ### Quartet 文型・表現ノート (Quartet)
 - Books: 『Quartet: Intermediate Japanese Across the Four Language Skills』 1 and 2,
