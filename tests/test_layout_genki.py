@@ -32,7 +32,7 @@ def test_the_lessons_are_in_the_order_of_the_books():
     assert [layout["number"] for layout in PAGES.values()] == list(range(1, 205))
     assert [layout["level"] for layout in PAGES.values()] == ["N5"] * 123 + ["N4"] * 81
     assert not any(layout["url"] or "records" in layout for layout in PAGES.values())
-    assert sum(not layout["grammar"] for layout in PAGES.values()) == 14
+    assert sum(not layout["grammar"] for layout in PAGES.values()) == 11
 
 
 def test_the_spanish_has_everything_in_the_same_order():

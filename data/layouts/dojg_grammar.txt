@@ -2,17 +2,17 @@
 # entry: grammar | grammar < its records in data/sources/dojg  # its title
 1:-  # BT Grammatical Terms (Basic)
 2:-  # BC1 Basic Word Order and Sentence Structures
-3:-  # BC2 Topic
+3:は  # BC2 Topic
 4:-  # BC3 Ellipsis
-5:-  # BC4 Personal Pronouns
-6:-  # BC5 Passive
-7:-  # BC6 Keigo: Extra-polite Expressions
-8:-  # BC7 Sound Symbolisms
+5:代名詞  # BC4 Personal Pronouns
+6:受身  # BC5 Passive
+7:敬語  # BC6 Keigo: Extra-polite Expressions
+8:擬声語  # BC7 Sound Symbolisms
 9:-  # BC8 Viewpoint
 10:あげる < 32  # B73 あげる¹
 11:てあげる < 536  # B74 あげる²
 12:間 | 間に < 537 538  # B78 間（に）
-13:あまり < 54  # B83 あまり
+13:あまり〜ない < 54  # B83 あまり
 14:ある < 539  # B84 ある¹
 15:てある < 540  # B88 ある²
 16:あとで < 17 541  # B91 後で
@@ -201,8 +201,8 @@
 199:って < 62  # B662 って²
 200:うちに < 83  # B665 うちに
 201:は < 660  # B669 は
-202:は < 661  # B675 〜は〜だ
-203:は < 662  # B680 〜は〜が
+202:は | だ < 661  # B675 〜は〜だ
+203:は〜が < 662  # B680 〜は〜が
 204:分かる < 663  # B683 分かる
 205:わけだ < 63  # B689 〜わけだ
 206:や < 44  # B693 や
@@ -224,10 +224,10 @@
 222:ずつ < 86  # B740 ずつ
 223:-  # BA1 Appendix 1. Basic Conjugations
 224:-  # BA2 Appendix 2. Semantic Classification of Verbs
-225:-  # BA3 Appendix 3. Pairs of Intransitive and Transitive Verbs
+225:自他動詞  # BA3 Appendix 3. Pairs of Intransitive and Transitive Verbs
 226:-  # BA4 Appendix 4. Connection Forms of Important Expressions
-227:-  # BA5 Appendix 5. Numerals and Counters
-228:-  # BA6 Appendix 6. Ko-so-a-do
+227:助数詞  # BA5 Appendix 5. Numerals and Counters
+228:こそあど  # BA6 Appendix 6. Ko-so-a-do
 229:-  # IA List of Abbreviations and Symbols (Intermediate)
 230:-  # IT Grammatical Terms (Intermediate)
 231:-  # IS1 Discourse Grammar
@@ -264,7 +264,7 @@
 262:かえって < 112  # I80 かえって
 263:限り < 113  # I82 限り
 264:限り < 114  # I85 限り
-265:か < 677  # I87 〜か〜か
+265:か～か < 677  # I87 〜か〜か
 266:かな < 115  # I90 かな
 267:必ずしも < 116  # I92 必ずしも
 268:かねる < 117  # I96 かねる
@@ -309,7 +309,7 @@
 307:なんでも < 154  # I215 何でも
 308:なにしろ < 155  # I216 何しろ
 309:てならない < 156  # I219 ならない
-310:なり < 687  # I223 〜なり〜なり
+310:なり〜なり < 687  # I223 〜なり〜なり
 311:なりに < 157  # I227 なりに
 312:なしでは < 158  # I230 なしでは
 313:ねばならない < 159  # I232 -ねばならない
@@ -427,21 +427,21 @@
 425:やる < 270  # I584 やる
 426:やる < 271  # I589 やる
 427:やっと < 272  # I591 やっと
-428:よう < 273  # I595 よう
+428:よう（様子） < 273  # I595 よう
 429:よう < 274  # I599 よう
 430:より < 275  # I602 より
 431:ざるを得ない < 276  # I606 ざるを得ない
 432:ぞ < 277  # I609 ぞ
-433:-  # IA5 Appendix 5. Affixes: Prefixes and Suffixes
-434:-  # IA6 Appendix 6. More Counters
+433:接頭辞 | 接尾辞  # IA5 Appendix 5. Affixes: Prefixes and Suffixes
+434:助数詞  # IA6 Appendix 6. More Counters
 435:-  # IA7 Appendix 7. Cooccurrence
 436:-  # IA8 Appendix 8. Functional Expressions and Grammar Patterns
 437:-  # AA List of Abbreviations and Symbols (Advanced)
 438:-  # AT Grammatical Terms (Advanced)
-439:-  # AS1 Adjectives in Japanese
-440:-  # AS2 Interpretation of N₁ の N₂
+439:い形容詞 | な形容詞 | ノ形容詞  # AS1 Adjectives in Japanese
+440:の  # AS2 Interpretation of N₁ の N₂
 441:-  # AS3 Politeness and Formality in Spoken and Written Language
-442:-  # AS4 Rhetorical Questions
+442:Rhetorical Question  # AS4 Rhetorical Questions
 443:-  # AS5 Metaphors in Japanese
 444:-  # AS6 Number Marking
 445:あえて < 278  # A3 あえて
@@ -646,7 +646,7 @@
 644:ともなく < 504  # A648 ともなく
 645:ともすると < 505  # A651 ともすると
 646:との < 506  # A654 との
-647:とても < 738  # A658 とても〜ない
+647:とても〜ない < 738  # A658 とても〜ない
 648:とは < 507  # A661 とは
 649:とはいえ < 508  # A664 とは言え
 650:つい < 509  # A668 つい
@@ -661,7 +661,7 @@
 659:わ〜わ < 741  # A701 〜わ〜わ
 660:やいなや < 521  # A706 やいなや［や否や］
 661:やら < 522  # A715 やら
-662:やら < 523  # A720 〜やら〜やら
+662:やら〜やら < 523  # A720 〜やら〜やら
 663:ようでは < 524  # A725 ようでは
 664:ようものなら < 525  # A728 ようものなら
 665:ようにも < 526  # A730 ようにも（〜ない）

@@ -107,6 +107,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "おはよう。",
@@ -272,7 +275,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Existen varias expresiones de despedida en japonés, cuya elección depende del grado de la separación. さようなら indica que el hablante no espera ver a la persona a la que se dirige antes de «pasar una página de su vida»; no hasta que llegue un nuevo día o hasta que el destino los vuelva a unir. Suena dramático y ceremonioso, y su uso cotidiano se limita en gran medida a los escolares que se despiden de sus profesores."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -715,7 +724,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "«Soy estudiante», «Mi especialidad es el japonés», «Son las 12:30»: estas oraciones se traducen al japonés utilizando el sustantivo apropiado y la palabra です."
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -860,6 +875,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Basta con añadir か al final de una afirmación para convertirla en una pregunta."
 },
 {
@@ -977,7 +995,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "La partícula の sirve para conectar dos sustantivos. La frase さくらだいがくの がくせい significa «un estudiante de la universidad de Sakura». El segundo sustantivo, がくせい, proporciona la idea principal^[4] (ser estudiante) y el primero, さくらだいがく, lo hace más específico (no es un estudiante de instituto, sino de universidad). Se puede usar の como posesivo («de Takeshi»), como en el primer ejemplo de abajo. Estos son algunos ejemplos de の entre dos sustantivos. El tema principal es siempre el sustantivo₂, mientras que el sustantivo₁ proporciona restricciones, especificaciones, etc."
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -1231,7 +1255,9 @@
 "genki:post-14": {
 "number": 14,
 "url": "",
-"grammar": [],
+"grammar": [
+"先生"
+],
 "language": "en",
 "level": "N5",
 "source": {
@@ -1336,6 +1362,9 @@
 "Expresiones lingüísticas 2"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "p": "La palabra para «usted», あなた, no se usa mucho en japonés. En cambio, se utiliza el nombre y un título como さん o せんせい para referirse a la persona con la que se está conversando. Por lo tanto, una oración como «Sra. Hart, ¿es usted canadiense?» sería:"
 },
@@ -1519,6 +1548,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "table": {
 "head": [
 "Horas",
@@ -1627,6 +1659,9 @@
 ]
 ]
 }
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -1743,6 +1778,9 @@
 "Gramática 1"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "p": "Cuando se quiere hablar de pronombres demostrativos como «este/esta/esto», «ese/esa/eso», «aquel/aquella/aquello» se puede utilizar これ, それ y あれ."
 },
@@ -1903,6 +1941,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "En la última sección, aprendimos que これ, それ y あれ significan «este/esta/esto», «ese/esa/eso», «aquel/aquella/aquello». Si se quiere decir «este libro», «ese reloj», etc., se puede usar この, その y あの junto con el sustantivo. En otras palabras, la serie れ es independiente y va seguida directamente de は, mientras que la serie の debe ir seguida de un sustantivo antes de conectarse con は. Se puede utilizar この, その y あの más el sustantivo para referirse a personas y cosas, a diferencia de これ, それ y あれ, que a veces se consideran de mala educación si se utilizan para referirse a personas."
 },
 {
@@ -2054,6 +2095,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Vamos a aprender otro conjunto こ・そ・あ・ど: ここ, そこ, あそこ y どこ son las palabras para designar lugares."
 },
 {
@@ -2147,7 +2191,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "En la lección 1, aprendimos a decir cosas como メアリーさんの でんわばんごう (el número de teléfono de Mary) y たけしさんの おかあさん (la madre de Takeshi). Ahora aprenderemos a preguntar a quién pertenece algo. El interrogativo para «quién» es だれ, y para «de quién», se añade la partícula の y se dice だれの."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -2212,7 +2262,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "En la lección 1, aprendimos a decir «A es esto, B es aquello». Ahora aprenderemos a decir «A es esto y B es esto también». El adverbio «también» en japonés es la partícula も."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -2227,7 +2283,13 @@
 ]
 },
 {
+"h": "Notas"
+},
+{
 "p": "Es necesario prestar atención a la ubicación de la partícula. En español la palabra «también» puede colocarse al final de la oración, como en la traducción anterior. En japonés solo se puede poner も directamente después del elemento que es igual al que se ha mencionado antes. En el ejemplo anterior, ゆいさん recibe も porque es el elemento «comparado» que comparte con たけしさん el atributo de ser una persona japonesa.^[4]"
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -2838,6 +2900,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "table": {
 "head": [
 "",
@@ -2890,6 +2955,9 @@
 ]
 ]
 }
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -4056,7 +4124,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Se puede usar ませんか (= el verbo negativo en presente más la partícula interrogativa) para hacer una invitación. Cabe señalar que su contraparte afirmativa, ますか, no puede usarse de esta manera. Así, una oración como {昼|ひる}ご{飯|はん}を{食|た}べますか solo puede interpretarse como una pregunta, no como una invitación."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -4124,6 +4198,9 @@
 "Gramática 6"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "p": "Se puede añadir un adverbio de frecuencia como {毎日|まいにち} (todos los días), よく (a menudo) y ときどき (a veces) a una oración para describir la frecuencia con la que se hace algo."
 },
@@ -4235,7 +4312,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Las oraciones japonesas son bastante flexibles en cuanto a la disposición de sus elementos. Por lo general, las oraciones se componen de varias secuencias sustantivo-partícula seguidas de un verbo o un adjetivo. Por lo tanto, una oración típica se parece a la siguiente, pero también son posibles otras disposiciones de secuencias de sustantivo-partícula."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -4350,6 +4433,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Como vimos en la lección 1, la partícula は presenta el tema del enunciado («En cuanto al elemento X, es tal que…»). Plantea aquello sobre lo que se quiere hablar. Se puede observar que las estructuras sintácticas de tema en oraciones como メアリーさんは{二|に}{年生|ねんせい}です (Mary es estudiante de segundo año) y {私|わたし}の{専攻|せんこう}は{日本語|にほんご}です (Mi especialidad es el japonés) son los sujetos de esas oraciones. Sin embargo, una estructura sintáctica de tema no tiene por qué ser el sujeto de una oración. En el diálogo de esta lección vemos tres oraciones en las que elementos que no son el sujeto se convierten en temas con la ayuda de la partícula は."
 },
 {
@@ -4451,7 +4537,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "ちょっと significa literalmente «un poco», «una pequeña cantidad», como en ちょっとください (Por favor, dame un poco) y ちょっと{待|ま}ってください (Por favor, espera un momento). Es comúnmente utilizado para una negativa cortés. En este caso, significa «inconveniente», «imposible», etc. Los japoneses no suelen rechazar las peticiones, sugerencias o invitaciones con いいえ (no) porque suena demasiado directo."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -4504,10 +4596,16 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Tanto はい como ええ significan «sí» en respuesta a preguntas de sí o no. En comparación con はい, ええ es más conversacional y casual. En situaciones más informales, se utiliza うん."
 },
 {
 "p": "はい también se utiliza para responder cuando llaman a la puerta o dicen tu nombre, significando «aquí», como a continuación. (En este caso, no se puede reemplazar con ええ)."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -4854,6 +4952,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "En la lección 2 aprendimos a pedir y dar la ubicación del objeto X."
 },
 {
@@ -4923,6 +5024,9 @@
 ]
 ]
 }
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -5032,6 +5136,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Las versiones en pasado de las oraciones «XはYです» son でした en afirmativo y じゃなかったです en negativo."
 },
 {
@@ -5054,6 +5161,9 @@
 ]
 ]
 }
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -5140,6 +5250,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Las formas del pasado de los verbos terminan con ました en afirmativo y ませんでした en negativo."
 },
 {
@@ -5164,6 +5277,9 @@
 }
 },
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "メアリーさんは{九時|くじ}ごろうちに{帰|かえ}りました。",
@@ -5174,6 +5290,9 @@
 "tr": "Ayer no estudié japonés."
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "p": "Los diversos detalles de la formación de las formas largas aprendidas en la lección 3, y las distinciones entre verbos en *-ru*, en *-u* e irregulares, se aplican también a las formas en pasado."
@@ -5488,6 +5607,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Las expresiones de cantidad en japonés son bastante diferentes a las del español. En japonés, si quieres añadir una palabra de cantidad como たくさん al objeto directo de una oración, se puede poner antes del sustantivo o después de la partícula を."
 },
 {
@@ -5684,7 +5806,9 @@
 "genki:post-52": {
 "number": 52,
 "url": "",
-"grammar": [],
+"grammar": [
+"代名詞"
+],
 "language": "en",
 "level": "N5",
 "source": {
@@ -5718,7 +5842,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Como aprendimos en la lección 1, el uso de la palabra あなた es limitado. Los japoneses suelen prescindir de mencionar explícitamente el «tú» o «usted» en las oraciones."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -5727,6 +5857,9 @@
 "tr": "A: ¿Qué vas a hacer este fin de semana?\nB: Me voy de compras."
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "p": "Si se conoce el nombre del interlocutor, se utiliza su nombre más さん en lugar de あなた. Nunca se utiliza あなた para dirigirse a un profesor o jefe. Utilizar términos distintos a sus títulos, como {先生|せんせい} (profesor) y {社長|しゃちょう} (presidente de una empresa), se considera de mala educación en las conversaciones con los «superiores» sociales."
@@ -6488,6 +6621,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Los adjetivos-い y los adjetivos-な se pueden utilizar para modificar sustantivos. El adjetivo-い en forma diccionario se pone antes del sustantivo que se quiere modificar. Con los adjetivos-な, reaparece el な que no estaba delante de です."
 },
 {
@@ -6510,6 +6646,9 @@
 ]
 ]
 }
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -6538,7 +6677,8 @@
 "number": 57,
 "url": "",
 "grammar": [
-"好き"
+"好き",
+"嫌い"
 ],
 "language": "en",
 "level": "N5",
@@ -6622,7 +6762,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Algunos adjetivos japoneses son como los verbos en español y toman un sujeto y un objeto. {好|す}き(な) (ser aficionado; gustar) y きらい(な) (estar disgustado; no gustar) son algunos ejemplos. Si nos gusta algo o alguien, por ejemplo, {私|わたし}は será el sujeto y el objeto del afecto será Y が.^[3]"
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -6734,7 +6880,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Al tomar la forma larga de un verbo y sustituir la terminación ます por ましょう o ましょうか, se obtiene la expresión japonesa correspondiente a «vamos a…», que se puede utilizar para sugerir un plan."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -6808,7 +6960,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Para contar objetos en japonés, se utilizan diferentes contadores para diferentes tipos de objetos; las palabras utilizadas para contar personas son diferentes de las utilizadas para contar libros, por ejemplo. Los contadores suelen ir *después*, y no *antes*, de los elementos contados en una oración."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -6835,6 +6993,9 @@
 "ja": "リーさんは__Tシャツ__を__{三|さん}{枚|まい}__{買|か}いました。"
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "p": "La expresión para contar «{三|さん}{枚|まい}» consta del numeral {三|さん} y el «contador» {枚|まい}. Este contador se utiliza para hojas de papel y otros objetos planos. Habrá otros contadores en lecciones posteriores: para personas, para libros, para objetos con forma de palo, etc."
@@ -6890,6 +7051,9 @@
 "Expresiones lingüísticas 6"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "p": "{忙|いそが}しい se usa para describir a personas y no se usa con lugares. Para decir que Tokio es una ciudad «ajetreada», hay que usar にぎやか(な)."
 },
@@ -7248,7 +7412,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Se utiliza la forma verbal *-te* junto con ください para pedir cortésmente a otra persona que haga algo: «por favor, haz… por mí».^[2]"
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -7409,7 +7579,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "La forma verbal *-te* más もいいです significa «se puede…» y describe una actividad que está permitida.^[3] Para pedir permiso, se puede convertir en una oración interrogativa, 〜てもいいですか. Si alguien pide permiso y se le quiere conceder, se puede repetir la construcción completa de forma-*te* del verbo más もいいです o simplemente decir いいです. て tiene que ser parte de un verbo y no puede ir solo, así que no se puede decir simplemente ×てもいいです o ×もいいです. La forma educada y elegante de dar permiso es decir どうぞ."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -7468,7 +7644,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "La forma verbal *-te* más はいけません significa «no se debe…» y es una declaración de prohibición fuerte, como en normas y reglamentos."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -7477,6 +7659,9 @@
 "tr": "No se debe hacer fotos aquí."
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "p": "Si alguien pide permiso y se quiere denegar, se puede utilizar てはいけません, pero la oración puede sonar demasiado dura a no ser que se esté en una posición de autoridad. Aprenderemos una forma más suave de decir «por favor, no» en la lección 8."
@@ -7532,12 +7717,21 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Una oración que termina con から (porque) explica la razón o la causa de una situación, una propuesta, etc."
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
 "(situación)。(explicación)から。^[4]"
 ]
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -7603,6 +7797,9 @@
 "Gramática 7"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "p": "En la lección 5 aprendimos que ましょうか significa «Vamos a…». ましょうか también se utiliza en el sentido de «permíteme…» al ofrecer ayuda. Si vemos que a alguien le cuesta abrir la tapa de un frasco, por ejemplo, podemos ofrecerle ayuda diciendo:"
 },
@@ -7804,6 +8001,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "En esta lección, aprenderemos a utilizar las formas verbales en *-te* junto con el verbo auxiliar いる. Para entender lo que significa una oración así, hay que comprender la semántica de los verbos japoneses. Los verbos japoneses pueden clasificarse en los siguientes tres tipos."
 },
 {
@@ -7815,6 +8015,9 @@
 },
 {
 "p": "Para describir *acciones en curso*^[2] se utilizan verbos del primer grupo, como {食|た}べる y {読|よ}む, en forma-*te* más el verbo auxiliar いる. En la [siguiente sección](lesson:72), hablaremos de los verbos del segundo tipo. El tercer tipo, que describe estados, no puede usarse con ている."
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -8012,7 +8215,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Los verbos del segundo grupo comentados en la [sección anterior](lesson:71) describen los cambios de un estado a otro. Si uno se casa, o {結婚|けっこん}する, por ejemplo, su estatus cambia de soltero a casado. Con estos verbos, ている describe *el resultado de un cambio*.^[3] Un cambio tuvo lugar en el pasado y su significado se mantiene hasta el momento presente."
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -8181,6 +8390,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Para describir a alguien que tiene el pelo largo, se podría decir:"
 },
 {
@@ -8204,6 +8416,9 @@
 },
 {
 "p": "Esto es válido no solo para hablar del largo del cabello, sino en general para las descripciones de los atributos físicos de una persona. Consúltese la sección [Las partes del cuerpo](lesson:80), al final de esta lección, para conocer el nombre de las partes del cuerpo."
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -8308,6 +8523,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "En la última lección, hablamos del uso de los verbos en forma-*te* para unir oraciones. Los adjetivos-い, los adjetivos-な y です después de un sustantivo también tienen formas-*te*, que se utilizan para combinar dos elementos y formar oraciones más largas."
 },
 {
@@ -8345,6 +8563,9 @@
 }
 },
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "あの{店|みせ}の{食|た}べ{物|もの}は__{安|やす}くて__、おいしいです。",
@@ -8359,6 +8580,9 @@
 "tr": "El profesor Yamashita es __japonés__ __y__ tiene unos cincuenta años."
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "p": "Al igual que con la unión de verbos mediante la forma-*te* en la [lección 6](lesson:64), se puede utilizar la unión de adjetivos en forma-*te* en oraciones que describen el pasado y el presente. El último adjetivo determina el tiempo global de cada una de estas oraciones."
@@ -8422,7 +8646,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Si una persona se traslada a otro lugar para hacer algo, se puede describir su movimiento y su propósito de esta manera:"
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -8436,6 +8666,9 @@
 "forms": [
 "raíces: {食|た}べる → __{食|た}べ__(ます) ／ {読|よ}む → __{読|よ}み__(ます) etc."
 ]
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -8560,6 +8793,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "El «contador» de personas es {人|ひと}, pero «una persona» y «dos personas» son irregulares: {一人|ひとり} y {二人|ふたり}."
 },
 {
@@ -8622,6 +8858,9 @@
 },
 {
 "p": "Para contar las personas de una clase, por ejemplo, se puede añadir 〜{人|ひと} después del sustantivo y la partícula が, y decir:"
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -8694,7 +8933,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "{遊|あそ}ぶ significa «jugar», «pasar un rato agradable» o «hacer una visita social»."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -8713,6 +8958,9 @@
 ]
 },
 {
+"h": "Notas"
+},
+{
 "p": "Obsérvese que «jugar», tal y como se utiliza a continuación, requiere otras palabras."
 },
 {
@@ -8729,6 +8977,7 @@
 "number": 78,
 "url": "",
 "grammar": [
+"知る",
 "わかる"
 ],
 "language": "en",
@@ -8761,7 +9010,9 @@
 "genki:post-79": {
 "number": 79,
 "url": "",
-"grammar": [],
+"grammar": [
+"家族"
+],
 "language": "en",
 "level": "N5",
 "source": {
@@ -8900,6 +9151,9 @@
 "Notas culturales"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "table": {
 "head": [
@@ -9869,6 +10123,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Para describir lo que se piensa, se utiliza la forma corta más と{思|おも}います (creo que…). と es una partícula para citar, que hace la función tanto de la conjunción española «que» en la cita indirecta como de las comillas (« ») en la cita directa."
 },
 {
@@ -9939,7 +10196,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Para citar lo que dijo otra persona, se utiliza la forma corta más と{言|い}っていました^[5] (dijo/dijeron «…»). Obsérvese que el tiempo presente de la expresión original de Yasmín se mantiene en el relato de Mary."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -10015,6 +10278,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Para pedir que alguien se abstenga de hacer algo, se puede utilizar una forma verbal corta negativa más でください."
 },
 {
@@ -10024,6 +10290,9 @@
 "tr": "Por favor, no tome fotos aquí."
 }
 ]
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -10352,6 +10621,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "La palabra para «algo» es {何|なに}か y la palabra para «nada» en oraciones negativas es {何|なに}も."
 },
 {
@@ -10382,6 +10654,9 @@
 },
 {
 "p": "Cuando {何|なに}か y {何|なに}も se utilizan en lugares donde se esperan las partículas は, が y を, suelen usarse solas, sin ayuda de partículas. En la [lección 10](lesson:103) aprenderemos qué hacer en los casos en los que se esperan otras partículas."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -10582,7 +10857,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Aunque tanto {遅|おそ}い como {遅|おそ}く significan «tarde», tienen usos diferentes, ya que {遅|おそ}い es un adjetivo y {遅|おそ}く es un adverbio. {遅|おそ}い modifica sustantivos o funciona como predicado, y {遅|おそ}く modifica verbos."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -10599,6 +10880,9 @@
 "tr": "Ayer me acosté tarde."
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "p": "También se puede aplicar esta regla a {早|はや}い／{早|はや}く."
@@ -10831,6 +11115,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Los predicados en forma corta del pasado pueden usarse de la misma manera que las formas en presente, de las que hablamos en la [lección 8](lesson:82). Obsérvese que la partícula interrogativa か se omite en el lenguaje informal."
 },
 {
@@ -10895,7 +11182,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Al igual que en el presente, se utiliza la forma corta en pasado con 〜と{思|おも}います (creo que) para informar de lo que se cree que ocurrió en el pasado."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -11308,6 +11601,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "En la [lección 6](lesson:67) aprendimos que から añadido a una oración significa «porque»."
 },
 {
@@ -11320,6 +11616,9 @@
 },
 {
 "p": "Se pueden combinar estas dos oraciones en una, trasladando la secuencia «explicación + から» al principio de la oración para la que se da la explicación. El orden resultante de los elementos se asemeja más al de una oración con «por lo tanto» / «así que» que al de una oración con «porque» en español."
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -11426,7 +11725,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "En japonés, los adjetivos no cambian de forma en las oraciones comparativas; no hay ninguna alteración como en «grande/mayor». Se puede expresar la idea de comparación formando la oración de esta manera:"
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -11523,12 +11828,21 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "En la comparación entre tres o más cosas, se utiliza el calificador de grado いちばん."
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
 "｛AとBとC／Categoría X｝__の{中|なか}で__ A __がいちばん__ (atributo)。\n= A es __el más__ (atributo) [__entre__ (el grupo de elementos)]."
 ]
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -11541,6 +11855,9 @@
 "tr": "A: ¿Qué estación te gusta más?\nB: La que más me gusta es el otoño."
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "p": "Obsérvese que las palabras のほう y どっち no se utilizan en los enunciados de comparación entre tres o más cosas. En su lugar se utilizan interrogativos normales como だれ, どれ, {何|なに}, いつ y どこ.^[3]"
@@ -11619,6 +11936,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Cuando un sustantivo sigue a un adjetivo y está claro a qué se refiere, se puede sustituir el sustantivo por el indefinido の, «uno», para evitar la repetición. の se refiere principalmente a cosas, no a personas.^[4]"
 },
 {
@@ -11632,6 +11952,9 @@
 "tr": "Tenemos muchos pasteles. Llévate los que te gusten. (の = ケーキ)"
 }
 ]
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -11723,7 +12046,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "つもり sigue a los verbos en las formas cortas del presente para describir lo que una persona está planeando hacer en el futuro. También se puede utilizar un verbo en negativo más つもり para describir lo que se piensa *no* hacer o lo que *no* se tiene intención de hacer."
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -11980,6 +12309,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "En la [lección 8](lesson:88) aprendimos las expresiones japonesas para «algo» y «no… nada», {何|なに}か y {何|なに}も. Como habrás notado, estas expresiones están formadas por la palabra interrogativa para cosas, {何|なに}, más las partículas か y も. Otras expresiones para «alguno» y «ninguno» en japonés siguen este patrón. Así:"
 },
 {
@@ -12008,6 +12340,9 @@
 },
 {
 "p": "Como observamos en la lección 8, no se necesitan las partículas は, が o を con estas palabras. Sí se necesitan otras partículas, como に, へ y で. Estas partículas aparecen en los lugares indicados arriba con una línea."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -12076,7 +12411,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "La partícula で se usa con sustantivos que describen los medios de transporte y los instrumentos que se utilizan."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -12296,6 +12637,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Se puede utilizar la raíz verbal (la forma del verbo que va antes de ます) + たいです para describir un deseo o una aspiración."
 },
 {
@@ -12309,6 +12653,9 @@
 "tr": "Quiero ir a China algún día."
 }
 ]
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -12470,6 +12817,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Ya sabemos que se pueden conectar dos cláusulas con la forma-*te* de los predicados, como en:"
 },
 {
@@ -12490,6 +12840,9 @@
 "tr": "En Osaka, __haré cosas como__ ir de compras __y__ cenar."
 }
 ]
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -12573,6 +12926,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "La forma corta en pasado de un verbo + ことがある describe que se hizo algo, o que algo sucedió, en tiempos anteriores."
 },
 {
@@ -12586,6 +12942,9 @@
 "tr": "Takeshi nunca ha faltado a clase (en su vida)."
 }
 ]
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -12653,12 +13012,21 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "や conecta dos sustantivos, al igual que と. や sugiere que las cosas a las que se refiere se proponen como ejemplos y que no se está citando una lista exhaustiva, de la misma manera que たり, en [Gramática 2](lesson:108), sugiere que los dos verbos se utilizan como ejemplos."
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
 "A や B — A y B, por ejemplo"
 ]
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -12820,7 +13188,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Se puede añadir だけ a los números para decir que se tiene justo esa cantidad. だけ implica que se tiene hasta la cantidad necesaria, pero no más."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -12837,6 +13211,9 @@
 "tr": "Dormí __solo__ treinta minutos."
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "p": "だけ sugiere que uno puede arreglárselas con ese número, aunque hay que reconocer que podría haber sido mayor. En la [lección 14](lesson:136) aprenderemos otra palabra, しか, que significa «solo» en el sentido de no tener suficiente."
@@ -12890,6 +13267,9 @@
 "Expresiones lingüísticas 11"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "p": "Se puede utilizar la partícula に para indicar la ocasión en la que se hace algo."
 },
@@ -12960,6 +13340,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "ドライブ se utiliza cuando se va a algún lugar en coche por placer. Para decir «dar un paseo en coche» o «ir a dar un paseo en coche», se utiliza ドライブに{行|い}く o ドライブする."
 },
 {
@@ -13026,7 +13409,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "{夢|ゆめ}, como la palabra española «sueño», tiene dos significados. Uno es el sueño que se tiene al dormir; el otro, el sueño que se desea que se haga realidad. Para decir «tener un sueño», en japonés se utiliza el verbo {見|み}る para los sueños al dormir, y {持|も}っている o ある para los anhelos."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -13089,7 +13478,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "La partícula は suele seguir a la partícula に en oraciones que describen un lugar en términos de las cosas que se encuentran en él."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -13098,6 +13493,9 @@
 "tr": "En Tokio hay muchos grandes almacenes."
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "p": "Hay una sutil diferencia entre las dos oraciones. La primera trata de los lugares: responde a preguntas (formuladas explícita o implícitamente) del tipo «¿Cómo es Tokio?». La segunda, en cambio, es una respuesta a una pregunta del tipo «¿Dónde hay muchos grandes almacenes?»."
@@ -13249,7 +13647,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Hay dos formas distintas de hacer una declaración en japonés. Una es, simplemente, informar de los hechos tal y como se observan. Este es el modo de hablar que hemos aprendido hasta ahora. En esta lección, aprenderemos un nuevo modo: el modo de *explicar* las cosas."
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -13530,12 +13934,21 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "ほうがいいです «es mejor (para ti) que hagas…» es una expresión final de oración que se puede utilizar para dar un consejo. ほうがいいです sigue a un verbo en forma corta. Normalmente se utiliza el pasado del verbo con ほうがいいです si el verbo está en afirmativo. Sin embargo, cuando el consejo es negativo, el verbo está en *presente*."
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
 "verbo (corto, pasado, afirmativo) + ほうがいいです — Es mejor.\nverbo (corto, presente, negativo) + ほうがいいです — Es mejor (que) no…"
 ]
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -13612,7 +14025,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Se puede usar ので para dar la razón de la situación descrita en el resto de la oración. Semánticamente, ので es muy similar a から. Estilísticamente, ので suena ligeramente más formal que から y se utiliza mucho en el lenguaje escrito."
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -13968,7 +14387,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "うーん, con la sílaba *u* prolongada, indica reflexión y vacilación. Se suele utilizar cuando uno no se puede decidir o cuando se va a dar una respuesta que puede ser desfavorable para el interlocutor."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -14610,6 +15035,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Como aprendimos en la [lección 9](lesson:97), para dar la razón de algo se puede utilizar la conjunción から."
 },
 {
@@ -14622,6 +15050,9 @@
 },
 {
 "p": "Cuando se quiere mencionar no solo una sino dos (o más) razones, se puede utilizar し en lugar de から. し suele seguir a un predicado en forma corta.^[3]"
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -14954,7 +15385,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Se puede utilizar la forma-*te* de un verbo más el verbo auxiliar みる para expresar la idea de «hacer algo para ver qué pasa» o «probar algo». No se está seguro de cuál será el resultado de la acción, pero uno se anima a hacerla y ver qué efecto puede tener."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -14967,6 +15404,9 @@
 "tr": "A: Este libro estuvo interesante.\nB: Bien, lo leeré a ver qué tal."
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "p": "みる proviene del verbo {見|み}る y se conjuga como un verbo en *-ru* regular. Sin embargo, a diferencia del verbo principal {見|み}る, 〜てみる se escribe siempre en *hiragana*."
@@ -15112,12 +15552,21 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Se puede describir la frecuencia de los eventos durante un periodo de tiempo utilizando el siguiente patrón:"
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
 "(periodo)に　(frecuencia) — (frecuencia) por (periodo)"
 ]
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -15210,6 +15659,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Se utilizan diferentes verbos para expresar que se tocan distintos instrumentos musicales."
 },
 {
@@ -15245,6 +15697,9 @@
 },
 {
 "p": "Para referirse a los instrumentos musicales en general, se suele utilizar やる y できる (para el potencial)."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -15310,7 +15765,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Tanto los adjetivos-い como los adjetivos-な pueden modificar a los verbos como adverbios. En los adjetivos-い, se omite la い final y se añade く. Con los adjetivos-な, se añade に."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -15439,6 +15900,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "ほしい significa «(yo) quiero/deseo (algo)». ほしい sigue el patrón de conjugación de los adjetivos-い. El objeto deseado suele ir seguido de la partícula が. En las oraciones negativas también se utiliza la partícula は."
 },
 {
@@ -15456,6 +15920,9 @@
 "tr": "Q: ¿Quieres un regalo?\nA: No, no quiero."
 }
 ]
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -15599,7 +16066,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "かもしれません significa que algo es una «posibilidad». Se utiliza cuando creemos que algo *puede ser* así. Al decir かもしれません, se está menos seguro del estado de las cosas que al decir でしょう. Hay variantes estilísticas de かもしれません: en el lenguaje informal se dice かもしれない o, simplemente, かも."
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -15760,6 +16233,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "El japonés tiene dos verbos para dar: くれる y あげる. La elección entre los dos depende de la dirección de la transacción. Imagina un conjunto de esferas concéntricas de distancias psicológicas relativas, con el «yo» en el centro, el «tú» a su lado y todos los demás en el borde. Cuando algo se mueve *hacia* el centro, se usa el verbo くれる. Al contrario, cuando algo se *aleja* del centro o se mantiene *alejado* del centro, la transacción se describe en términos de あげる."
 },
 {
@@ -15810,6 +16286,9 @@
 "tr": "¿Quién te hizo ese regalo?"
 }
 ]
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -15907,7 +16386,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "たらどうですか después de un verbo transmite un consejo o una recomendación. La た inicial de たらどうですか representa la misma terminación que la forma corta en pasado de un verbo en afirmativo. En el lenguaje informal, たらどうですか puede acortarse a たらどう o たら."
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -16027,7 +16512,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Recuérdese la estructura básica para expresar los números en japonés."
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -16961,6 +17452,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "La forma-*te* de un verbo más el verbo auxiliar おく describe una acción realizada *en preparación de algo*."
 },
 {
@@ -16974,6 +17468,9 @@
 "tr": "Tengo que dejar limpia la habitación porque vienen mis amigos."
 }
 ]
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -17320,6 +17817,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Se puede añadir {予定|よてい}です a un verbo en la forma corta del presente para decir que está planeado que algo ocurra."
 },
 {
@@ -17586,12 +18086,18 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "{忘|わす}れてはいけないと{思|おも}い",
 "tr": "pensar que no hay que olvidar (y…)"
 }
 ]
+},
+{
+"h": "Explicación"
 },
 {
 "p": "En la lengua escrita, las oraciones pueden conectarse utilizando la raíz o la forma-*te* del verbo."
@@ -17896,7 +18402,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Aquí aprenderemos tres nuevas formas de hacer una petición. Se diferencian en el grado de cortesía que se muestra a la persona a la que se le pide algo."
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -18284,7 +18796,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Se usa la palabra {時|とき} para describir *cuándo* sucede o ha sucedido algo."
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -18526,6 +19044,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Se utiliza la forma-*te* de un verbo para describir las cosas que hemos hecho y por las que queremos disculparnos."
 },
 {
@@ -18539,6 +19060,9 @@
 "tr": "Siento haberte dejado plantado."
 }
 ]
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -18636,7 +19160,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "おごる se utiliza principalmente entre amigos. ごちそうする es una alternativa cortés a おごる. Se utiliza ごちそうする en su lugar cuando la persona que va a invitar, o ha invitado, a una comida es un superior, como un profesor o un socio comercial. ごちそうする se refiere tanto a «invitar a una comida» como a «pagar una comida»."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -19279,7 +19809,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Para describir lo que *no hay por qué/no es necesario* hacer, se utilizan oraciones negativas en forma corta omitiendo la い final de ない y añadiendo くてもいいです. なくて es la forma-*te* negativa, que estudiamos en la [Gramática 5 de la lección 16](lesson:153).^[7]"
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -19292,6 +19828,9 @@
 "tr": "El regalo no tiene por qué ser caro."
 }
 ]
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -19488,7 +20027,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Se usa la forma corta del presente y {前|まえ}に para describir el evento *antes* del cual ocurre algo."
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -19583,7 +20128,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Se puede añadir よね a una afirmación cuando tanto el hablante como el interlocutor conocen la situación por igual. Compárense よ, ね y よね en los siguientes ejemplos."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -20022,7 +20573,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Los verbos transitivos describen actividades, mientras que los intransitivos describen cambios. Se comportan de manera diferente cuando van seguidos del verbo auxiliar ている. Recordemos primero que, tal como aprendimos en la [lección 7](lesson:71), los verbos de actividad ({話|はな}す, por ejemplo) + ている se refieren a acciones en curso, mientras que los verbos de cambio ({結婚|けっこん}する, por ejemplo) + ている se refieren a los estados resultantes del cambio."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -20035,6 +20592,9 @@
 "tr": "El profesor Yamashita está casado. (cambio, estado del resultado)"
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "p": "Del mismo modo, cuando van seguidos de ている, los verbos transitivos se refieren a acciones en curso, mientras que los intransitivos se refieren a estados que se mantienen tras el cambio."
@@ -20164,6 +20724,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "La forma-*te* de un verbo + しまう tiene dos significados que al principio podrían parecer bastante incongruentes. En el primer caso, しまう indica que uno «lleva a cabo con determinación» un plan descrito por el verbo. Por lo general, se trata de llevar algo a su culminación. En otras palabras, se hace algo completamente, se termina de hacer algo o se tiene algo hecho."
 },
 {
@@ -20188,6 +20751,9 @@
 "tr": "Para mi horror, mi profesor se enfadó porque había olvidado las tareas."
 }
 ]
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -20336,6 +20902,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "La forma corta en presente de un predicado + と significa que, *siempre que* la situación descrita por el predicado se dé, ocurre otra cosa. En la mayoría de las oraciones con と, la primera cláusula describe la causa y la segunda el efecto."
 },
 {
@@ -20349,6 +20918,9 @@
 "tr": "Cuando las calles están abarrotadas, se tarda más en llegar."
 }
 ]
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -20475,6 +21047,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Se pueden conectar dos verbos con ながら para decir que las dos acciones se realizan al mismo tiempo. ながら sigue a una raíz verbal. El segundo verbo, que va después de ながら, puede tener cualquier forma."
 },
 {
@@ -20492,6 +21067,9 @@
 "tr": "No es fácil ir a la escuela trabajando a tiempo parcial."
 }
 ]
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -21169,7 +21747,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Es posible escuchar la forma «お + raíz verbal + ください» en los anuncios de servicios públicos y en el lenguaje de los dependientes de las tiendas."
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -21379,12 +21963,21 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "La forma-*te* + よかった significa «me alegro de que tal o cual cosa sea/fuese así». Si se quiere mencionar algo en negativo en la parte anterior a よかった, se puede utilizar la forma-*te* negativa なくて."
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
 "〜てよかったです — Me alegro de haber [hecho]…\n〜なくてよかったです — Me alegro de no [haber hecho]…"
 ]
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -21767,7 +22360,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "[Aprendimos](lesson:158) que el condicional たら se basa en las formas cortas del pasado. En el discurso honorífico, たら también se construye con la forma larga."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -22326,7 +22925,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Cuando se hace algo por respeto a alguien, a veces se puede describir la acción utilizando un verbo con el patrón de humildad «お + raíz verbal + する» (no todos los verbos se utilizan de esta manera, por lo que convendría utilizar solo los que realmente se hayan oído). Se puede hablar, por ejemplo, de reunirse «humildemente» con alguien, prestarle algo o pedírselo prestado."
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -22530,12 +23135,21 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Si se hace algo sin hacer otra cosa, la acción no realizada puede expresarse con 〜ない (el presente negativo corto) más で. Obsérvese que la forma de presente 〜ない se utiliza tanto para acciones presentes como pasadas."
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
 "verbo (corta, negativa) + で — sin hacer X"
 ]
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -22637,6 +23251,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Se puede incluir una pregunta como parte de una oración más larga y expresar ideas como «no sé cuándo es el examen» o «no recuerdo si Mary vino a la fiesta»."
 },
 {
@@ -22657,6 +23274,9 @@
 "tr": "Decidamos si nos vamos (o no) de viaje este fin de semana."
 }
 ]
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -22749,12 +23369,21 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Cuando se quiere hablar de una persona o cosa que tiene un nombre determinado, pero se cree que el interlocutor no lo conoce, puede utilizarse el siguiente patrón."
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
 "(nombre) という (elemento) — (elemento) llamado «(nombre)»"
 ]
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -23465,7 +24094,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Se utiliza la forma-*te* de un verbo + el verbo auxiliar ある para caracterizar una situación que *ha sido provocada a propósito* por alguien que no se nombra en la oración."
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -23610,6 +24245,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Se puede utilizar el patrón «A {間|あいだ}に B» cuando un determinado evento B tiene lugar *en medio de* otro evento, A. Lo más frecuente es que el evento A se describa con ている si el verbo toma ている para una acción en curso. El verbo de A está en presente, incluso cuando la cláusula A describe una situación en el pasado."
 },
 {
@@ -23627,6 +24265,9 @@
 "tr": "Quiero llevar a mis padres a Kioto mientras estén en Japón."
 }
 ]
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -23915,6 +24556,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Si se quiere que alguien haga algo, se puede describir ese deseo utilizando la forma-*te* de un verbo y el adjetivo ほしい. La persona a la que se dirige el deseo se marca con la partícula に."
 },
 {
@@ -23928,6 +24572,9 @@
 "tr": "Quería que mi compañero de cuarto me ayudara con las tareas."
 }
 ]
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -24515,7 +25162,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "La raíz del verbo + なさい es una orden. なさい tiene un fuerte matiz de «condescendencia», o de que uno se cree más maduro, que sabe más y que debe ser obedecido. Por lo tanto, なさい es apropiada para que los padres la utilicen con sus hijos. También se suele ver なさい en las instrucciones de los exámenes.^[3]"
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -24532,6 +25185,9 @@
 "tr": "Deja de quejarte."
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "p": "En el último ejemplo anterior se ve que se puede expresar la idea de la negativa «no hagas…» utilizando un verbo seguido de のを y やめなさい, que proviene del verbo やめる."
@@ -24820,6 +25476,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "のに conecta dos hechos, A y B, que se mantienen a pesar de la expectativa de que si A es el caso, B no lo será. «A のに B», por tanto, significa «A, pero en contra de lo esperado, B también» o «B, a pesar de A»."
 },
 {
@@ -24833,6 +25492,9 @@
 "tr": "A pesar de que estudié durante ocho horas, no me fue bien en el examen."
 }
 ]
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -25611,6 +26273,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "ことにする significa «decidir hacer…». Sigue a la forma corta del presente de un verbo. También se puede utilizar un verbo en negativo."
 },
 {
@@ -25624,6 +26289,9 @@
 "tr": "Me da pena esa persona, así que no me quejaré demasiado."
 }
 ]
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -25692,7 +26360,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "ことにしている significa «hacer algo como práctica habitual», es decir, haberse propuesto hacer algo y haberse ceñido a ese propósito."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -25705,6 +26379,9 @@
 "tr": "He tomado la firme decisión de no beber alcohol y la he cumplido estrictamente."
 }
 ]
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [
@@ -25781,6 +26458,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "A まで significa «hasta A». La A de «A まで B» es la descripción del cambio que coincide con el final de B o lo provoca. La A, por tanto, suele ser un verbo de tipo «cambio» (véase la [lección 7](lesson:72)). El verbo en A está siempre en presente afirmativo."
 },
 {
@@ -25794,6 +26474,9 @@
 "tr": "No volveré a mi país hasta que no domine el japonés."
 }
 ]
+},
+{
+"h": "Cómo se forma"
 },
 {
 "forms": [

@@ -132,7 +132,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "じゃ(では) ありません es la forma negativa de です. じゃ ありません se emplea en la conversación cotidiana. En discursos o en escritos formales se dice では ありません."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -295,7 +301,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Cuando se hace una afirmación con la idea de que un hecho similar ya ha ocurrido, se usa も."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -346,7 +358,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Cuando S₁ modifica a S₂, se conectan S₁ y S₂ con la partícula の. En la lección 1, S₁ representa un organismo o algún grupo al que pertenece S₂."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -411,6 +429,9 @@
 "Lección 1, punto 6"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "p": "En el japonés se agrega さん al apellido o al nombre del oyente o de una tercera persona. Dado que さん implica respeto, no se debe agregar al nombre del hablante mismo. En el caso de niños, en lugar de さん, se usa ちゃん como expresión de cariño."
 },
@@ -492,6 +513,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "これ, それ y あれ son pronombres demostrativos y funcionan gramaticalmente como sustantivos."
 },
 {
@@ -502,6 +526,9 @@
 },
 {
 "p": "あれ se refiere a objetos que están lejos tanto del hablante como del oyente."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -565,7 +592,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "この, その y あの modifican a los sustantivos."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -580,6 +613,9 @@
 "tr": "¿Quién es aquella persona?"
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "p": "[Ilustración: diagrama con tres personas mostrando これ/この かばん (cerca del hablante), それ/その かばん (cerca del oyente), あれ/あの かばん (lejos de ambos)]"
@@ -640,6 +676,9 @@
 "Lección 2, punto 3"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "p": "En caso de una oración nominal, normalmente el término そう es usado para contestar afirmativamente a una pregunta que requiere una respuesta afirmativa o negativa. La respuesta afirmativa en este caso es はい、そうです."
 },
@@ -709,7 +748,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Es una oración interrogativa que requiere que el oyente seleccione la respuesta correcta de entre dos o más oraciones interrogativas. Al contestar a ese tipo de pregunta, se selecciona la alternativa sin usar はい o いいえ."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -774,6 +819,9 @@
 "Lección 2, punto 5"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "p": "En la lección 1, hemos visto que se conectan S₁ y S₂ con の cuando S₁ califica a S₂. En esta lección 2, se aprenden las formas de usar の abajo indicadas:"
 },
@@ -851,7 +899,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "La partícula の se usa en el lugar del sustantivo que apareció anteriormente (かばん en ⑪). Como en ⑪, puesta después del sustantivo さとうさん, se suprime S₂ (かばん), de S₁ の S₂ (さとうさんの かばん). Se usa の en el lugar de objetos, pero nunca en el lugar de personas."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -911,7 +965,9 @@
 "minna_shokyu:post-14": {
 "number": 14,
 "url": "",
-"grammar": [],
+"grammar": [
+"そうです"
+],
 "records": [],
 "language": "es",
 "source": {
@@ -941,7 +997,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Se emplea esta expresión para manifestar que una persona ha entendido la información recibida. Se pronuncia con la entonación descendente."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -1054,7 +1116,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Esta frase modelo sirve para indicar el lugar donde se encuentran objetos, lugares, personas, etc."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -1138,6 +1206,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "どこ se usa para preguntar por el lugar y どちら, por la dirección. A veces se usa どちら para preguntar por el lugar, en ese caso, es una forma más cortés que どこ."
 },
 {
@@ -1211,7 +1282,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Cuando S₁ representa el nombre de un país, y S₂ un producto, S₁ の indica el lugar o país donde se fabricó S₂. Cuando S₁ representa el nombre de una empresa y S₂, el producto, S₁ の significa que S₂ está hecho por esa empresa. En ambos casos la pregunta correspondiente emplea el término interrogativo どこ."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -1372,7 +1449,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "El prefijo お se agrega a una palabra que se refiere al oyente o a una tercera persona a fin de expresar el respeto del hablante."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -1421,7 +1504,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Para expresar las horas se agregan los sufijos de conteo {時|とき} (horas) y {分|ふん} (minutos). Los numerales se colocan antes de estos sufijos. {分|ふん} se pronuncia ふん después de 2, 5, 7 o 9, y ぷん, después de 1, 3, 4, 6, 8 o 10. Antes de ぷん, 1, 6, 8 y 10 se pronuncian respectivamente いっ, ろっ, はっ, じゅっ (じっ) (véase el Apéndice de este libro). Para preguntar las horas, se usa なん antes de じ y ふん."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -1439,7 +1528,10 @@
 "number": 22,
 "url": "",
 "grammar": [
-"ます"
+"ます",
+"ません",
+"ました",
+"ませんでした"
 ],
 "records": [
 "minna_shokyu:19"
@@ -1534,6 +1626,9 @@
 "Lección 4, punto 2"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "p": "1) V ます funciona como predicado de una oración. ます expresa una actitud cortés del hablante con relación al oyente."
 },
@@ -1686,6 +1781,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Si se coloca la partícula に después de un sustantivo que representa el tiempo, se indica el momento en que se realiza la acción."
 },
 {
@@ -1810,6 +1908,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "1) から indica el momento o el lugar en que se inicia una acción y まで indica el tiempo o el lugar en que la acción termina."
 },
 {
@@ -1895,7 +1996,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "La partícula と conecta dos sustantivos de manera paralela."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -1951,7 +2058,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "La partícula ね al final de una oración funciona para expresar el sentimiento del hablante para con el oyente, o la expectativa que tiene de que el oyente esté de acuerdo con él. En este último sentido ね funciona para confirmar lo dicho."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -2020,7 +2133,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Al emplear un verbo que indica desplazamiento, se agrega la partícula へ después del sustantivo que indica el lugar para mostrar la dirección del movimiento."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -2094,7 +2213,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Se emplea la partícula も cuando se quiere negar todo lo que implica la frase interrogativa. Se usa como forma negativa."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -2171,6 +2296,9 @@
 "Lección 5, punto 3"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "p": "La partícula で indica medios o métodos. Al agregarla a un sustantivo que representa un medio de transporte y usándose verbos que indican desplazamiento, se expresa el método de locomoción."
 },
@@ -2252,6 +2380,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Se emplea la partícula と para indicar que Ud. comparte una acción con una otra persona (o animal)."
 },
 {
@@ -2320,7 +2451,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Para preguntar por un determinado momento, normalmente se emplea el término interrogativo なん; como, por ejemplo, なんじ, なんようび, y なんがつなんにち. Pero, hay casos en que se usa いつ (¿cuándo?) para preguntar por el momento en que ocurrió/va a ocurrir un hecho. No se agrega la partícula に en いつ."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -2386,7 +2523,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "La partícula よ se coloca al final de una oración. Es usada para indicar que el hablante quiere enfatizar la información que el oyente desconoce o para insistir en su juicio u opinión."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -2413,7 +2556,9 @@
 "minna_shokyu:post-33": {
 "number": 33,
 "url": "",
-"grammar": [],
+"grammar": [
+"そうです"
+],
 "records": [],
 "language": "es",
 "source": {
@@ -2443,7 +2588,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "そうですね es una expresión que indica consentimiento o aquiescencia con lo que la otra parte ha dicho. Existe la expresión similar そうですか (véase [8, en la lección 2](lesson:14)), pero そうですか se usa cuando el hablante se convence sobre una información que le es desconocida. Por otro lado, そうですね se usa para expresar consentimiento o aquiescencia con lo que el hablante también pensaba o con lo que ya tenía conocimiento."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -2497,7 +2648,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Se emplea la partícula を para indicar el objeto de un verbo transitivo."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -2687,7 +2844,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Es una frase interrogativa para preguntar por la acción de una persona."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -2800,6 +2963,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "なん y なに tienen el mismo significado: qué."
 },
 {
@@ -2908,7 +3074,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "La partícula で, que se estudia en esta lección, indica el lugar donde ocurre la acción cuando es precedida de un sustantivo que representa el lugar."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -2959,7 +3131,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Es una expresión que se usa para invitar al oyente a hacer algo."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -3018,7 +3196,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Es una forma que se usa para sugerir o invitar enfáticamente al oyente a hacer algo. También se emplea al responder positivamente a una propuesta o invitación."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -3077,7 +3261,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "La partícula か indica que el hablante se convenció sobre una información desconocida que ha obtenido. La utilización es igual que か de そうですか (véase [8, en la lección 2](lesson:14))."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -3133,7 +3323,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "En esta sección se estudia la partícula で, que indica el método o medio utilizado para efectuar una acción."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -3194,7 +3390,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Esta expresión interrogativa sirve para preguntar cómo se dice una palabra u oración en otro idioma."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -3260,7 +3462,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Los verbos tales como あげます, かします, おしえます que significan dar, prestar y enseñar, suelen utilizarse mencionando a aquellos que reciben lo que se regala, se presta, o lo que se enseña, etc. La palabra que indica la otra parte es acompañada por la partícula に."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -3348,7 +3556,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Los verbos tales como もらいます, かります, ならいます que significan recibir, tomar prestado y aprender, suelen utilizarse mencionando a aquellos que dan la acción. La palabra que indica la otra parte, o sea, la que está dando regalos, préstamos y enseñanzas, se indica con la partícula に."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -3429,10 +3643,16 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "もう quiere decir \"ya\" y se emplea combinado con V ました. En este caso, V ました significa que, en ese momento, la acción ya ha sido concluida."
 },
 {
 "p": "La respuesta a la pregunta もう V ましたか, o sea, si una acción ya ha terminado o no, es はい、もう V ました, en caso de que la acción haya sido concluida (respuesta afirmativa). En caso de una respuesta negativa, o sea, en una respuesta que un determinado acto no ha sido realizado en el pasado, por tanto, no es posible usar esta respuesta en ese caso, se dice いいえ、V て いません (véase la lección 31), o いいえ、まだです。いいえ、Vませんでした significa que un determinado acto no ha sido realizado en el pasado, por tanto, no es posible usar esta respuesta en ese caso."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -3488,7 +3708,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "En los diálogos, en caso de que el significado se comprenda por la relación con las palabras anteriores o posteriores, muchas veces se omiten las partículas."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -3792,7 +4018,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Los adjetivos se colocan delante de los sustantivos modificándolos. Un A-な modifica un sustantivo conservando la forma な."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -3848,7 +4080,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "が es una partícula conjuntiva que significa \"pero\". En dos oraciones adjetivas con el mismo sujeto, cuando en la primera oración viene una acepción positiva por parte del hablante, en la segunda vendrá una acepción negativa. Al contrario, cuando viene una acepción negativa en la primera oración por parte del hablante, vendrá, en seguida, una acepción positiva."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -3866,7 +4104,8 @@
 "number": 52,
 "url": "",
 "grammar": [
-"とても"
+"とても",
+"あまり〜ない"
 ],
 "records": [
 "minna_shokyu:47"
@@ -3917,10 +4156,16 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Tanto とても como あまり son adverbios que indican el grado, la intensidad. Ambos vienen antes del adjetivo al modificarlo."
 },
 {
 "p": "とても significa \"muy\" o \"mucho\" y se emplea en oraciones afirmativas. Por otra parte, あまり se emplea en oraciones negativas y significa \"no muy\" o \"no tanto\"."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -3986,7 +4231,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "S は どうですか es una pregunta que sirve para conocer la impresión u opinión del oyente sobre alguna experiencia, algún lugar o alguna persona, etc. que este haya experimentado, visitado o encontrado."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -4037,7 +4288,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Se emplea la expresión interrogativa どんな delante de un sustantivo con el fin de modificarlo. Se usa para preguntar la condición o la naturaleza de personas o cosas."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -4054,7 +4311,9 @@
 "minna_shokyu:post-55": {
 "number": 55,
 "url": "",
-"grammar": [],
+"grammar": [
+"そうです"
+],
 "records": [],
 "language": "es",
 "source": {
@@ -4084,7 +4343,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "En la lección 5, aprendimos el uso de そうですね, que expresa consentimiento o aquiescencia con lo que la otra parte ha dicho. Como en ⑯ visto en el diálogo de esta lección, la expresión そうですね indica que el hablante está pensando en una respuesta a la pregunta hecha por la otra parte."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -4145,7 +4410,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "En una parte de los verbos y adjetivos, los objetos son expresados por が."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -4206,7 +4477,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Además del modo de respuesta visto en la lección 8, para oraciones interrogativas hechas con どんな, se puede responder también indicando concretamente el sustantivo en cuestión."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -4320,6 +4597,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Son adverbios que se colocan delante del verbo que se desea modificar."
 },
 {
@@ -4342,6 +4622,9 @@
 ]
 ]
 }
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -4441,6 +4724,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Lo que se indica antes de から es causa de lo que se indica después."
 },
 {
@@ -4515,6 +4801,9 @@
 "Lección 9, punto 5"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "p": "どうして es un término interrogativo para preguntar por la razón o motivo. Se concluye la oración de respuesta con から."
 },
@@ -4608,6 +4897,9 @@
 "Lección 10, punto 1"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "p": "Los verbos あります／います indican la existencia o la presencia de objetos o personas. Transmiten información al oyente describiendo exactamente la forma de ser del objeto o de la persona, y se usan agregándose が en el sustantivo que indica el objeto o la persona en cuestión."
 },
@@ -4718,6 +5010,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Con esta forma, es posible indicar qué o quién está presente en el referido lugar."
 },
 {
@@ -4824,7 +5119,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Esta es una oración que indica la localización, transformando el sustantivo (objetos, personas) de 2. Lugar に S が あります／います en elemento principal. Después del sustantivo, se usa は, colocando el sustantivo al inicio de la frase. El sustantivo se refiere a algo que es de conocimiento tanto del hablante como del oyente."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -4924,7 +5225,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "El S₂ que indica la dirección o la localización con, por ejemplo, うえ, した, まえ, うしろ, みぎ, ひだり, なか, そと, となり, ちかく y あいだ, expresa su posición con relación a S₁."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -5002,7 +5309,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "La partícula と, que estudiamos en la lección 4, se utiliza en caso de referirse a todos los sustantivos colocados en forma paralela. Pero la partícula や se utiliza para conectar de forma paralela algunos (más de dos) elementos representativos. Muchas veces se coloca など al final del último sustantivo para expresar la existencia de otros elementos además de aquellos mencionados."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -5057,7 +5370,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "El diálogo de esta lección empieza de la siguiente manera."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -5067,6 +5386,9 @@
 "tr": "Disculpe, ¿dónde está la tienda Asia?\n……¿La tienda Asia? (Omitido) Está en aquel edificio."
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "p": "Como en este diálogo, en una conversación real, en la mayoría de las veces no se responde inmediatamente, sino confirma el punto de la pregunta hecha por la otra parte antes de contestar."
@@ -5125,9 +5447,15 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "1) Modo de contar de 1 a 10 ひとつ, ふたつ, ...y とお"
 ]
+},
+{
+"h": "Explicación"
 },
 {
 "p": "Estos numerales se usan para contar objetos hasta diez. A partir de once se expresan con los números ordinarios."
@@ -5401,7 +5729,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Con esa expresión, se puede indicar la frecuencia de una acción."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -5457,7 +5791,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "だけ significa \"solamente\", \"solo\", y se usa después del cuantificador o el sustantivo para expresar que no hay nada más."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -5536,6 +5876,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "table": {
 "head": [
 "",
@@ -5555,6 +5898,9 @@
 ]
 ]
 }
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -5633,6 +5979,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "table": {
 "head": [
 "",
@@ -5652,6 +6001,9 @@
 ]
 ]
 }
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -5707,7 +6059,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Esta frase modelo indica la calidad o estado de S₁ en comparación con S₂."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -5774,7 +6132,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Independientemente de la referencia, cuando se hace la comparación entre dos cosas, siempre se usa el término interrogativo どちら."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -5858,7 +6222,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "La partícula で expresa el ámbito que involucra una situación. Cuando se pregunta por la condición o la calidad máxima de una cosa, lugar, persona, tiempo, etc., indicados por el adjetivo dentro del ámbito de S₁, se usa el término interrogativo adecuado al sustantivo según el elemento del que se habla."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -5927,7 +6297,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "En la lección 2, hemos aprendido acerca de の usado en el lugar del sustantivo que ha aparecido antes en la forma de S₁ の. La palabra あついの, presentada en esta lección, es un adjetivo en forma de A の y de la misma forma que S₁ の, es un の que sustituye a un sustantivo."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -5988,7 +6364,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "{欲|ほ}しい es un A-い. El objeto de {欲|ほ}しい se indica con la partícula が."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -6189,6 +6571,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "El objeto del verbo de movimiento いきます, きます o かえります se expresa con に."
 },
 {
@@ -6282,7 +6667,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "どこか significa \"algún lugar\" y, なにか, \"alguna cosa\". Se pueden omitir las partículas へ y を después de どこか y なにか."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -6345,7 +6736,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "ご expresa el sentimiento de respeto a la otra parte."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -6796,12 +7193,21 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "Por favor, haga..."
 ]
 },
 {
+"h": "Explicación"
+},
+{
 "p": "Es una expresión para solicitar, indicar o recomendar hacer algo a la contraparte. Pero no es una forma muy cortés de hacer una solicitud. En la mayoría de las veces se usa con すみませんが, según se muestra en ① abajo."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -6867,7 +7273,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Esta frase modelo indica que una acción continúa ocurriendo en el momento."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -6938,12 +7350,21 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "¿Desea que...?"
 ]
 },
 {
+"h": "Explicación"
+},
+{
 "p": "Es una expresión que se usa cuando el hablante se ofrece a hacer algo para el oyente."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -7009,7 +7430,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "En caso de expresar un fenómeno a través de los cinco sentidos (vista, oído, etc.), o de hablar objetivamente sobre un hecho, se usa la partícula が para indicar el sujeto."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -7068,6 +7495,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "n": "⑪",
@@ -7080,6 +7510,9 @@
 "tr": "Disculpe, ¿cuál es su nombre?"
 }
 ]
+},
+{
+"h": "Explicación"
 },
 {
 "p": "Las expresiones como すみませんが o しつれいですが se usan para dirigir la palabra a alguien. En ese caso, la partícula が pierde su significado original de conjunción adversativa y funciona como un medio de conexión con el asunto."
@@ -7146,9 +7579,15 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "Puedo....?"
 ]
+},
+{
+"h": "Explicación"
 },
 {
 "p": "Es una expresión empleada para solicitar el permiso para hacer algo."
@@ -7227,12 +7666,21 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "No se puede..."
 ]
 },
 {
+"h": "Explicación"
+},
+{
 "p": "Es una expresión que significa prohibición."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -7242,6 +7690,9 @@
 "tr": "No se puede fumar aquí, puesto que está prohibido."
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "p": "Esta expresión no se debe emplear si el hablante es menor o de una posición inferior que la persona a quien se dirige."
@@ -7345,6 +7796,9 @@
 "Lección 15, punto 3"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "p": "Además de la forma que expresa una acción continua ya aprendida en la lección 14, esta frase modelo puede ser utilizada de las siguientes maneras."
 },
@@ -7467,7 +7921,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "La partícula に se emplea con los verbos はいります, すわります, のります (entrar, sentarse, subir (lección 16)), のぼります (escalar, subir (lección 19)), つきます (llegar (lección 25)), etc. para indicar el lugar donde el sujeto existe como resultado de esa acción."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -7539,6 +7999,9 @@
 "Lección 15, punto 5"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "p": "La partícula に indica el lugar (S₁) donde el objeto (S₂) está como resultado de una acción."
 },
@@ -7842,6 +8305,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Esta frase modelo expresa una situación en la que V₂ ocurre después de V₁. Así, en la mayoría de las veces, V₁ es una premisa o una acción preparatoria para efectuar V₂. El tiempo de esta oración lo determina el del último verbo."
 },
 {
@@ -7917,7 +8383,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Esta frase modelo indica que el elemento principal (S₁) tiene la calidad de \"S₂ が A\"."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -7983,7 +8455,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Los verbos tales como でます y おります se usan con la partícula を. La partícula を expresa el punto de origen/punto de partida de la acción."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -8039,7 +8517,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "どうやって se emplea para preguntar por el camino, método, etc."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -8102,6 +8586,9 @@
 "Lección 16, punto 6"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "p": "どれ es un término interrogativo que se emplea para identificar una cosa entre tres o más cosas que se indican concretamente."
 },
@@ -8296,9 +8783,15 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "Por favor no..."
 ]
+},
+{
+"h": "Explicación"
 },
 {
 "p": "Esta frase modelo se emplea para solicitar u ordenar a la otra persona que no haga una determinada cosa."
@@ -8369,12 +8862,21 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "Se debe..."
 ]
 },
 {
+"h": "Explicación"
+},
+{
 "p": "Esta frase modelo indica que se debe hacer algo, indiferentemente de la voluntad de la persona que realiza la acción. Se debe tener en cuenta que no tiene significado negativo."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -8430,12 +8932,21 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "No es necesario..."
 ]
 },
 {
+"h": "Explicación"
+},
+{
 "p": "Esta frase modelo indica que no es necesario hacer una determinada acción."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -8514,6 +9025,9 @@
 "Lección 17, punto 5"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "p": "Para formar una oración transformando S (objeto directo) de S を V en el elemento principal, se retira la partícula を y se añade la partícula は llevando S al inicio de la oración."
 },
@@ -8612,7 +9126,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Esta frase modelo indica el período límite de la acción o evento."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -8821,9 +9341,15 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "Ser capaz de.../Es posible..."
 ]
+},
+{
+"h": "Explicación"
 },
 {
 "p": "できます es un verbo que indica que una persona puede realizar una acción por su propia capacidad o que un acto es posible debido a una cierta situación. El objeto de できます se indica con が, y el contenido que se puede concretar en función de esa capacidad o de la posibilidad se indica con el sustantivo o V forma de diccionario + こと."
@@ -8922,9 +9448,15 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "Mi afición es..."
 ]
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -8934,6 +9466,9 @@
 "tr": "Mi afición es la música."
 }
 ]
+},
+{
+"h": "Explicación"
 },
 {
 "p": "Al utilizar una oración formada con V forma de diccionario + こと, se puede indicar de manera más concreta el contenido de la afición como se ve en el ejemplo abajo indicado."
@@ -9127,7 +9662,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "El término なかなか acompañado de una expresión negativa significa \"no es fácil...\" o \"no es tan ... como se esperaba\"."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -9186,7 +9727,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Se emplea junto con expresiones que indican esperanza o solicitud del hablante a fin de enfatizar el significado."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -9312,9 +9859,15 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "Tengo la experiencia de V"
 ]
+},
+{
+"h": "Explicación"
 },
 {
 "p": "Esta frase modelo se emplea para expresar alguna experiencia ya vivida en el momento en que se está hablando."
@@ -9405,12 +9958,21 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "V₁, V₂, etc."
 ]
 },
 {
+"h": "Explicación"
+},
+{
 "p": "En caso de expresar algunas acciones, es decir, poner algunos (dos o más) sustantivos importantes en el mismo nivel, se usa la partícula や, pero para expresar varias acciones en el mismo nivel, se emplea esta frase modelo. El tiempo en que tienen lugar las acciones se indica con el verbo al final de la oración."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -9437,6 +9999,9 @@
 "tr": "El domingo jugué al tenis y fui al cine."
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "p": "Sin embargo, no hay una relación de tiempo entre las acciones de la frase modelo \"V₁ forma-たり、V₂ forma-たり します\". Al tratarse de acciones representativas, en esta frase modelo no es natural comentar las actividades cotidianas (levantarse por la mañana, comer, ir a la cama por la noche, etc.)."
@@ -9497,12 +10062,21 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "Convertirse en.../Volverse.../Hacerse..."
 ]
 },
 {
+"h": "Explicación"
+},
+{
 "p": "なります significa volverse, hacerse, etc. y representa la alteración del estado de las cosas, personas, etc."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -9985,9 +10559,15 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "Pienso/Creo que..."
 ]
+},
+{
+"h": "Explicación"
 },
 {
 "p": "El contenido de un pensamiento/evaluación se indica agregando la partícula と. Esta frase modelo se utiliza en los siguientes casos."
@@ -10137,9 +10717,15 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "Se dice..."
 ]
+},
+{
+"h": "Explicación"
 },
 {
 "p": "La transmisión del contenido de la opinión se hace agregando la partícula と. Hay dos maneras para se expresar esa idea."
@@ -10241,15 +10827,24 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "..., ¿no...?"
 ]
+},
+{
+"h": "Explicación"
 },
 {
 "p": "Esta forma se usa para solicitar al oyente su acuerdo o confirmación en relación con una afirmación. でしょう se pronuncia en entonación ascendente."
 },
 {
 "p": "Antes de でしょう, se usa la forma informal, pero en el caso de un adjetivo-な y de un sustantivo, viene la forma sin ~だ."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -10305,7 +10900,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Cuando S₂ representa sucesos y eventos tales como una fiesta, concierto, festival, accidente, catástrofe, etc., se emplea あります que significa \"ocurrir\", \"realizarse\" o \"tener lugar\"."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -10356,7 +10957,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "La situación en la que se lleva a cabo algo se indica con で."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -10407,7 +11014,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Al recomendar o sugerir algo a otra persona o para expresar un deseo sin limitarse a una sola cosa, se emplea la partícula でも."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -10458,7 +11071,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Aquí se indica una frase modelo en la que se omitió la expresión いけません de V(forma-ない)ないと いけません (lección 17). V(forma-ない)ないと いけません es prácticamente igual que V(forma-ない)なければ なりません, que estudiamos en la lección 17."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -10589,6 +11208,9 @@
 "Lección 22, punto 1"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "p": "En las lecciones 2 y 8 vimos el modo de modificar los sustantivos."
 },
@@ -10732,7 +11354,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Esta es la forma que indica una determinada hora para hacer algo o el contenido de una promesa u obligación. Para obtener la acción se usa el verbo en la forma de diccionario delante de los sustantivos じかん, やくそく, ようじ, etc."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -10796,10 +11424,16 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "¿Vamos a V?"
 },
 {
 "p": "En la lección 14 estudiamos esta frase modelo como una expresión usada por el hablante con la otra parte para manifestar la intención de hacer algo. En el diálogo de esta lección, esta oración se refiere a una expresión usada cuando el hablante y el oyente van a hacer algo juntos."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -10888,12 +11522,21 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "Cuando..., ..."
 ]
 },
 {
+"h": "Explicación"
+},
+{
 "p": "El término とき indica el momento en que se establece una condición, acción o fenómeno expresado en la sentencia principal que viene enseguida. La forma que viene antes de とき es igual que la forma que modifica al sustantivo."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -10933,6 +11576,9 @@
 "tr": "Solía nadar en el río cuando era niño."
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "p": "El tiempo de la sentencia que modifica el término とき no se ve afectado por el tiempo de la sentencia principal."
@@ -10990,12 +11636,21 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "Cuando..., ..."
 ]
 },
 {
+"h": "Explicación"
+},
+{
 "p": "Cuando el verbo que precede a とき está en la forma de diccionario, indica que el contenido de la sentencia principal ha ocurrido antes del tiempo expresado en la sentencia ~とき. Cuando el verbo que precede a とき está en la forma-た, indica que el contenido de la sentencia principal ha ocurrido después del tiempo expresado en la sentencia ~とき."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -11010,6 +11665,9 @@
 "tr": "Compré un bolso cuando fui (después de llegar) a París."
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "p": "En ⑧, se indica \"compré un bolso antes de llegar a París\", es decir, en algún momento o lugar durante el trayecto de ida a París. Por otro lado, en ⑨, se indica \"compré un bolso después de llegar a París\", es decir, \"compré el bolso en París\"."
@@ -11069,12 +11727,21 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "Al hacer ..., ..."
 ]
 },
 {
+"h": "Explicación"
+},
+{
 "p": "La partícula と expresa una condición, acción, fenómeno o situación que ocurre en la sentencia principal a continuación de una acción realizada antes de と."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -11135,7 +11802,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "En la lección 14 estudiamos que la partícula が se utiliza para expresar un fenómeno de la manera cómo lo sentimos, por ejemplo, por medio de los cinco sentidos (oído, vista, etc.) o para transmitir objetivamente un acontecimiento. Esta partícula se utiliza no sólo en oraciones verbales, sino también en las oraciones adjetivas."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -11196,7 +11869,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "La partícula を, que es usada con verbos que expresan movimiento, tales como さんぽします, わたります, あるきます, etc., indica el lugar por el que se mueven las personas y los objetos."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -11267,7 +11946,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "En la lección 7 vimos que el verbo あげます no se puede emplear cuando el hablante o la familia del hablante es quien recibe el regalo u objeto. En este caso se emplea くれます."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -11525,6 +12210,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "n": "⑨",
@@ -11532,6 +12220,9 @@
 "tr": "Qué vino tan bueno, ¿no?\n……Sí, fue la Srta. Sato quien me lo dio [este vino]."
 }
 ]
+},
+{
+"h": "Explicación"
 },
 {
 "p": "La respuesta es la oración que tiene como elemento principal \"このワインを (este vino)\", que es el objeto de la frase \"さとうさんが このワインを くれました (fue la Srta. Sato quien me dio este vino)\" (véase [5, en la lección 17](lesson:104)). En este caso, \"このワインは (este vino)\" es un elemento conocido tanto por el hablante como por el oyente, así que se puede omitir. Por otra parte, en ésta oración, \"さとうさん (la Srta. Sato)\" es el sujeto y, en ese caso, se indica mediante が."
@@ -11619,12 +12310,21 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "Si..., ..."
 ]
 },
 {
+"h": "Explicación"
+},
+{
 "p": "Agregándose la partícula ら en el tiempo pretérito de la forma informal de los verbos, adjetivos y sustantivos, se indican las condiciones en las que se suponen ciertos actos o hechos. En la sentencia que viene después de ら (sentencia principal), se expresa el contenido establecido con base en esa suposición. En la sentencia principal, es posible usar expresiones tales como de voluntad, deseo, invitación, solicitud por parte del hablante."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -11664,6 +12364,9 @@
 "ja": "× {時間|じかん}が あると、"
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "list": [
@@ -11723,12 +12426,21 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "Cuando.../Después de..."
 ]
 },
 {
+"h": "Explicación"
+},
+{
 "p": "Cuando se sabe que una situación expresada por V forma-たら va a ocurrir, se indica después de la ocurrencia de ese hecho la acción o situación de la sentencia principal que viene a continuación."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -11804,12 +12516,21 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "Aunque..."
 ]
 },
 {
+"h": "Explicación"
+},
+{
 "p": "Esta expresión se utiliza para presentar una supuesta condición contraria. A través de la sentencia que viene después de la forma-ても (sentencia principal), se indica que ocurre un hecho contrario a lo que se espera normalmente con base en la suposición, o que no ocurre un hecho normalmente previsto."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -11875,7 +12596,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "もし es usado juntamente con ~たら en una oración para indicar anticipadamente que la oración será condicional. もし implica énfasis en la suposición por parte del hablante."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -11936,7 +12663,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Conforme se ha mencionado en [el punto 2 de la lección 16](lesson:95), el sujeto de la sentencia ~てから se indica con が. Como ocurre con los casos expresados por ~てから, ~とき, ~と, ~まえに, etc. también en las sentencias con ~たら, ~ても, el sujeto de la sentencia subordinada se indica con が."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -12693,6 +13426,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "1) Los verbos potenciales no expresan acciones sino situaciones. Los objetos de los verbos transitivos se indican mediante la partícula を. Sin embargo, cuando se trata de verbos potenciales, suele emplearse la partícula が."
 },
 {
@@ -12798,7 +13534,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "みえます indica que algo se encuentra dentro del campo visual de uno, mientras que きこえます denota que se oye un sonido, tanto si se quiere como si no. En las oraciones en las que se emplean みえます y きこえます, los objetos de estos verbos se marcan con la partícula が. みえます y きこえます no se pueden utilizar cuando una persona ve o escucha algo por voluntad propia; en ese caso, se usan los verbos potenciales."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -12869,7 +13611,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "En este caso, できます significa \"realizarse\", \"materializarse\", \"ser completado\", \"ser terminado\", \"ser hecho\", etc."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -12930,7 +13678,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "しか se emplea junto a sustantivos, cuantificadores, etc., siempre en predicados negativos. しか destaca la palabra a la que acompaña y niega el resto. Cuando se emplea con sustantivos que llevan la partícula が o を, ésta se omite. Cuando aparece alguna otra partícula, しか se coloca después de ella. しか transmite un matiz de que algo es insuficiente."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -12991,7 +13745,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Además de expresar el elemento principal, は sirve para indicar una comparación."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -13057,7 +13817,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "En la Columna 1 del libro Shokyu I (pág. 160) se explica que が y を se omiten cuando は se emplea junto a sustantivos acompañados de estas partículas. Cuando aparecen otras partículas que no son が ni を, は se coloca detrás de ellas."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -13130,6 +13896,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Esta frase modelo se emplea cuando un mismo sujeto realiza la acción indicada por el V₂ y la expresada por el V₁ al mismo tiempo. La acción indicada por el V₂ es la principal."
 },
 {
@@ -13198,7 +13967,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Esta frase modelo sirve para expresar acciones habituales. Cuando se quiere expresar una acción habitual en el pasado, se utiliza V forma-ていました。"
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -13301,6 +14076,9 @@
 "Lección 28, punto 3"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "p": "1) Esta frase modelo se emplea para citar dos o más cuestiones similares relacionadas con el elemento principal. En el ejemplo ⑤ se puede observar que las cuestiones similares, esto es, todo lo descrito, hacen referencia a las virtudes de una misma persona."
 },
@@ -13406,7 +14184,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "それで se emplea cuando se expresa un resultado o consecuencia de algo mencionado con anterioridad."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -13467,7 +14251,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "とき que estudiamos en la lección 23 es un sustantivo y se puede utilizar acompañado de partículas."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -13551,6 +14341,9 @@
 "Lección 29, punto 1"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "p": "La frase modelo V forma-ています sirve para expresar la situación resultante de una acción. Aunque la acción ya ha terminado, la situación se sigue produciendo ahora."
 },
@@ -13659,6 +14452,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "V forma-てしまいました es una expresión que enfatiza que una acción fue completada. V forma-てしまいます expresa que la acción será completada en un determinado momento del futuro."
 },
 {
@@ -13737,7 +14533,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "En el ejemplo ⑨ (véase la práctica C3) se usa la partícula に, que marca el punto de llegada, en lugar de へ, que señala el rumbo. Con verbos como いきます、きます y かえります es posible emplear tanto へ como に junto a sustantivos de lugar."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -13755,7 +14557,9 @@
 "number": 161,
 "url": "",
 "grammar": [
-"それ"
+"それ",
+"その",
+"そう"
 ],
 "records": [
 "minna_shokyu:150"
@@ -13911,6 +14715,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "n": "⑮",
@@ -13918,6 +14725,9 @@
 "tr": "Lo han encontrado [el bolso]."
 }
 ]
+},
+{
+"h": "Explicación"
 },
 {
 "p": "El hablante usa aquí ありました para señalar que el hablante ha confirmado que encontraron el bolso, no para indicar que el bolso estuvo en el pasado."
@@ -13967,7 +14777,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Las partículas へ y を se pueden omitir cuando acompañan a どこか y なにか, pero no で en どこかで ni に en どこかに."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -14214,6 +15030,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Esta frase modelo significa:"
 },
 {
@@ -14383,7 +15202,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "とか se emplea del mismo modo que や para enumerar ejemplos. とか es más coloquial que や y se utiliza también detrás del último sustantivo citado como ejemplo."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -14439,7 +15264,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Cuando se emplea も junto a un sustantivo que lleva las partículas が o を, éstas se omiten. Si el nombre va acompañado de partículas como に、で、から、まで o と, も se coloca detrás de la partícula sin omitirla. へ se puede omitir o no."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -14735,7 +15566,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "V forma de diccionario つもりです se usa para expresar la intención del hablante de hacer algo. Para la forma negativa se emplea V (forma-ない)ないつもりです."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -14799,7 +15636,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Con esta frase modelo se puede informar a otras personas acerca de programas y planes."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -14860,7 +15703,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Esta frase modelo significa que algo no ha ocurrido todavía, o que no se ha realizado aún en el momento de la conversación."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -14930,6 +15779,9 @@
 "Lección 31, punto 6"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "p": "V forma-ます puede utilizarse también como sustantivo, tal y como vemos en los ejemplos ⑬ y ⑭."
 },
@@ -15011,6 +15863,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "n": "①",
@@ -15023,6 +15878,9 @@
 "tr": "Tengo fiebre.\n…… Entonces es mejor que no se bañe."
 }
 ]
+},
+{
+"h": "Explicación"
 },
 {
 "p": "Esta frase modelo se usa para recomendar o aconsejar al oyente. V forma-たほうがいいです presenta la posibilidad de realizar una elección comparando dos elementos, de ahí que señale que no es bueno o aconsejable no elegir la acción que se le ha recomendado o aconsejado. Por este motivo, el oyente puede tener la impresión de que el hablante le está imponiendo su opinión. Para dar una mera sugerencia se puede emplear ~たらいい (véase la lección 26)."
@@ -15081,7 +15939,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "~でしょう se utiliza para expresar la opinión del hablante sin realizar un juicio categórico acerca de hechos futuros o inciertos."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -15137,7 +16001,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "~かもしれません sirve para expresar la posibilidad de que ocurra algo (~), por muy pequeña que sea."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -15188,6 +16058,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "n": "⑦",
@@ -15195,6 +16068,9 @@
 "tr": "El motor hace un ruido raro.\n…… Sí, es posible que tenga una avería. Vamos a echarle un vistazo."
 }
 ]
+},
+{
+"h": "Explicación"
 },
 {
 "p": "En el ejemplo ⑦ el hablante emplea V (forma-ます)ましょう para transmitirle su deseo al oyente. Se utiliza para proponer una acción y tiene el matiz de una conducta más activa que V (forma-ます)ましょうか (véase la lección 14)."
@@ -15244,7 +16120,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "で se emplea junto a un cuantificador para indicar el límite de un precio, tiempo, cantidad, etc."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -15309,6 +16191,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "n": "⑩",
@@ -15316,6 +16201,9 @@
 "tr": "¿Hay algo que le preocupa?"
 }
 ]
+},
+{
+"h": "Explicación"
 },
 {
 "p": "Como se muestra en el ejemplo ⑩, no se puede decir しんぱいなにか, sino que se debe decir なにかしんぱいなこと. Otros ejemplos similares son なにか~もの、どこか~ところ、だれか~ひと、いつか~とき, etc."
@@ -15572,6 +16460,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "La forma imperativa se usa para forzar a una persona a hacer algo, mientras que la prohibitiva se emplea para ordenarle a alguien que no haga algo. Tanto la forma imperativa como la prohibitiva tienen fuertes connotaciones coercitivas, de ahí que su uso al final de una oración sea muy limitado. En expresiones coloquiales, el uso de estas formas está limitado a hablantes masculinos en la mayoría de los casos."
 },
 {
@@ -15736,6 +16627,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "n": "⑭",
@@ -15748,6 +16642,9 @@
 "tr": "Allí está escrito \"Tomare\" (pare)."
 }
 ]
+},
+{
+"h": "Explicación"
 },
 {
 "p": "と en los ejemplos ⑭ y ⑮ tiene la misma función que と en ~と{言|い}います (véase la lección 21)."
@@ -15797,7 +16694,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Esta frase modelo se usa para dar el significado de la palabra representada por \"X\". という viene de といいます. El interrogativo どういう se utiliza para preguntar el significado."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -15858,7 +16761,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "~と{言|い}いました se usa cuando se citan las palabras de una tercera persona (véase la lección 21), mientras que ~と{言|い}っていました se emplea cuando se transmite el mensaje de una tercera persona."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -15919,7 +16828,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Esta frase modelo se usa cuando se le pide a alguien cortésmente que transmita un mensaje."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -16114,7 +17029,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Esta frase modelo expresa que la acción o el hecho indicado por V₂ tuvo/tiene/tendrá lugar después de que hubiera/haya ocurrido la acción o el hecho indicado por V₁ o S."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -16129,6 +17050,9 @@
 "tr": "¿Por qué no vamos a tomar algo después del trabajo?"
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "p": "Si la comparamos con V forma-てから, que tiene un significado similar (véase la lección 16), esta frase modelo enfatiza la relación entre los contextos temporales de ambas acciones. Además, a diferencia de V forma-てから, esta frase modelo no significa que V₁ o S sea una premisa o preparativo de V₂."
@@ -16189,6 +17113,9 @@
 "Lección 34, punto 3"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "p": "1) V₁ es una acción o situación que acompaña a la acción indicada por V₂. En los ejemplos ⑧ y ⑨, esta frase modelo expresa si se echa o no salsa de soja cuando ocurre la acción たべます. V₁ y V₂ son acciones realizadas por la misma persona."
 },
@@ -16575,7 +17502,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Esta expresión se usa para pedir al oyente instrucciones o sugerencias. Se utiliza de la misma manera que ~たらいいですか, que aprendimos en la lección 26."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -16631,7 +17564,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "S なら、~ se usa también cuando el hablante toma un tema introducido por otra persona y da alguna información al respecto."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -16682,6 +17621,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "n": "⑭",
@@ -16689,6 +17631,9 @@
 "tr": "Estoy pensando en viajar 2 ó 3 días. ¿Podría recomendarme un buen lugar?"
 }
 ]
+},
+{
+"h": "Explicación"
 },
 {
 "p": "En el ejemplo ⑭, いいところはありますか tiene el mismo significado que いいところはありませんか. Sin embargo, la pregunta con ありませんか denota consideración hacia el oyente, ya que facilita que éste responda \"No\". En términos generales, las oraciones interrogativas negativas representan una manera más cortés de preguntar que las oraciones interrogativas afirmativas. En la respuesta se emplean はい、あります y いいえ、ありません."
@@ -16738,7 +17683,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "ように expresa la realización de la situación que precede a ~ように como objetivo o propósito de V₂. Se emplea con la forma de diccionario de verbos que no expresan la intención (ejemplo ①), tales como los verbos potenciales y otros verbos como わかります、みえます、きこえます、なります, etc., o con la forma negativa de los verbos (ejemplo ②)."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -16822,6 +17773,9 @@
 "Lección 36, punto 2"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "p": "1) なります indica un cambio de situación. Los verbos que se emplean aquí expresan habilidad o posibilidad, como los verbos potenciales y otros verbos como わかります、みえます, etc. V forma de diccionario ようになります hace referencia a una situación imposible o irrealizable que se convierte en posible o realizable."
 },
@@ -17034,7 +17988,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Cuando un adjetivo modifica un verbo u otro adjetivo, es necesario realizar cambios en su forma. A-い adquiere la forma ~く, mientras que A-な toma la forma ~に."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -17239,6 +18199,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Cuando una acción realizada por una persona (persona₂) tiene como objetivo otra persona (persona₁), la parte receptora (persona₁) puede expresarla desde su perspectiva usando esta frase modelo. En este caso, la persona₁ pasa a ser el elemento principal y la persona que realizó la acción (persona₂) se marca mediante la partícula に."
 },
 {
@@ -17350,6 +18313,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Cuando una acción de una persona (persona₂) afecta a un objeto (S₃) perteneciente a otra persona (persona₁), se emplea esta frase modelo para expresar el sentimiento del propietario del objeto (persona₁), generalmente de malestar."
 },
 {
@@ -17444,7 +18410,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Cuando no es necesario mencionar a la persona que realiza una acción, el objeto o hecho puede convertirse en el sujeto o elemento principal si se emplea un verbo pasivo."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -17510,7 +18482,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Cuando se quiere expresar la materia prima de algún objeto, ésta se marca con から, mientras que el material del que está hecho aparece señalado con で."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -17566,6 +18544,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "n": "⑫",
@@ -17573,6 +18554,9 @@
 "tr": "La cerveza se elabora a partir de la cebada.\nEsta es la cebada que sirve de materia prima de la cerveza."
 }
 ]
+},
+{
+"h": "Explicación"
 },
 {
 "p": "En el ejemplo ⑫ げんりょうのむぎ expresa la relación de que la cebada es una materia prima. Otros usos se ven reflejados en ejemplos como ペットのいぬ (véase la lección 39) y むすこのハンス (véase la lección 43)."
@@ -17620,7 +18604,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Cuando se emplea この、その y あの con sustantivos que designan la posición, como うえ、した、なか、となり、ちかく, etc., se expresa la relación de ubicación con los objetos designados por los demostrativos."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -17630,6 +18620,9 @@
 "tr": "¿Se puede entrar ahí (dentro)?"
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "p": "En el ejemplo ⑬ あのなか significa あのたてもののなか."
@@ -17720,6 +18713,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "n": "①",
@@ -17737,6 +18733,9 @@
 "tr": "Ver partidos de tenis es entretenido."
 }
 ]
+},
+{
+"h": "Explicación"
 },
 {
 "p": "Se trata de una frase modelo en la que V forma de diccionario の adquiere la categoría de elemento principal y, por lo tanto, se emplea la partícula は. Adjetivos tales como むずかしい、やさしい、おもしろい、たのしい、たいへん[な], etc., se usan con frecuencia en esta frase modelo."
@@ -17794,6 +18793,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "n": "④",
@@ -17811,6 +18813,9 @@
 "tr": "La gente de Tokio camina rápido."
 }
 ]
+},
+{
+"h": "Explicación"
 },
 {
 "p": "V forma de diccionario の corresponde a un adjetivo. En esta frase modelo suelen emplearse adjetivos que describen las destrezas, las capacidades y los gustos, tales como すき[な]、きらい[な]、じょうず[な]、へた[な]、はやい、おそい, etc."
@@ -18069,6 +19074,9 @@
 "Lección 38, punto 6"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "p": "Esta frase modelo sirve para enfatizar S₂."
 },
@@ -18350,7 +19358,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Al igual que ~から, que aprendimos en la lección 9, ~ので indica causas y razones. ので expresa la relación de causa y efecto existente entre determinados acontecimientos. Sirve para mencionar el resultado derivado de cierta causa, por lo que es una expresión adecuada para explicarle al oyente de manera suave los motivos que uno tiene a la hora de pedir autorización o justificarse."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -18411,7 +19425,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "とちゅうで significa \"en un determinado momento durante el desplazamiento a algún lugar\". Se utiliza con V forma de diccionario o S の."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -18480,7 +19500,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Esta frase modelo se emplea para incluir una pregunta con un término interrogativo en otra oración."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -18500,6 +19526,9 @@
 "tr": "¿Te acuerdas de cuándo nos conocimos?"
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "p": "Además, los términos interrogativos son sustantivos, por lo que se construyen frases con el interrogativo か, como en el ejemplo ③."
@@ -18557,7 +19586,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Esta frase modelo se emplea para incluir una pregunta sin un término interrogativo en otra oración. En este caso, es necesario añadir どうか después de la forma informal か."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -18577,6 +19612,9 @@
 "tr": "Por favor, compruebe si hay errores o no."
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "p": "En el ejemplo ⑥ no se usa まちがいがあるかどうか sino まちがいがないかどうか, ya que el hablante quiere confirmar que no hay errores (まちがいがない)."
@@ -18634,7 +19672,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Esta frase modelo se usa para mostrar que la acción indicada por el verbo es un intento."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -18654,6 +19698,9 @@
 "tr": "Me gustaría ir a Hokkaido."
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "p": "Al emplear ~てみたい, como en el ejemplo ⑨, se expresa el deseo o la esperanza de manera más moderada que si se utilizara ~たい."
@@ -18708,12 +19755,18 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Se puede transformar un adjetivo en un sustantivo si se sustituye el い final de A-い por さ."
 },
 {
 "list": [
 "{高|たか}い → {高|たか}さ　{長|なが}い → {長|なが}さ　{速|はや}い → {速|はや}さ"
 ]
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -18769,7 +19822,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Cuando se usa ~でしょう (véase la lección 32) en una oración interrogativa, como en el ejemplo ⑫, se puede preguntar sin exigirle al oyente una respuesta decisiva, por lo que se da una impresión más suave o delicada."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -19141,7 +20200,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "A la hora de pedir algo, esta expresión es más cortés que ~てください, pero menos que ~ていただけませんか, que aprendimos en la lección 26."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -19202,7 +20267,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "En este caso, la partícula に significa \"en recuerdo de\" o \"en memoria de\"."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -19436,7 +20507,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Esta frase modelo va seguida de expresiones como つかいます、いいです、べんりです、やくにたちます、[じかん]がかかります, etc., e indica propósito o uso."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -19501,10 +20578,16 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Cuando se utiliza con un cuantificador, la partícula は indica la mínima cantidad que el hablante estima que se requiere o es necesaria."
 },
 {
 "p": "Cuando se emplea con un cuantificador, la partícula も indica que el hablante piensa que la cantidad mencionada es mucha."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -19555,7 +20638,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Cuando se utilizan en la voz pasiva verbos que expresan un descubrimiento o creación, tales como かきます、はつめいします y はっけんします, la persona que realiza la acción no se señala con に sino con によって."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -20018,6 +21107,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "~すぎます indica que el grado de una acción o situación rebasa el nivel admisible. Por lo tanto, se usa normalmente para hacer referencia a situaciones o acciones no deseables."
 },
 {
@@ -20139,6 +21231,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "1) Cuando se usa V forma-ます de un verbo volitivo con ~やすい, se indica que la acción que expresa dicho verbo es fácil de realizar, mientras que para señalar su dificultad se utiliza ~にくい."
 },
 {
@@ -20243,7 +21338,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "En la lección 19 aprendimos que ~く/~になります indica un cambio de estado en el sujeto. Ahora estudiaremos ~く/~にします para expresar que se hace que un objeto (S₁) sufra algún cambio o transformación."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -20309,7 +21410,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Esta frase modelo expresa una selección y/o decisión."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -20385,7 +21492,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "~ばあい es una expresión que sirve para hablar sobre una circunstancia hipotética. La oración posterior indica la manera de enfrentarse a dicha circunstancia o la situación resultante. Debido a que ばあい es un sustantivo, las formas de los verbos, adjetivos y sustantivos que lo acompañan son las mismas que se emplean cuando se modifican sustantivos."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -20501,6 +21614,9 @@
 "Lección 45, punto 2"
 ],
 "blocks": [
+{
+"h": "Explicación"
+},
 {
 "p": "のに se usa cuando lo que se indica en la parte posterior es un hecho contrario a lo que se espera de la parte anterior. En muchos casos, aparecen expresiones que señalan reacciones imprevistas o sentimientos de insatisfacción o decepción del hablante."
 },
@@ -20783,7 +21899,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Esta frase modelo expresa el sentimiento del hablante de que no ha pasado mucho tiempo desde que ocurrió cierta acción o acontecimiento. Puede usarse independiente del tiempo que realmente haya pasado si el hablante siente que ha sido corto. Este último aspecto marca la diferencia con V forma-た ところです."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -20854,7 +21976,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Esta frase modelo se utiliza cuando el hablante afirma, con convicción, su juicio o evaluación teniendo en cuenta una justificación existente."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -20864,6 +21992,9 @@
 "tr": "¿Cree Ud. que el Sr. Miller vendrá hoy?\n…… Debe de venir. Es que recibí una llamada de teléfono suya ayer."
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "p": "En el ejemplo ⑩, la justificación para el juicio del hablante es la llamada de teléfono de ayer. Basándose en esta llamada, el hablante considera que el Sr. Miller vendrá hoy. El hablante muestra su firme convicción en este juicio usando ~はずです."
@@ -21200,6 +22331,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "n": "⑭",
@@ -21207,6 +22341,9 @@
 "tr": "Se oyen voces muy animadas, ¿verdad?"
 }
 ]
+},
+{
+"h": "Explicación"
 },
 {
 "p": "Esta expresión se utiliza para señalar que se percibe algún ruido o voz, olor, sabor, etc., a través de los órganos de los sentidos."
@@ -21534,10 +22671,16 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Los verbos causativos indican obligación o consentimiento. Por este motivo, se emplean oraciones con verbos causativos cuando una persona de mayor edad o superior en el orden jerárquico le impone algo a otra de menor edad o inferior en el orden jerárquico, o da su consentimiento para que realice alguna acción; por ejemplo, un padre a su hijo, un hermano mayor a su hermano menor o un jefe a un subordinado. En los ejemplos ①、③ y ④ se expresa obligación, mientras que los ejemplos ② y ⑤ indican consentimiento."
 },
 {
 "note": "**Nota.** Cuando el hablante se dirige a una persona de mayor edad o superior en el orden jerárquico no suele emplear frases con verbos causativos, ya que no se encuentra en posición para imponer o consentir. Por este motivo, en frases en las que se expresa que una persona hace que otra realice alguna acción (en el ejemplo ⑥ una persona, ぶちょう, lleva a cabo una acción, せつめいします), se utilizan expresiones tales como V forma-ていただきます y V forma-てもらいます, que indican agradecimiento por un favor recibido. En el ejemplo ⑦ vemos que esta manera de hablar puede usarse cuando se recibe un favor de una persona de la misma edad o menor, o que tiene la misma posición o una inferior en el orden jerárquico."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -22023,7 +23166,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "En los casos en los que no es necesario mostrar respeto hacia el oyente pero sí hacia la persona sobre la que se está hablando, puede emplearse けいご en estilo informal, como en el ejemplo ⑩."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -22074,7 +23223,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Si se quiere ser cortés, se puede cambiar la forma V forma-て por V (forma-ます)まして."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -22125,7 +23280,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Si se quiere hablar de modo más cortés que V forma informal ので, se puede emplear V forma cortés ので."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -22359,7 +23520,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "El hablante utiliza estas expresiones para mencionarle al oyente de forma cortés alguna acción realizada por él mismo o por personas relacionadas con él."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -22374,6 +23541,9 @@
 "tr": "Soy de Estados Unidos."
 }
 ]
+},
+{
+"h": "Notas"
 },
 {
 "p": "En el ejemplo ⑧ se emplea もうします en lugar de いいます, mientras que en el ejemplo ⑨ se utiliza まいりました en vez de きました. De este modo, el hablante se refiere a sus propias acciones de manera cortés. Otras expresiones de este tipo son いたします y [~て]おります entre otras."

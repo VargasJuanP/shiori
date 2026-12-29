@@ -22,6 +22,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 
+from bugd.standard_sections import standardised  # noqa: E402
 from layout_edewakaru import read_table  # noqa: E402
 
 DATA = ROOT / "data" / "layouts"
@@ -32,10 +33,10 @@ def build() -> dict:
     entries = json.loads((DATA / "sou_matome_entries.json").read_text(encoding="utf-8"))
     grammar = read_table("sou_matome_grammar.txt", ":")
     # `number` is the place in the books; `id` names the entry for good, so that nothing saved under it moves.
-    return {f"sou_matome:post-{entry.get('id', entry['number'])}": {
+    return standardised({f"sou_matome:post-{entry.get('id', entry['number'])}": {
         "number": entry["number"], "url": "",
         "grammar": [name for name in grammar[str(entry.get("id", entry["number"]))].strip().split(" | ") if name],
-        "language": "ja", "level": entry["level"], "source": entry["source"], "es": entry["es"]} for entry in entries}
+        "language": "ja", "level": entry["level"], "source": entry["source"], "es": entry["es"]} for entry in entries}, only_bare=True, lead="examples")
 
 
 def main() -> int:

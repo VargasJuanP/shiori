@@ -197,7 +197,7 @@
 460: 忘れる | 直す | まちがえる | あやまる | 直る | 違える | 違う  # Fix/Error: ～忘れる, ～直す, ～間違える, & ～誤る
 463: きる | 合う | 合わせる | なれる  # Used to/together…
 13112: あがる | 上げる  # ～上がる & ～上げる
-465: あまり | 呼応の副詞 | まだ | 全然  # Adverbs III
+465: あまり〜ない | 呼応の副詞 | まだ | 全然  # Adverbs III
 494: さ | み | 名詞化  # Adjective Nominalization
 496: く | 名詞化  # Adjective Nominalization II
 9427: め  # The Affix ～め

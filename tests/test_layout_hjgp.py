@@ -9,6 +9,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from bugd.source_layout import FRONT_MATTER, SAME_BOOK, blocks_html, layouts, one_card_per_lesson, plain_text, with_website_sources  # noqa: E402
+from bugd.standard_sections import NAMES  # noqa: E402
 
 KANJI = re.compile("[㐀-鿿々]")
 PAGES = {key: layout for key, layout in layouts().items() if key.startswith("hjgp_en:")}
@@ -50,7 +51,9 @@ def test_an_entry_without_grammar_only_points_to_others():
 def test_the_spanish_has_everything_in_the_same_order():
     for key, layout in PAGES.items():
         ours, spanish = layout["source"], layout["es"]
-        assert [next(iter(block)) for block in ours["blocks"]] == [next(iter(block)) for block in spanish["blocks"]], key
+        added = ({"h": name} for name in NAMES.values()), ({"sub": name} for name in NAMES.values())
+        added = [block for level in added for block in level]   # the standard headings of the Spanish edition
+        assert [next(iter(block)) for block in ours["blocks"]] == [next(iter(block)) for block in spanish["blocks"] if block not in added], key
         assert [words(item["ja"]) for item in examples(ours)] == [words(item["ja"]) for item in examples(spanish)], key
         assert all(item.get("tr", "").strip() for item in examples(spanish)), key
         assert all(re.search("[a-záéíóúñ]", re.sub(r"\{[^}]*\}", "", block["p"])) for block in spanish["blocks"] if "p" in block), key

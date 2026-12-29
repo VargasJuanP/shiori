@@ -27,7 +27,7 @@ def test_the_books_go_from_the_easiest_to_the_hardest():
     assert [layout["number"] for layout in PAGES.values()] == list(range(1, 682))
     assert [layout["level"] for layout in PAGES.values()] == ["N5"] * 64 + ["N4"] * 87 + ["N3"] * 138 + ["N2"] * 199 + ["N1"] * 193
     assert not any(layout["url"] or "records" in layout for layout in PAGES.values())
-    assert sum(not layout["grammar"] for layout in PAGES.values()) == 2
+    assert sum(not layout["grammar"] for layout in PAGES.values()) == 0
 
 
 def test_the_spanish_has_everything_in_the_same_order():

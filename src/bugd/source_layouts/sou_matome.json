@@ -66,6 +66,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "えいがは　**おもしろかったです**。",
@@ -180,6 +183,9 @@
 "Día 1: La película no fue interesante"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -301,6 +307,9 @@
 "Día 1: La película no fue interesante"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -435,12 +444,18 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "{田中|たなか}さんは　**{来|こ}なかったです**。",
 "tr": "Tanaka no vino."
 }
 ]
+},
+{
+"h": "Explicación"
 },
 {
 "p": "※ Cuidado con las formas de あります, します y {来|き}ます."
@@ -680,6 +695,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "A「だれの　かさですか。」\nB「**わたしの**です。」",
@@ -777,6 +795,9 @@
 "Día 2: ¿Tienes hermanos?"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -882,6 +903,9 @@
 "Día 2: ¿Tienes hermanos?"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -1129,6 +1153,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "どこ**が**　いいですか。",
@@ -1219,6 +1246,9 @@
 "Día 3: Mi hermano mayor es alto"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -1327,6 +1357,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "**{友|とも}だちと**　えいがに　{行|い}きました。",
@@ -1422,6 +1455,9 @@
 "Día 4: Hagamos la tarea en casa"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -1528,6 +1564,9 @@
 "Día 4: Hagamos la tarea en casa"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -1659,6 +1698,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "**こうえんで**　あそびました。",
@@ -1785,6 +1827,9 @@
 "Día 4: Hagamos la tarea en casa"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -1990,6 +2035,9 @@
 "Día 5: Vine hasta aquí a pie"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -2205,6 +2253,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "{休|やす}みは　**{日|にち}よう{日|ひ}だけ**です。",
@@ -2293,6 +2344,9 @@
 "Día 5: Vine hasta aquí a pie"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -2628,6 +2682,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "たまごが　**いくつ**　ありますか。",
@@ -2717,6 +2774,9 @@
 "Día 6: ¿De qué país es usted?"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -3275,6 +3335,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "{日本|にほん}の　{生活|せいかつ}は　**どうですか**。",
@@ -3423,6 +3486,9 @@
 "Día 2: La profesora es guapa y amable"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -3717,6 +3783,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "けさは　6{時|じ}に　おきて、**それから**　さんぽを　しました。",
@@ -3973,6 +4042,9 @@
 "Día 3: No olvides la tarea"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -4526,6 +4598,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "タクシーで　**{行|い}きましょう**。",
@@ -4614,6 +4689,9 @@
 "Día 4: ¿Paseamos por el parque?"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -4706,6 +4784,9 @@
 "Día 4: ¿Paseamos por el parque?"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -4856,6 +4937,9 @@
 "Día 5: Este es un CD que me dio un amigo"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -5010,6 +5094,9 @@
 "Día 5: Este es un CD que me dio un amigo"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -5434,6 +5521,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "2{時|じ}ですね。**それでは**、じゅぎょうを　おわります。",
@@ -5567,6 +5657,9 @@
 "h": "1. とても・たいへん: muy, mucho"
 },
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "{日本|にほん}{語|ご}が　__**とても**／**たいへん**__　{上手|じょうず}ですね。",
@@ -5625,7 +5718,7 @@
 "number": 46,
 "url": "",
 "grammar": [
-"あまり",
+"あまり〜ない",
 "全然"
 ],
 "language": "ja",
@@ -6101,12 +6194,18 @@
 "h": "7. もうすぐ: pronto"
 },
 {
+"sub": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "__**もうすぐ**__　12{時|じ}です。",
 "tr": "Pronto serán las doce."
 }
 ]
+},
+{
+"sub": "Explicación"
 },
 {
 "p": "※ Otras expresiones: **また** (otra vez), **もういちど** (una vez más), **たくさん** (mucho), **{少|すこ}し**／**ちょっと** (un poco), **もう{少|すこ}し**／**もうちょっと** (un poco más)"
@@ -6300,6 +6399,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "**よく**　かんがえましょう。",
@@ -6401,6 +6503,9 @@
 "Día 3: Levantémonos temprano por la mañana"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -6520,6 +6625,9 @@
 "Día 3: Levantémonos temprano por la mañana"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -6642,6 +6750,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "テレビの　おとを　**{小|ちい}さく　して　ください**。",
@@ -6739,6 +6850,9 @@
 "Día 3: Levantémonos temprano por la mañana"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -6840,6 +6954,9 @@
 "Día 4: ¿Qué haces cuando tienes tiempo libre?"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -6956,6 +7073,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "じゅぎょうの　**{前|まえ}に**、よしゅうを　しましょう。",
@@ -7067,6 +7187,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "おふろに　**{入|はい}った　あとで**　ビールを　{飲|の}みます。",
@@ -7167,6 +7290,9 @@
 "Día 4: ¿Qué haces cuando tienes tiempo libre?"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -7440,6 +7566,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "くだもの　の{中|なか}で　**りんごが　いちばん**　すきです。",
@@ -7528,6 +7657,9 @@
 "Día 5: Mi mamá es más alta que mi papá"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -7784,6 +7916,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "わたしは　ロシア{語|ご}を　**{話|はな}す　ことが　できます**。",
@@ -7887,6 +8022,9 @@
 "Día 6: Es difícil escribir kanji"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -8257,6 +8395,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "{今週|こんしゅう}は　**{先週|せんしゅう}ほど**　いそがしく　ありません。",
@@ -8357,6 +8498,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "**{東京|とうきょう}には**　{大|おお}きい　{公園|こうえん}が　たくさん　あります。",
@@ -8438,6 +8582,9 @@
 "Día 1: Me lavo los dientes dos veces al día"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -8886,6 +9033,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "{私|わたし}の　クラスに　{男|おとこ}の{人|ひと}は　**{二人|ふたり}しか　いません**。",
@@ -9119,6 +9269,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "{休|やす}みの　{日|ひ}は　DVDを　**{見|み}たり**　{本|ほん}を　**{読|よ}んだり**　して　います。",
@@ -9215,6 +9368,9 @@
 "Día 3: Venga antes de las nueve"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -9318,6 +9474,9 @@
 "Día 3: Venga antes de las nueve"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -9593,6 +9752,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "{買|か}い{物|もの}に　**{行|い}って　いる　{間|あいだ}に**、{友|とも}だちが　{来|き}ました。",
@@ -9814,6 +9976,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "{田中|たなか}さんは　{今|いま}、**{電話|でんわ}{中|ちゅう}**です。",
@@ -9943,6 +10108,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "かぜを　**ひいて**、{学校|がっこう}を　{休|やす}みました。",
@@ -10070,6 +10238,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "まどを　**{開|あ}けたまま**　{寝|ね}ました。",
@@ -10168,6 +10339,9 @@
 "Día 5: Estudio escuchando música"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -10581,6 +10755,9 @@
 "Día 6: Nunca he visto la nieve"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -11027,6 +11204,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "{頭|あたま}が　{痛|いた}いとき、この　{薬|くすり}を　**{飲|の}むと　いいです**。",
@@ -11142,6 +11322,9 @@
 "Día 2: Se me olvidó lo que aprendí"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -11272,6 +11455,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "{残|のこ}っていた　ワインを　**{飲|の}んで　しまいました**。",
@@ -11383,6 +11569,9 @@
 "Día 2: Se me olvidó lo que aprendí"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -11803,6 +11992,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "あの　{先生|せんせい}は　いつも　やさしく　**{教|おし}えて　くださいます**。",
@@ -12056,6 +12248,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "みんなに　**{聞|き}こえるように**、{大|おお}きい　{声|こえ}で　{話|はな}して　ください。",
@@ -12290,6 +12485,9 @@
 "Día 4: Procuremos escribir un diario"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -12881,6 +13079,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "しゃべるな！　**{静|しず}かに　しろ**！",
@@ -13020,6 +13221,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "{早|はや}く　**{起|お}きなさい**。",
@@ -13116,6 +13320,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "**おいしい　かどうか**　わかりませんが、{食|た}べて　みて　ください。",
@@ -13208,6 +13415,9 @@
 "Día 1: Escribir kanji es pesado"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -13315,6 +13525,9 @@
 "Día 1: Escribir kanji es pesado"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -13425,6 +13638,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "**この　{絵|え}を　かくのに**　1か{月|げつ}　かかりました。",
@@ -13523,6 +13739,9 @@
 "Día 2: Desde esta ventana se ve la montaña"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -13774,6 +13993,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "{公園|こうえん}で　{子|こ}どもたちが　**{遊|あそ}んで　いるのが　{見|み}えます**。",
@@ -13884,6 +14106,9 @@
 "Día 3: Vamos aunque llueva"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -14000,6 +14225,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "きのう　**{勉強|べんきょう}したのに**、もう　{忘|わす}れて　しまいました。",
@@ -14102,6 +14330,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "**{調|しら}べても**　わからなかった。",
@@ -14200,6 +14431,9 @@
 "Día 3: Vamos aunque llueva"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -14500,6 +14734,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "あの　{山|やま}の　**{高|たか}さ**は　どのくらいですか。",
@@ -14588,6 +14825,9 @@
 "Día 4: La lectura de este kanji es difícil"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -14695,6 +14935,9 @@
 "Día 5: ¿Podría ayudarme?"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -14808,6 +15051,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "{父|ちち}に　{早|はや}く　{元気|げんき}に　**なって　ほしいです**。",
@@ -14907,6 +15153,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "インターネットで　**{調|しら}べたら　どうですか**。",
@@ -14999,6 +15248,9 @@
 "Día 5: ¿Podría ayudarme?"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -15189,7 +15441,7 @@
 "number": 121,
 "url": "",
 "grammar": [
-"よう"
+"意向形"
 ],
 "language": "ja",
 "level": "N4",
@@ -15245,6 +15497,9 @@
 "Día 6: Hoy no pienso beber"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -15347,6 +15602,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "{明日|あした}　{買|か}い{物|もの}に　**{行|い}こうと　{思|おも}って　います**。",
@@ -15447,6 +15705,9 @@
 "Día 6: Hoy no pienso beber"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -15620,6 +15881,9 @@
 "Día 1: Cuando lleguen las vacaciones de verano, regreso a mi país"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -15821,6 +16085,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "{夏休|なつやす}みに　**なったら**、{国|くに}に　{帰|かえ}ります。",
@@ -15906,6 +16173,9 @@
 "Día 2: Parece que mañana hará buen tiempo"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -16026,6 +16296,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "{雨|あめ}が　**{降|ふ}りそうです**。",
@@ -16143,6 +16416,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "{今日|きょう}は　{午後|ごご}から　{雨|あめ}が　**{降|ふ}るでしょう**。",
@@ -16237,6 +16513,9 @@
 "Día 2: Parece que mañana hará buen tiempo"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -16336,6 +16615,9 @@
 "Día 3: Este libro es fácil de usar"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -16806,6 +17088,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "{私|わたし}は　よく　{母|はは}に　**しかられました**。",
@@ -17090,6 +17375,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "ノートを　**コピーさせて　ください**。",
@@ -17212,6 +17500,9 @@
 "Día 5: Está cerrado con llave"
 ],
 "blocks": [
+{
+"sub": "Ejemplos básicos"
+},
 {
 "examples": [
 {
@@ -17632,6 +17923,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "どうして　パーティーに　**{行|い}かないんです**か。",
@@ -17937,6 +18231,9 @@
 ],
 "blocks": [
 {
+"sub": "Ejemplos básicos"
+},
+{
 "examples": [
 {
 "ja": "{試験|しけん}に　**{受|う}からないかなあ**。",
@@ -17987,7 +18284,9 @@
 "sou_matome:post-138": {
 "number": 142,
 "url": "",
-"grammar": [],
+"grammar": [
+"普通体の会話"
+],
 "language": "ja",
 "level": "N4",
 "source": {
@@ -18209,7 +18508,9 @@
 "sou_matome:post-140": {
 "number": 144,
 "url": "",
-"grammar": [],
+"grammar": [
+"感動詞"
+],
 "language": "ja",
 "level": "N4",
 "source": {
@@ -18696,7 +18997,7 @@
 "number": 146,
 "url": "",
 "grammar": [
-"よう"
+"意向形"
 ],
 "language": "ja",
 "level": "N4",
@@ -27528,7 +27829,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "En un restaurante"
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -31256,7 +31563,13 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "¿Quién hace la acción?"
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -34177,8 +34490,7 @@
 "grammar": [
 "に限り",
 "に限って",
-"に限らず",
-"限り"
+"に限らず"
 ],
 "language": "ja",
 "level": "N2",
@@ -35358,7 +35670,6 @@
 "number": 341,
 "url": "",
 "grammar": [
-"まま",
 "ままに"
 ],
 "language": "ja",
@@ -49005,8 +49316,7 @@
 "number": 514,
 "url": "",
 "grammar": [
-"なり 〜なり",
-"なり"
+"なり〜なり"
 ],
 "language": "ja",
 "level": "N1",
@@ -55510,7 +55820,7 @@
 "number": 590,
 "url": "",
 "grammar": [
-"よう"
+"よう（様子）"
 ],
 "language": "ja",
 "level": "N1",
@@ -57343,8 +57653,8 @@
 "number": 612,
 "url": "",
 "grammar": [
-"つもりで",
-"つもり"
+"たつもりで",
+"つもりで"
 ],
 "language": "ja",
 "level": "N1",
@@ -59214,7 +59524,7 @@
 "number": 635,
 "url": "",
 "grammar": [
-"にて"
+"に"
 ],
 "language": "ja",
 "level": "N1",

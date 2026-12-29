@@ -21,6 +21,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 
+from bugd.standard_sections import standardised  # noqa: E402
 from layout_aiueo import furigana  # noqa: E402
 from layout_edewakaru import read_table  # noqa: E402
 
@@ -149,6 +150,8 @@ class Book:
         # A blank of an exercise, with what goes in it given as a hint.
         return spaced(re.sub(r"(?:_([^_\s]{1,4}))?_{3,}", lambda match: (f"__{match[1]}__" if match[1] else "") + "＿＿＿", text))
 
+    #: How its entries get the headings the book does not print (`bugd.standard_sections`).
+    sections: dict = {"only_bare": True, "lead": "sense"}
     #: Headings that every entry of the book has, and their Spanish.
     heads: dict[str, str] = {}
 
@@ -245,7 +248,7 @@ class Book:
             layouts[f"{self.source}:post-{page.number}"] = layout
         if not partial and (unused := [key for key in spanish if key not in used]):
             raise SystemExit(f"{len(unused)} Spanish texts that nothing uses: {unused[:5]}")
-        return layouts, untranslated, missing
+        return standardised(layouts, **self.sections), untranslated, missing
 
 
 def main(book: Book) -> int:

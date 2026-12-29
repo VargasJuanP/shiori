@@ -51,6 +51,7 @@ def put(page: Page, lines: list[str], *, n: str = "") -> None:
 
 class Shokyu(Book):
     source = "minna_shokyu"
+    sections = {}
     files = ("shokyu1.md", "shokyu2.md")
     language = "es"
 

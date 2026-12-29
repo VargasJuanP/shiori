@@ -2,7 +2,10 @@
 "shin_kanzen:post-1": {
 "number": 1,
 "url": "",
-"grammar": [],
+"grammar": [
+"五段動詞",
+"一段動詞"
+],
 "language": "ja",
 "level": "N4",
 "source": {
@@ -6956,7 +6959,7 @@
 "number": 55,
 "url": "",
 "grammar": [
-"という"
+"と言っていました"
 ],
 "language": "ja",
 "level": "N4",
@@ -10867,7 +10870,7 @@
 "url": "",
 "grammar": [
 "のこと",
-"ことだ"
+"こと"
 ],
 "language": "ja",
 "level": "N4",
@@ -13497,7 +13500,9 @@
 "shin_kanzen:post-105": {
 "number": 105,
 "url": "",
-"grammar": [],
+"grammar": [
+"名詞化"
+],
 "language": "ja",
 "level": "N4",
 "source": {
@@ -13640,7 +13645,9 @@
 "shin_kanzen:post-107": {
 "number": 107,
 "url": "",
-"grammar": [],
+"grammar": [
+"副詞"
+],
 "language": "ja",
 "level": "N4",
 "source": {
@@ -14146,7 +14153,9 @@
 "number": 112,
 "url": "",
 "grammar": [
-"ところ"
+"ところだ",
+"ところ",
+"ところを"
 ],
 "language": "ja",
 "level": "N3",
@@ -14875,7 +14884,8 @@
 "number": 119,
 "url": "",
 "grammar": [
-"ほど〜はない"
+"ほど〜はない",
+"くらい～はない"
 ],
 "language": "ja",
 "level": "N3",
@@ -17689,7 +17699,8 @@
 "url": "",
 "grammar": [
 "てもらいたい",
-"てほしい"
+"てほしい",
+"ていただきたい"
 ],
 "language": "ja",
 "level": "N3",
@@ -18884,7 +18895,7 @@
 "number": 157,
 "url": "",
 "grammar": [
-"つもり"
+"たつもり"
 ],
 "language": "ja",
 "level": "N3",
@@ -19526,10 +19537,16 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Estas son las partículas que añaden distintos matices a la oración."
 },
 {
 "p": "Destaca algo distinguiéndolo claramente de lo demás."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -19624,7 +19641,13 @@
 "h": "1"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Da un ejemplo extremo para dar a entender que con los demás es evidente."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -19646,7 +19669,13 @@
 "h": "2"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Da un ejemplo en oraciones de propuesta, intención, petición, etc."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -19741,7 +19770,13 @@
 "h": "1"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Niega con fuerza: «no 〜 en absoluto»."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -19763,7 +19798,13 @@
 "h": "2"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Da un ejemplo extremo para mostrar que con los demás pasa lo mismo."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -19864,7 +19905,13 @@
 "h": "1"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Da un ejemplo extremo para destacar que el grado es sorprendente."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -19886,12 +19933,18 @@
 "h": "2"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Indica lo mínimo necesario."
 },
 {
 "see": [
 "[〜さえ〜ば…・〜さえ〜なら…](lesson:134)"
 ]
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -19958,7 +20011,13 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Destaca que el alcance es más amplio de lo que se esperaría."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -20058,7 +20117,13 @@
 "h": "1"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Indica un grado leve o lo mínimo."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -20080,12 +20145,18 @@
 "h": "2"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Da un ejemplo del mismo grado."
 },
 {
 "see": [
 "[〜くらいだ・〜ぐらいだ・〜くらい…・〜ぐらい…・〜ほどだ・〜ほど…](lesson:118)"
 ]
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -20181,7 +20252,13 @@
 "h": "1"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "En oraciones de propuesta, presenta una idea dando a entender que hay otras."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -20203,7 +20280,13 @@
 "h": "2"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Expresa que se le da poca importancia a algo, o modestia."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -20322,7 +20405,13 @@
 "h": "1"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Limita."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -20344,7 +20433,13 @@
 "h": "2"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Indica el límite de un alcance."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -20366,12 +20461,18 @@
 "h": "＊"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Estas partículas también se ponen detrás de las expresiones que funcionan como partículas."
 },
 {
 "see": [
 "[〜について…](lesson:171)"
 ]
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -20459,7 +20560,13 @@
 "h": "も y しか"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "〜も niega todo, incluido 〜. 〜しか niega todo menos 〜."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -20477,7 +20584,13 @@
 "h": "ぐらい・くらい y まで"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "ぐらい expresa un grado bajo; まで, un grado alto."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -21168,7 +21281,13 @@
 "h": "〜について"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "〜 expresa el contenido de una acción relacionada con el pensamiento ({思|おも}う, {書|か}く, {話|はな}す, {聞|き}く, etc.)."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -21182,7 +21301,13 @@
 "h": "〜に{対|たい}して"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "〜 expresa a quién se dirige una acción ({要求|ようきゅう}する, {行|おこな}う, etc.) o una actitud ({親切|しんせつ}だ, きびしい, etc.)."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -21196,7 +21321,13 @@
 "h": "〜にとって"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "〜 expresa la posición desde la que se juzga o se valora."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -21342,6 +21473,9 @@
 "h": "b) Formas gramaticales que usan こと"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "⇒ «De vez en cuando se da el caso 〜»."
 },
 {
@@ -21429,6 +21563,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "⇒ «No es necesario hacer 〜; no hace falta hacer 〜»."
 },
@@ -21670,6 +21807,9 @@
 "h": "d) Formas gramaticales que usan の"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "⇒ «El significado de 〜 es …»."
 },
 {
@@ -21704,7 +21844,8 @@
 "number": 182,
 "url": "",
 "grammar": [
-"ではないか"
+"ではないか",
+"のではないだろうか"
 ],
 "language": "ja",
 "level": "N3",
@@ -21746,6 +21887,9 @@
 "Punto 6"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "⇒ «Creo que 〜»."
 },
@@ -21852,7 +21996,13 @@
 "h": "{物|もの} (mono)"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Algo que tiene forma y que se puede ver realmente con los ojos."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -21874,7 +22024,13 @@
 "h": "こと"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Un contenido que no tiene forma y que no se ve con los ojos."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -21962,6 +22118,9 @@
 "Punto 1"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Las formas gramaticales con よう se dividen en dos significados: las que expresan parecido y las que expresan algo que se espera o se pide."
 },
@@ -22387,6 +22546,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "⇒ Expresa algo que se pide."
 },
 {
@@ -22518,7 +22680,13 @@
 "h": "〜ように"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Un estado que se desea que se dé. Va con verbos que no incluyen la voluntad del hablante (verbos no volitivos, verbos con sentido de posibilidad, verbos cuyo sujeto es una tercera persona, etc.). Va con la forma de diccionario y con la forma ない."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -22536,7 +22704,13 @@
 "h": "〜ために"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "El propósito de una acción que se quiere hacer. Va con la forma de diccionario de verbos que incluyen la voluntad del hablante."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -22557,7 +22731,8 @@
 "number": 189,
 "url": "",
 "grammar": [
-"わけだ"
+"わけだ",
+"というわけ"
 ],
 "language": "ja",
 "level": "N3",
@@ -22930,7 +23105,13 @@
 "h": "〜はずだ"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Expresa una suposición subjetiva del hablante. Es una suposición hecha con certeza."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -22948,7 +23129,13 @@
 "h": "〜わけだ"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "No es una suposición; expresa algo que se ha comprendido como lo natural."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -23584,7 +23771,13 @@
 "h": "〜たばかり"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Se usa cuando se siente que es un estado inmediatamente posterior. Se puede usar aunque en realidad no sea justo después. También se le puede añadir の y usarlo en la forma 〜たばかりの, pero no se puede usar con に, へ, を."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -23598,7 +23791,13 @@
 "h": "〜たところ"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Se usa cuando se quiere decir que es la escena inmediatamente posterior. No se puede usar si en realidad no es justo después. También se puede usar añadiéndole に, へ, を, pero no se puede usar con の en la forma 〜たところの."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -23678,7 +23877,13 @@
 "h": "する"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Se fija en la acción voluntaria de una persona."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -23692,7 +23897,13 @@
 "h": "なる"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Se fija en el cambio de las cosas o en su resultado."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -23785,7 +23996,13 @@
 "h": "する · 〜にする・〜くする"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "⇒ Cambiar un estado."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -23807,7 +24024,13 @@
 "h": "なる · 〜になる・〜くなる"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "⇒ Un estado cambia."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -23914,12 +24137,18 @@
 "h": "する · 〜にする・〜ことにする"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "⇒ Decidir."
 },
 {
 "see": [
 "[〜ことにする・〜ことにしている](lesson:154)"
 ]
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -23941,7 +24170,13 @@
 "h": "なる · 〜になる・〜ことになる"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "⇒ Quedar decidido."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -24045,12 +24280,18 @@
 "h": "する · 〜にしている・〜ことにしている"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "⇒ Seguir haciendo lo que uno decidió."
 },
 {
 "see": [
 "[〜ことにする・〜ことにしている](lesson:154)"
 ]
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -24072,7 +24313,13 @@
 "h": "なる · 〜になっている・〜ことになっている"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "⇒ Algo que quedó decidido sigue vigente (regla, plan)."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -24192,7 +24439,13 @@
 "h": "する · 〜ようにする (A)"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "⇒ Provocar un cambio con cierto propósito."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -24214,7 +24467,13 @@
 "h": "なる · 〜ようになる"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "⇒ Se produce un cambio."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -24232,7 +24491,13 @@
 "h": "なる · 〜ようになっている"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "⇒ Está hecho así con cierto propósito."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -24305,12 +24570,18 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "⇒ Procurar algo de forma habitual."
 },
 {
 "see": [
 "[〜ようにする・〜ようにしている](lesson:155)"
 ]
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -24394,7 +24665,13 @@
 "h": "〜ようにしている"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "El sujeto suele ser el hablante. En 〜 se usan verbos volitivos."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -24408,7 +24685,13 @@
 "h": "〜ようになっている"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "El sujeto normalmente no es una persona. En 〜 se usan verbos que no incluyen voluntad (verbos que expresan posibilidad, verbos cuyo sujeto es una tercera persona, etc.)."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -24425,8 +24708,8 @@
 "number": 206,
 "url": "",
 "grammar": [
-"と",
-"たら"
+"と～た",
+"たら～た"
 ],
 "language": "ja",
 "level": "N3",
@@ -24677,7 +24960,7 @@
 "number": 207,
 "url": "",
 "grammar": [
-"と"
+"と～た"
 ],
 "language": "ja",
 "level": "N3",
@@ -24963,7 +25246,13 @@
 "h": "＊Cuando 〜 es un verbo que expresa movimiento"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "En 〜たら…, … puede ser cualquier oración; en cambio, en 〜ば… y 〜と…, … no puede ser una oración que exprese la intención del hablante o que pida algo a otro."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -24985,7 +25274,13 @@
 "h": "＊Cuando 〜 es un adjetivo o un verbo que expresa estado (ある, いる, できる, etc.)"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "En 〜たら… y 〜ば…, … puede ser cualquier oración; en cambio, en 〜と…, … no puede ser una oración que exprese la intención del hablante o que pida algo a otro."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -25015,7 +25310,8 @@
 "そう",
 "たいして",
 "決して",
-"めったに"
+"めったに",
+"すこしも"
 ],
 "language": "ja",
 "level": "N3",
@@ -25072,10 +25368,16 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Hay adverbios que se usan junto con una expresión determinada que va después."
 },
 {
 "p": "Expresión con la que se usan: 〜ない"
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -25155,7 +25457,13 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Expresiones con las que se usa: 〜た / 〜ている / 〜てある"
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -25221,7 +25529,13 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Expresión con la que se usan: un verbo que expresa un cambio (〜くなる, {増|ふ}える, やせる, etc.)"
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -25283,7 +25597,13 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Expresión con la que se usan: un verbo que expresa movimiento (normalmente no se usa el pasado)."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -25340,7 +25660,13 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Expresiones con las que se usan: 〜かもしれない / 〜のではないか / 〜のではないだろうか"
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -25400,7 +25726,13 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Expresiones con las que se usa: 〜だろう / 〜と{思|おも}う / 〜のではないか / 〜のではないだろうか"
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -25461,7 +25793,13 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Expresiones con las que se usa: 〜ようだ / 〜らしい"
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -25515,7 +25853,13 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Expresión con la que se usa: 〜そうだ"
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -25568,7 +25912,13 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Expresiones con las que se usan: 〜ようだ / 〜みたいだ"
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -25631,7 +25981,13 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Expresiones con las que se usan: 〜てください / 〜たい / 〜てほしい"
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -25696,7 +26052,13 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Expresiones con las que se usa: 〜てください / 〜てほしい"
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -25763,7 +26125,13 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Expresiones con las que se usan: 〜ば / 〜たら / 〜なら / 〜{場合|ばあい}は / 〜ても・〜でも"
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -25847,7 +26215,13 @@
 ]
 },
 {
+"h": "Significado"
+},
+{
 "p": "Expresión con la que se usan: 〜ても / 〜でも"
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -25911,7 +26285,13 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Expresiones con las que se usa: 〜のに / 〜ても・〜でも / 〜のだから"
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -25969,7 +26349,13 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Expresión con la que se usa: 〜だけ"
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -26046,6 +26432,9 @@
 },
 {
 "h": "A · Expresan en qué etapa está una acción"
+},
+{
+"sub": "Significado"
 },
 {
 "p": "No se ha terminado de hacer 〜 del todo."
@@ -26125,6 +26514,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Hacer 〜 por completo, del todo."
 },
 {
@@ -26201,6 +26593,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Seguir haciendo 〜 hasta el final."
 },
 {
@@ -26276,6 +26671,9 @@
 "Punto 4"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Empezar a hacer 〜 (de repente, de golpe)."
 },
@@ -26365,6 +26763,9 @@
 "h": "B · Expresan una característica, un estado o un aspecto"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Se puede hacer 〜 fácilmente."
 },
 {
@@ -26447,6 +26848,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "No se puede hacer 〜 fácilmente."
 },
 {
@@ -26526,6 +26930,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Es difícil hacer 〜 y resulta un problema."
 },
 {
@@ -26604,6 +27011,9 @@
 "Punto 8"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Ser o hacer 〜 más allá del grado adecuado."
 },
@@ -26685,6 +27095,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Tiene tendencia a llegar al estado 〜."
 },
 {
@@ -26761,6 +27174,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Es igual que la imagen que se tiene de 〜."
 },
 {
@@ -26836,6 +27252,9 @@
 "Punto 11"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Tiene un elemento o un carácter como de 〜."
 },
@@ -26923,6 +27342,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Se parece mucho a 〜."
 },
 {
@@ -27008,6 +27430,9 @@
 "Punto 13"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Hay mucho de 〜 (algo desagradable)."
 },
@@ -27107,7 +27532,13 @@
 "h": "〜らしい"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "En realidad es 〜. Es igual que la imagen que se tiene de 〜."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -27125,7 +27556,13 @@
 "h": "〜のようだ・〜みたいだ"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "En realidad no es 〜, pero se parece mucho a 〜. 〜みたいだ es lenguaje hablado."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -27792,10 +28229,16 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Hay formas gramaticales cuya combinación es fija. Conviene aprenderlas como formas hechas."
 },
 {
 "p": "⇒ Entre 〜 y …"
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -27856,7 +28299,13 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "⇒ Considerando (reconociendo) 〜 como …"
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -27918,7 +28367,13 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "⇒ 〜 es evidente, pero … también, de la misma manera"
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -27977,6 +28432,9 @@
 ]
 },
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "{考|かんが}えれ__ば__{考|かんが}える__ほど__わからなくなってきた。",
@@ -27991,7 +28449,8 @@
 "number": 246,
 "url": "",
 "grammar": [
-"ほど〜はない"
+"ほど〜はない",
+"くらい～はない"
 ],
 "language": "ja",
 "level": "N3",
@@ -28027,6 +28486,9 @@
 "see": [
 "[〜くらい…はない・〜ぐらい…はない・〜ほど…はない](lesson:119)"
 ]
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -28083,6 +28545,9 @@
 ]
 },
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "{自分|じぶん}__さえ__よけれ__ば__{満足|まんぞく}なのですか。",
@@ -28135,6 +28600,9 @@
 ]
 },
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "その{本|ほん}は{読|よ}んだ__ことは__{読|よ}んだ__が__、{内容|ないよう}は{忘|わす}れた。",
@@ -28185,6 +28653,9 @@
 "see": [
 "[〜も…ば〜も…・〜も…なら〜も…](lesson:208)"
 ]
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -28434,9 +28905,9 @@
 "number": 251,
 "url": "",
 "grammar": [
+"時制",
 "ている",
 "た",
-"名詞修飾",
 "とき"
 ],
 "language": "ja",
@@ -29685,6 +30156,9 @@
 "h": "Punto 1 · Al comparar a las personas, la oración se construye desde la posición de la que está más cerca del hablante en lo emocional."
 },
 {
+"sub": "Significado"
+},
+{
 "list": [
 "●は○に〜てあげる: ● → ○",
 "●は○に〜てもらう: ● ← ○",
@@ -29696,6 +30170,9 @@
 },
 {
 "p": "○: persona lejana al hablante"
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -30488,6 +30965,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "{事故|じこ}があった。**そのため**、{道|みち}が{込|こ}んでいる。",
@@ -30546,6 +31026,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "{大学|だいがく}では{文学|ぶんがく}を{勉強|べんきょう}したい。**なぜなら／なぜかというと**、{作家|さっか}になりたいからだ。",
@@ -30590,6 +31073,9 @@
 "Lección 9, punto 4"
 ],
 "blocks": [
+{
+"h": "Ejemplos"
+},
 {
 "examples": [
 {
@@ -30637,6 +31123,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "{妹|いもうと}は{明|あか}るい。**それに{対|たい}して／{一方|いっぽう}**、{姉|あね}はおとなしい。",
@@ -30681,6 +31170,9 @@
 "Lección 9, punto 6"
 ],
 "blocks": [
+{
+"h": "Ejemplos"
+},
 {
 "examples": [
 {
@@ -30730,6 +31222,9 @@
 "Lección 9, punto 7"
 ],
 "blocks": [
+{
+"h": "Ejemplos"
+},
 {
 "examples": [
 {
@@ -30784,6 +31279,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "このアパートはとてもいい。**ただ**、{家賃|やちん}が{高|たか}い。",
@@ -30833,6 +31331,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "いい{会社|かいしゃ}に{就職|しゅうしょく}が{決|き}まってよかったですね。**ところで**、ご{家族|かぞく}はお{元気|げんき}ですか。",
@@ -30846,7 +31347,10 @@
 "shin_kanzen:post-267": {
 "number": 267,
 "url": "",
-"grammar": [],
+"grammar": [
+"丁寧形",
+"普通形"
+],
 "language": "ja",
 "level": "N3",
 "source": {
@@ -31242,6 +31746,9 @@
 "h": "〜{際|さい}（に）"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Cuando 〜 (expresión formal)"
 },
 {
@@ -31347,6 +31854,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Al hacer 〜 (expresión formal)"
 },
@@ -31459,6 +31969,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Al hacer 〜, justo después ocurre algo inesperado."
 },
 {
@@ -31565,6 +32078,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Justo después de 〜 ocurre enseguida el siguiente suceso o un gran cambio."
 },
 {
@@ -31666,6 +32182,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Al mismo tiempo que termina 〜, ocurre lo siguiente."
 },
@@ -31796,6 +32315,9 @@
 },
 {
 "h": "〜{最中|さいちゅう}だ"
+},
+{
+"sub": "Significado"
 },
 {
 "p": "Justo está haciendo 〜."
@@ -31935,6 +32457,9 @@
 "h": "A"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Hay un límite de tiempo y, cuando deje de ser 〜, será difícil lograrlo; por eso se hace antes."
 },
 {
@@ -31980,6 +32505,9 @@
 },
 {
 "h": "B"
+},
+{
+"sub": "Significado"
 },
 {
 "p": "Mientras se hace 〜, aparece un cambio."
@@ -32084,6 +32612,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "El cambio avanza en una sola dirección, la de 〜."
 },
 {
@@ -32186,6 +32717,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Falta poco para que ocurra el cambio 〜; está a punto de 〜. (expresión formal)"
 },
 {
@@ -32282,6 +32816,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "El cambio 〜 está en marcha. (expresión formal)"
 },
@@ -32384,6 +32921,9 @@
 "Punto 6"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se hace algo mientras se hace 〜. (expresión formal)"
 },
@@ -32525,6 +33065,9 @@
 "h": "〜てはじめて"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Después de vivir 〜 o de llegar al estado 〜, ocurre algo que no había ocurrido hasta entonces."
 },
 {
@@ -32575,8 +33118,7 @@
 "number": 280,
 "url": "",
 "grammar": [
-"上で",
-"上"
+"上で"
 ],
 "language": "ja",
 "level": "N2",
@@ -32637,6 +33179,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Como preparación, primero se hace 〜 y después se realiza la acción que sigue."
 },
@@ -32746,6 +33291,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Después de que se realiza 〜, se hace enseguida una acción. (expresión formal)"
 },
 {
@@ -32851,6 +33399,9 @@
 "Punto 4"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Desde 〜 hasta ahora continúa todo el tiempo el mismo estado."
 },
@@ -32962,6 +33513,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Si no es después de haber hecho 〜, algo no se realiza."
 },
@@ -33101,6 +33655,9 @@
 "h": "〜をはじめ（として）"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "〜 es el ejemplo representativo y, además, hay otros muchos. (expresión formal)"
 },
 {
@@ -33202,6 +33759,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Ya es así con solo tomar el ejemplo 〜, de modo que, por supuesto, también lo es en conjunto."
 },
@@ -33305,6 +33865,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Ese estado se extiende por toda la extensión de 〜."
 },
@@ -33437,6 +34000,9 @@
 "h": "A"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Durante todo el periodo 〜 se mantiene el mismo estado."
 },
 {
@@ -33477,6 +34043,9 @@
 },
 {
 "h": "B"
+},
+{
+"sub": "Significado"
 },
 {
 "p": "Se hace algo usando 〜 como medio."
@@ -33575,6 +34144,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se hace algo, o hay cierto estado, en todo el alcance de 〜."
 },
@@ -33681,6 +34253,9 @@
 "Punto 6"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se hace algo hasta el límite de 〜."
 },
@@ -33818,6 +34393,9 @@
 "h": "〜に{限|かぎ}り"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Solo 〜 es especial; es una excepción. (expresión formal)"
 },
 {
@@ -33923,6 +34501,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Solo mientras continúa el estado 〜 se mantiene ese mismo estado."
 },
@@ -34030,6 +34611,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Si se limita la fuente de información solo a 〜, se puede decir algo."
 },
@@ -34186,6 +34770,9 @@
 "h": "A"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "〜 es distinto de lo habitual."
 },
 {
@@ -34228,6 +34815,9 @@
 "h": "B"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "〜 coincide por casualidad con otra cosa que es mala suerte."
 },
 {
@@ -34263,6 +34853,9 @@
 },
 {
 "h": "C"
+},
+{
+"sub": "Significado"
 },
 {
 "p": "Como es 〜, en quien se confía especialmente, no debería pasar nada malo."
@@ -34398,6 +34991,9 @@
 "h": "〜に{限|かぎ}らず"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "El alcance no es solo 〜: incluye también cosas de un ámbito más amplio."
 },
 {
@@ -34494,6 +35090,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "No es solo 〜; también hay otros. (expresión formal)"
 },
@@ -34595,6 +35194,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Ya sería suficiente solo con 〜 y, encima, se añade otra cosa."
 },
@@ -34701,6 +35303,9 @@
 "Punto 4"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "〜, por supuesto, y otros también. (expresión formal)"
 },
@@ -34816,6 +35421,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "No es solo 〜: además se le suma otra cosa buena o mala."
 },
@@ -34975,6 +35583,9 @@
 "h": "〜に{関|かん}して"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Se obtiene o se transmite información detallada sobre el contenido de 〜. (expresión formal)"
 },
 {
@@ -35079,6 +35690,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Hay debates, enfrentamientos, rumores, etc., sobre 〜. (expresión formal)"
 },
 {
@@ -35176,6 +35790,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "〜 se le da mejor que a nadie."
 },
@@ -35315,6 +35932,9 @@
 "h": "A"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Se hace algo dirigido a 〜; se tiene cierto sentimiento sobre 〜."
 },
 {
@@ -35361,6 +35981,9 @@
 },
 {
 "h": "B"
+},
+{
+"sub": "Significado"
 },
 {
 "p": "Se puede decir algo que es claramente distinto de 〜."
@@ -35460,6 +36083,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se hace algo para que se cumplan las expectativas o las peticiones de 〜."
 },
@@ -35594,6 +36220,9 @@
 "h": "〜をもとに（して）"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Se crea algo a partir de un material, un fundamento o una base, que es 〜."
 },
 {
@@ -35696,6 +36325,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se hace algo tomando 〜 como criterio."
 },
@@ -35804,6 +36436,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se hace algo de modo que se ajuste a 〜 y no se aparte de ello."
 },
@@ -35916,6 +36551,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Se hace algo recibiendo la influencia de 〜; se hace algo en la situación 〜."
 },
 {
@@ -36026,6 +36664,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Está pensado para que se ajuste a un destinatario concreto, 〜."
 },
@@ -36178,6 +36819,9 @@
 "h": "〜につれて・〜にしたがって"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "A la vez que cambia una cosa, cambia también la otra."
 },
 {
@@ -36296,6 +36940,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "A la vez que cambia una cosa, cambia también la otra, o se hace que cambie. (expresión formal)"
 },
 {
@@ -36413,6 +37060,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Si cambia 〜, cambia también el resultado; se decide según 〜."
 },
 {
@@ -36520,6 +37170,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Se cambia, o cambia, para ajustarse a 〜."
 },
 {
@@ -36626,6 +37279,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Siempre que se hace 〜, surge sin falta ese sentimiento."
 },
@@ -36767,6 +37423,9 @@
 "h": "〜やら〜やら"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Hay de todo, como muestran los ejemplos 〜 y 〜."
 },
 {
@@ -36868,6 +37527,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se puede decir 〜 y se puede decir también 〜."
 },
@@ -36988,6 +37650,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se puede decir lo mismo tanto si se toma 〜 como ejemplo como si se toma el otro 〜."
 },
@@ -37114,6 +37779,9 @@
 "Punto 4"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se pone detrás de varios ejemplos y los reúne."
 },
@@ -37258,6 +37926,9 @@
 "h": "〜を{問|と}わず"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "No importa cómo sea 〜: se puede decir lo mismo en todos los casos."
 },
 {
@@ -37359,6 +38030,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Sin que tenga que ver 〜, el resultado es el mismo."
 },
@@ -37465,6 +38139,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se actúa sin preocuparse por 〜, algo que normalmente preocuparía."
 },
@@ -37573,6 +38250,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Como hay otra cosa que se quiere destacar más, por ahora no se piensa en 〜."
 },
 {
@@ -37675,6 +38355,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Como hay otra cosa más importante, por ahora se saca 〜 de la conversación."
 },
@@ -37814,6 +38497,9 @@
 "h": "〜わけがない"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "De ninguna manera 〜; es impensable que 〜."
 },
 {
@@ -37920,6 +38606,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "No llega solo al grado 〜: la realidad es muy distinta."
 },
@@ -38037,6 +38726,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "De ninguna manera 〜. (lengua hablada)"
 },
 {
@@ -38150,6 +38842,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "No se puede decir que todo 〜; no es que especialmente 〜."
 },
 {
@@ -38257,6 +38952,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "No se puede decir que, con tal de que se cumpla cierta condición, siempre resulte 〜."
 },
@@ -38394,6 +39092,9 @@
 "h": "〜とは"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Explica o define la palabra 〜. (expresión formal)"
 },
 {
@@ -38524,6 +39225,9 @@
 "h": "A"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Toma la palabra 〜, que ha salido en la conversación, y lleva a otro asunto relacionado con ella."
 },
 {
@@ -38559,6 +39263,9 @@
 },
 {
 "h": "B"
+},
+{
+"sub": "Significado"
 },
 {
 "p": "Primero se admite 〜 y después se dice lo que de verdad se quiere decir."
@@ -38673,6 +39380,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se dice lo que viene enseguida a la mente con la palabra 〜."
 },
@@ -38793,6 +39503,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Destaca que, cuando se trata de 〜 o de algo relacionado con ello, se adopta una actitud distinta de la normal."
 },
 {
@@ -38903,6 +39616,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Destaca que el grado de 〜 no es normal."
 },
@@ -39052,6 +39768,9 @@
 "h": "〜にもかかわらず"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Se hace algo sin que influya 〜."
 },
 {
@@ -39154,6 +39873,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "〜 es un hecho, pero no ocurre lo que naturalmente se imaginaría a partir de él."
 },
@@ -39259,6 +39981,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Es distinto de lo que se espera del estado 〜; sirve también de introducción con el sentido de 〜けれども."
 },
 {
@@ -39360,6 +40085,9 @@
 "Punto 4"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "La conducta es distinta del movimiento del corazón 〜."
 },
@@ -39463,6 +40191,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "En realidad es distinto de la imagen que uno se hace a partir de 〜."
 },
 {
@@ -39559,6 +40290,9 @@
 "Punto 6"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Solo por la razón 〜 no se cumple lo que normalmente se esperaría de ella."
 },
@@ -39715,6 +40449,9 @@
 "h": "〜としたら・〜とすれば・〜とすると・〜となったら・〜となれば・〜となると"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "En el supuesto de que 〜, o si se llega a 〜, se hace o resulta eso."
 },
 {
@@ -39828,6 +40565,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Si se puede 〜, se quiere hacer eso o que el otro lo haga."
 },
 {
@@ -39924,6 +40664,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Si 〜, ocurrirá algo terrible."
 },
@@ -40022,6 +40765,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Si no 〜, algo no se realiza."
 },
 {
@@ -40118,6 +40864,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Sin 〜, o si no se tiene en cuenta 〜, algo no se realiza."
 },
@@ -40229,6 +40978,9 @@
 "Punto 6"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Aunque sea un hecho que 〜, eso no influye en lo que siente el hablante."
 },
@@ -40390,6 +41142,9 @@
 "h": "〜によって"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "〜 es la causa de cierto resultado; se hace algo con el medio o el método 〜. (expresión formal)"
 },
 {
@@ -40504,6 +41259,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Uno se excusa diciendo «como 〜…». (lengua hablada)"
 },
@@ -40620,6 +41378,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Por la influencia de 〜 se llegó a un buen resultado / un mal resultado."
 },
@@ -40739,6 +41500,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Como era muy 〜, se llegó a un resultado que no es normal."
 },
 {
@@ -40842,6 +41606,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Se comunica al público que «por la razón 〜 se da cierto estado». (expresión formal, lengua escrita)"
 },
 {
@@ -40942,6 +41709,9 @@
 "Punto 1"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Hay también otras razones, pero en todo caso se hace algo porque 〜. (lengua hablada)"
 },
@@ -41044,6 +41814,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se supone algo pensando en el carácter o en la actitud habitual de 〜."
 },
@@ -41148,6 +41921,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Como es 〜, es natural que se dé cierto estado; se da un estado más marcado que en un caso normal."
 },
@@ -41264,6 +42040,9 @@
 "Punto 4"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Por culpa de 〜 se llegó a un mal resultado que no se esperaba; como se quería lograr 〜 a toda costa, se hizo algo que no es normal."
 },
@@ -41389,6 +42168,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Puesto que 〜, es natural hacer algo; se quiere que el otro haga algo; se tiene la intención de hacer algo."
 },
@@ -41544,6 +42326,9 @@
 "h": "〜がたい"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Es difícil hacer 〜; no se puede 〜."
 },
 {
@@ -41646,6 +42431,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "No se puede 〜 por alguna circunstancia, como que va contra las normas sociales o que se siente un rechazo interior."
 },
 {
@@ -41747,6 +42535,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "No se puede 〜 en esa situación, en esas condiciones o desde la posición del hablante."
 },
@@ -41852,6 +42643,9 @@
 "Punto 4"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Aunque se quiera hacer 〜, no se sabe cómo; no hay ninguna posibilidad."
 },
@@ -41965,6 +42759,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "No se está en situación de poder 〜."
 },
 {
@@ -42067,6 +42864,9 @@
 "Punto 6"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se puede 〜, existe esa posibilidad / no se puede 〜, no existe esa posibilidad."
 },
@@ -42199,6 +42999,9 @@
 "h": "〜わりに（は）"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Es distinto del grado que cabría pensar a partir del criterio 〜."
 },
 {
@@ -42298,6 +43101,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Es inesperado si se piensa en el hecho o en la norma 〜."
 },
@@ -42399,6 +43205,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Es tal como se espera de la condición 〜."
 },
@@ -42504,6 +43313,9 @@
 "Punto 4"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se hace algo, o hay cierto estado, en la posición, con el título, en el papel o en calidad de 〜."
 },
@@ -42612,6 +43424,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Se puede decir algo desde el punto de vista de 〜 (entre las distintas maneras de pensar)."
 },
 {
@@ -42718,6 +43533,9 @@
 "Punto 6"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Poniéndose en el lugar de 〜, o hablando también desde su posición, se puede decir algo."
 },
@@ -42867,6 +43685,9 @@
 "h": "〜たところ"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Al hacer 〜, se llegó a un resultado o se supo cierto estado."
 },
 {
@@ -42967,6 +43788,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Después de la acción 〜, continúa todo el tiempo el mismo estado."
 },
@@ -43070,6 +43894,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Después de mucho 〜, al final se llegó a un resultado lamentable."
 },
 {
@@ -43166,6 +43993,9 @@
 "Punto 4"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Después de mucho 〜, finalmente se llegó a un resultado."
 },
@@ -43268,6 +44098,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Se estuvo a un paso de llegar a la situación 〜, pero en realidad no fue así."
 },
 {
@@ -43369,6 +44202,9 @@
 "Punto 6"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se pensaba hacer 〜, pero al final no se pudo; todo acabó sin 〜."
 },
@@ -43494,6 +44330,9 @@
 "h": "〜ぐらい・〜くらい"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "〜 es de un grado ligero; es lo mínimo."
 },
 {
@@ -43592,6 +44431,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "〜 tiene poco valor o no es importante. (〜なんか・〜なんて: lengua hablada)"
 },
@@ -43697,6 +44539,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Incluso algo de un grado tan extremo como 〜 está en cierto estado o hace algo."
 },
 {
@@ -43799,6 +44644,9 @@
 "Punto 4"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Niega algo diciendo «no hay en absoluto ni siquiera el mínimo de 〜»."
 },
@@ -43934,6 +44782,9 @@
 "h": "A"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Ya es así con un ejemplo tan extremo como 〜, así que lo demás, por supuesto."
 },
 {
@@ -43974,6 +44825,9 @@
 },
 {
 "h": "B"
+},
+{
+"sub": "Significado"
 },
 {
 "p": "Si se cumple la única condición 〜, lo demás no importa."
@@ -44072,6 +44926,9 @@
 "Punto 6"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se hace algo con la determinación de usar un medio, 〜, al que normalmente no se recurriría."
 },
@@ -44211,6 +45068,9 @@
 "h": "〜とみえる"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "A partir de algún indicio, se piensa que parece que 〜."
 },
 {
@@ -44307,6 +45167,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Existe la posibilidad de llegar al mal resultado 〜."
 },
@@ -44408,6 +45271,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Existe la posibilidad de que ocurra algo malo, 〜. (expresión formal)"
 },
@@ -44530,6 +45396,9 @@
 "Punto 4"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Probablemente no 〜 / ¿no será 〜? (lengua escrita)"
 },
@@ -44655,6 +45524,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Hay algún indicio y se piensa con seguridad que probablemente 〜. (〜に{相違|そうい}ない: expresión formal)"
 },
 {
@@ -44756,6 +45628,9 @@
 "Punto 6"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se piensa que es 〜 sin ninguna duda. (lengua hablada)"
 },
@@ -44887,6 +45762,9 @@
 "h": "〜ものだ"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Visto en general, es por naturaleza 〜; es una verdad que 〜."
 },
 {
@@ -44990,6 +45868,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Visto con sentido común, es precisamente 〜."
 },
 {
@@ -45086,6 +45967,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Es simplemente 〜, nada más."
 },
@@ -45184,6 +46068,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Es 〜 y no otra cosa. (expresión formal)"
 },
 {
@@ -45280,6 +46167,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Es algo obvio, pero es mejor 〜."
 },
@@ -45378,6 +46268,9 @@
 "Punto 6"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "No hay más opción, posibilidad o medio que 〜."
 },
@@ -45481,6 +46374,9 @@
 "Punto 7"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Es natural hacer 〜, hay que hacer 〜, es mejor hacer 〜 / no se debe hacer 〜."
 },
@@ -45619,6 +46515,9 @@
 "h": "〜（よ）うではないか"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Hagamos juntos 〜; ¿por qué no hacemos 〜? (expresión formal)"
 },
 {
@@ -45720,6 +46619,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Lo importante es hacer / no hacer 〜; es mejor hacer / no hacer 〜."
 },
@@ -45835,6 +46737,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Es mejor hacer 〜, hay que hacer 〜 / es mejor no hacer 〜, no se debe hacer 〜."
 },
 {
@@ -45943,6 +46848,9 @@
 "Punto 4"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "No hace falta hacer 〜."
 },
@@ -46056,6 +46964,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "No tengo intención de 〜, no voy a hacer 〜 / ¿hago 〜 o no hago 〜?"
 },
@@ -46175,6 +47086,9 @@
 "Punto 6"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "No tengo ninguna intención de 〜."
 },
@@ -46326,6 +47240,9 @@
 "h": "〜てしかたがない・〜てしょうがない・〜てたまらない"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Se siente muchísimo 〜."
 },
 {
@@ -46442,6 +47359,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "El sentimiento es muchísimo 〜."
 },
 {
@@ -46548,6 +47468,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Uno acaba haciendo 〜 sin poder contenerse."
 },
@@ -46664,6 +47587,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Hay alguna circunstancia y hay que hacer 〜."
 },
 {
@@ -46777,6 +47703,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "No se quiere hacer, pero hay una circunstancia que no se puede remediar y uno se ve obligado a 〜."
 },
@@ -46918,6 +47847,9 @@
 },
 {
 "h": "〜たいものだ・〜てほしいものだ"
+},
+{
+"sub": "Significado"
 },
 {
 "p": "Se piensa con fuerza que se quiere hacer 〜 o que se quiere que 〜."
@@ -47065,6 +47997,9 @@
 "h": "A"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Se recuerda con nostalgia la costumbre del pasado 〜."
 },
 {
@@ -47105,6 +48040,9 @@
 },
 {
 "h": "B"
+},
+{
+"sub": "Significado"
 },
 {
 "p": "Se siente con mucha fuerza 〜, se admira 〜 o causa asombro."
@@ -47210,6 +48148,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Es difícil que se realice, pero se desea que de algún modo se llegue a 〜."
 },
 {
@@ -47306,6 +48247,9 @@
 "Punto 4"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Hay una sensación de 〜."
 },
@@ -47409,6 +48353,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Es de verdad 〜. (Expresa sorpresa, emoción, ironía, etc.)"
 },
 {
@@ -47511,6 +48458,9 @@
 "Punto 6"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se hace (o hay) 〜 muchísimo; se siente 〜 muchísimo. (lengua escrita)"
 },
@@ -47891,10 +48841,16 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Verbo de origen: {於|お}く (hoy no se usa)"
 },
 {
 "p": "Algo se realiza, o está en cierto estado, en el lugar, el campo, la época, etc., 〜. (expresión formal)"
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -47960,10 +48916,16 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Verbo de origen: {先立|さきだ}つ"
 },
 {
 "p": "Antes de 〜 se hace algo relacionado con ello."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -48319,6 +49281,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Es 〜, pero en realidad es distinto de lo que se espera."
 },
 {
@@ -48398,6 +49363,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Juzgando a partir de 〜."
 },
@@ -49207,6 +50175,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Es una manera de dar una instrucción: «haga 〜», «no haga 〜»."
 },
 {
@@ -49285,6 +50256,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se hace algo, o se está en cierto estado, sin hacer 〜."
 },
@@ -49365,6 +50339,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Dice la impresión del hablante sobre un suceso."
 },
 {
@@ -49443,6 +50420,9 @@
 "Punto 4"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se empieza diciendo «es un hecho que 〜, pero» y después se destaca lo que sigue."
 },
@@ -49523,6 +50503,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Manera de transmitir lo que se ha oído."
 },
@@ -49829,6 +50812,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Es natural que resulte así."
 },
 {
@@ -49918,6 +50904,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Dice la causa directa de un suceso o el fundamento de un juicio o una decisión."
 },
@@ -50259,6 +51248,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Da ejemplos con un matiz de hartazgo. (lengua hablada)"
 },
 {
@@ -50337,6 +51329,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Expresa limitación. (expresión formal)"
 },
@@ -51362,6 +52357,9 @@
 "h": "4 · 〜という・〜との + ==sustantivo== (cuando se explica el contenido)"
 },
 {
+"sub": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "{弟|おとうと}が{学校|がっこう}の{窓|まど}ガラスを{割|わ}った__という__=={知|し}らせ==",
@@ -51376,6 +52374,9 @@
 "tr": "una carta que dice que mi hermano mayor se casa"
 }
 ]
+},
+{
+"sub": "Significado"
 },
 {
 "p": "＊Cuando se explica a la vez con un adjetivo o con その, あの, そんな, etc., normalmente estos se ponen justo delante del sustantivo."
@@ -52261,11 +53262,11 @@
 "number": 433,
 "url": "",
 "grammar": [
+"時制",
 "ている",
 "た",
 "辞書形",
-"とき",
-"名詞修飾"
+"とき"
 ],
 "language": "ja",
 "level": "N2",
@@ -53383,6 +54384,9 @@
 "h": "B · Cuándo usar un verbo intransitivo o uno transitivo"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Aunque no se mueva el punto de vista, si cambia aquello en lo que uno se fija, hay que elegir entre un verbo intransitivo y uno transitivo."
 },
 {
@@ -53450,6 +54454,9 @@
 },
 {
 "p": "Antes y después de **〜て**, cuando expresa sucesión o un estado que acompaña, el sujeto suele ser el mismo. Hay que fijarse en si se dice con un verbo intransitivo o con uno transitivo. Cuando expresa causa o razón, no importa que los sujetos sean distintos."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -53587,6 +54594,9 @@
 "Lección 5"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "〜てくる → posición real del hablante, posición psicológica del hablante, momento en que está el hablante → 〜ていく"
 },
@@ -54171,10 +55181,16 @@
 "h": "A · Dónde poner el punto de vista"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Al comparar, el punto de vista se pone en quien es psicológicamente más cercano al hablante."
 },
 {
 "p": "yo > mi prima Mitchan > el alcalde (de la ciudad donde vivo) > el presidente de Estados Unidos"
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -54439,6 +55455,9 @@
 "h": "A · Lo básico de こ, そ y あ en un texto"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "En un texto, los demostrativos suelen señalar palabras u oraciones que ya han aparecido."
 },
 {
@@ -54446,6 +55465,9 @@
 },
 {
 "p": "Cuando se quiere mostrar que el tema o aquello que se señala es psicológicamente cercano al hablante, muchas veces se usa **こ**."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -54714,12 +55736,18 @@
 "h": "Las funciones básicas de は y が"
 },
 {
+"sub": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "{今日|きょう}の{夕食|ゆうしょく}はユリが{作|つく}る。",
 "tr": "La cena de hoy la prepara Yuri."
 }
 ]
+},
+{
+"sub": "Significado"
 },
 {
 "list": [
@@ -54731,10 +55759,16 @@
 "h": "A · Usos básicos de は y が en un texto"
 },
 {
+"sub": "Significado"
+},
+{
 "list": [
 "**が**: algo que aparece por primera vez en el tema, o que se supone que el lector no puede identificar",
 "**は**: algo que ya ha aparecido en el tema, o que se supone que el lector puede identificar"
 ]
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -55002,6 +56036,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "すごい{雨|あめ}だ。__しかも__、{風|かぜ}まで{強|つよ}くなってきた。（{同|おな}じ{評価|ひょうか}のことを{加|くわ}える）",
@@ -55049,6 +56086,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "{駅|えき}の{南口|みなみぐち}の{方|ほう}はにぎやかだ。__それに{対|たい}して__／__{一方|いっぽう}__、{北口|きたぐち}の{方|ほう}は{静|しず}かだ。（{比|くら}べる）",
@@ -55094,6 +56134,9 @@
 "Lección 10, punto 3"
 ],
 "blocks": [
+{
+"h": "Ejemplos"
+},
 {
 "examples": [
 {
@@ -55161,6 +56204,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "この{町|まち}は{標高|ひょうこう}1,000mの{高地|こうち}にある。__そのため__、{夏|なつ}でも{涼|すず}しい。（{結果|けっか}を{言|い}う）",
@@ -55224,6 +56270,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "{結婚式|けっこんしき}は{必要|ひつよう}ないと{思|おも}う。__なぜなら__／__というのは__、お{金|かね}がかかるからだ。（{理由|りゆう}を{言|い}う）",
@@ -55277,6 +56326,9 @@
 "Lección 10, punto 6"
 ],
 "blocks": [
+{
+"h": "Ejemplos"
+},
 {
 "examples": [
 {
@@ -55340,6 +56392,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "{明日|あす}は{休|やす}みだ。__つまり__、{学校|がっこう}に{行|い}かなくてもいいのだ。（{別|べつ}の{言|い}い{方|かた}で{言|い}う）",
@@ -55402,6 +56457,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "{閉館|へいかん}{日|ひ}は{月曜|げつよう}です。__ただし__、{祝日|しゅくじつ}と{重|かさ}なる{場合|ばあい}は{翌日|よくじつ}の{火曜|かよう}が{閉館|へいかん}です。（{例外|れいがい}を{言|い}う）",
@@ -55459,6 +56517,9 @@
 "Lección 10, punto 9"
 ],
 "blocks": [
+{
+"h": "Ejemplos"
+},
 {
 "examples": [
 {
@@ -55673,7 +56734,13 @@
 "h": "C · Repetición y sustitución"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Una palabra que ya apareció se repite tal cual o se sustituye por otra relacionada."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -55693,7 +56760,10 @@
 "shin_kanzen:post-452": {
 "number": 452,
 "url": "",
-"grammar": [],
+"grammar": [
+"丁寧形",
+"普通形"
+],
 "language": "ja",
 "level": "N2",
 "source": {
@@ -56156,6 +57226,9 @@
 "h": "〜が{早|はや}いか"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Al hacer 〜, ocurre inmediatamente lo siguiente."
 },
 {
@@ -56263,6 +57336,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Casi al mismo tiempo que 〜 ocurre lo siguiente."
 },
 {
@@ -56365,6 +57441,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Inmediatamente a continuación de la acción 〜 se hace lo siguiente."
 },
 {
@@ -56461,6 +57540,9 @@
 "Punto 4"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Aunque se haga 〜, enseguida hay un movimiento que va en contra, y eso se repite muchas veces."
 },
@@ -56559,6 +57641,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Desde que se hizo 〜 se produjo un cambio y después ha continuado siempre el mismo estado."
 },
 {
@@ -56655,6 +57740,9 @@
 "Punto 6"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Algo ocurre precisamente por darse una situación especial como 〜, o algo ocurre incluso en una situación especial como 〜 (expresión formal)."
 },
@@ -56794,6 +57882,9 @@
 "h": "〜を{皮切|かわき}りに（して）・〜を{皮切|かわき}りとして"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Empezando por 〜 se hace algo una y otra vez."
 },
 {
@@ -56891,6 +57982,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "El alcance de algo llega hasta una cosa inesperada como 〜."
 },
 {
@@ -56987,6 +58081,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se declara que en el momento 〜 se pone fin a algo que venía ocurriendo hasta entonces."
 },
@@ -57090,6 +58187,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Se declara que en el momento 〜 se pone fin a un acto o a algo que venía ocurriendo hasta entonces (expresión formal)."
 },
 {
@@ -57191,6 +58291,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "El grado es, como mucho, 〜, y no es muy alto."
 },
@@ -57337,6 +58440,9 @@
 "h": "〜をおいて"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Aparte de 〜, no hay nadie ni nada que se pueda valorar tanto."
 },
 {
@@ -57437,6 +58543,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Solo 〜 puede hacer realidad algo tan magnífico."
 },
@@ -57540,6 +58649,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "No se queda dentro del alcance de 〜, sino que llega más lejos."
 },
 {
@@ -57637,6 +58749,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Se puede decir lo mismo de 〜, por supuesto, y también de otra cosa de distinto grado."
 },
 {
@@ -57733,6 +58848,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "〜 también es así, pero además hay algo que se quiere recalcar todavía más."
 },
@@ -57876,6 +58994,9 @@
 "h": "〜なり…なり"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Se hace algo, da igual que sea 〜 o que sea …"
 },
 {
@@ -57988,6 +59109,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Da igual que sea 〜 o …: de todas las cosas de la misma clase se puede decir lo mismo."
 },
 {
@@ -58095,6 +59219,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Se mire 〜 o se mire …, el estado es parecido."
 },
 {
@@ -58191,6 +59318,9 @@
 "Punto 4"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Sin distinguir entre 〜 y …, todo, en todas partes o siempre es igual."
 },
@@ -58341,6 +59471,9 @@
 "h": "〜いかんだ"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Según cómo sea 〜, cambia o se decide la situación."
 },
 {
@@ -58445,6 +59578,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "〜 no tiene relación con que algo se cumpla, no influye (expresión formal)."
 },
 {
@@ -58543,6 +59679,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Se actúa superando un obstáculo como 〜, ante el que normalmente uno se desanimaría."
 },
 {
@@ -58639,6 +59778,9 @@
 "Punto 4"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se actúa sin preocuparse lo más mínimo de 〜, como si no tuviera nada que ver con uno."
 },
@@ -58740,6 +59882,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Si fuera 〜, quizá sería así, pero como la situación es totalmente distinta, el resultado también lo es."
 },
@@ -58881,6 +60026,9 @@
 "h": "〜んばかりだ"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Es un estado tal que casi parece que se va a hacer 〜."
 },
 {
@@ -58982,6 +60130,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Sin decirlo de verdad en voz alta, se adopta una actitud o se actúa como si se dijera 〜."
 },
@@ -59116,6 +60267,9 @@
 "h": "A"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Se hace una acción sin tener clara conciencia de querer hacer 〜."
 },
 {
@@ -59156,6 +60310,9 @@
 },
 {
 "h": "B"
+},
+{
+"sub": "Significado"
 },
 {
 "p": "No se puede precisar claramente 〜."
@@ -59259,6 +60416,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Es un estado que sigue siendo 〜, sin cambiar."
 },
 {
@@ -59360,6 +60520,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se tiene la mala tendencia, el rasgo o la costumbre de 〜."
 },
@@ -59485,6 +60648,9 @@
 "h": "〜がてら"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Al hacer 〜, se aprovecha la ocasión para hacer algo."
 },
 {
@@ -59582,6 +60748,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Se hace algo teniendo además otro propósito, 〜."
 },
 {
@@ -59678,6 +60847,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "A la vez que se tiene 〜 como ocupación principal, se hace también otra actividad."
 },
@@ -59817,6 +60989,9 @@
 "h": "〜ところを"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Lamento causarle molestias en un momento como 〜 o en una circunstancia como 〜 (expresión formal)."
 },
 {
@@ -59917,6 +61092,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Habría sido bueno que se cumpliera 〜, como era de esperar, pero en realidad no fue así."
 },
@@ -60023,6 +61201,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Puede que 〜 sea un hecho, pero, aun así, la situación es la misma."
 },
@@ -60134,6 +61315,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "〜 es un hecho, o aunque lo sea, o aunque se trate de alguien en la posición de 〜, la realidad es distinta de lo que normalmente se esperaría de ello (expresión formal)."
 },
 {
@@ -60240,6 +61424,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se pensaba que 〜, pero en realidad no fue así."
 },
@@ -60379,6 +61566,9 @@
 "h": "〜とあれば"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Con una condición especial como 〜, se hace algo o se dará cierto estado."
 },
 {
@@ -60476,6 +61666,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Si ocurre 〜, siempre acaba en algo terrible."
 },
 {
@@ -60572,6 +61765,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "En un mal estado como 〜, el resultado probablemente será malo."
 },
@@ -60680,6 +61876,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Si no hay 〜, algo no se cumple."
 },
 {
@@ -60786,6 +61985,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Antes que llegar a una situación no deseable como 〜, es preferible lo otro."
 },
@@ -60934,6 +62136,9 @@
 "h": "〜（よ）うと（も）・〜（よ）うが"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Aunque 〜, no tiene que ver o no influye."
 },
 {
@@ -61042,6 +62247,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Se haga 〜 o no se haga, da igual, no influye."
 },
 {
@@ -61149,6 +62357,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Aunque sea 〜, no tiene que ver o no influye."
 },
@@ -61261,6 +62472,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Aunque se haga 〜 o se llegue a un estado como 〜, no tiene sentido, es inútil."
 },
 {
@@ -61369,6 +62583,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Aunque la situación sea 〜, no es tan buena o tan mala como uno se imagina."
 },
@@ -61508,6 +62725,9 @@
 "h": "〜べく"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Se hace algo pensando en hacer 〜 (lengua escrita)."
 },
 {
@@ -61604,6 +62824,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se hace algo con el propósito de 〜 (lengua escrita)."
 },
@@ -61706,6 +62929,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se hace algo valiéndose de 〜 como medio (expresión formal)."
 },
@@ -61850,6 +63076,9 @@
 "h": "〜ばこそ"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Es precisamente por 〜 por lo que ocurre así, o por lo que uno se decide a hacerlo."
 },
 {
@@ -61946,6 +63175,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Como la situación es especial, 〜, es natural que el resultado también lo sea."
 },
@@ -62047,6 +63279,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Si fuera 〜, podría ser así; pero, como no es 〜… (lengua hablada)."
 },
@@ -62154,6 +63389,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Por ser uno consciente de una posición o de una persona, 〜, si no lo hace así pierde estima o queda mal."
 },
 {
@@ -62255,6 +63493,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Porque 〜 (razón) (lengua escrita)."
 },
@@ -62394,6 +63635,9 @@
 "h": "〜にかたくない"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Pensando en la situación, aunque no se vea de verdad, no es difícil hacer 〜, se puede hacer 〜 (expresión formal)."
 },
 {
@@ -62500,6 +63744,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se quiere hacer 〜, pero por alguna circunstancia no se puede."
 },
@@ -62609,6 +63856,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Por falta de tiempo o de tranquilidad de ánimo, no se puede seguir en el estado 〜."
 },
 {
@@ -62705,6 +63955,9 @@
 "Punto 4"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "En esa situación, como es natural, no se puede 〜."
 },
@@ -62812,6 +64065,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "No hagas 〜. Es algo que no se debe hacer."
 },
 {
@@ -62917,6 +64173,9 @@
 "Punto 6"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Por la posición que se ocupa o desde el punto de vista moral, no se debe hacer 〜 (expresión formal)."
 },
@@ -63060,6 +64319,9 @@
 "h": "〜ときたら"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "〜 no es bueno (lengua hablada)."
 },
 {
@@ -63165,6 +64427,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Cuando la posición o el grado llegan a ser tan altos como 〜, se da ese estado."
 },
@@ -63272,6 +64537,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "A pesar de ser 〜, alguien con gran capacidad o responsabilidad, hace algo que no está a la altura."
 },
 {
@@ -63373,6 +64641,9 @@
 "Punto 4"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Eso es lo que corresponde a una posición de responsabilidad o destacada como 〜."
 },
@@ -63478,6 +64749,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Dentro del límite que supone 〜, se hace todo lo posible."
 },
@@ -63624,6 +64898,9 @@
 "h": "〜にひきかえ"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "A gran diferencia de 〜, o al contrario que 〜, eso es bueno o malo."
 },
 {
@@ -63730,6 +65007,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Otra cosa, o lo actual, supera en grado a lo habitual o a lo de antes."
 },
 {
@@ -63835,6 +65115,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "No se llega al grado de 〜, pero sí a un nivel algo inferior."
 },
@@ -63984,6 +65267,9 @@
 "h": "〜に{至|いた}って・〜に{至|いた}っても"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Solo cuando la situación llegó hasta 〜 se dio por fin cierto estado, o aunque la situación llegue hasta 〜 no se da cierto estado."
 },
 {
@@ -64086,6 +65372,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "En un ejemplo extremo como 〜, el estado es este."
 },
 {
@@ -64182,6 +65471,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Tras pasar por un mal estado, al final se llegó a un mal desenlace, 〜."
 },
@@ -64283,6 +65575,9 @@
 "Punto 4"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se prolonga un estado como 〜, que normalmente no se da."
 },
@@ -64431,6 +65726,9 @@
 "h": "〜たりとも…ない"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Ni un solo 〜. En absoluto."
 },
 {
@@ -64537,6 +65835,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Si hasta un ejemplo extremo como 〜 es así, es natural que los demás también lo sean (expresión formal)."
 },
 {
@@ -64638,6 +65939,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Si solo con 〜 ya es así, la realidad es extrema; o, en la forma 〜だに…ない, «no… en absoluto» (expresión formal)."
 },
@@ -64744,6 +66048,9 @@
 "Punto 4"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se corresponde, o no se corresponde, con una etapa elevada o una condición especial como 〜."
 },
@@ -64852,6 +66159,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Es precisamente porque existe 〜 por lo que algo se cumple."
 },
 {
@@ -64950,6 +66260,9 @@
 "Punto 6"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Es un número o una cantidad de 〜 o más."
 },
@@ -65093,6 +66406,9 @@
 "h": "〜までもない"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Es algo tan leve que basta sin hacer 〜, así que no hace falta tomarse la molestia."
 },
 {
@@ -65231,6 +66547,9 @@
 "h": "A"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Si no hay otro medio, se tiene la voluntad de hacer 〜."
 },
 {
@@ -65271,6 +66590,9 @@
 },
 {
 "h": "B"
+},
+{
+"sub": "Significado"
 },
 {
 "p": "Se recalca que lo que uno hizo fue solo 〜 y no tiene mayor significado."
@@ -65373,6 +66695,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Si ocurre 〜, todo se echa a perder y ya no se puede hacer nada más."
 },
@@ -65480,6 +66805,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "No es para tanto, así que no procede hacer 〜."
 },
 {
@@ -65581,6 +66909,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "No cabe pensar que sea otra cosa que 〜 (expresión formal)."
 },
@@ -65721,6 +67052,9 @@
 "h": "〜に{足|た}る"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Algo reúne lo suficiente para que se pueda hacer 〜."
 },
 {
@@ -65827,6 +67161,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Tiene valor suficiente para hacer 〜 / está en un estado tan malo que no se aguanta 〜, o no tiene valor suficiente para hacer 〜."
 },
@@ -65935,6 +67272,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Es 〜 hasta un extremo que no se puede expresar con palabras (lengua hablada)."
 },
 {
@@ -66031,6 +67371,9 @@
 "Punto 4"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Es muy 〜, 〜 a más no poder."
 },
@@ -66137,6 +67480,9 @@
 "Punto 5"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "El estado de las cosas es 〜 hasta el límite (expresión formal)."
 },
@@ -66245,6 +67591,9 @@
 "Punto 6"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "〜 es terrible, sorprendente o increíble."
 },
@@ -66384,6 +67733,9 @@
 "h": "〜てやまない"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Se mantiene siempre un sentimiento intenso de 〜 (expresión formal)."
 },
 {
@@ -66485,6 +67837,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "El sentimiento de 〜 es tan fuerte que no se puede contener (expresión formal)."
 },
@@ -66595,6 +67950,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Pensando en la situación o en las normas de la sociedad, es inevitable hacer 〜."
 },
@@ -66708,6 +68066,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "No se consiente que quede sin hacer 〜, o 〜 ocurre siempre de forma natural (expresión formal)."
 },
 {
@@ -66811,6 +68172,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Ante cierta situación, no se puede contener el sentimiento de 〜 que surge (expresión formal)."
 },
 {
@@ -66912,6 +68276,9 @@
 "Punto 6"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Por alguna circunstancia uno se ve obligado a hacer 〜 / alguna circunstancia empuja a la situación 〜 (expresión formal)."
 },
@@ -67111,10 +68478,16 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Verbo de origen: {相|あい}{俟|ま}つ (palabra antigua que hoy no se usa)"
 },
 {
 "p": "En combinación con 〜, el grado aumenta todavía más o se obtiene un buen efecto."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -67180,10 +68553,16 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Verbo de origen: {押|お}す"
 },
 {
 "p": "La situación, 〜, es difícil, pero se hace algo a pesar de todo."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -67249,10 +68628,16 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Verbo de origen: かこつける"
 },
 {
 "p": "Poniendo 〜 como pretexto, se cumple otro propósito."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -67318,10 +68703,16 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Verbo de origen: {兼|か}ねる"
 },
 {
 "p": "Se hace algo teniendo a la vez el propósito de 〜."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -67387,10 +68778,16 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Verbo de origen: かまける"
 },
 {
 "p": "Por estar absorbido por 〜, no se atiende como es debido a lo demás."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -67456,10 +68853,16 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Verbo de origen: {即|そく}す"
 },
 {
 "p": "Se actúa ajustándose a 〜."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -67525,10 +68928,16 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Verbo de origen: {照|て}らす"
 },
 {
 "p": "Se juzga comparando con 〜."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -67594,10 +69003,16 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Verbo de origen: {則|のっと}る"
 },
 {
 "p": "Se hace algo siguiendo 〜 como criterio o norma."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -67663,10 +69078,16 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Verbo de origen: ひかえる"
 },
 {
 "p": "Con 〜 previsto para un futuro cercano, se hace algo o se está en cierto estado."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -67732,10 +69153,16 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Verbo de origen: {踏|ふ}まえる"
 },
 {
 "p": "Se hace algo partiendo de 〜 o teniendo en cuenta 〜."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -67801,10 +69228,16 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Verbo de origen: {経|へ}る"
 },
 {
 "p": "Pasando por un estado intermedio, 〜, se hace algo o se llega a algo."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -67872,6 +69305,9 @@
 "Punto 12"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Verbo de origen: かかわる"
 },
@@ -67953,6 +69389,9 @@
 "Punto 13"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Verbo de origen: まつわる"
 },
@@ -68174,6 +69613,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Verbo de origen: {至|いた}る"
 },
 {
@@ -68257,10 +69699,16 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Verbo de origen: かなう"
 },
 {
 "p": "No se aguanta una situación desagradable como 〜."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -68326,10 +69774,16 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Verbo de origen: {忍|しの}ぶ"
 },
 {
 "p": "Da tanta pena que no se soporta hacer 〜."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -68397,6 +69851,9 @@
 "Punto 4"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Verbo de origen: {恥|は}じる"
 },
@@ -68476,10 +69933,16 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Verbo de origen: はばかる"
 },
 {
 "p": "Aunque habría que ser discreto o tener reparo, se hace 〜 con descaro."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -68875,6 +70338,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Palabra antigua de origen: 〜べし (existe la posibilidad de 〜)"
 },
 {
@@ -68953,10 +70419,16 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Palabra antigua de origen: 〜ごとし (como 〜)"
 },
 {
 "p": "Como 〜 (lengua escrita)."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -69199,6 +70671,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "この3か{月|げつ}**というもの**、{仕事|しごと}に{夢中|むちゅう}だった。",
@@ -69253,7 +70728,13 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Según la situación, puede que 〜."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -69318,6 +70799,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Es natural que 〜."
 },
@@ -69394,6 +70878,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Probablemente 〜."
 },
 {
@@ -69466,7 +70953,13 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Se aprovecha la buena ocasión que da 〜 para hacer algo malo."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -69529,7 +71022,13 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "También en el caso de 〜 no se puede hacer nada o no tiene sentido."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -69766,6 +71265,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Se repiten dos acciones opuestas. Se une a unos pocos verbos."
 },
 {
@@ -69851,6 +71353,9 @@
 "Punto 2"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Se repite una serie de acciones."
 },
@@ -69944,6 +71449,9 @@
 "Punto 3"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "Sea 〜 o sea …, se puede decir lo mismo."
 },
@@ -70187,6 +71695,9 @@
 ],
 "blocks": [
 {
+"sub": "Significado"
+},
+{
 "p": "Dice cómo se valora un hecho o cómo ocurre."
 },
 {
@@ -70268,7 +71779,13 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Incluso 〜; por el hecho de 〜 (lengua escrita)."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -70340,7 +71857,13 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "En 〜, con 〜 (lengua escrita)."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -70408,7 +71931,13 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "No se sabe 〜."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -70475,7 +72004,13 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "De 〜, desde 〜 (expresión formal)."
+},
+{
+"h": "Ejemplos"
 },
 {
 "examples": [
@@ -71777,10 +73312,10 @@
 "number": 594,
 "url": "",
 "grammar": [
+"時制",
 "辞書形",
 "た",
-"ている",
-"名詞修飾"
+"ている"
 ],
 "language": "ja",
 "level": "N1",
@@ -72522,6 +74057,9 @@
 "h": "B · Suposición contraria a los hechos (suponer algo que no ocurrió)"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Es una manera de suponer algo distinto de los hechos para hablar de lo que en realidad no ocurrió. Muchas veces expresa arrepentimiento o alivio."
 },
 {
@@ -72529,6 +74067,9 @@
 },
 {
 "p": "Final de la oración: 〜のに, 〜だろうに, 〜ところだった, 〜んだった, 〜ばよかった, 〜ものを"
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -72551,7 +74092,13 @@
 "h": "C · Otro uso de las expresiones de condición: introducir lo que se va a decir"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Con verbos que expresan pensamiento o habla ({思|おも}う, {考|かんが}える, {思|おも}い{出|だ}す, {振|ふ}り{返|かえ}る, {言|い}う, etc.) se introduce lo que se va a decir. No tienen sentido de suposición."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -72932,7 +74479,13 @@
 "h": "A · Casos en que se añade 〜てくる o 〜ていく"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Para dejar clara la dirección de la acción o la posición del hablante, a veces conviene añadir 〜ていく o 〜てくる a los verbos de desplazamiento y a los que expresan un acto con dirección."
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -73596,10 +75149,16 @@
 "h": "A · Dónde poner el punto de vista"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Comparando a las personas, el punto de vista se pone en la que está psicológicamente más cerca del hablante."
 },
 {
 "p": "yo ＞ mi primo ＞ Tanaka, presidente de nuestra empresa ＞ el señor o la señora Yamanaka, de la empresa A ＞ … ＞ …"
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -74219,12 +75778,18 @@
 "h": "Las funciones básicas de は y が"
 },
 {
+"sub": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "この{部屋|へや}は{午後|ごご}{課長|かちょう}が{使|つか}うことになっている。",
 "tr": "Esta sala la va a usar por la tarde el jefe de sección."
 }
 ]
+},
+{
+"sub": "Significado"
 },
 {
 "list": [
@@ -74236,10 +75801,16 @@
 "h": "A · Usos básicos de は y が en un texto"
 },
 {
+"sub": "Significado"
+},
+{
 "list": [
 "**が**: indica algo que aparece por primera vez en el tema, o que se supone que el lector no puede identificar.",
 "**は**: indica algo que ya ha aparecido en el tema, o que se supone que el lector puede identificar."
 ]
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -74510,6 +76081,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "{家|いえ}を{出|で}るのが{遅|おそ}くなりいつもより{遅|おそ}いバスに{乗|の}ることになった。__おまけに__、{道路|どうろ}が{込|こ}んでいて、バスがなかなか{進|すす}まない。（{程度|ていど}を{高|たか}くすることを{加|くわ}える）",
@@ -74555,6 +76129,9 @@
 "Lección 9, punto 2"
 ],
 "blocks": [
+{
+"h": "Ejemplos"
+},
 {
 "examples": [
 {
@@ -74602,6 +76179,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "{書類|しょるい}に{必要|ひつよう}{事項|じこう}を{記入|きにゅう}し、{郵送|ゆうそう}でお{送|おく}りください。__もしくは__、ＦＡＸでも{受|う}け{付|つ}けています。（{別|べつ}の{選択肢|せんたくし}を{言|い}う）",
@@ -74647,6 +76227,9 @@
 "Lección 9, punto 4"
 ],
 "blocks": [
+{
+"h": "Ejemplos"
+},
 {
 "examples": [
 {
@@ -74698,6 +76281,9 @@
 "Lección 9, punto 5"
 ],
 "blocks": [
+{
+"h": "Ejemplos"
+},
 {
 "examples": [
 {
@@ -74753,6 +76339,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "わたしはこの{店|みせ}が{気|き}に{入|い}っている。__とはいえ__／__とはいうものの__、{全|まった}く{不満|ふまん}がないわけではない。（その{事実|じじつ}があっても{成立|せいりつ}しないことを{言|い}う）",
@@ -74803,6 +76392,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "{今日|きょう}は{冬至|とうじ}である。__すなわち__、1{年|ねん}で{最|もっと}も{日|ひ}が{短|みじか}い{日|ひ}だ。（{別|べつ}の{言|い}い{方|かた}で{言|い}う）",
@@ -74849,6 +76441,9 @@
 ],
 "blocks": [
 {
+"h": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "この{町|まち}はローマ{時代|じだい}から{続|つづ}く{古都|こと}であり、たくさんの{遺跡|いせき}が{残|のこ}っていて{観光客|かんこうきゃく}も{多|おお}い。__ちなみに__、わたしは10{年|ねん}{前|まえ}にこの{地|ち}を{訪|おとず}れたことがある。（{中心|ちゅうしん}{的|てき}でないことを{補足|ほそく}して{言|い}う）",
@@ -74890,6 +76485,9 @@
 "Lección 9, punto 9"
 ],
 "blocks": [
+{
+"h": "Ejemplos"
+},
 {
 "examples": [
 {
@@ -75729,6 +77327,9 @@
 "h": "2 · Explicación → razón"
 },
 {
+"sub": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "{今日|きょう}はどうしても{学校|がっこう}を{休|やす}むわけにはいかない。{大事|だいじ}な{試験|しけん}があるからだ。",
@@ -75739,6 +77340,9 @@
 "tr": "Algunos dinosaurios tenían plumas como las aves. Servían para mantener la temperatura del cuerpo."
 }
 ]
+},
+{
+"sub": "Significado"
 },
 {
 "p": "(Para expresar la razón se usan mucho 〜のだ, 〜ため（だ）, 〜から（だ）, etc.)"
@@ -75762,6 +77366,9 @@
 "h": "4 · Idea general / hecho → afirmación"
 },
 {
+"sub": "Ejemplos"
+},
+{
 "examples": [
 {
 "ja": "この{病気|びょうき}の{原因|げんいん}は{食生活|しょくせいかつ}の{乱|みだ}れだと{考|かんが}えられがちだ。しかし、{実|じつ}はストレスも{大|おお}きな{要因|よういん}である。",
@@ -75774,10 +77381,16 @@
 ]
 },
 {
+"sub": "Significado"
+},
+{
 "p": "(Tras la idea general, muchas veces se sigue con 〜が, しかし, etc., y se expone la afirmación con expresiones como {実|じつ}は o {実際|じっさい}には.)"
 },
 {
 "h": "5 · Admitir en principio otra opinión → objeción, afirmación"
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [
@@ -75792,13 +77405,22 @@
 ]
 },
 {
+"sub": "Significado"
+},
+{
 "p": "(Para admitir algo en principio se usan mucho {確|たし}かに, もちろん, etc.)"
 },
 {
 "h": "6 · Otros (combinaciones)"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Ejemplo: ==otra opinión== → ==explicación detallada== → ==objeción (hecho → afirmación)=="
+},
+{
+"sub": "Ejemplos"
 },
 {
 "examples": [

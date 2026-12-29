@@ -9176,7 +9176,8 @@
 "number": 57,
 "url": "",
 "grammar": [
-"ず"
+"ず",
+"ずに"
 ],
 "records": [
 "tobira:57"
@@ -11340,7 +11341,8 @@
 "number": 71,
 "url": "",
 "grammar": [
-"以上"
+"以上",
+"いか"
 ],
 "records": [
 "tobira:71"
@@ -14193,8 +14195,7 @@
 "grammar": [
 "こんな",
 "そんな",
-"あんな",
-"どんな"
+"あんな"
 ],
 "records": [
 "tobira:89"
@@ -31502,6 +31503,9 @@
 ],
 "blocks": [
 {
+"h": "Explicación"
+},
+{
 "p": "Algunas partículas a menudo se omiten en la conversación coloquial. (a)-(g) son ejemplos en los que se omite は."
 },
 {
@@ -35667,7 +35671,8 @@
 "number": 231,
 "url": "",
 "grammar": [
-"次第"
+"次第で",
+"次第だ"
 ],
 "records": [
 "tobira:231"

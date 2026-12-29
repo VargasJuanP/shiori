@@ -62,6 +62,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "hablando de N, N me recuerda..."
 ]
@@ -248,6 +251,9 @@
 "h": "① ～なら"
 },
 {
+"sub": "Significado"
+},
+{
 "sense": [
 "si es el caso de ~"
 ]
@@ -304,6 +310,9 @@
 "h": "② Nなら"
 },
 {
+"sub": "Significado"
+},
+{
 "sense": [
 "en cuanto a N"
 ]
@@ -342,6 +351,9 @@
 },
 {
 "h": "③ Nなら"
+},
+{
+"sub": "Significado"
 },
 {
 "sense": [
@@ -454,6 +466,9 @@
 "Lectura 2, línea 31"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "as"
@@ -635,6 +650,9 @@
 "h": "① ～らしい"
 },
 {
+"sub": "Significado"
+},
+{
 "sense": [
 "parece que ~"
 ]
@@ -705,6 +723,9 @@
 },
 {
 "h": "② （～は）Nらしい"
+},
+{
+"sub": "Significado"
 },
 {
 "sense": [
@@ -876,6 +897,9 @@
 "h": "① ～ために"
 },
 {
+"sub": "Significado"
+},
+{
 "sense": [
 "para hacer"
 ]
@@ -940,6 +964,9 @@
 },
 {
 "h": "② ～ためのN"
+},
+{
+"sub": "Significado"
 },
 {
 "sense": [
@@ -1055,6 +1082,9 @@
 "Lectura 2, línea 10"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "motivado por ~, por la razón inicial de ~"
@@ -1207,6 +1237,9 @@
 "Lectura 2, línea 4"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "llegar a hacer, empezar a hacer"
@@ -1373,6 +1406,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "esforzarse por hacer algo, procurar hacer algo"
 ]
@@ -1499,6 +1535,9 @@
 "Lectura 2, línea 24"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "según N"
@@ -1645,6 +1684,9 @@
 "Lectura 2, líneas 3, 7, 8"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "Expresión formal de la forma て del verbo"
@@ -1845,6 +1887,9 @@
 "h": "① ～てくる"
 },
 {
+"sub": "Significado"
+},
+{
 "sense": [
 "ha empezado a hacer, está empezando a hacer"
 ]
@@ -1899,6 +1944,9 @@
 },
 {
 "h": "② ～ていく"
+},
+{
+"sub": "Significado"
 },
 {
 "sense": [
@@ -2086,6 +2134,9 @@
 "h": "① Número + contador しか～ない"
 },
 {
+"sub": "Significado"
+},
+{
 "sense": [
 "solo un pequeño número de"
 ]
@@ -2134,6 +2185,9 @@
 },
 {
 "h": "② Nしか～ない"
+},
+{
+"sub": "Significado"
 },
 {
 "sense": [
@@ -2312,6 +2366,9 @@
 "Lectura 1, línea 16"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "decidir hacer, tener como regla hacer"
@@ -2562,6 +2619,9 @@
 "h": "① ～に{気|き}がつく"
 },
 {
+"sub": "Significado"
+},
+{
 "sense": [
 "darse cuenta de ~"
 ]
@@ -2614,6 +2674,9 @@
 "h": "② ～に{気|き}をつける"
 },
 {
+"sub": "Significado"
+},
+{
 "sense": [
 "tener cuidado con ~"
 ]
@@ -2657,6 +2720,9 @@
 },
 {
 "h": "③ ～が{気|き}に{入|い}る"
+},
+{
+"sub": "Significado"
 },
 {
 "sense": [
@@ -2842,6 +2908,9 @@
 "h": "① ～おかげで"
 },
 {
+"sub": "Significado"
+},
+{
 "sense": [
 "gracias a ~"
 ]
@@ -2906,6 +2975,9 @@
 },
 {
 "h": "② おかげさまで"
+},
+{
+"sub": "Significado"
 },
 {
 "sense": [
@@ -3028,6 +3100,9 @@
 "Lectura 2, línea 7"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "cuanto más/menos X, más/menos Y"
@@ -3165,6 +3240,9 @@
 "Lectura 2, línea 12"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "(como si fuera) como N, (como si fuera) similar a N"
@@ -3387,6 +3465,9 @@
 "h": "① ～ことになった"
 },
 {
+"sub": "Significado"
+},
+{
 "sense": [
 "se ha decidido que ~"
 ]
@@ -3436,6 +3517,9 @@
 },
 {
 "h": "② ～ことになっている"
+},
+{
+"sub": "Significado"
 },
 {
 "sense": [
@@ -3616,6 +3700,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "mientras ~"
 ]
@@ -3750,6 +3837,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "sin lugar a dudas (lit., digas lo que digas)"
 ]
@@ -3880,6 +3970,9 @@
 "Lectura 1, línea 4"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "para N, a N"
@@ -4014,6 +4107,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "as N"
 ]
@@ -4137,6 +4233,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "debido a ~, porque (de) ~"
 ]
@@ -4258,6 +4357,9 @@
 "Lectura 1, línea 14"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "dependiendo de N, depende de N"
@@ -4409,6 +4511,9 @@
 "Lectura 1, líneas 29, 38"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "debería/no debería"
@@ -4566,6 +4671,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "el hecho de que ~ no es razón suficiente para ~"
 ]
@@ -4697,6 +4805,9 @@
 "Lectura 1, línea 30"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "no siempre es el caso que ~"
@@ -4831,6 +4942,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "para el uso de ~, con el propósito de ~, para hacer"
 ]
@@ -4958,6 +5072,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "desde que ~"
 ]
@@ -5078,6 +5195,9 @@
 "Lectura 1, líneas 11, 25"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "tener la sensación de que ~, sentir que ~"
@@ -5207,6 +5327,9 @@
 "Lectura 2, línea 3"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "tomarse la molestia de ~, tan esperado"
@@ -5439,6 +5562,9 @@
 "h": "① N（partícula）さえ"
 },
 {
+"sub": "Significado"
+},
+{
 "sense": [
 "incluso N"
 ]
@@ -5533,6 +5659,9 @@
 },
 {
 "h": "② ～さえ～ば"
+},
+{
+"sub": "Significado"
 },
 {
 "sense": [
@@ -5670,6 +5799,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "acabar de hacer"
 ]
@@ -5786,6 +5918,9 @@
 "Lectura 1, línea 38"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "arreglárselas sin hacer ~, me ahorré tener que hacer ~"
@@ -5909,6 +6044,9 @@
 "Lectura 2, línea 17"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "X no es tanto ~ como Y / X no es tan ~ como Y"
@@ -6093,6 +6231,9 @@
 "h": "① ～（という）わけだ"
 },
 {
+"sub": "Significado"
+},
+{
 "sense": [
 "por eso ~, con razón ~"
 ]
@@ -6148,6 +6289,9 @@
 },
 {
 "h": "② ～（という）わけだ"
+},
+{
+"sub": "Significado"
 },
 {
 "sense": [
@@ -6301,6 +6445,9 @@
 "Lectura 2, línea 24"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "si ~, sería ~"
@@ -6462,6 +6609,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "no importa qué/quién/cuál/cuándo/dónde/cómo, etc."
 ]
@@ -6608,6 +6758,9 @@
 "Lectura 1, línea 13"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "cada vez que ~, siempre que ~"
@@ -6779,6 +6932,9 @@
 "Lectura 2, línea 4"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "se supone que ~, debería ~"
@@ -6978,6 +7134,9 @@
 "h": "① ～ておく"
 },
 {
+"sub": "Significado"
+},
+{
 "sense": [
 "hacer algo con antelación"
 ]
@@ -7023,6 +7182,9 @@
 },
 {
 "h": "② ～ないでおく"
+},
+{
+"sub": "Significado"
 },
 {
 "sense": [
@@ -7135,6 +7297,9 @@
 "Lectura 2, líneas 11, 15, 18"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "en primer lugar/después/y luego/finalmente"
@@ -7251,6 +7416,9 @@
 "Lectura 1, línea 40"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "incluso si ~"
@@ -7429,6 +7597,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "para que ~"
 ]
@@ -7593,6 +7764,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "decidirse por N"
 ]
@@ -7714,6 +7888,9 @@
 "Lectura 2, línea 1"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "como cabría esperar de ~"
@@ -7879,6 +8056,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "no es que ~, no significa que ~"
 ]
@@ -8043,6 +8223,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "desde el punto de vista de N, a juzgar por N"
 ]
@@ -8180,6 +8363,9 @@
 "Lectura 2, líneas 17, 31, 43"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "(aunque no puedo decirlo con seguridad,) creo que es el caso que ~"
@@ -8341,6 +8527,9 @@
 "Lectura 2, líneas 20, 47"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "mostrar señales de ~"
@@ -8563,6 +8752,9 @@
 "h": "① ～（よ）うとする"
 },
 {
+"sub": "Significado"
+},
+{
 "sense": [
 "estar a punto de hacer, intentar hacer"
 ]
@@ -8631,6 +8823,9 @@
 },
 {
 "h": "② ～（よ）うとしない"
+},
+{
+"sub": "Significado"
 },
 {
 "sense": [
@@ -8814,6 +9009,9 @@
 "h": "① ～まま"
 },
 {
+"sub": "Significado"
+},
+{
 "sense": [
 "tal como está, sin cambios, como queda"
 ]
@@ -8863,6 +9061,9 @@
 },
 {
 "h": "② ～たまま"
+},
+{
+"sub": "Significado"
 },
 {
 "sense": [
@@ -9027,6 +9228,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "decirle a alguien que haga algo"
 ]
@@ -9179,6 +9383,9 @@
 "Lectura 2, línea 55"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "hasta el punto de ~, tanto que ~"
@@ -9334,6 +9541,9 @@
 "Lectura 2, línea 56"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "tomarse la molestia de, hacer el esfuerzo de ir hasta"
@@ -10181,6 +10391,9 @@
 "☞Lección 1"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "A continuación se presentan cuatro expresiones de conjetura que se confunden con frecuencia. Tenga en cuenta que algunas de ellas también tienen funciones distintas de la conjetura."
 },
@@ -13690,6 +13903,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "estar en proceso de hacer"
 ]
@@ -13824,6 +14040,9 @@
 "Lectura 1, línea 15"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "cuando"
@@ -13973,6 +14192,9 @@
 "Lectura 1, línea 19"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "no poder evitar ~, muy, sumamente"
@@ -14188,6 +14410,9 @@
 "h": "① Nこそ Y"
 },
 {
+"sub": "Significado"
+},
+{
 "sense": [
 "es N lo que Y"
 ]
@@ -14239,6 +14464,9 @@
 },
 {
 "h": "② XからこそY"
+},
+{
+"sub": "Significado"
 },
 {
 "sense": [
@@ -14381,6 +14609,9 @@
 "Lectura 1, línea 24"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "más bien"
@@ -14527,6 +14758,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "a pesar de ~"
 ]
@@ -14606,6 +14840,7 @@
 "number": 69,
 "url": "",
 "grammar": [
+"ばかり",
 "ばかりだ",
 "てばかり"
 ],
@@ -14728,6 +14963,9 @@
 "h": "① Vるばかり"
 },
 {
+"sub": "Significado"
+},
+{
 "sense": [
 "simplemente seguir haciendo"
 ]
@@ -14783,6 +15021,9 @@
 },
 {
 "h": "② Vてばかり／Nばかり"
+},
+{
+"sub": "Significado"
 },
 {
 "sense": [
@@ -14915,6 +15156,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "al mismo tiempo, simultáneamente, así como"
 ]
@@ -15042,6 +15286,9 @@
 "Lectura 2, línea 9"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "es muy ~ que"
@@ -15188,6 +15435,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "in, at"
 ]
@@ -15327,6 +15577,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "verdaderamente, realmente"
 ]
@@ -15457,6 +15710,9 @@
 "Lectura 1, línea 24"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "por supuesto, no solo ~, ni siquiera ~"
@@ -15595,6 +15851,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "a menos que ~"
 ]
@@ -15724,6 +15983,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "distintivo de N, especial de N"
 ]
@@ -15850,6 +16112,9 @@
 "Lectura 1, línea 46"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "si no ~, no se puede llegar a ~"
@@ -16037,6 +16302,9 @@
 "h": "① Nとともに"
 },
 {
+"sub": "Significado"
+},
+{
 "sense": [
 "junto con N"
 ]
@@ -16085,6 +16353,9 @@
 },
 {
 "h": "② ~とともに"
+},
+{
+"sub": "Significado"
 },
 {
 "sense": [
@@ -16219,6 +16490,9 @@
 "Lectura 1, línea 61"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "solía hacer"
@@ -16369,6 +16643,9 @@
 "Lectura 1, línea 63"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "en lugar de, al contrario de lo esperado"
@@ -16522,6 +16799,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "mientras (sin darte cuenta, ocurre un cambio)"
 ]
@@ -16646,6 +16926,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "a su manera / a su estilo"
 ]
@@ -16767,6 +17050,9 @@
 "Lectura 2, línea 40"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "poner el corazón en N, ser muy exigente con N"
@@ -17220,6 +17506,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "es tan Y que X, hasta el punto de ~, casi"
 ]
@@ -17385,6 +17674,9 @@
 "Lectura 2, línea 42"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "no hay duda de que ~, definitivamente es que ~"
@@ -17585,6 +17877,9 @@
 "Lectura 1, línea 21"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "incluso si ~"
@@ -17792,6 +18087,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "cosas como N"
 ]
@@ -17946,6 +18244,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "en el mundo"
 ]
@@ -18067,6 +18368,9 @@
 "Lectura 1, líneas 40-46"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "apenas, puede que V1 o puede que no V1"
@@ -18205,6 +18509,9 @@
 "Lectura 2, línea 26"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "~significa"
@@ -18354,6 +18661,9 @@
 "Lectura 2, líneas 34, 35, 41"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "es difícilmente posible que ~"
@@ -18519,6 +18829,9 @@
 "Lectura 2, línea 37"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "es imposible que ~, no hay manera de que ~"
@@ -18687,6 +19000,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "puede/no puede posiblemente ~"
 ]
@@ -18842,6 +19158,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "ni siquiera hacer ~"
 ]
@@ -18983,6 +19302,9 @@
 "Lectura 2, línea 38"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "no superar N (un cierto número, porcentaje o límite)"
@@ -19128,6 +19450,9 @@
 "Lectura 2, línea 39"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "por otro lado, mientras tanto, al mismo tiempo"
@@ -19282,6 +19607,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "alcanzar N, llegar a N"
 ]
@@ -19410,6 +19738,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "superar N, más de N"
 ]
@@ -19531,6 +19862,9 @@
 "Lectura 2, línea 19"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "representar N, constituir un porcentaje del total"
@@ -19677,6 +20011,9 @@
 "Lectura 1, línea 39"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "aunque ~"
@@ -19840,6 +20177,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "cuanto más ~, más ~"
 ]
@@ -19974,6 +20314,9 @@
 "Lectura 1, línea 49"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "alcanzar N, llegar a ser un número, porcentaje o proporción"
@@ -20136,6 +20479,9 @@
 "Lectura 2, línea 4"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "mientras ~, al ~"
@@ -20334,6 +20680,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "como resultado de ~"
 ]
@@ -20499,6 +20848,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "aunque, a pesar de que"
 ]
@@ -20644,6 +20996,9 @@
 "Lectura 1, línea 16"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "ya sea ~ o ~"
@@ -20795,6 +21150,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "no debería ~, no voy a ~"
 ]
@@ -20934,6 +21292,9 @@
 "Lectura 1, línea 29"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "después de ~, finalmente"
@@ -21084,6 +21445,9 @@
 "Lectura 1, línea 31"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "incluso"
@@ -21244,6 +21608,9 @@
 "Lectura 1, línea 37"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "independientemente de N"
@@ -21432,6 +21799,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "podría ~, es posible que ~"
 ]
@@ -21606,6 +21976,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "aparte de N, dejando a un lado N"
 ]
@@ -21733,6 +22106,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "de todos modos, de cualquier manera, en cualquier caso"
 ]
@@ -21854,6 +22230,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "no se puede decir necesariamente que ~"
 ]
@@ -21974,6 +22353,9 @@
 "Lectura 2, línea 26"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "considerar, pensar, decidir"
@@ -22097,6 +22479,9 @@
 "Lectura 2, línea 30"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "por ejemplo, (¿qué tal si haces) tal cosa?"
@@ -22268,6 +22653,9 @@
 "h": "① {一口|ひとくち}にNといっても"
 },
 {
+"sub": "Significado"
+},
+{
 "sense": [
 "aunque todo se agrupe bajo ~"
 ]
@@ -22318,6 +22706,9 @@
 },
 {
 "h": "② XといってもY"
+},
+{
+"sub": "Significado"
 },
 {
 "sense": [
@@ -22446,6 +22837,9 @@
 "Lectura 1, línea 17"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "ser propenso a hacer, correr el riesgo de hacer"
@@ -22616,6 +23010,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "dependiendo de N, según N"
 ]
@@ -22784,6 +23181,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "según el grado de ~, tanto como ~, tanto más porque ~"
 ]
@@ -22915,6 +23315,9 @@
 "Lectura 1, línea 38"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "nada más que ~"
@@ -23048,6 +23451,9 @@
 "Lectura 1, línea 41"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "dadas las circunstancias de que ~, puesto que ~, ahora que ~"
@@ -23230,6 +23636,9 @@
 "h": "① Vる／Nのうえで"
 },
 {
+"sub": "Significado"
+},
+{
 "sense": [
 "al ~, cuando ~ / N"
 ]
@@ -23285,6 +23694,9 @@
 },
 {
 "h": "② V1た／NのうえでV2"
+},
+{
+"sub": "Significado"
 },
 {
 "sense": [
@@ -23411,6 +23823,9 @@
 "Lectura 2, línea 17"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "estar a punto de ~, casi ~"
@@ -23548,6 +23963,9 @@
 "Lectura 2, línea 23"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "No puedes ~, No ~"
@@ -23692,6 +24110,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "sense": [
 "no hay manera de hacer"
 ]
@@ -23835,6 +24256,9 @@
 "Lectura 2, línea 79"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "sense": [
 "en cuanto ~"
@@ -24065,6 +24489,9 @@
 "h": "1. Cuando se escribe desde el punto de vista propio (yo)"
 },
 {
+"sub": "Significado"
+},
+{
 "p": "Las expresiones que se usan para transmitir la situación representada en la ilustración de la derecha varían según si quien escribe es A o B."
 },
 {
@@ -24155,6 +24582,9 @@
 },
 {
 "h": "2. Cuando se escribe como narrador"
+},
+{
+"sub": "Significado"
 },
 {
 "p": "Al escribir sobre las interacciones entre otras personas, las expresiones que se usan cambian según el punto de vista de la persona en la que uno se centre. En otras palabras, como el narrador de una historia, se elige a una persona como «protagonista ({主人公|しゅじんこう})» y se escogen las expresiones desde la perspectiva de esa persona. Si se mantiene el mismo punto de vista a lo largo del pasaje, se puede transmitir el mensaje con claridad, incluso si se omite el sujeto de la oración."
@@ -24720,7 +25150,9 @@
 "quartet:post-132": {
 "number": 132,
 "url": "",
-"grammar": [],
+"grammar": [
+"諺"
+],
 "records": [],
 "language": "en",
 "source": {
@@ -25395,6 +25827,9 @@
 "☞Lección 9"
 ],
 "blocks": [
+{
+"sub": "Significado"
+},
 {
 "p": "「びりびり」 y 「じっと」, que aparecieron en la Lectura 1 de la lección 9, así como 「くるくる」 y 「ぴかぴか」, que aparecieron en la Lectura 2, son «onomatopeyas». Entre las onomatopeyas están las que representan sonidos y voces reales de nuestro entorno ({擬音語|ぎおんご}, palabras imitativas) y las que representan sentimientos, aspectos, estados, etc. ({擬態語|ぎたいご}, palabras miméticas). Se dice que el japonés es una lengua que usa una gran cantidad de onomatopeyas. Las onomatopeyas se emplean en novelas, manga, publicidad de productos, anuncios, etc., y transmiten estados y situaciones de forma breve y fácil de entender. Presta atención no solo a su significado, sino también a las formas en que se usan."
 },

@@ -15,7 +15,7 @@
 13:以上 < donna_toki:23  # いじょう（は）
 14:一方 < donna_toki:31  # いっぽう（で）
 15:一方だ < donna_toki:32  # いっぽうだ
-16:上 < donna_toki:35  # うえ（に）
+16:上に < donna_toki:35  # うえ（に）
 17:上で < donna_toki:36  # うえで〈事後〉
 18:上で < donna_toki:37  # うえで〈目的〉
 19:上は < donna_toki:39  # うえは
@@ -204,7 +204,7 @@
 202:っぱなし < donna_toki:393  # っぱなし
 203:っぽい < donna_toki:394  # っぽい
 204:つもり < donna_toki:395 donna_toki:621  # つもりだ〈意志〉
-205:つもり < donna_toki:396  # つもりだ〈意図と実際の不一致〉
+205:たつもり < donna_toki:396  # つもりだ〈意図と実際の不一致〉
 206:て < donna_toki:398 donna_toki:399  # て〈並列・対比〉
 207:て < donna_toki:400  # て〈順次・前段階〉
 208:て < donna_toki:401  # て〈方法・状態〉
@@ -632,4 +632,4 @@
 630:んだけど < donna_toki:808 donna_toki:1080  # んですが
 631:んばかりに < donna_toki:1081 donna_toki:1082  # んばかりに
 632:-  # 動詞の活用表
-633:-  # 敬語
+633:敬語  # 敬語

@@ -85,7 +85,9 @@ def test_the_spanish_says_the_same_in_the_same_order():
         return [(item.get("n"), JAPANESE.findall(plain_text(item.get("ja", "")))) for item in examples(version)]
     for key, layout in PAGES.items():
         source, spanish = layout["source"], layout["es"]
-        kinds = [[kind for kind in (next(iter(block)) for block in version["blocks"]) if kind != "p"] for version in (source, spanish)]
+        assert [block for block in source["blocks"] if block.get("h") == "Significado"] == []   # what the Spanish edition adds
+        kinds = [[kind for kind, text in (next(iter(block.items())) for block in version["blocks"])
+                  if kind != "p" and not (kind in ("h", "sub") and text == "Significado")] for version in (source, spanish)]
         assert kinds[0] == kinds[1], key
         assert sentences(source) == sentences(spanish), key
         assert [bool(item.get("tr")) for item in examples(source)] == [bool(item.get("tr")) for item in examples(spanish)] or \
@@ -139,7 +141,7 @@ def test_the_references_of_the_books_lead_to_pages_that_exist():
 
 def test_only_the_front_and_back_sections_of_the_books_have_no_grammar():
     bare = [layout["number"] for layout in PAGES.values() if not layout["grammar"]]
-    assert bare == [1, 2, 3, 4, 5, 6, 7, 8, 9, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444]
+    assert bare == [1, 2, 4, 9, 223, 224, 226, 229, 230, 231, 232, 233, 234, 435, 436, 437, 438, 441, 443, 444]
 
 
 def test_the_file_is_up_to_date():

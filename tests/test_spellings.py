@@ -46,7 +46,7 @@ def test_a_notation_headword_gives_way_to_a_plain_spelling_it_absorbs():
 
 def test_moved_keys_point_from_old_slugs_to_new_ones():
     moved = json.loads((ASSETS / "moved-keys.json").read_text(encoding="utf-8"))
-    assert moved["v"] == 16 and moved["keys"]
+    assert moved["v"] == 17 and moved["keys"]
     for old, to in moved["keys"].items():
         assert old == grammar_slug(to["was"]) and to["key"] == grammar_slug(to["expression"]) and old != to["key"]
     assert moved["keys"][grammar_slug("ながらにして")]["expression"] == "ながら"

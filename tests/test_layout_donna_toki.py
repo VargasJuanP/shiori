@@ -40,8 +40,8 @@ def test_every_record_is_in_one_entry():
     assert set(records) == {f"donna_toki:{number}" for number in range(1, 1083)}
 
 
-def test_only_the_tables_at_the_end_explain_no_grammar():
-    assert [layout["number"] for layout in PAGES.values() if not layout["grammar"]] == [632, 633]
+def test_only_the_conjugation_tables_at_the_end_explain_no_grammar():
+    assert [layout["number"] for layout in PAGES.values() if not layout["grammar"]] == [632]
     assert all(any("table" in block for block in PAGES[f"donna_toki:post-{number}"][version]["blocks"])
                for number in (632, 633) for version in ("source", "es"))
 

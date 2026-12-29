@@ -103,11 +103,26 @@ STANDARD_HEADINGS = {
     "Vocabulary": "Vocabulario", "Summary": "Resumen", "Note": "Nota", "Exceptions": "Excepciones",
     "Usage": "Cómo se forma", "Description": "Explicación", "Relation": "Gramática relacionada",
     "FYI": "Explicación complementaria",
+    "これだけは": "Lo esencial", "もう少し": "Un poco más",
+    "関連文型": "Estructuras relacionadas", "関連記事": "Artículos relacionados", "復習": "Para repasar",
+    "よく一緒に使われる文型": "Estructuras que suelen usarse juntas", "よく使われる形": "Formas de uso frecuente",
+    "よく使われるもの": "Usos frecuentes", "よく使われる単語": "Palabras de uso frecuente", "慣用表現": "Expresiones idiomáticas",
+    "使用例": "Ejemplos de uso", "応用例文": "Ejemplos de aplicación", "練習": "Práctica", "参照系の文法": "Gramática de referencia",
+    "参考文献": "Bibliografía", "もう一歩進んでみると": "Un paso más allá", "似ている文法の比較": "Comparación de gramática similar",
+    "Vocabulary Notes": "Notas de vocabulario", "Vocabulary Note": "Nota de vocabulario", "Grammar Notes": "Notas gramaticales",
+    "Grammar Note": "Nota gramatical", "Word Notes": "Notas de palabras", "Word Note": "Nota de palabras",
+    "Usage Notes": "Notas de uso", "Usage Note": "Nota de uso", "Particle Notes": "Notas sobre partículas",
+    "Particle Note": "Nota sobre partículas", "Kanji Notes": "Notas de kanji", "Kanji Note": "Nota de kanji",
+    "Reading Notes": "Notas de lectura", "Reading Note": "Nota de lectura", "Orthography Notes": "Notas de ortografía",
+    "Orthography Note": "Nota de ortografía", "Etymology Notes": "Notas etimológicas", "Etymology Note": "Nota etimológica",
+    "Example Dialogue": "Diálogo de ejemplo", "In Conclusion": "En conclusión",
     "Key Sentences": "Oraciones clave", "Formation": "Cómo se forma", "Related Expressions": "Expresiones relacionadas",
 }
 _SAME_HEADING = {"余裕があるひとへ": "余裕のある人へ", "余裕がある人へ": "余裕のある人へ", "中級レベル〜上級レベルの人へ": "中級〜上級レベルの人へ",
                  "中級レベル以上の人へ": "中級以上の人へ", "類字文型": "類似文型", "Fun-fact": "Fun Fact", "Fun fact": "Fun Fact"}
-_HEADING = re.compile(r"^[【［\[]?(.+?)[】］\]]?(\s*[①-⑳😀-🙏]*|\s*[1-9１-９][0-9]?(?:[，～][1-9])*)[】］\]]?$")
+_HEADING = re.compile(r"^[【［\[]?(.+?)[】］\]]?(\s*[①-⑳😀-🙏]*|\s*[1-9１-９][0-9]?(?:(?:[，～-]| y )[1-9])*)[】］\]]?[:：]?$")
+#: Lists of the posts or patterns around a word, which are named after it.
+_FAMILY = re.compile(r"^[【［\[]?(?:(?:Serie|Estructuras) (?:de|con|sobre) .+|.*(?:シリーズ|がつく文型|がつく用法))[】］\]]?$")
 
 
 def standard_heading(text: str) -> str | None:
@@ -151,7 +166,7 @@ NEW_GRAMMAR = ("くは", "の次に", "なん〜か", "って感じ", "弱", "�
                "なり（断定）", "たり（断定）", "たり（完了）", "つ（完了）", "ぬ（完了）", "ており", "お〜にあがる",
                "それに対して", "その反面", "そうはいっても", "さりとて", "このように", "こうして", "それゆえ", "丁寧形",
                "こそあれ", "とみると", "を〜として",
-               "約", "といっしょに", "の近くに", "のそばに", "た瞬間", "とは言えない")
+               "よう（様子）", "約", "といっしょに", "の近くに", "のそばに", "た瞬間", "とは言えない")
 #: Sources that only the website shows: they have layouts and no records, so the dictionaries do not carry them.
 WEBSITE_ONLY = {"shin_kanzen": "新完全マスター 文法", "try_jlpt": "TRY! 日本語能力試験", "sou_matome": "日本語総まとめ 文法",
                 "genki": "GENKI 初級日本語", "tae_kim": "Tae Kim's Guide to Learning Japanese",
@@ -569,7 +584,7 @@ def blocks_html(blocks: list[dict], lang: str, lesson: Callable[[int | str], str
         return f'<span lang="en">{inline(text)}</span>' if lang == "ja" and is_english(text) else inline(text)
 
     def standard(text: str) -> str:
-        return " is-standard" if standard_heading(text) else ""
+        return " is-standard" if standard_heading(text) or _FAMILY.match(plain_text(text).strip()) else ""
 
     def cell(text: str) -> str:
         pair = _GLOSS.match(text)

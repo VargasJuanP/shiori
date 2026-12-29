@@ -2824,7 +2824,9 @@
 "dojg:post-3": {
 "number": 3,
 "url": "",
-"grammar": [],
+"grammar": [
+"は"
+],
 "records": [],
 "language": "en",
 "source": {
@@ -3650,7 +3652,9 @@
 "dojg:post-5": {
 "number": 5,
 "url": "",
-"grammar": [],
+"grammar": [
+"代名詞"
+],
 "records": [],
 "language": "en",
 "source": {
@@ -4107,7 +4111,9 @@
 "dojg:post-6": {
 "number": 6,
 "url": "",
-"grammar": [],
+"grammar": [
+"受身"
+],
 "records": [],
 "language": "en",
 "source": {
@@ -4464,7 +4470,9 @@
 "dojg:post-7": {
 "number": 7,
 "url": "",
-"grammar": [],
+"grammar": [
+"敬語"
+],
 "records": [],
 "language": "en",
 "source": {
@@ -6045,7 +6053,9 @@
 "dojg:post-8": {
 "number": 8,
 "url": "",
-"grammar": [],
+"grammar": [
+"擬声語"
+],
 "records": [],
 "language": "en",
 "source": {
@@ -8257,6 +8267,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Alguien da algo a una persona que no es el hablante o alguien con quien el hablante empatiza."
 },
 {
@@ -8777,6 +8790,9 @@
 "verbo auxiliar (grupo 2)"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Alguien hace algo como favor para una persona que no es el hablante o alguien con quien el hablante empatiza."
 },
@@ -9459,6 +9475,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un sustantivo dependiente que indica el espacio entre dos puntos temporales o físicos."
 },
 {
@@ -9772,7 +9791,7 @@
 "number": 13,
 "url": "",
 "grammar": [
-"あまり"
+"あまり〜ない"
 ],
 "records": [
 "dojg:54"
@@ -9921,6 +9940,9 @@
 "adverbio"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "El grado de algo no es grande."
 },
@@ -10418,6 +10440,9 @@
 "verbo (grupo 1)"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Existe una cosa inanimada."
 },
@@ -10977,6 +11002,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Alguien le hizo algo a X, y el estado de X causado por esa acción permanece sin cambios."
 },
 {
@@ -11447,6 +11475,9 @@
 "partícula compuesta / conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un estado o acción tiene lugar en un momento posterior a que otro estado o acción haya tenido lugar."
 },
@@ -12086,6 +12117,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción que indica que la cláusula precedente expresa la condición bajo la cual la proposición representada por la cláusula principal se cumple."
 },
@@ -12751,6 +12785,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una partícula que indica la única cosa o estado que existe, o la única acción que alguien realiza."
 },
 {
@@ -13253,6 +13290,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que expresa el arrepentimiento del hablante."
 },
@@ -14175,6 +14215,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un auxiliar que se une a una palabra que no se conjuga para indicar el tiempo verbal y el nivel de cortesía."
 },
 {
@@ -14986,6 +15029,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Partícula final de oración que indica una pregunta con palabra interrogativa en el habla informal masculina."
 },
 {
@@ -15484,6 +15530,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "No más que."
 },
@@ -16164,6 +16213,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "No solo X sino también Y, donde X y Y son un sustantivo, un verbo o un adjetivo."
 },
 {
@@ -16715,6 +16767,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un auxiliar que indica la suposición o conjetura del hablante que no está basada en información o conocimiento certero."
 },
 {
@@ -17190,6 +17245,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Algo empieza a suceder, o alguien empieza a hacer algo involuntariamente."
 },
 {
@@ -17566,6 +17624,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una partícula que indica una ubicación distinta de la de existencia."
 },
 {
@@ -17900,6 +17961,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una partícula que indica un medio para hacer algo."
 },
 {
@@ -18197,6 +18261,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula que indica una causa o una razón."
 },
@@ -18529,6 +18596,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula que indica el momento en que algo termina, o el día, semana, etc. más reciente de un cierto período."
 },
@@ -19010,6 +19080,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "La forma て de です más も («incluso»)."
 },
 {
@@ -19471,6 +19544,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio interrogativo que pregunta sobre el estado de alguien/algo o la manera de realizar una actividad cognitiva."
 },
 {
@@ -19812,6 +19888,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula que indica la dirección hacia la cual alguien/algo se mueve."
 },
@@ -20267,6 +20346,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula que indica el sujeto de una oración."
 },
@@ -20828,6 +20910,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción que combina dos oraciones que no dependen la una de la otra en significado."
 },
@@ -21537,6 +21622,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una persona distinta del hablante muestra señales de estar en un estado psicológico o fisiológico."
 },
 {
@@ -22139,6 +22227,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Aproximadamente (con un punto específico en el tiempo)."
 },
 {
@@ -22560,6 +22651,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una partícula compuesta que significa «cada»."
 },
 {
@@ -22962,6 +23056,9 @@
 "verbo auxiliar (grupo 2)"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Alguien/algo empieza a hacer algo, o algo empieza a suceder."
 },
@@ -23471,6 +23568,9 @@
 "sustantivo"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un sustantivo dependiente que expresa la expectativa del hablante de que algo tendrá lugar o tuvo lugar, o de que alguien/algo está o estuvo en algún estado."
 },
@@ -24099,6 +24199,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una partícula que indica la extensión o el grado en que alguien o algo hace algo o está en algún estado."
 },
 {
@@ -24537,6 +24640,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Se sugiere firmemente que alguien haga algo."
 },
@@ -25060,6 +25166,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Al comparar dos entidades, una está en algún estado o hace algo más que la otra."
 },
@@ -25676,6 +25785,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Algo es deseado por alguien."
 },
 {
@@ -26224,6 +26336,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Querer que alguien haga algo."
 },
 {
@@ -26734,6 +26849,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un marcador de superlativo."
 },
 {
@@ -27204,6 +27322,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Alguien o algo va a algún lugar moviéndose en una dirección alejándose del hablante o del punto de vista del hablante."
 },
 {
@@ -27608,6 +27729,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una acción o estado sigue cambiando desde el punto en el tiempo en que el hablante lo describe por primera vez."
 },
 {
@@ -27951,6 +28075,9 @@
 "verbo (grupo 2)"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Algo animado existe."
 },
@@ -28515,6 +28642,9 @@
 "verbo auxiliar (grupo 2)"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Alguien/algo empezó a hacer algo hace un tiempo y esa acción sigue en curso en el momento del habla, o alguien hizo algo (o algo sucedió) hace un tiempo y el estado resultante de esa acción/evento permanece sin cambios en el momento del habla."
 },
@@ -29101,6 +29231,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un pronombre reflexivo que remite (hacia atrás) a un sujeto humano."
 },
 {
@@ -29551,6 +29684,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula que marca una alternativa."
 },
@@ -30044,6 +30180,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Partícula final de oración que indica que la oración precedente es interrogativa (es decir, marcador de pregunta)."
 },
 {
@@ -30442,6 +30581,9 @@
 "partícula compuesta"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Marcador para una pregunta de sí o no incrustada."
 },
@@ -30862,6 +31004,9 @@
 "auxiliar"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Es posible que lo que se afirma sea el caso o se cumpla."
 },
@@ -31290,6 +31435,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Partícula que indica un punto de partida o un origen."
 },
 {
@@ -31665,6 +31813,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Después de / desde el punto en el tiempo en que alguien hace algo o algo tiene lugar."
 },
@@ -32042,6 +32193,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Conjunción subordinante que indica una razón o una causa."
 },
@@ -32517,6 +32671,9 @@
 "sufijo"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Sufijo formador de sustantivos que indica la manera o el modo en que alguien hace algo."
 },
@@ -33033,6 +33190,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Algo (incluyendo una acción) reemplaza a otra cosa."
 },
 {
@@ -33422,6 +33582,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Conjunción subordinante disyuntiva."
 },
@@ -33834,6 +33997,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Alguien puede oír algo de manera pasiva o espontánea."
 },
 {
@@ -34171,6 +34337,9 @@
 "adjetivo な"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Algo o alguien es lo que no le gusta a una persona."
 },
@@ -34522,6 +34691,9 @@
 "sustantivo"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una cosa que es intangible."
 },
@@ -35200,6 +35372,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Nominalizador que indica la relativa falta de empatía del hablante con el contenido de la oración o frase nominalizada."
 },
 {
@@ -35825,6 +36000,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Hubo un momento en que..."
 },
 {
@@ -36160,6 +36338,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Hay veces en que..."
 },
@@ -36515,6 +36696,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Hacer algo es posible."
 },
@@ -36902,6 +37086,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Se toma alguna decisión o arreglo para hacer algo."
 },
@@ -37374,6 +37561,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Alguien toma una decisión o resolución de hacer algo."
 },
@@ -37875,6 +38065,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Hablando de la proposición X, X es ciertamente verdadera."
 },
 {
@@ -38329,6 +38522,9 @@
 "verbo auxiliar (forma imperativa)"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Verbo auxiliar que indica una orden cortés o una petición."
 },
@@ -38795,6 +38991,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Partícula que indica una cantidad o extensión aproximada."
 },
@@ -39297,6 +39496,9 @@
 "verbo (grupo 2)"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Alguien cuyo estatus no es superior al del hablante le da algo al hablante, o a alguien con quien el hablante empatiza."
 },
@@ -39928,6 +40130,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Alguien hace algo como un favor para el hablante, o para alguien con quien el hablante empatiza."
 },
 {
@@ -40497,6 +40702,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Alguien o algo se mueve en una dirección hacia el hablante o hacia el punto de vista del hablante."
 },
 {
@@ -40895,6 +41103,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Verbo auxiliar que indica el comienzo del cambio de un estado o la continuación de una acción o suceso hasta el momento del habla."
 },
 {
@@ -41257,6 +41468,9 @@
 "adverbio"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Alguien o algo está en el mismo estado en que estaba hace algún tiempo."
 },
@@ -41744,6 +41958,9 @@
 "partícula / conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Partícula/conjunción que indica el punto final de un período temporal o de una extensión espacial."
 },
@@ -42371,6 +42588,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Partícula/conjunción compuesta que indica el momento en que termina una acción o suceso."
 },
 {
@@ -42962,6 +43182,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Antes de que alguien haga algo o de que ocurra alguna situación, o delante de algo."
 },
 {
@@ -43519,6 +43742,9 @@
 "prefijo"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Prefijo que significa «cada (unidad de tiempo)»."
 },
@@ -44232,6 +44458,9 @@
 "sustantivo"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Sustantivo dependiente que indica que el estado de algo o alguien permanece sin cambios, o que alguien hace algo sin cambiar el estado de algo."
 },
@@ -44947,6 +45176,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Terminación verbal que indica la voluntad o invitación de la primera persona en el habla cortés."
 },
 {
@@ -45569,6 +45801,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Alguien puede ver algo de manera pasiva o espontánea."
 },
 {
@@ -46074,6 +46309,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Hacer algo para ver cómo es o qué pasará."
 },
 {
@@ -46544,6 +46782,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Partícula que indica que una proposición sobre el elemento precedente X también es verdadera cuando otra proposición similar es verdadera."
 },
@@ -47374,6 +47615,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Partícula que indica énfasis."
 },
 {
@@ -48044,6 +48288,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Alguien o algo ya no está en el mismo estado en que estaba hace algún tiempo."
 },
 {
@@ -48441,6 +48688,9 @@
 "estructura"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Estructura que expresa la idea de «tanto X como Y»."
 },
@@ -49051,6 +49301,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Sustantivo dependiente que transmite la emoción del hablante al expresar su nostalgia, deseo, etc."
 },
 {
@@ -49567,6 +49820,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "La primera persona o alguien con quien el hablante empatiza recibe algo de alguien cuyo estatus no es superior al del receptor."
 },
 {
@@ -50034,6 +50290,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "La primera persona o alguien con quien el hablante empatiza recibe algún beneficio de una acción realizada por alguien cuyo estatus no es superior al del receptor."
 },
 {
@@ -50469,6 +50728,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Marcador de imperativo negativo."
 },
 {
@@ -50899,6 +51161,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Partícula que presenta ejemplos."
 },
@@ -51364,6 +51629,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Conjunción que indica que la acción representada en la frase verbal precedente ocurre de forma concurrente o simultánea con la acción representada en la cláusula principal."
 },
@@ -51971,6 +52239,9 @@
 "terminación verbal"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Terminación de la forma て negativa de los verbos."
 },
@@ -52731,6 +53002,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Alguien debe hacer algo, o algo/alguien tiene que ser de cierta manera o estar en cierto estado."
 },
 {
@@ -53350,6 +53624,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "X ha llegado al punto en que X ya no hace algo o ya no está en cierto estado."
 },
 {
@@ -53837,6 +54114,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Forma て de la negación ない, que indica una causa o razón de un estado o una acción."
 },
 {
@@ -54314,6 +54594,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Conjunción que indica la suposición del hablante de que lo dicho es verdadero o es el caso."
 },
@@ -55016,6 +55299,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "El estado o atributo de alguien/algo cambia a otro."
 },
 {
@@ -55615,6 +55901,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Imperativo cortés que usan los superiores con sus inferiores."
 },
 {
@@ -56002,6 +56291,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Partícula final de oración que indica que el hablante pide confirmación o acuerdo al oyente sobre algún conocimiento compartido."
 },
@@ -56408,6 +56700,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Partícula que indica un punto en el tiempo."
 },
 {
@@ -56714,6 +57009,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Marcador de objeto indirecto."
 },
 {
@@ -56971,6 +57269,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Partícula que marca el origen de un objeto directo."
 },
@@ -57256,6 +57557,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Partícula que indica la superficie de algo sobre la cual se realiza una acción."
 },
@@ -57612,6 +57916,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Partícula que indica el propósito por el cual alguien se traslada a algún lugar."
 },
@@ -58092,6 +58399,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Partícula que indica el lugar donde existe alguien o algo."
 },
 {
@@ -58504,6 +58814,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Partícula que indica un lugar hacia el cual se mueve alguien o algo."
 },
@@ -58942,6 +59255,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Partícula que indica un agente en construcciones de pasivo, causativo, Vte もらう y Vte ほしい."
 },
@@ -59426,6 +59742,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "El hablante está convencido de que no hay error de su parte al suponer algo."
 },
 {
@@ -59761,6 +60080,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Frase que indica un estándar con el cual se compara a alguien o algo."
 },
 {
@@ -60017,6 +60339,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Alguien se ha decidido por algo."
 },
@@ -60471,6 +60796,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Partícula que, junto con el elemento no conjugable precedente, forma una frase que modifica al sustantivo siguiente."
 },
@@ -61041,6 +61369,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Pronombre indefinido dependiente."
 },
 {
@@ -61470,6 +61801,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Nominalizador que se usa cuando el hablante percibe directamente o empatiza con el suceso o la acción representada en la oración o frase nominalizada."
 },
 {
@@ -61858,6 +62192,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Partícula final de oración que indica que la oración precedente está pidiendo o dando una explicación, o que el hablante dice algo con énfasis emotivo."
 },
@@ -62263,6 +62600,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Terminación de oración que indica que el hablante está explicando o pidiendo una explicación sobre cierta información compartida con el oyente, o que está dando información al oyente antes de decir algo que requiere que este actúe."
 },
@@ -62772,6 +63112,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Conjunción subordinante que indica una razón o una causa."
 },
@@ -63523,6 +63866,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Conjunción subordinante que indica que algo sucedió o es el caso, contrario a lo que se espera naturalmente a partir de cierto hecho."
 },
 {
@@ -64257,6 +64603,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "En el proceso de, o con el propósito de, hacer lo que se expresa en la cláusula antes de no."
 },
 {
@@ -64963,6 +65312,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Estructura que indica que lo que se dice antes de no wa es información conocida, y que lo que se dice entre no wa y da es la nueva información que el hablante quiere transmitir principalmente."
 },
 {
@@ -65590,6 +65942,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Partícula que marca el objeto directo."
 },
 {
@@ -66001,6 +66356,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Partícula que indica un espacio en/sobre/a través de/a lo largo de/por encima del cual alguien o algo se mueve."
 },
 {
@@ -66383,6 +66741,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Partícula que marca el lugar del cual alguien o algo se aleja."
 },
 {
@@ -66746,6 +67107,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Partícula que marca la causa de una emoción."
 },
@@ -67571,6 +67935,9 @@
 "prefijo"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Prefijo que expresa cortesía."
 },
@@ -68410,6 +68777,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "(De cantidad o número) mucho."
 },
 {
@@ -68750,6 +69120,9 @@
 "verbo auxiliar (grupo 1)"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Hacer algo de antemano para conveniencia futura."
 },
@@ -69145,6 +69518,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Frase que expresa el respeto del hablante hacia alguien al describir la acción de esa persona."
 },
@@ -69621,6 +69997,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Frase que expresa humildemente la cortesía del hablante hacia alguien al describir una acción del hablante que involucra o afecta a esa persona."
 },
 {
@@ -69947,6 +70326,9 @@
 "verbo auxiliar (grupo 1)"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Terminar de hacer algo."
 },
@@ -70355,6 +70737,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Cualquier 〜."
 },
@@ -71095,6 +71480,9 @@
 "pronombre indefinido"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Pronombres que se refieren a una persona, cosa o lugar no identificados."
 },
@@ -72195,6 +72583,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Terminación verbal que indica que alguien/algo es afectado por la acción de alguien o por un suceso, directa o indirectamente."
 },
 {
@@ -73211,6 +73602,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Terminación verbal que indica potencialidad."
 },
 {
@@ -73864,6 +74258,9 @@
 "adjetivo auxiliar い"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Adjetivo auxiliar que indica que la oración precedente es una conjetura del hablante basada en información secundaria."
 },
@@ -75890,6 +76287,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Sufijo que convierte un adjetivo en un sustantivo."
 },
 {
@@ -76621,6 +77021,9 @@
 "sufijo"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Sufijo que indica la cortesía del hablante/escritor hacia alguien."
 },
@@ -77617,6 +78020,9 @@
 "terminación verbal (grupo 2)"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Causar que alguien/algo haga algo o causar que algo suceda."
 },
@@ -78719,6 +79125,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Adverbio que indica que la acción se realizó con esfuerzo o dificultad, o que la ocasión, habilidad, objeto, etc. no es fácil de obtener o es valioso."
 },
 {
@@ -79387,6 +79796,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Conjunción para presentar múltiples ejemplos o razones en forma de oración."
 },
@@ -80225,6 +80637,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Partícula que indica una fuerte negación de la proposición en cuanto a las entidades distintas de X o a la cantidad/número más allá de X."
 },
 {
@@ -81029,6 +81444,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Verbo auxiliar que indica la finalización de una acción."
 },
 {
@@ -81510,6 +81928,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Alguien obtiene información de alguna fuente externa."
 },
 {
@@ -81906,6 +82327,9 @@
 "auxiliar"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Auxiliar que indica que la información expresada por la oración precedente es lo que el hablante escuchó o leyó."
 },
@@ -82564,6 +82988,9 @@
 "frase (adjetivo auxiliar な + だ)"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Adjetivo auxiliar な que expresa la impresión del hablante sobre alguien/algo."
 },
@@ -83237,6 +83664,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Conjunción que indica que lo que se afirma en la oración precedente es la razón o la causa de lo que se afirma en la oración siguiente."
 },
 {
@@ -83570,6 +84000,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Si ese es el caso."
 },
@@ -84146,6 +84579,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Conjunción que indica una secuencia de acciones o sucesos, o presenta un estado adicional de alguien/algo o un elemento adicional."
 },
 {
@@ -84719,6 +85155,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Si ese es el caso."
 },
 {
@@ -85014,6 +85453,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Conjunción coordinante que conecta posibilidades o alternativas mutuamente excluyentes."
 },
 {
@@ -85254,6 +85696,9 @@
 "solo en DOJG v1.01"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Conjunción coordinante que conecta dos oraciones."
 },
@@ -85506,6 +85951,9 @@
 "verbo auxiliar"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Alguien/algo hace algo excesivamente o es excesivo en grado o cantidad."
 },
@@ -85880,6 +86328,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Algo/alguien es lo que a alguien le gusta."
 },
 {
@@ -86211,6 +86662,9 @@
 "adjetivo い"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Pequeño en número o cantidad."
 },
@@ -86713,6 +87167,9 @@
 "verbo (irregular)"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Alguien hace algo, trabaja como algo, o lleva puesto algo."
 },
@@ -87283,6 +87740,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Alguien/algo posee cierta característica."
 },
 {
@@ -87625,6 +88085,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Alguien percibe algo con un sentido no visual."
 },
 {
@@ -87870,6 +88333,9 @@
 "verbo (irregular)"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Algo cuesta cierta cantidad de dinero, o transcurre cierta cantidad de tiempo."
 },
@@ -88268,6 +88734,9 @@
 "verbo (irregular)"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Alguien cambia el estado de alguien/algo."
 },
@@ -88911,6 +89380,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Verbo que, combinado con onomatopeyas, forma una frase verbal que expresa un estado de alguien/algo o la manera en que alguien hace algo."
 },
 {
@@ -89466,6 +89938,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Conjunción que precede a una afirmación o pregunta desencadenada por lo que se dice en la oración precedente."
 },
 {
@@ -89844,6 +90319,9 @@
 "sufijo"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Marcador de plural que se une a pronombres personales o a sustantivos (propios) humanos."
 },
@@ -90429,6 +90907,9 @@
 "adjetivo auxiliar い"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Adjetivo auxiliar que expresa el deseo de hacer algo."
 },
@@ -91034,6 +91515,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "En la mayoría de los casos."
 },
 {
@@ -91462,6 +91946,9 @@
 "verbo (forma negativa)"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "La emoción, deseo o sensación del hablante es tan fuerte que apenas puede soportarla."
 },
@@ -91914,6 +92401,9 @@
 "partícula compuesta"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Partícula compuesta que indica un propósito."
 },
@@ -92470,6 +92960,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Conjunción/partícula compuesta que indica una razón o causa."
 },
 {
@@ -92892,6 +93385,9 @@
 "partícula compuesta"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Partícula compuesta que indica beneficio."
 },
@@ -93480,6 +93976,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Conjunción subordinante que indica que la acción/suceso representado por la cláusula principal tiene lugar si la acción/suceso/estado representado por la cláusula subordinada tiene lugar o es el caso."
 },
@@ -94145,6 +94644,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Frase que expresa una sugerencia."
 },
 {
@@ -94615,6 +95117,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Estructura que expresa una enumeración no exhaustiva de acciones o estados."
 },
 {
@@ -94954,6 +95459,9 @@
 "solo en DOJG v1.01"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Aunque alguien hiciera algo o algo estuviera en cierto estado (no se produciría el resultado deseado), o aunque alguien o algo esté en cierto estado."
 },
@@ -95419,6 +95927,9 @@
 "terminación de la forma て"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "La terminación de forma て de los verbos, adjetivos い y «X da», donde X es un adjetivo な o un sustantivo (la forma て de da es de)."
 },
@@ -96365,6 +96876,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Conjunción que indica que la cláusula principal expresa algo que normalmente no se espera de lo expresado en la cláusula dependiente."
 },
 {
@@ -97240,6 +97754,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Frase que expresa permiso o concesión."
 },
 {
@@ -97795,6 +98312,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Frase que expresa prohibición."
 },
 {
@@ -98242,6 +98762,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Partícula que enumera cosas de manera exhaustiva."
 },
@@ -98704,6 +99227,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Partícula que marca el sustantivo que mantiene una relación recíproca con el sujeto de una oración."
 },
@@ -99304,6 +99830,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Partícula que marca una cita, el sonido con el que alguien/algo hace algo o sucede algo, o la manera en que alguien/algo hace algo."
 },
@@ -100009,6 +100538,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Conjunción subordinante que marca una condición que necesaria o habitualmente provoca cierto suceso."
 },
 {
@@ -100460,6 +100992,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Expresión que presenta como tema de la oración actual una frase pronunciada justo antes."
 },
 {
@@ -100901,6 +101436,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Decir (que) 〜."
 },
@@ -101599,6 +102137,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Partícula compuesta que marca el referente específico o el contenido específico del sustantivo siguiente."
 },
 {
@@ -102272,6 +102813,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Partícula que enumera dos o más elementos o acciones como ejemplos no exhaustivos."
 },
 {
@@ -102747,6 +103291,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Partícula que indica que el hablante no está seguro de la exactitud de la información que marca."
 },
@@ -103268,6 +103815,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Sustantivo dependiente que indica el momento en que alguien/algo {hará/hace/hizo} algo, o el momento en que alguien/algo {estará/está/estuvo} en cierto estado."
 },
 {
@@ -103713,6 +104263,9 @@
 "frase (sustantivo + だ)"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un lugar está a cierta distancia que toma un tiempo determinado para llegar."
 },
@@ -104407,6 +104960,9 @@
 "frase (sustantivo + だ)"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Alguien está en el estado en que está a punto de hacer algo, acaba de hacer algo, o está/estaba en medio de hacer algo."
 },
@@ -105279,6 +105835,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Frase que expresa la suposición u opinión de alguien."
 },
 {
@@ -105677,6 +106236,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Partícula compuesta que indica la capacidad, el papel o la función de alguien/algo."
 },
 {
@@ -105971,6 +106533,9 @@
 "partícula compuesta"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Partícula compuesta que indica un estándar de comparación o un papel al evaluar a alguien/algo."
 },
@@ -106566,6 +107131,9 @@
 "sustantivo"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Sustantivo dependiente que indica la intención de alguien de hacer algo o su convicción sobre su acción pasada o su estado actual."
 },
@@ -107240,6 +107808,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Marcador de tema coloquial."
 },
 {
@@ -107705,6 +108276,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Partícula coloquial que se usa para introducir una cita."
 },
@@ -108293,6 +108867,9 @@
 "conjunción / partícula compuesta"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Mientras alguien/algo está en cierto estado."
 },
@@ -109225,6 +109802,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Partícula que marca un tema o un elemento contrastivo."
 },
 {
@@ -109776,7 +110356,8 @@
 "number": 202,
 "url": "",
 "grammar": [
-"は"
+"は",
+"だ"
 ],
 "records": [
 "dojg:661"
@@ -110063,6 +110644,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Estructura de oración que une el elemento antes de da a un tema."
 },
 {
@@ -110333,7 +110917,7 @@
 "number": 203,
 "url": "",
 "grammar": [
-"は"
+"は〜が"
 ],
 "records": [
 "dojg:662"
@@ -110692,6 +111276,9 @@
 "estructura"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Estructura de oración que relaciona un estado de algo o alguien con un tema."
 },
@@ -111462,6 +112049,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Puede comprender información."
 },
 {
@@ -112103,6 +112693,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Sustantivo dependiente con da, que indica la conclusión a la que llega el hablante mediante un juicio lógico basado en lo que ha aprendido o comprendido."
 },
 {
@@ -112517,6 +113110,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Partícula que enumera dos o más sustantivos o frases nominales de forma no exhaustiva."
 },
@@ -112948,6 +113544,9 @@
 "adverbio"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Adverbio que indica que una situación real resultó ser como el hablante esperaba."
 },
@@ -113463,6 +114062,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Algo o alguien es fácil/difícil de 〜."
 },
 {
@@ -113935,6 +114537,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Partícula final de oración que indica la suposición del hablante de que la información transmitida por la oración precedente no es conocida por el oyente."
 },
 {
@@ -114388,6 +114993,9 @@
 "terminación verbal"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Terminación verbal que indica la volición del hablante."
 },
@@ -115096,6 +115704,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Adjetivo auxiliar な con da que indica la conjetura del hablante basada en su juicio o interpretación de lo que observa."
 },
 {
@@ -115796,6 +116407,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Adjetivo auxiliar な con da que expresa semejanza."
 },
 {
@@ -116349,6 +116963,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Conjunción/partícula compuesta que indica la manera en que alguien hace algo o cómo es algo/alguien."
 },
 {
@@ -116888,6 +117505,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Conjunción que indica una consecuencia deseada."
 },
 {
@@ -117422,6 +118042,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Decirle a alguien de tal manera que haga algo."
 },
 {
@@ -117944,6 +118567,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Ocurre un cambio habitual."
 },
 {
@@ -118395,6 +119021,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Alguien hace un esfuerzo por hacer algo o hace que algo suceda."
 },
 {
@@ -118842,6 +119471,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Partícula que indica que algo/alguien se compara con otra cosa/persona."
 },
 {
@@ -119111,6 +119743,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Partícula que indica un punto fijado en el espacio o en el tiempo."
 },
 {
@@ -119376,6 +120011,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Frase que expresa la determinación de alguien de hacer algo."
 },
@@ -119749,6 +120387,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Frase que indica el intento de alguien de hacer algo."
 },
 {
@@ -120102,6 +120743,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Partícula que indica una distribución igual de cantidad."
 },
@@ -122330,7 +122974,9 @@
 "dojg:post-225": {
 "number": 225,
 "url": "",
-"grammar": [],
+"grammar": [
+"自他動詞"
+],
 "records": [],
 "language": "en",
 "source": {
@@ -124864,7 +125510,9 @@
 "dojg:post-227": {
 "number": 227,
 "url": "",
-"grammar": [],
+"grammar": [
+"助数詞"
+],
 "records": [],
 "language": "en",
 "source": {
@@ -126695,7 +127343,9 @@
 "dojg:post-228": {
 "number": 228,
 "url": "",
-"grammar": [],
+"grammar": [
+"こそあど"
+],
 "records": [],
 "language": "en",
 "source": {
@@ -135562,6 +136212,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción que marca una causa que involucra una acción excesiva."
 },
 {
@@ -136023,6 +136676,9 @@
 "estructura"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una estructura que indica que algo sucede en proporción al aumento de la extensión/grado de una acción o estado."
 },
@@ -136489,6 +137145,9 @@
 "partícula compuesta / conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula compuesta/conjunción que se usa para conectar dos sustantivos o dos oraciones, la primera de las cuales es algo normalmente esperado y la segunda es algo normalmente inesperado."
 },
@@ -137110,6 +137769,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un auxiliar que expresa el juicio del hablante de que alguien/algo debería hacer algo o debería estar en cierto estado."
 },
 {
@@ -137669,6 +138331,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un sufijo que indica la cantidad de algo."
 },
 {
@@ -138119,6 +138784,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción que expresa algo que se contrasta con lo expresado en la oración anterior."
 },
 {
@@ -138502,6 +139170,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción coordinante que indica que, aunque se acepte una premisa expresada en la(s) oración(es) precedente(s), no se puede saltar a una conclusión esperada a partir de esa premisa."
 },
 {
@@ -138798,6 +139469,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que expresa la idea de que basta con solo hacer algo para lograr algo."
 },
@@ -139164,6 +139838,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un sufijo que indica que algo/alguien está cubierto o lleno de algo indeseable."
 },
 {
@@ -139487,6 +140164,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una partícula que indica una cantidad básica, a cada una de las cuales se le asocia cierta cantidad."
 },
 {
@@ -139760,6 +140440,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un auxiliar que indica la conjetura del escritor, la cual no se basa en ninguna información o evidencia particular."
 },
@@ -140194,6 +140877,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una cópula que se usa en la escritura formal y el habla formal."
 },
@@ -140688,6 +141374,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción que indica que alguien/algo está muy lejos de un estado esperado."
 },
 {
@@ -141167,6 +141856,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que indica que no se puede hacer una afirmación definitiva sobre algo por falta de evidencia sólida."
 },
 {
@@ -141599,6 +142291,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una estructura que indica una exclamación sobre el grado en que una acción o estado tiene/tuvo lugar."
 },
 {
@@ -141849,6 +142544,9 @@
 "adverbio"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un adverbio que indica el sentimiento del hablante/escritor de que, sin importar qué haga o cómo lo haga, la situación no cambiará."
 },
@@ -142162,6 +142860,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Con una apariencia/estilo/tono/manera de 〜."
 },
@@ -142728,6 +143429,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un sufijo que expresa una tendencia indeseable en alguien o algo."
 },
 {
@@ -143293,6 +143997,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adjetivo auxiliar que expresa la idea de que, para alguien, hacer algo es virtualmente imposible o imposible."
 },
 {
@@ -143712,6 +144419,9 @@
 "adverbio"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un adverbio para introducir un evento que ocurre contrario a la expectativa/intención de alguien, o una acción o evento que es inverso a lo expresado en la oración o cláusula precedente."
 },
@@ -144151,6 +144861,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula que indica la extensión o el grado en que alguien/algo hace algo o está en algún estado."
 },
@@ -144762,6 +145475,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un sustantivo dependiente que significa «algo/alguien distinto de.»"
 },
 {
@@ -145357,6 +146073,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción que indica el sentimiento del hablante/escritor de que debería haber una conexión lógica/natural muy fuerte entre lo que precede a la conjunción y lo que la sigue."
 },
 {
@@ -145806,6 +146525,9 @@
 "adverbio"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un adverbio que indica la convicción emotiva del hablante/escritor."
 },
@@ -146312,6 +147034,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Formas verbales que indican órdenes o peticiones."
 },
 {
@@ -146720,6 +147445,9 @@
 "estructura"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una estructura usada para describir dos acciones/estados concurrentes y contrastantes de alguien o algo."
 },
@@ -147130,6 +147858,9 @@
 "sufijo"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un sufijo que indica la idea de «desde el punto de vista de», «por el bien de», «por la razón de», o «en términos de.»"
 },
@@ -147567,6 +148298,9 @@
 "adverbio"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Contrario a la expectativa de alguien, ocurre un resultado opuesto."
 },
@@ -148008,6 +148742,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción que expresa la idea de «siempre y cuando (se cumpla cierta condición)» o «en la medida en que (= hasta el punto de).»"
 },
@@ -148463,6 +149200,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un sufijo que expresa la idea de «(el último) solo hasta» o «limitado.»"
 },
 {
@@ -148609,7 +149349,7 @@
 "number": 265,
 "url": "",
 "grammar": [
-"か"
+"か～か"
 ],
 "records": [
 "dojg:677"
@@ -148797,6 +149537,9 @@
 "estructura"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una estructura para marcar dos opciones o posibilidades sobre las que el hablante/escritor no está seguro."
 },
@@ -149215,6 +149958,9 @@
 "lenguaje hablado"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula oracional final que indica una pregunta dirigida a uno mismo o una pregunta dirigida a un miembro del propio grupo."
 },
@@ -149746,6 +150492,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que indica que la proposición expresada en la oración no siempre es verdadera."
 },
 {
@@ -150267,6 +151016,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un auxiliar que expresa que alguien no puede hacer algo, aunque quiera hacerlo."
 },
 {
@@ -150648,6 +151400,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una estructura que expresa una gama amplia de cosas."
 },
 {
@@ -150935,6 +151690,9 @@
 "estructura"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una estructura que expresa la cobertura desde un tiempo/lugar hasta el otro."
 },
@@ -151281,6 +152039,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción que introduce la razón de la acción de alguien o de que alguien tenga cierta idea, y transmite desaprobación hacia la acción o idea."
 },
@@ -151721,6 +152482,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un auxiliar que indica la conjetura del escritor, la cual no se basa en ninguna información o evidencia particular."
 },
@@ -152358,6 +153122,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que indica una manera de hacer algo."
 },
 {
@@ -152914,6 +153681,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción que indica la afirmación del hablante de que una creencia popular no es correcta."
 },
 {
@@ -153437,6 +154207,9 @@
 "conjunción / partícula compuesta"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una acción/estado que se expresa en la cláusula subordinada se equilibra con otra acción/estado expresado en la cláusula principal, o algo/alguien que es reemplazado por algo/alguien más."
 },
@@ -153984,6 +154757,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un sustantivo que expresa la idea de «como resultado de.»"
 },
 {
@@ -154419,6 +155195,9 @@
 "lenguaje hablado"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un adverbio que indica que algo excede la expectativa del hablante y/o del oyente en un grado considerable."
 },
@@ -154959,6 +155738,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adjetivo demostrativo que indica un momento o período de tiempo alrededor del momento del habla."
 },
 {
@@ -155384,6 +156166,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un demostrativo que se refiere a alguien o algo mencionado como ejemplo en el discurso previo."
 },
 {
@@ -155769,6 +156554,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula que enfatiza una palabra, frase o cláusula."
 },
@@ -156202,6 +156990,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un sustantivo auxiliar para expresar una orden."
 },
 {
@@ -156619,6 +157410,9 @@
 "partícula compuesta"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula compuesta que indica un medio o una causa."
 },
@@ -157167,6 +157961,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que indica que una acción o evento lleva a cierta situación o conclusión lógica."
 },
 {
@@ -157707,6 +158504,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que se usa para presentar un evento como la causa de algo."
 },
 {
@@ -158098,6 +158898,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que expresa la idea de que no hay necesidad de hacer algo, o de que no hay posibilidad de que algo ocurra."
 },
 {
@@ -158484,6 +159287,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una forma continuativa de un adjetivo い."
 },
@@ -159049,6 +159855,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula que se usa para expresar el grado de un estado."
 },
@@ -159661,6 +160470,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción que expresa el desprecio, enojo o desacuerdo del hablante sobre la acción, comportamiento o estado de alguien."
 },
 {
@@ -160111,6 +160923,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "No hay razón para llegar al extremo de hacer algo."
 },
@@ -160648,6 +161463,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un auxiliar que expresa la volición negativa o la conjetura del hablante."
 },
@@ -161212,6 +162030,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que indica la fuerte creencia del hablante de que algo no se espera que (se haya) convertido en realidad."
 },
 {
@@ -161608,6 +162429,9 @@
 "adjetivo な"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que indica que aunque alguien/algo (o alguna situación) no es satisfactorio, es mejor que otra persona/cosa."
 },
@@ -162037,6 +162861,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción que conecta dos opciones o posibilidades expresadas mediante frases nominales u oraciones."
 },
 {
@@ -162455,6 +163282,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un sufijo que representa un número ordinal."
 },
 {
@@ -162760,6 +163590,9 @@
 "sufijo"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un sufijo que forma un compuesto que significa un lado de X, o un aspecto de X."
 },
@@ -163076,6 +163909,9 @@
 "verbo auxiliar (grupo 2)"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "La firme determinación del hablante de lograr algo para que otros lo vean."
 },
@@ -163602,6 +164438,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una partícula que implica que algo más (no) es también el caso."
 },
 {
@@ -164068,6 +164907,9 @@
 "estructura"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una estructura que expresa la idea de que cierta cantidad de algo es suficiente para hacer algo."
 },
@@ -164631,6 +165473,9 @@
 "estructura"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una estructura que presenta dos estados o acciones de alguien o algo."
 },
@@ -165280,6 +166125,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un sustantivo dependiente que se usa para crear una estructura oracional que presenta una característica de algo."
 },
@@ -165943,6 +166791,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una partícula oracional exclamativa que se usa en el habla informal masculina."
 },
 {
@@ -166588,6 +167439,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una partícula compuesta que indica una cita aproximada de palabras o ideas."
 },
 {
@@ -167028,6 +167882,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción disyuntiva usada normalmente en el japonés escrito con el significado de «aunque.»"
 },
 {
@@ -167464,6 +168321,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase de doble negación usada para hacer una afirmación afirmativa condicional."
 },
@@ -168082,6 +168942,9 @@
 "adverbio"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un adverbio usado para indicar el sentimiento del hablante de que algo es impresionante, o su fastidio ante la lentitud o dificultad para lograr algo."
 },
@@ -168779,6 +169642,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una forma continuativa de ない usada en el japonés escrito (para indicar una razón/causa de lo que sigue si ない se une a Adj(i/な), y contraste si se une a N + Cópula)."
 },
 {
@@ -169126,6 +169992,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que indica la incertidumbre del hablante sobre algo."
 },
 {
@@ -169348,6 +170217,9 @@
 "lenguaje hablado"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un adverbio que indica el sentimiento emotivo del hablante sobre algún estado de cosas extremo."
 },
@@ -169761,6 +170633,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que se usa para expresar sentimientos psicológicos o físicos insuperables."
 },
 {
@@ -170033,7 +170908,7 @@
 "number": 310,
 "url": "",
 "grammar": [
-"なり"
+"なり〜なり"
 ],
 "records": [
 "dojg:687"
@@ -170420,6 +171295,9 @@
 "estructura"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase para indicar dos opciones/ejemplos representativos."
 },
@@ -170998,6 +171876,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "De una manera/estilo propio de alguien/algo."
 },
 {
@@ -171398,6 +172279,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Si algo/alguien falta."
 },
 {
@@ -171762,6 +172646,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que indica deber, obligación o necesidad."
 },
@@ -172142,6 +173029,9 @@
 "lenguaje hablado"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula oracional final que expresa el sentimiento del hablante de gran pesar o compasión."
 },
@@ -172637,6 +173527,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula compuesta que indica la ocasión de hacer algo o de haber hecho algo, en japonés formal."
 },
@@ -173200,6 +174093,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Contrario a o en contraste con."
 },
 {
@@ -173748,6 +174644,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que se usa para indicar que una acción/estado mencionado en la frase o cláusula de tema no es más que algo."
 },
 {
@@ -174146,6 +175045,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "No limitar algo a 〜."
 },
 {
@@ -174401,6 +175303,9 @@
 "partícula compuesta"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula compuesta para mostrar que solo X es diferente de los demás."
 },
@@ -174761,6 +175666,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Relacionado con."
 },
@@ -175159,6 +176067,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una partícula compuesta para expresar el reemplazo o la sustitución de una persona/cosa habitual por alguien/algo más."
 },
 {
@@ -175418,6 +176329,9 @@
 "partícula compuesta"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Si comparamos (algo) con, comparando (algo) con."
 },
@@ -175815,6 +176729,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Sin ninguna relación con un evento/situación precedente."
 },
@@ -176277,6 +177194,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Con algo como base."
 },
 {
@@ -176622,6 +177542,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que expresa el momento en que ocurre un estado incontrolable o una acción habitual."
 },
@@ -177123,6 +178046,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula compuesta que indica el lugar de una acción/evento, un estado o un tiempo."
 },
@@ -177635,6 +178561,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Algo ocurre espontánea y gradualmente de acuerdo con algún cambio."
 },
 {
@@ -178131,6 +179060,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Algo/alguien no es más que lo que se afirma, en términos de cantidad, grado, estatus, importancia, etc."
 },
@@ -178711,6 +179643,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Concerniente a algo/alguien que uno se opone, compara o hacia lo que muestra interés."
 },
 {
@@ -179154,6 +180089,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Desde el punto de vista de alguien, en lo que concierne a alguien."
 },
 {
@@ -179556,6 +180494,9 @@
 "partícula compuesta"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Concerniente a algo/alguien."
 },
@@ -180001,6 +180942,9 @@
 "partícula compuesta"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula compuesta que expresa una tasa o proporción."
 },
@@ -180468,6 +181412,9 @@
 "conjunción / partícula compuesta"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase usada para indicar que un cambio ocurre de acuerdo con otro cambio simultáneo."
 },
@@ -181040,6 +181987,9 @@
 "conjunción / partícula compuesta"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción/partícula compuesta para indicar un propósito para hacer algo."
 },
@@ -182047,6 +182997,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una partícula que indica medio, causa, agente de una oración pasiva, o dependencia de una situación."
 },
 {
@@ -182901,6 +183854,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que indica que algo tiene lugar o no tiene lugar debido a algo."
 },
 {
@@ -183270,6 +184226,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Cosas de/sobre."
 },
 {
@@ -183598,6 +184557,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Porque es un asunto de X, con quien/lo cual suele ser así habitualmente."
 },
@@ -183967,6 +184929,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula que expresa un límite impuesto sobre una acción, evento o estado."
 },
@@ -184356,6 +185321,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Bajo algún objeto, bajo el control o la influencia de alguien o algo."
 },
 {
@@ -184650,6 +185618,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "En lo que respecta a 〜."
 },
 {
@@ -184915,6 +185886,9 @@
 "estructura"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una estructura que se enfoca en el momento en que algo tiene lugar."
 },
@@ -185257,6 +186231,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un auxiliar arcaico que indica negación."
 },
@@ -185766,6 +186743,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que expresa el respeto del hablante hacia alguien al describir la acción o el estado de esa persona."
 },
 {
@@ -186176,6 +187156,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que se usa para dar un ejemplo primario."
 },
 {
@@ -186555,6 +187538,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que expresa una petición sumamente cortés."
 },
@@ -187064,6 +188050,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un verbo que indica lo que el hablante/escritor siente espontáneamente, o su vacilación en afirmarse a sí mismo."
 },
 {
@@ -187438,6 +188427,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Vmasu del verbo auxiliar おる."
 },
 {
@@ -187727,6 +188719,9 @@
 "partícula compuesta"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula compuesta que se usa para indicar un medio a través del cual se hace algo, o un tiempo a través del cual tiene lugar algo."
 },
@@ -188247,6 +189242,9 @@
 "auxiliar"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un auxiliar que expresa la idea de que alguien/algo sigue haciendo algo, o que alguien deja algo en un estado indebido."
 },
@@ -189184,6 +190182,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un sufijo que indica que alguien/algo tiene alguna característica distintiva o un atributo identificado por el sustantivo, adjetivo, o verbo al que se une el sufijo."
 },
 {
@@ -190064,6 +191065,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Durante cierta cantidad de tiempo (algo ha continuado hasta el momento de hablar, o algo nunca ha sido como el estado actual)."
 },
 {
@@ -190573,6 +191577,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que indica que el referente de la frase nominal que sigue es definido, y que el hablante espera que el oyente entienda cuál es ese referente."
 },
@@ -191408,6 +192415,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una pregunta que funciona como una afirmación contundente, sin ninguna respuesta esperada."
 },
 {
@@ -191802,6 +192812,9 @@
 "estructura"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una estructura que se usa para indicar que algo animado no hace o no puede hacer algo satisfactoriamente/suficientemente/apropiadamente."
 },
@@ -192386,6 +193399,9 @@
 "lenguaje hablado"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula oracional final usada en el habla sumamente informal por hablantes varones para expresar diferentes grados de afirmación, desde un comentario ligero hasta la oposición o imposición."
 },
@@ -193418,6 +194434,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una partícula enfática que expresa la idea de «incluso» en cláusulas (u oraciones) no condicionales, o la idea de «solo» en cláusulas condicionales."
 },
 {
@@ -194400,6 +195419,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "En la ocasión especial de / cuando."
 },
 {
@@ -195134,6 +196156,9 @@
 "adverbio"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un adverbio que expresa el fuerte sentimiento del hablante/escritor de que algo ha resultado como él/ella esperaba."
 },
@@ -195872,6 +196897,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un sustantivo dependiente que expresa una causa que provoca un resultado indeseable."
 },
 {
@@ -196464,6 +197492,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que indica el nivel mínimamente satisfactorio del hablante/escritor."
 },
 {
@@ -197050,6 +198081,9 @@
 "conjunción / sustantivo"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción/sustantivo para expresar que una acción indicada por un verbo precedente, o una acción implicada por un sustantivo precedente, es un requisito previo para otra acción."
 },
@@ -197753,6 +198787,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción que se usa para proporcionar información importante adicional."
 },
 {
@@ -198239,6 +199276,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción que se usa para indicar que un resultado/situación se sigue necesariamente de la situación precedente."
 },
 {
@@ -198590,6 +199630,9 @@
 "frase / conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una estructura que expresa que el hablante/escritor no puede aceptar fácilmente el corolario de la afirmación precedente debido a ciertas circunstancias, aunque siente ganas de aceptarlo."
 },
@@ -199072,6 +200115,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción que conecta una situación presentada como razón y una acción tomada debido a esa situación."
 },
 {
@@ -199504,6 +200550,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción que conecta un evento y una acción tomada en el momento del evento."
 },
 {
@@ -199770,6 +200819,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción que se usa para indicar que, a pesar de la situación negativa mencionada en la parte previa de la oración/discurso, se hace algún esfuerzo positivo."
 },
@@ -200110,6 +201162,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que expresa que algo casi ocurre."
 },
@@ -200667,6 +201722,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción que introduce una afirmación adicional y enfática."
 },
 {
@@ -201200,6 +202258,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "A pesar de la circunstancia expresada en la oración precedente."
 },
 {
@@ -201567,6 +202628,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción que se usa para indicar que el nivel/grado de un hecho o situación expresada en la segunda oración está muy por encima o por debajo del nivel/grado de un hecho o situación expresada en la primera oración."
 },
 {
@@ -201834,6 +202898,9 @@
 "lenguaje hablado"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una interjección que señala que el hablante va a dar una respuesta inesperada a una pregunta."
 },
@@ -202167,6 +203234,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción que se usa para añadir información más específica a información sobre una acción o estado más bien inusual."
 },
@@ -202681,6 +203751,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción que introduce un elemento o afirmación adicional."
 },
@@ -203211,6 +204284,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción que introduce un elemento o afirmación adicional."
 },
 {
@@ -203555,6 +204631,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una interjección que se usa cuando el hablante da enfáticamente una respuesta esperada a una pregunta."
 },
 {
@@ -203875,6 +204954,9 @@
 "adverbio"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Cada una de dos o más cosas/personas."
 },
@@ -204241,6 +205323,9 @@
 "adverbio"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Sin tener mucha distancia temporal o física."
 },
@@ -204651,6 +205736,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción que expresa que cada vez que alguien/algo hace algo, otra cosa ocurre."
 },
@@ -205317,6 +206405,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que enfatiza la idea de «solamente.»"
 },
 {
@@ -205856,6 +206947,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Algo que no merece ser mencionado."
 },
 {
@@ -206128,6 +207222,9 @@
 "estructura"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una estructura que expresa la idea de «ciertamente 〜 pero.»"
 },
@@ -206461,6 +207558,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Aunque una acción o un estado se realizaran."
 },
@@ -206803,6 +207903,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Después de / desde un punto en el tiempo en el cual algo ocurre."
 },
 {
@@ -207055,6 +208158,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que expresa la idea de que alguien hace algo o algo ocurre solo después de que otra cosa ocurre o se hace."
 },
@@ -207501,6 +208607,9 @@
 "sustantivo"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un sustantivo que expresa la idea de «un punto de argumentación, un punto de evaluación, un punto de vista.»"
 },
@@ -208031,6 +209140,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción que presenta una acción o estado como un tópico sobre el cual se hace un comentario negativo."
 },
@@ -208629,6 +209741,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula que forma una cláusula adverbial, con un verbo de decir / pensar / entender después de ella."
 },
@@ -209338,6 +210453,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que se usa para expresar la idea de que alguien hace algo o algo ocurre al mismo tiempo que otra acción o evento, o que alguien o algo está en dos estados simultáneamente."
 },
 {
@@ -209869,6 +210987,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que se usa para aclarar una afirmación en el discurso precedente que podría ser engañosa."
 },
 {
@@ -210304,6 +211425,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que expresa la manera o forma en que alguien hace algo."
 },
@@ -210788,6 +211912,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que convierte una oración en una cláusula nominal de tópico."
 },
 {
@@ -211235,6 +212362,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción para indicar que una acción/estado ocurre de manera bastante contraria a lo esperado."
 },
@@ -211820,6 +212950,9 @@
 "estructura"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una estructura que se usa para interpretar, explicar o definir una palabra, una frase, o una oración."
 },
@@ -212415,6 +213548,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que se usa cuando algo que alguien ha mencionado causa una respuesta involuntaria."
 },
 {
@@ -212880,6 +214016,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que se usa para indicar una caracterización más precisa de alguien o algo."
 },
 {
@@ -213302,6 +214441,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción que se usa para dar una razón incierta para algo."
 },
 {
@@ -213691,6 +214833,9 @@
 "sustantivo"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un sustantivo dependiente que se usa para expresar la idea de que cuando alguien hizo algo, algo ocurrió como resultado."
 },
@@ -214150,6 +215295,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción que se usa para presentar lo que en realidad ocurrió o lo que en realidad es el caso cuando se esperaba algo diferente."
 },
@@ -214719,6 +215867,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción del japonés escrito que se usa para expresar una concesión."
 },
 {
@@ -215185,6 +216336,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que expresa la idea de que alguien o algo se convierte en algo."
 },
 {
@@ -215497,6 +216651,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que expresa la idea de «cuando se trata de» o «si es verdad que.»"
 },
@@ -215992,6 +217149,9 @@
 "sustantivo"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un sustantivo dependiente que expresa la idea de que alguien hace algo o algo ocurre de la misma manera que otra cosa."
 },
@@ -216675,6 +217835,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que indica que alguien asume algo."
 },
 {
@@ -217307,6 +218470,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Tener una experiencia sensorial o psicológica."
 },
 {
@@ -217797,6 +218963,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un sustantivo/adverbio que expresa la idea de que «algo ocurrió en el momento en que alguien hizo algo o algo tuvo lugar.»"
 },
 {
@@ -218242,6 +219411,9 @@
 "adverbio"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un adverbio que se usa para expresar la llegada eventual de una situación esperada."
 },
@@ -218787,6 +219959,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que se usa para expresar la idea de que A y B comparten una propiedad común o hacen lo mismo juntos, que dos cosas ocurren al mismo tiempo, o que alguien o algo posee dos propiedades."
 },
 {
@@ -219327,6 +220502,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que expresa la idea de «no necesariamente.»"
 },
 {
@@ -219797,6 +220975,9 @@
 "adverbio"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un adverbio que se usa para resumir o reformular lo que se ha mencionado/declarado en el contexto precedente."
 },
@@ -220392,6 +221573,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "(1) un auxiliar que expresa una acción en progreso, (2) una conjunción que se usa para presentar dos acciones concurrentes."
 },
@@ -221027,6 +222211,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una partícula compuesta que se usa para expresar una acción preparatoria para una acción relativamente importante."
 },
 {
@@ -221541,6 +222728,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción que introduce una declaración adicional y enfática."
 },
 {
@@ -221945,6 +223135,9 @@
 "verbo auxiliar (grupo 2)"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un verbo auxiliar que expresa posibilidad."
 },
@@ -222466,6 +223659,9 @@
 "verbo"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una forma continuativa de un verbo que significa «V y…»"
 },
@@ -223032,6 +224228,9 @@
 "sustantivo"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Vmasu usado como un sustantivo regular."
 },
@@ -223672,6 +224871,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una partícula que afirma o niega enfáticamente la proposición representada por el verbal precedente y otros elementos relacionados."
 },
 {
@@ -224224,6 +225426,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase adverbial que transmite el significado de «no hace falta hablar de algo/alguien.»"
 },
 {
@@ -224670,6 +225875,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que presenta un hecho o verdad conocido por el oyente como introducción a una declaración siguiente, o que enfatiza un hecho o verdad que el oyente podría no conocer."
 },
@@ -225225,6 +226433,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que se usa para negar lo que está implícito en la declaración anterior o siguiente."
 },
 {
@@ -225700,6 +226911,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que niega la existencia de una razón para creer que alguien hace algo o está en algún estado, o que algo tiene lugar, o que niega una posibilidad de que alguien haga algo o esté en algún estado, o de que algo tenga lugar."
 },
 {
@@ -226156,6 +227370,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que se usa para indicar que uno no puede hacer algo debido a una circunstancia externa."
 },
@@ -226903,6 +228120,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Hacer que algo/alguien se mueva a un lugar, o hacer/comer/beber algo."
 },
 {
@@ -227598,6 +228818,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un verbo auxiliar que expresa la idea de que alguien hace algo indeseable a otra persona sabiendo que su acción le causará dificultad o problemas."
 },
 {
@@ -228062,6 +229285,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que indica que algo deseable se ha logrado finalmente o se logrará eventualmente, aunque con gran dificultad."
 },
 {
@@ -228324,7 +229550,7 @@
 "number": 428,
 "url": "",
 "grammar": [
-"よう"
+"よう（様子）"
 ],
 "records": [
 "dojg:273"
@@ -228624,6 +229850,9 @@
 "sufijo"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un sufijo formador de sustantivos que significa una manera (de hacer algo)."
 },
@@ -229186,6 +230415,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un verbo auxiliar que expresa la conjetura del escritor sobre alguna potencialidad o su certeza sobre un estado de cosas dado."
 },
@@ -229757,6 +230989,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que forma el comparativo de un adjetivo o un adverbio para significar «más 〜 que ahora o que de otra manera.»"
 },
 {
@@ -230275,6 +231510,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un auxiliar que indica que no hay otra opción más que hacer algo."
 },
@@ -230798,6 +232036,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una partícula final de oración que enfatiza la emoción de un hablante masculino sobre algo en su monólogo o su fuerte deseo de llamar la atención de otra persona."
 },
 {
@@ -231095,7 +232336,10 @@
 "dojg:post-433": {
 "number": 433,
 "url": "",
-"grammar": [],
+"grammar": [
+"接頭辞",
+"接尾辞"
+],
 "records": [],
 "language": "en",
 "source": {
@@ -232016,7 +233260,9 @@
 "dojg:post-434": {
 "number": 434,
 "url": "",
-"grammar": [],
+"grammar": [
+"助数詞"
+],
 "records": [],
 "language": "en",
 "source": {
@@ -244915,7 +246161,11 @@
 "dojg:post-439": {
 "number": 439,
 "url": "",
-"grammar": [],
+"grammar": [
+"い形容詞",
+"な形容詞",
+"ノ形容詞"
+],
 "records": [],
 "language": "en",
 "source": {
@@ -245302,7 +246552,9 @@
 "dojg:post-440": {
 "number": 440,
 "url": "",
-"grammar": [],
+"grammar": [
+"の"
+],
 "records": [],
 "language": "en",
 "source": {
@@ -246156,7 +247408,9 @@
 "dojg:post-442": {
 "number": 442,
 "url": "",
-"grammar": [],
+"grammar": [
+"Rhetorical Question"
+],
 "records": [],
 "language": "en",
 "source": {
@@ -248707,6 +249961,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que expresa el deseo o la voluntad del hablante/escritor de atreverse a hacer algo a pesar de la dificultad, el peligro o la oposición."
 },
 {
@@ -249284,6 +250541,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio/conjunción que indica que alguien pasa un periodo extenso de tiempo antes de llegar a un resultado."
 },
 {
@@ -249758,6 +251018,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que representa la idea de «hasta el grado máximo.»"
 },
 {
@@ -250111,6 +251374,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una estructura que indica que algo no es necesariamente como el hablante/escritor pensaba."
 },
@@ -250635,6 +251901,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción que marca alternativas."
 },
@@ -251350,6 +252619,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio usado para presentar enfáticamente un enunciado contrafactual."
 },
 {
@@ -251912,6 +253184,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción que indica que un único factor causa una situación negativa."
 },
 {
@@ -252322,6 +253597,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción que enfatiza una razón."
 },
@@ -252744,6 +254022,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un verbo auxiliar que indica una prohibición fuerte."
 },
 {
@@ -253137,6 +254418,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "La forma de modificación verbal del auxiliar べきだ, que se usa para indicar un propósito o meta."
 },
 {
@@ -253462,6 +254746,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que significa «es imposible hacer algo.»"
 },
@@ -253843,6 +255130,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase usada cuando algo sucede/sucedió exactamente como se esperaba."
 },
 {
@@ -254132,6 +255422,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción que indica que lo que sigue es información adicional relacionada con el tema principal expuesto previamente."
 },
@@ -254531,6 +255824,9 @@
 "partícula"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula que significa «hasta el punto en que alguien (puede/quiere) hacer algo, o hasta donde algo puede suceder.»"
 },
@@ -255086,6 +256382,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que significa «y como era de esperar» o «por buena razón.»"
 },
 {
@@ -255625,6 +256924,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que expresa la idea de «como era de esperar.»"
 },
 {
@@ -256118,6 +257420,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que expresa un comentario evaluativo sobre cómo algo contribuye a un resultado esperado y notable."
 },
 {
@@ -256563,6 +257868,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula que indica que lo expresado por el verbo precedente por sí solo produce cierto sentimiento, o el significado de «no hacer algo siquiera, no ocurre siquiera.»"
 },
@@ -257064,6 +258372,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción que enumera sustantivos/citas de manera no exhaustiva."
 },
 {
@@ -257489,6 +258800,9 @@
 "lenguaje hablado"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción que indica una razón."
 },
@@ -258041,6 +259355,9 @@
 "lenguaje hablado"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula que significa «también» o «hasta.»"
 },
@@ -258691,6 +260008,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase conjuntiva que expresa la idea de concesión."
 },
 {
@@ -259263,6 +260583,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una estructura que significa «no importa cuál sea el caso.»"
 },
 {
@@ -259764,6 +261087,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que expresa la creencia del hablante de que la acción de alguien se basa en una identidad equivocada de sí mismo, y que también expresa el comentario crítico del hablante sobre el comportamiento de esa persona."
 },
 {
@@ -260114,6 +261440,9 @@
 "estructura"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una estructura que indica que lo expresado en la cláusula principal/subordinada es aplicable a cualquier persona, cosa, lugar o momento."
 },
@@ -260662,6 +261991,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que indica que el hablante/escritor elige una alternativa sobre otra de manera tentativa."
 },
@@ -261290,6 +262622,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que indica una petición cortés pero muy fuerte."
 },
 {
@@ -261809,6 +263144,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que indica que una acción/estado es simplemente imposible debido a una situación adversa."
 },
@@ -262350,6 +263688,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción que indica concesión basada en un estado o acción real."
 },
 {
@@ -262829,6 +264170,9 @@
 "estructura"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una estructura que indica que, sin importar cuánto se esfuerce alguien, algo es imposible."
 },
@@ -263403,6 +264747,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un sufijo que añade el significado de «las mismas cosas/personas.»"
 },
 {
@@ -263913,6 +265260,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción que indica que tan pronto como sucede algo, sucede otra cosa."
 },
 {
@@ -264215,6 +265565,9 @@
 "estructura"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una estructura que presenta una situación contrafactual, indicando que las cosas serían mejores si algo fuera realmente bueno o apropiado."
 },
@@ -264713,6 +266066,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un adjetivo auxiliar que indica una semejanza de algo/alguien con algo/alguien, o indica cómo algo/alguien le parece al hablante/escritor."
 },
@@ -265372,6 +266728,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción usada para contrastar los lados positivo y negativo de algo/alguien."
 },
 {
@@ -266006,6 +267365,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que indica que algo ocurrió tal como el escritor esperaba, o que expresa, en una cláusula concesiva, la fuerte duda del escritor."
 },
 {
@@ -266517,6 +267879,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que indica que algo se percibe como resultado eventual en algo de mayor significado."
 },
 {
@@ -266889,6 +268254,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una estructura que significa «ni uno solo.»"
 },
@@ -267337,6 +268705,9 @@
 "lenguaje hablado"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un adverbio que se usa cuando el hablante tiene la intención de hacer algo, o le pide un favor a alguien, o hace una sugerencia o le da un consejo a alguien."
 },
@@ -267837,6 +269208,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que significa «en parte», usado en un contexto en el que alguien da uno o dos objetivos, beneficios, ejemplos o razones para algo."
 },
 {
@@ -268224,6 +269598,9 @@
 "lenguaje hablado"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un adverbio que indica que una acción o estado es solo temporal o tentativo, o está concebido de manera superficial."
 },
@@ -268658,6 +270035,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una forma clásica del adverbio どのように «de qué manera.»"
 },
@@ -269288,6 +270668,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un modificador de sustantivo que significa ya sea «qué tipo de» o «no importa qué.»"
 },
@@ -269972,6 +271355,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que significa «cómo.»"
 },
 {
@@ -270600,6 +271986,9 @@
 "palabra interrogativa"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una palabra interrogativa que pregunta por la cantidad de algo."
 },
@@ -271246,6 +272635,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que indica que alguien siente que ya es demasiado tarde para hacer algo."
 },
 {
@@ -271880,6 +273272,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que indica que «algo sucede continuamente» o que «alguien hace algo repetidamente.»"
 },
@@ -272546,6 +273941,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción usada para presentar dos acciones/eventos/estados concurrentes o situaciones contrastivas."
 },
@@ -273360,6 +274758,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que significa «desde.»"
 },
 {
@@ -274052,6 +275453,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una estructura que significa «de ninguna manera.»"
 },
 {
@@ -274563,6 +275967,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que significa «una vez» o «por un corto tiempo.»"
 },
 {
@@ -275006,6 +276413,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que señala una comparación (incluyendo el uso de símil y metáfora), una definición o una explicación."
 },
 {
@@ -275422,6 +276832,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que indica que lo que el hablante/escritor expresa es generalmente conocido, pero que lo presenta como un recordatorio."
 },
 {
@@ -275784,6 +277197,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que significa «si tuviera que decirlo de alguna manera (o de otra manera).»"
 },
 {
@@ -276052,6 +277468,9 @@
 "modificador de sustantivo"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un modificador de sustantivo que significa «conocido generalmente por este término.»"
 },
@@ -276387,6 +277806,9 @@
 "sustantivo"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un sustantivo dependiente que se usa para enfatizar el referente del sustantivo precedente."
 },
@@ -276765,6 +278187,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que indica el grado extremo de la emoción del hablante/escritor, sea felicidad, tristeza, envidia, vergüenza o soledad, entre otras."
 },
@@ -277203,6 +278628,9 @@
 "sustantivo"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un sustantivo dependiente que significa que algo vale la pena el esfuerzo de alguien."
 },
@@ -277759,6 +279187,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase conjuntiva que indica que el hablante/escritor se pregunta si algo es el caso o no."
 },
 {
@@ -278214,6 +279645,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una interjección que expresa una emoción profunda."
 },
@@ -278719,6 +280153,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase conjuntiva que forma una cláusula adverbial que describe la manera en que algo/alguien le parece al escritor, contrariamente a la realidad."
 },
@@ -279226,6 +280663,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que significa «en términos de» o «a juzgar por.»"
 },
 {
@@ -279655,6 +281095,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que indica que algo consta de más de un miembro/componente."
 },
@@ -280204,6 +281647,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción subordinante que significa «ahora que», «una vez que alguien hace/ha hecho algo» o «mientras.»"
 },
 {
@@ -280714,6 +282160,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que destaca algo para darle énfasis o que presenta algo como base para un juicio."
 },
@@ -281344,6 +282793,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que indica la suposición tentativa del hablante/escritor."
 },
 {
@@ -281966,6 +283418,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que indica que una acción o estado en la cláusula dependiente ocurre muy cerca en el tiempo de otra acción o estado en la cláusula principal, o causa otra acción o estado en la cláusula principal."
 },
@@ -282689,6 +284144,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción que significa «y» y conecta palabras, frases y oraciones."
 },
@@ -283570,6 +285028,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que indica que alguien o algo tiene una tendencia indeseable."
 },
 {
@@ -284299,6 +285760,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción que indica que desde que algo ocurrió, no ha pasado nada y la situación resultante permanece sin cambios, o una partícula que indica una limitación estricta en cuanto a número/cantidad."
 },
 {
@@ -284975,6 +286439,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una partícula final de oración coloquial que marca una pregunta."
 },
 {
@@ -285649,6 +287116,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que indica que algo o alguien está en un estado extremo."
 },
 {
@@ -286290,6 +287760,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase exclamativa de final de oración usada en el lenguaje escrito."
 },
 {
@@ -286791,6 +288264,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que expresa una razón o una causa."
 },
@@ -287548,6 +289024,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que expresa la emoción o el juicio subjetivo del hablante/escritor."
 },
@@ -288318,6 +289797,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción que significa «además de lo que se acaba de mencionar.»"
 },
 {
@@ -288764,6 +290246,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que indica la decisión de alguien de afrontar una situación negativa, o una razón simple y directa de su acción."
 },
 {
@@ -289182,6 +290667,9 @@
 "adverbio"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un adverbio que expresa la idea de que, dado que una afirmación es verdadera, la afirmación siguiente lo es naturalmente también."
 },
@@ -289814,6 +291302,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio/conjunción que indica repetición o adición."
 },
 {
@@ -290437,6 +291928,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una estructura que indica una frecuencia extremadamente baja."
 },
 {
@@ -290926,6 +292420,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que indica que algo se puede reconocer (obviamente) a través de indicios visuales."
 },
@@ -291640,6 +293137,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una estructura usada para presentar ejemplos típicos de acciones, eventos, situaciones, personas o cosas entre varias posibilidades."
 },
 {
@@ -292306,6 +293806,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase final de oración que indica que uno no debería hacer algo, que uno no podría posiblemente hacer algo, o que uno naturalmente no puede hacer algo."
 },
 {
@@ -292767,6 +294270,9 @@
 "lenguaje hablado"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un marcador de pregunta retórica que expresa una intención o desacuerdo negativo fuerte."
 },
@@ -293270,6 +294776,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que indica que el hablante desea hacer algo o se pregunta qué debería elegir."
 },
@@ -293779,6 +295288,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción que indica que la cláusula precedente presenta una situación hipotética que es poco probable que se convierta en realidad."
 },
@@ -294344,6 +295856,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción que significa «aunque.»"
 },
@@ -294963,6 +296478,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción coordinante disyuntiva que expresa el significado de «aunque» con un fuerte sentimiento de descontento por parte del hablante."
 },
 {
@@ -295347,6 +296865,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase usada para mencionar algo importante y luego introducir algo más significativo."
 },
@@ -295751,6 +297272,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción que conecta disyuntivamente dos elementos o ideas."
 },
@@ -296264,6 +297788,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción usada para agregar un comentario que indica que lo que el hablante/escritor acaba de expresar no es suficiente."
 },
@@ -296871,6 +298398,9 @@
 "sufijo"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un sufijo que añade el significado de «dirigido a.»"
 },
@@ -297636,6 +299166,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que indica que se ha elegido una de dos cosas/personas/características en lugar de la otra para expresar el deseo, la preferencia o el juicio del hablante/escritor."
 },
 {
@@ -298243,6 +299776,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que indica que el hablante/escritor siente o expresa con vacilación que algo es el caso."
 },
 {
@@ -298682,6 +300218,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que significa «si algo no ha ocurrido, otra cosa no ocurrirá/no podrá ocurrir.»"
 },
 {
@@ -299093,6 +300632,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase adverbial que expresa el sentimiento del hablante de que, aunque una acción o estado ideal no es posible, al menos debería estar disponible la siguiente mejor acción o estado."
 },
@@ -299626,6 +301168,9 @@
 "partícula / conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula que presenta dos opciones posibles o el número/longitud/peso/etc. mínimo y máximo posible de algo, o una conjunción que une dos acciones o eventos posibles."
 },
@@ -300261,6 +301806,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que especifica el espacio o el tiempo en/a través del cual alguien/algo hace algo."
 },
 {
@@ -300831,6 +302379,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula compuesta que significa «sin algo.»"
 },
@@ -301475,6 +303026,9 @@
 "adverbio"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un adverbio que indica que algo (incluida una acción/estado) tiene un valor positivo que no se ha alcanzado, causando algo negativo."
 },
@@ -302133,6 +303687,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un sufijo nominal que añade el significado de «igualar.»"
 },
 {
@@ -302650,6 +304207,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que indica que hay una gran cantidad de cosas, personas, etc."
 },
 {
@@ -303125,6 +304685,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una estructura que indica que algo no existe en absoluto."
 },
 {
@@ -303546,6 +305109,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una estructura que indica que una acción se realiza sin una buena razón."
 },
 {
@@ -303859,6 +305425,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase usada para indicar que no se puede especificar la naturaleza exacta de algo representado por el sustantivo."
 },
@@ -304235,6 +305804,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una estructura que se usa para expresar una afirmación negativa fuerte."
 },
@@ -304683,6 +306255,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase usada como la versión coloquial de なんと."
 },
 {
@@ -305115,6 +306690,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una partícula coloquial usada para expresar un sentimiento fuerte como asombro, incredulidad, envidia, desdén, disgusto, felicidad, etc."
 },
 {
@@ -305478,6 +307056,9 @@
 "adverbio"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un adverbio que expresa que alguien de alguna manera hace algo, o que algo de alguna manera ocurre."
 },
@@ -305970,6 +307551,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que indica que una acción o estado todavía continúa o que el grado de algo aumenta, o una conjunción que indica que sigue un comentario adicional a lo que se acaba de decir en la oración anterior."
 },
 {
@@ -306423,6 +308007,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que indica que el grado de algo aumenta debido a una circunstancia adicional."
 },
 {
@@ -306812,6 +308399,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que indica que algo es «imposible si no es X.»"
 },
@@ -307288,6 +308878,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción usada para combinar dos sustantivos o frases nominales."
 },
 {
@@ -307715,6 +309308,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción que significa «poco después.»"
 },
@@ -308159,6 +309755,9 @@
 "adverbio"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un adverbio que indica que el hablante/escritor afirma la corrección de algo que ha escuchado, leído u observado."
 },
@@ -308722,6 +310321,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase adverbial que significa «sin hacer algo.»"
 },
@@ -309456,6 +311058,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un verbo que significa «hacer que algo suceda.»"
 },
 {
@@ -309982,6 +311587,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que indica que el hablante/escritor no conoce la causa o la razón de algo."
 },
 {
@@ -310299,6 +311907,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una estructura usada para introducir una razón para la afirmación hecha en la oración anterior."
 },
@@ -310756,6 +312367,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase adverbial que se usa cuando una situación parece como si alguien estuviera a punto de hacer algo o como si algo estuviera a punto de ocurrir, literal o figurativamente."
 },
@@ -311303,6 +312917,9 @@
 "verbo"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un verbo que expresa una petición cortés."
 },
@@ -311896,6 +313513,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que indica un contraste marcado."
 },
 {
@@ -312368,6 +313988,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula compuesta que indica un ejemplo extremo."
 },
@@ -313007,6 +314630,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula compuesta que significa «independientemente de.»"
 },
@@ -313652,6 +315278,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una partícula compuesta que marca algo en lo que alguien destaca o tiene confianza."
 },
 {
@@ -313981,6 +315610,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que indica que no es difícil imaginar o adivinar una situación."
 },
@@ -314340,6 +315972,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que indica la fuerte convicción o motivación del hablante/escritor."
 },
@@ -314851,6 +316486,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase usada para indicar que un estado o una acción es más deseable."
 },
@@ -315375,6 +317013,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que se usa cuando algo o alguna situación se percibe como especial."
 },
@@ -316002,6 +317643,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una partícula compuesta que indica el destino/dirección de un movimiento, el blanco/dirección de una acción, o la meta/propósito de una acción."
 },
 {
@@ -316587,6 +318231,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una estructura de oración que significa «alguien no logra hacer algo.»"
 },
 {
@@ -316837,6 +318484,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que significa que ocurre algo inusual o que alguien hace algo inusual."
 },
@@ -317289,6 +318939,9 @@
 "partícula compuesta"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula compuesta que significa «en respuesta a.»"
 },
@@ -318131,6 +319784,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase conjuntiva que conlleva el significado de concesión."
 },
 {
@@ -318776,6 +320432,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una partícula compuesta que significa «incluso» o «también.»"
 },
 {
@@ -319240,6 +320899,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula compuesta que indica un período de tiempo/etapa (en la vida) en el que ocurre una acción o estado sorprendente."
 },
@@ -319842,6 +321504,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una conjunción que significa «y» y que se usa para combinar dos frases nominales o adjetivos な."
 },
 {
@@ -320379,6 +322044,9 @@
 "partícula compuesta"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula compuesta que indica que ocurre algo inesperado."
 },
@@ -320976,6 +322644,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción que representa la idea de «aunque alguien decida hacer algo», o «aunque/aun cuando alguien decida que algo es verdad/es el caso.»"
 },
@@ -321643,6 +323314,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que indica que algo va más allá de un límite espacial/temporal."
 },
 {
@@ -322160,6 +323834,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una conjunción que indica que, cada vez que alguien percibe algo, siente o piensa algo asociado con ello."
 },
@@ -322865,6 +324542,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula compuesta que indica que algo ocurre a lo largo de un lapso determinado de tiempo o espacio físico."
 },
@@ -323908,6 +325588,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una partícula compuesta que significa «sin depender de.»"
 },
 {
@@ -324692,6 +326375,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una partícula compuesta que se usa para identificar la fuente de la información proporcionada en la oración."
 },
 {
@@ -325201,6 +326887,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase usada en la escritura formal para significar «no solo.»"
 },
@@ -325753,6 +327442,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase para enfatizar que algo/alguien está o estuvo en un estado extremo, o que alguien hace/hizo algo en gran medida."
 },
 {
@@ -326129,6 +327821,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que indica un estado en el que algo carece de algo."
 },
@@ -326589,6 +328284,9 @@
 "estructura"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una estructura que expresa lo que dice alguien para transmitir el desacuerdo o la insatisfacción del hablante."
 },
@@ -327123,6 +328821,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que significa «alguien intenta hacer algo» o «algo está a punto de ocurrir.»"
 },
 {
@@ -327565,6 +329266,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que significa «con algo/alguien en el centro.»"
 },
@@ -328143,6 +329847,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula compuesta que introduce un medio a través del cual alguien hace algo o algo le sucede a alguien o a algo."
 },
@@ -328775,6 +330482,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que se usa cuando alguien no puede controlar las emociones o las reacciones causadas por las emociones."
 },
@@ -329562,6 +331272,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una partícula compuesta que significa «concerniente a, sobre», usada con un asunto sobre el cual se expresan o intercambian diferentes opiniones, ideas, etc."
 },
 {
@@ -330135,6 +331848,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que indica sentimientos de nostalgia o arrepentimiento al recordar experiencias pasadas."
 },
 {
@@ -330452,6 +332168,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que indica que alguien hace algo con valentía o sin temor a pesar de circunstancias desfavorables."
 },
@@ -330905,6 +332624,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase que indica que la afirmación siguiente es la opinión personal del hablante/escritor."
 },
 {
@@ -331356,6 +333078,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que significa «no hay nada más que X.»"
 },
@@ -332176,6 +333901,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un sustantivo que indica ocasiones especiales o poco comunes y principalmente deseables de las que alguien se aprovecha, o en las que se espera que alguien haga algo, o donde tiene lugar algo deseable."
 },
@@ -333180,6 +334908,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una frase que significa «se teme que.»"
 },
@@ -334235,6 +335966,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula compuesta que significa «sin cuestionar.»"
 },
@@ -335293,6 +337027,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una partícula que conecta dos sustantivos o frases nominales."
 },
 {
@@ -336164,6 +337901,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que representa las ideas de «todo, totalmente, en su mayoría, aproximadamente.»"
 },
 {
@@ -336771,6 +338511,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Una partícula compuesta que expresa la indiferencia de alguien ante advertencias, críticas, consejos, acusaciones, oposición, preocupación, deseos, entusiasmo, acciones provocativas, etc."
 },
@@ -337441,6 +339184,9 @@
 "adverbio"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un adverbio que significa «verdaderamente», usado para describir la manera en que la acción o el comportamiento de alguien parece."
 },
@@ -338280,6 +340026,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio/conjunción que representa la idea de «adicionalmente» o «además.»"
 },
 {
@@ -338909,6 +340658,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una interjección que indica que el hablante/escritor va a hablar sobre algo diferente."
 },
 {
@@ -339490,6 +341242,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Un adverbio que se usa cuando el hablante piensa que alguien o algo está en un estado extremo."
 },
 {
@@ -340017,6 +341772,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Un adverbio que modifica oraciones, usado cuando el hablante/escritor comenta o cuestiona un punto fundamental."
 },
@@ -340619,6 +342377,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Una frase usada para referirse estrictamente al sustantivo (o frase nominal) o al adjetivo precedente."
 },
 {
@@ -341159,6 +342920,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Frase adverbial que indica que el grado de algo es proporcional al grado del estado, acción o evento mencionado en la oración anterior."
 },
 {
@@ -341593,6 +343357,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Frase que representa la idea de que alguien o algo hace algo, o se encuentra en un estado, a su manera propia, o de una manera adecuada a la situación, o de la manera generalmente esperada según la situación."
 },
@@ -342093,6 +343860,9 @@
 "sustantivo"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Sustantivo que indica el final de un período, o el momento posterior a un trabajo mental o físico largo y arduo."
 },
@@ -342779,6 +344549,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Verbo que significa «terminarse, concluirse, hacerse» (en el sentido de ser suficiente)."
 },
 {
@@ -343454,6 +345227,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Conjunción que introduce un comentario complementario."
 },
 {
@@ -343916,6 +345692,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Conjunción que indica que existe una condición, restricción, salvedad, etc., respecto a la afirmación anterior."
 },
@@ -344466,6 +346245,9 @@
 "modificador de sustantivo"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Modificador nominal que se usa cuando el hablante piensa poco del referente del sustantivo o frase nominal que modifica."
 },
@@ -345060,6 +346842,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Conjunción que indica que una situación o condición permanece sin alterar."
 },
 {
@@ -345611,6 +347396,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Frase que indica la cantidad, número o unidad más pequeña de algo (o de personas) involucrada."
 },
@@ -346502,6 +348290,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Adverbio que significa «simplemente.»"
 },
 {
@@ -347254,6 +349045,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Partícula compuesta que se usa para presentar un subtema sobre el cual el escritor proporciona información sorprendente o impresionante."
 },
 {
@@ -347726,6 +349520,9 @@
 "lenguaje hablado"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "La forma informal de ても."
 },
@@ -348301,6 +350098,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "La forma contraída de と{言|い}っても o としても."
 },
 {
@@ -348824,6 +350624,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Frase que representa la idea de que alguien no puede simplemente seguir haciendo algo, o desperdiciar el tiempo consumido por alguna emoción."
 },
 {
@@ -349281,6 +351084,9 @@
 "estructura"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Estructura que significa «incluso si alguien hace algo repetidamente.»"
 },
@@ -349878,6 +351684,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Frase que representa emociones que el hablante o escritor no puede controlar, o sensaciones o situaciones que no puede soportar."
 },
@@ -350570,6 +352379,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Frase que se usa cuando alguien no puede seguir haciendo algo o permanecer en cierto estado debido a una situación dada."
 },
 {
@@ -351064,6 +352876,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Frase que introduce una razón cuando el hablante o escritor considera natural que alguien haga algo o esté en cierto estado, o que algo ocurra por esa razón."
 },
 {
@@ -351513,6 +353328,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Frase condicional que presenta indirectamente una situación factual como una razón."
 },
@@ -352132,6 +353950,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Frase que indica que alguien hace algo con el fin de transmitir algo, o de tal manera que da a entender que algo es el caso."
 },
 {
@@ -352744,6 +354565,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Frase que introduce un sustantivo (o frase nominal) para describir la naturaleza de alguien o algo."
 },
 {
@@ -353273,6 +355097,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Conjunción que expresa la idea de «aunque, incluso.»"
 },
 {
@@ -353724,6 +355551,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Estructura que introduce múltiples perspectivas al describir a una persona o cosa."
 },
 {
@@ -354139,6 +355969,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Partícula compuesta que introduce ejemplos."
 },
 {
@@ -354523,6 +356356,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Frase que el hablante o escritor usa para explicar algo de manera breve o aproximada."
 },
 {
@@ -354855,6 +356691,9 @@
 "conjunción"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Conjunción usada al principio de una oración para transmitir la idea de «sin embargo.»"
 },
@@ -355253,6 +357092,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Frase que se usa para reformular lo que se acaba de decir con el fin de ser más preciso o apropiado."
 },
@@ -355656,6 +357498,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Frase que introduce la razón de lo que se acaba de decir."
 },
 {
@@ -356024,6 +357869,9 @@
 "estructura"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Estructura que indica que algo es el caso no solo para A y B, sino también para muchos otros lugares, cosas, etc., de X, a los que pertenecen A y B."
 },
@@ -356465,6 +358313,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Frase que introduce el origen de nombres, teorías, ideas y eventos."
 },
@@ -356993,6 +358844,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Frase que indica que el sujeto hace algo sin prestar mucha atención, o que no está claro cuándo, dónde, a quién, etc., ocurrió algo."
 },
 {
@@ -357465,6 +359319,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Frase que expresa la idea de que algo tiende a ocurrir."
 },
@@ -357952,6 +359809,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Frase que presenta el contenido del referente del sustantivo que le sigue (por ejemplo, un informe, un aviso, una noticia, una opinión)."
 },
 {
@@ -358207,7 +360067,7 @@
 "number": 647,
 "url": "",
 "grammar": [
-"とても"
+"とても〜ない"
 ],
 "records": [
 "dojg:738"
@@ -358526,6 +360386,9 @@
 "estructura"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Estructura que se usa para negar enfáticamente la capacidad de alguien o algo, o la posibilidad de un evento, estado o acción."
 },
@@ -359142,6 +361005,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Partícula compuesta que marca un evento, acción o estado que el hablante o escritor no espera y que le provoca alguna emoción."
 },
 {
@@ -359709,6 +361575,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Frase conjuntiva que significa «aunque se dice que.»"
 },
 {
@@ -360242,6 +362111,9 @@
 "adverbio"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Adverbio que se usa para describir que alguien hace algo sin poder controlarse, o que se usa para indicar la cercanía de un momento o un lugar."
 },
@@ -360876,6 +362748,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Frase que expresa la idea de que alguien hace una segunda cosa al mismo tiempo que la primera porque toma menos tiempo o esfuerzo."
 },
 {
@@ -361425,6 +363300,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Conjunción de inicio de oración que significa «con respecto a esto», refiriéndose a lo que se ha dicho en la oración anterior."
 },
@@ -362054,6 +363932,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Frase que se usa para expresar una sensación o emoción fuerte."
 },
 {
@@ -362659,6 +364540,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Frase que expresa la idea de «aunque hay algo.»"
 },
@@ -363268,6 +365152,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Frase que se usa para presentar una excepción o un tema que el hablante o escritor no tiene intención de abordar como parte de una afirmación más amplia."
 },
@@ -363939,6 +365826,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Frase que transmite el significado de «aunque acepte/aceptemos algo, otra cosa no es aceptable.»"
 },
 {
@@ -364401,6 +366291,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Frase que se usa cuando algo no solo es cierto para una cosa o persona, sino también para otra cosa o persona que resulta menos esperada o comprensible."
 },
@@ -365034,6 +366927,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Frase que expresa la idea de que algo no está en proporción a lo que normalmente se esperaría."
 },
@@ -365741,6 +367637,9 @@
 "lenguaje hablado"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Estructura que presenta enfáticamente acciones, eventos o estados como ejemplos o razones, o indica que alguien hace algo o que algo ocurre en un grado considerable."
 },
@@ -366732,6 +368631,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Conjunción que expresa la idea de que algo ocurrió o alguien hizo algo inmediatamente después de otro evento o acción."
 },
@@ -367877,6 +369779,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Partícula de cierre de oración que marca una pregunta dirigida a uno mismo."
 },
 {
@@ -368317,7 +370222,7 @@
 "number": 662,
 "url": "",
 "grammar": [
-"やら"
+"やら〜やら"
 ],
 "records": [
 "dojg:523"
@@ -368791,6 +370696,9 @@
 "estructura"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Estructura para presentar cosas, eventos, acciones, etc., como ejemplos, razones o posibilidades."
 },
@@ -369517,6 +371425,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Conjunción que presenta una situación indeseable, que se asume como factual."
 },
 {
@@ -369951,6 +371862,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Frase conjuntiva que presenta una situación hipotética indeseable."
 },
@@ -370464,6 +372378,9 @@
 "frase"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Frase conjuntiva que indica concesión: «aunque alguien intenta hacer algo, no puede hacerlo por alguna razón.»"
 },
@@ -371063,6 +372980,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Frase que transmite la idea de que no hay otra opción más que hacer algo, o que algo es cierto solo para unas pocas cosas seleccionadas."
 },
 {
@@ -371552,6 +373472,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Sustantivo dependiente que marca el contenido de lo que el escritor ha llegado a saber."
 },
@@ -372269,6 +374192,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Frase conjuntiva que expresa la idea de concesión."
 },
@@ -373178,6 +375104,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Conjunción que presenta una razón o una causa."
 },
 {
@@ -373851,6 +375780,9 @@
 ],
 "blocks": [
 {
+"h": "Significado"
+},
+{
 "p": "Frase que expresa la idea de que alguien o algo necesaria o naturalmente provoca que algo ocurra."
 },
 {
@@ -374296,6 +376228,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Frase que significa «sin hacer algo.»"
 },
@@ -374801,6 +376736,9 @@
 "lenguaje escrito"
 ],
 "blocks": [
+{
+"h": "Significado"
+},
 {
 "p": "Frase conjuntiva que indica concesión negativa: «incluso si no.»"
 },

@@ -23,6 +23,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 
+from bugd.standard_sections import standardised  # noqa: E402
 from layout_edewakaru import read_table  # noqa: E402
 
 DATA = ROOT / "data" / "layouts"
@@ -32,10 +33,10 @@ OUTPUT = ROOT / "src" / "bugd" / "source_layouts" / "genki.json"
 def build() -> dict:
     entries = json.loads((DATA / "genki_entries.json").read_text(encoding="utf-8"))
     grammar = read_table("genki_grammar.txt", ":")
-    return {f"genki:post-{entry['number']}": {
+    return standardised({f"genki:post-{entry['number']}": {
         "number": entry["number"], "url": "",
         "grammar": [name for name in grammar[str(entry["number"])].strip().split(" | ") if name],
-        "language": "en", "level": entry["level"], "source": entry["source"], "es": entry["es"]} for entry in entries}
+        "language": "en", "level": entry["level"], "source": entry["source"], "es": entry["es"]} for entry in entries})
 
 
 def main() -> int:

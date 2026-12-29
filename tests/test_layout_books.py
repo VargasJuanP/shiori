@@ -93,18 +93,19 @@ def test_an_entry_without_grammar_has_a_page_of_its_own():
     """A greeting or a reading strategy is in the list of its source, and not in the library."""
     from bugd.site_links import grammar_slug
     from bugd.website import grouped_entries, lesson_href, main_entries, point_page, search_record, source_entries
-    key = "minna_shokyu:post-14"   # そうですか
+    key = "minna_shokyu:post-66"   # アジアストアですか
     assert not layouts()[key]["grammar"]
-    assert {k for k, layout in layouts().items() if not layout["grammar"] and not k.startswith(("dojg:", "all_about_particles:", "shin_kanzen:", "try_jlpt:", "sou_matome:", "genki:", "hjgp_en:", "donna_toki:"))} == {
-        "quartet:post-85", "quartet:post-130", "quartet:post-132", key, "minna_shokyu:post-33", "minna_shokyu:post-55", "minna_shokyu:post-66"}
+    assert {k for k, layout in layouts().items() if not layout["grammar"] and not k.startswith(("dojg:", "all_about_particles:", "shin_kanzen:", "try_jlpt:", "sou_matome:", "genki:", "hjgp_en:", "donna_toki:",
+                                                                                                       "tobira_beginning:"))} == {
+        "quartet:post-85", "quartet:post-130", key}
     record = {"source": "minna_shokyu", "source_id": "L1-1", "row_uid": "minna_shokyu:1", "explanation": "old", "examples": [], "provenance": {}}
     groups = grouped_entries(one_card_per_lesson({"entries": [{"expression": "です", "contributions": [record]}]}, spanish=True))
     main_of = main_entries(groups)
     rows = source_entries(groups, main_of, {"minna_shokyu": "みんなの日本語 初級"})["minna_shokyu"]
     row = next(row for row in rows if row["u"] == key)
-    assert row["g"] == [] and row["p"] == [key, grammar_slug(key), "そうですか"] and row["n"] == 14
-    assert search_record(groups[key], spanish=True)["title"] == "そうですか"
+    assert row["g"] == [] and row["p"] == [key, grammar_slug(key), "アジアストアですか"] and row["n"] == 66
+    assert search_record(groups[key], spanish=True)["title"] == "アジアストアですか"
     page = point_page(groups[key], {"minna_shokyu": "みんなの日本語 初級"}, groups[key], english=False, spanish=True, main=key)
-    assert '<h1 lang="ja">そうですか</h1>' in page and 'href="../../../es/sources/minna_shokyu/"' in page and 'data-study-expression="そうですか"' in page
+    assert '<h1 lang="ja">アジアストアですか</h1>' in page and 'href="../../../es/sources/minna_shokyu/"' in page and 'data-study-expression="アジアストアですか"' in page
     assert key not in re.sub("<[^>]+>", "", page)
-    assert lesson_href("minna_shokyu", 14, root="", english=False, spanish=True) == f"es/grammar/{grammar_slug(key)}/#row={key}"
+    assert lesson_href("minna_shokyu", 66, root="", english=False, spanish=True) == f"es/grammar/{grammar_slug(key)}/#row={key}"

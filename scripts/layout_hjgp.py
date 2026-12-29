@@ -25,6 +25,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 
+from bugd.standard_sections import standardised  # noqa: E402
 from layout_edewakaru import read_table  # noqa: E402
 
 DATA = ROOT / "data" / "layouts"
@@ -40,7 +41,7 @@ def build() -> dict:
         layouts[f"hjgp_en:post-{entry['number']}"] = {
             "number": entry["number"], "url": "", "grammar": [] if forms.strip() == "-" else forms.strip().split(" | "),
             "records": records.split(), "language": "en", "source": entry["source"], "es": entry["es"]}
-    return layouts
+    return standardised(layouts)
 
 
 def main() -> int:

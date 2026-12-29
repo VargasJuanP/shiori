@@ -14,13 +14,13 @@
 12:あとから < hjgp_en:12 hjgp:16  # あとから
 13:あとで < hjgp_en:13 hjgp:17  # あとで
 14:あとは...だけ < hjgp_en:14 hjgp:18  # あとは…だけ
-15:あまり < hjgp_en:15 hjgp:19  # あまり
+15:あまり〜ない | あまり < hjgp_en:15 hjgp:19  # あまり
 16:あらためる < hjgp_en:16 hjgp:20 hjgp:21  # あらためる
 17:あるいは < hjgp_en:17 hjgp:22  # あるいは
 18:まじき < hjgp_en:18 hjgp:23  # あるまじき…だ
 19:あれで < hjgp_en:19 hjgp:24  # あれで
 20:あれでも < hjgp_en:20 hjgp:25  # あれでも
-21:あまり < hjgp_en:21 hjgp:26  # あんまり
+21:あまり〜ない < hjgp_en:21 hjgp:26  # あんまり
 22:いい < hjgp_en:22 hjgp:27  # いい
 23:いう | という < hjgp_en:23 hjgp:28 hjgp:29  # いう
 24:言うまでもない < hjgp_en:24 hjgp:30 hjgp:31  # いうまでもない
@@ -101,7 +101,7 @@
 99:か < hjgp_en:97 hjgp:133  # か
 100:が < hjgp_en:154 hjgp:134  # が¹
 101:が < hjgp:135  # が²
-102:かい < hjgp_en:98 hjgp:136  # かい
+102:かいがある < hjgp_en:98 hjgp:136  # かい
 103:かえって < hjgp_en:99 hjgp:137  # かえって
 104:かえる < hjgp_en:100 hjgp:138  # かえる
 105:がかり < hjgp_en:155 hjgp:139  # がかり
@@ -258,7 +258,7 @@
 256:しかしながら < hjgp_en:252 hjgp:306  # しかしながら
 257:しかたがない | てしかたがない < hjgp_en:253 hjgp:307 hjgp:308  # しかたがない
 258:しかも < hjgp_en:254 hjgp:309  # しかも
-259:次第 < hjgp_en:256 hjgp:310 hjgp:311  # しだい
+259:次第だ | 次第 < hjgp_en:256 hjgp:310 hjgp:311  # しだい
 260:したがって < hjgp_en:255 hjgp:312  # したがって
 261:じつは < hjgp_en:264 hjgp:313 hjgp:314  # じつは
 262:- < hjgp_en:257 hjgp:315  # して
@@ -706,8 +706,8 @@
 704:- < hjgp_en:681 hjgp:791  # ならない
 705:ならびに < hjgp_en:682 hjgp:792 hjgp:793  # ならびに
 706:なり < hjgp_en:683 hjgp:794  # なり¹
-707:なり < hjgp:795  # なり²
-708:なり | なりに < hjgp:796  # なり³
+707:なり | なり〜なり < hjgp:795  # なり²
+708:なりに < hjgp:796  # なり³
 709:なりと < hjgp_en:684 hjgp:797  # なりと
 710:なる < hjgp_en:685 hjgp:798  # なる
 711:なるたけ < hjgp_en:686 hjgp:799  # なるたけ

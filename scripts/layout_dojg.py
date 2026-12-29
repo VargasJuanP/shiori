@@ -24,6 +24,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 
+from bugd.standard_sections import standardised  # noqa: E402
 from layout_aiueo import furigana  # noqa: E402
 from layout_edewakaru import read_table  # noqa: E402
 
@@ -82,7 +83,7 @@ def build() -> tuple[dict, set[str]]:
             layout[version] = {"title": ruby(text["title"]), "tags": text["tags"], "blocks": ruby(text["blocks"]),
                                **({"figures": text["figures"]} if "figures" in text else {})}
         layouts[f"dojg:post-{number}"] = layout
-    return layouts, missing
+    return standardised(layouts, only_bare=True, lead="sense", prose=True), missing
 
 
 def main() -> int:

@@ -17,18 +17,34 @@ const LayoutBlocks = (() => {
     "l-raw": say("Block", "Bloque"),
   };
   // Headings that say what a part is: they look the same in every source (STANDARD_HEADINGS in source_layout.py).
-  const STANDARD = new Set(["本文", "文型", "En el texto", "Ref.", "Referencia", "接続", "意味", "例文", "基本例文", "説明", "使う時", "注意", "例", "使い方", "まとめ", "補足説明", "補足", "例外", "注意しましょう",
-    "余裕のある人へ", "上級レベルの人へ", "中級〜上級レベルの人へ", "中級以上の人へ", "N１を受ける人へ", "備考", "英訳", "JLPT レベル", "類似文型", "類似表現", "誤用例",
-    "対比", "基本の形", "くらべてみよう", "考えよう", "公式", "授業用例文", "Comparación", "Comparemos", "Pensemos", "Regla", "Ejemplos para la clase",
-    "解説", "関連文法", "関連", "似ている文法", "似ている文型",
-    "注意点", "豆知識", "Structure", "Details", "About", "Caution", "Fun Fact", "Synonyms", "Antonyms", "Related", "Miscellaneous", "Examples", "Standard", "Polite",
-    "Notes", "Exercises", "Keys", "Example Sentences", "More Examples", "Usage", "Description", "Relation", "Key Sentences", "Formation", "Related Expressions", "Oraciones clave", "Expresiones relacionadas", "Ejercicios", "Respuestas", "Más ejemplos",
-    "Detalles", "Dato curioso", "Sinónimos", "Antónimos", "Gramática relacionada", "Gramática parecida", "Otras relaciones", "Estándar", "Cortés",
-    "Cómo se forma", "Significado", "Ejemplos", "Ejemplos básicos", "Explicación", "Cuándo se usa", "Atención", "Ejemplo", "Cómo se usa", "Resumen",
-    "Explicación complementaria", "Excepciones", "Ten cuidado", "Para quienes quieran ir más allá", "Para quienes tienen nivel avanzado",
-    "Para quienes tienen nivel intermedio o avanzado", "Para quienes tienen nivel intermedio o superior", "Para quienes se presentan al N1",
-    "Notas", "Nota", "Note", "Vocabulary", "Vocabulario", "Summary", "Exceptions", "Traducción al inglés", "Nivel del JLPT", "Estructuras parecidas", "Expresiones parecidas", "Usos incorrectos"]);
-  const isStandard = text => { const m = /^[【［[]?(.+?)[】］\]]?\s*(?:[①-⑳]*|[1-9１-９][0-9]?)[】］\]]?$/u.exec(text.trim()); return !!m && STANDARD.has(m[1]); };
+  const STANDARD = new Set([
+    "接続", "意味", "例文", "基本例文", "説明", "使う時", "注意", "例", "使い方", "まとめ", "補足説明", "補足", "例外", "注意しましょう", "余裕のある人へ", "上級レベルの人へ", "中級〜上級レベルの人へ", "中級以上の人へ",
+    "N１を受ける人へ", "本文", "文型", "Ref.", "備考", "英訳", "JLPT レベル", "類似文型", "類似表現", "誤用例", "対比", "基本の形", "くらべてみよう", "考えよう", "公式", "授業用例文", "解説", "関連文法", "関連",
+    "似ている文法", "似ている文型", "注意点", "豆知識", "Structure", "Details", "About", "Caution", "Fun Fact", "Synonyms", "Antonyms", "Related", "Miscellaneous",
+    "Examples", "Standard", "Polite", "Notes", "Exercises", "Keys", "Example Sentences", "More Examples", "Vocabulary", "Summary", "Note",
+    "Exceptions", "Usage", "Description", "Relation", "FYI", "これだけは", "もう少し", "関連文型", "関連記事", "復習", "よく一緒に使われる文型", "よく使われる形", "よく使われるもの",
+    "よく使われる単語", "慣用表現", "使用例", "応用例文", "練習", "参照系の文法", "参考文献", "もう一歩進んでみると", "似ている文法の比較", "Vocabulary Notes", "Vocabulary Note", "Grammar Notes",
+    "Grammar Note", "Word Notes", "Word Note", "Usage Notes", "Usage Note", "Particle Notes", "Particle Note", "Kanji Notes", "Kanji Note",
+    "Reading Notes", "Reading Note", "Orthography Notes", "Orthography Note", "Etymology Notes", "Etymology Note", "Example Dialogue",
+    "In Conclusion", "Key Sentences", "Formation", "Related Expressions", "Cómo se forma", "Significado", "Ejemplos", "Ejemplos básicos",
+    "Explicación", "Cuándo se usa", "Atención", "Ejemplo", "Cómo se usa", "Resumen", "Explicación complementaria", "Excepciones", "Ten cuidado",
+    "Para quienes quieran ir más allá", "Para quienes tienen nivel avanzado", "Para quienes tienen nivel intermedio o avanzado",
+    "Para quienes tienen nivel intermedio o superior", "Para quienes se presentan al N1", "En el texto", "Referencia", "Notas",
+    "Traducción al inglés", "Nivel del JLPT", "Estructuras parecidas", "Expresiones parecidas", "Usos incorrectos", "Comparación", "Comparemos",
+    "Pensemos", "Regla", "Ejemplos para la clase", "Gramática relacionada", "Gramática parecida", "Dato curioso", "Detalles", "Sinónimos",
+    "Antónimos", "Otras relaciones", "Estándar", "Cortés", "Ejercicios", "Respuestas", "Más ejemplos", "Vocabulario", "Nota", "Lo esencial",
+    "Un poco más", "Estructuras relacionadas", "Artículos relacionados", "Para repasar", "Estructuras que suelen usarse juntas",
+    "Formas de uso frecuente", "Usos frecuentes", "Palabras de uso frecuente", "Expresiones idiomáticas", "Ejemplos de uso", "Ejemplos de aplicación",
+    "Práctica", "Gramática de referencia", "Bibliografía", "Un paso más allá", "Comparación de gramática similar", "Notas de vocabulario",
+    "Nota de vocabulario", "Notas gramaticales", "Nota gramatical", "Notas de palabras", "Nota de palabras", "Notas de uso", "Nota de uso",
+    "Notas sobre partículas", "Nota sobre partículas", "Notas de kanji", "Nota de kanji", "Notas de lectura", "Nota de lectura",
+    "Notas de ortografía", "Nota de ortografía", "Notas etimológicas", "Nota etimológica", "Diálogo de ejemplo", "En conclusión", "Oraciones clave",
+    "Expresiones relacionadas"]);
+  const FAMILY = /^[【［[]?(?:(?:Serie|Estructuras) (?:de|con|sobre) .+|.*(?:シリーズ|がつく文型|がつく用法))[】］\]]?$/u;
+  const isStandard = text => {
+    const own = text.trim(), m = /^[【［[]?(.+?)[】］\]]?\s*(?:[①-⑳]*|[1-9１-９][0-9]?(?:(?:[，～-]| y )[1-9])*)[】］\]]?[:：]?$/u.exec(own);
+    return FAMILY.test(own) || !!m && STANDARD.has(m[1]);
+  };
   // Typed text, with its Japanese marked as Japanese where the text around it is not.
   const marked = (text, lang) => (lang === "ja" ? esc(text)
     : esc(text).replace(/[぀-ヿ㐀-鿿々〆〜～]+(?:[（）、。！？・]*[぀-ヿ㐀-鿿々〆〜～]+)*[。！？]?/g, run => `<span class="ja-term" lang="ja">${run}</span>`));

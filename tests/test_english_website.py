@@ -253,9 +253,9 @@ def test_reviewed_grammar_merges_keep_different_grammar_apart():
     from bugd.website import GRAMMAR_MERGES
     groups = json.loads(GRAMMAR_MERGES.read_text(encoding="utf-8"))["groups"]
     together = lambda a, b: any(a in g and b in g for g in groups)
-    assert together("とたん", "た途端に") and together("あげく", "挙句") and together("ご", "ご～")
+    assert together("とたん", "た途端に") and together("あげく", "挙句") and together("ご", "ご～") and together("ばかり", "ばっかり") and together("その上", "そのうえ") and together("きり", "たきり")
     for a, b in [("そんな", "そんなに"), ("ばかり", "たばかり"), ("より", "寄り"), ("いく", "行く"),
-                 ("以前", "依然"), ("ことがある", "たことがある"), ("つもり", "たつもり"), ("もの", "ものの"), ("まい", "毎"), ("ようとする", "ようともしない")]:
+                 ("以前", "依然"), ("ことがある", "たことがある"), ("つもり", "たつもり"), ("そうです", "そうです（伝聞）"), ("よう", "よう（様子）"), ("まま", "ままに"), ("あまり", "あまり〜ない"), ("もの", "ものの"), ("まい", "毎"), ("ようとする", "ようともしない")]:
         assert not together(a, b), (a, b)
 
 
@@ -485,6 +485,7 @@ def test_an_edewakaru_post_is_one_explanation_and_its_spellings_keep_it():
                           {'expression': 'ない', 'contributions': [other, record('ない', 'edewakaru:4')]}]}
     laid = one_card_per_lesson(corpus, spanish=True)
     shown = {entry['expression']: [point['row_uid'] for point in entry['contributions']] for entry in laid['entries']}
+    assert shown.pop('よう（様子）') == ['edewakaru:post-24338659']   # a grammar point of ours has its page even when the corpus lacks it
     assert shown == {'に至る': ['edewakaru:post-27189434'], 'にいたる': ['edewakaru:post-27189434'], 'ない': ['ninjal_bunkei:1']}
     assert laid['entries'][0]['contributions'][0]['reading'] == 'にいたる'
     group = grouped_entries(laid)['に至る']

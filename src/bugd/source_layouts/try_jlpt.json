@@ -2,7 +2,9 @@
 "try_jlpt:post-1": {
 "number": 1,
 "url": "",
-"grammar": [],
+"grammar": [
+"挨拶"
+],
 "language": "ja",
 "level": "N5",
 "source": {
@@ -331,7 +333,9 @@
 "try_jlpt:post-2": {
 "number": 2,
 "url": "",
-"grammar": [],
+"grammar": [
+"挨拶"
+],
 "language": "ja",
 "level": "N5",
 "source": {
@@ -5885,7 +5889,9 @@
 "try_jlpt:post-33": {
 "number": 33,
 "url": "",
-"grammar": [],
+"grammar": [
+"日付"
+],
 "language": "ja",
 "level": "N5",
 "source": {
@@ -6539,7 +6545,9 @@
 "try_jlpt:post-36": {
 "number": 36,
 "url": "",
-"grammar": [],
+"grammar": [
+"家族"
+],
 "language": "ja",
 "level": "N5",
 "source": {
@@ -6714,7 +6722,9 @@
 "try_jlpt:post-37": {
 "number": 37,
 "url": "",
-"grammar": [],
+"grammar": [
+"時刻"
+],
 "language": "ja",
 "level": "N5",
 "source": {
@@ -7741,7 +7751,9 @@
 "try_jlpt:post-44": {
 "number": 44,
 "url": "",
-"grammar": [],
+"grammar": [
+"時間表現"
+],
 "language": "ja",
 "level": "N5",
 "source": {
@@ -55092,7 +55104,7 @@
 "number": 392,
 "url": "",
 "grammar": [
-"つもり"
+"たつもり"
 ],
 "language": "ja",
 "level": "N2",
@@ -62610,8 +62622,7 @@
 "number": 459,
 "url": "",
 "grammar": [
-"か",
-"ものか"
+"か"
 ],
 "language": "ja",
 "level": "N1",

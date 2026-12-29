@@ -2208,7 +2208,9 @@
 "number": 19,
 "url": "https://aiueo.cc/pages_v2/en/grammar/web/19.php",
 "grammar": [
-"なぜ"
+"なぜ",
+"どうして",
+"なんで"
 ],
 "records": [
 "aiueo:19"
@@ -6840,7 +6842,7 @@
 "number": 55,
 "url": "https://aiueo.cc/pages_v2/en/grammar/web/56.php",
 "grammar": [
-"あまり"
+"あまり〜ない"
 ],
 "records": [
 "aiueo:55"
@@ -24196,7 +24198,8 @@
 "number": 186,
 "url": "https://aiueo.cc/pages_v2/en/grammar/web/186.php",
 "grammar": [
-"ず"
+"ず",
+"ずに"
 ],
 "records": [
 "aiueo:185"
@@ -33520,7 +33523,7 @@
 "number": 256,
 "url": "https://aiueo.cc/pages_v2/en/grammar/web/251.php",
 "grammar": [
-"つもり"
+"たつもり"
 ],
 "records": [
 "aiueo:250"
@@ -43859,7 +43862,9 @@
 "number": 332,
 "url": "https://aiueo.cc/pages_v2/en/grammar/web/328.php",
 "grammar": [
-"というと"
+"というと",
+"といえば",
+"といったら"
 ],
 "records": [
 "aiueo:327"
@@ -52499,7 +52504,7 @@
 "number": 397,
 "url": "https://aiueo.cc/pages_v2/en/grammar/web/382.php",
 "grammar": [
-"まま"
+"ままに"
 ],
 "records": [
 "aiueo:381"
@@ -52636,7 +52641,7 @@
 "number": 398,
 "url": "https://aiueo.cc/pages_v2/en/grammar/web/383.php",
 "grammar": [
-"まま"
+"ままに"
 ],
 "records": [
 "aiueo:382"
@@ -61315,7 +61320,8 @@
 "number": 461,
 "url": "https://aiueo.cc/pages_v2/en/grammar/web/448.php",
 "grammar": [
-"を通じて"
+"を通じて",
+"を通して"
 ],
 "records": [
 "aiueo:446"
@@ -69197,7 +69203,8 @@
 "number": 519,
 "url": "https://aiueo.cc/pages_v2/en/grammar/web/507.php",
 "grammar": [
-"なくはない"
+"なくはない",
+"なくもない"
 ],
 "records": [
 "aiueo:505"
@@ -80919,7 +80926,8 @@
 "url": "https://aiueo.cc/pages_v2/en/grammar/web/571.php",
 "grammar": [
 "に至る",
-"に至って"
+"に至って",
+"にいたっては"
 ],
 "records": [
 "aiueo:569"
@@ -83170,7 +83178,8 @@
 "number": 624,
 "url": "https://aiueo.cc/pages_v2/en/grammar/web/588.php",
 "grammar": [
-"にたえる"
+"にたえる",
+"にたえない"
 ],
 "records": [
 "aiueo:586"
@@ -97726,7 +97735,8 @@
 "number": 733,
 "url": "https://aiueo.cc/pages_v2/en/grammar/web/703.php",
 "grammar": [
-"をよぎなくさせる"
+"をよぎなくさせる",
+"を余儀なくされる"
 ],
 "records": [
 "aiueo:696"

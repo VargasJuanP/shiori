@@ -40403,7 +40403,7 @@
 "number": 748,
 "url": "https://mainichi-nonbiri.com/grammar/n1-you/",
 "grammar": [
-"よう"
+"よう（様子）"
 ],
 "language": "ja",
 "level": "N1",
@@ -65725,7 +65725,8 @@
 "number": 443,
 "url": "https://mainichi-nonbiri.com/grammar/n2-tomieru/",
 "grammar": [
-"とみえる"
+"とみえる",
+"にみえる"
 ],
 "language": "ja",
 "level": "N2",
@@ -75462,7 +75463,7 @@
 "number": 690,
 "url": "https://mainichi-nonbiri.com/grammar/n2-mama/",
 "grammar": [
-"まま"
+"ままに"
 ],
 "language": "ja",
 "level": "N2",
@@ -81948,7 +81949,7 @@
 "number": 5,
 "url": "https://mainichi-nonbiri.com/grammar/n3-amari/",
 "grammar": [
-"あまり"
+"余り"
 ],
 "language": "ja",
 "level": "N3",
@@ -95732,7 +95733,8 @@
 "number": 202,
 "url": "https://mainichi-nonbiri.com/grammar/n3-zu/",
 "grammar": [
-"ず"
+"ず",
+"ずに"
 ],
 "language": "ja",
 "level": "N3",
@@ -169336,7 +169338,7 @@
 ]
 },
 {
-"sub": "Referencias bibliográficas"
+"sub": "Bibliografía"
 },
 {
 "p": "Itō Takane y Sugioka Yōko (2016), «Mecanismos mentales y cerebrales del procesamiento de palabras», en Serie Asakura de lingüística contrastiva japonés-inglés 4: Morfología, pp. 113-140. Asakura Shoten."

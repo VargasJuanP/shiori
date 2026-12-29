@@ -2197,7 +2197,7 @@
 "number": 16,
 "url": "",
 "grammar": [
-"上"
+"上に"
 ],
 "records": [
 "donna_toki:35"
@@ -29302,7 +29302,7 @@
 "number": 205,
 "url": "",
 "grammar": [
-"つもり"
+"たつもり"
 ],
 "records": [
 "donna_toki:396"
@@ -91361,7 +91361,9 @@
 "donna_toki:post-633": {
 "number": 633,
 "url": "",
-"grammar": [],
+"grammar": [
+"敬語"
+],
 "records": [],
 "language": "ja",
 "source": {
