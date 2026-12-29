@@ -262,7 +262,7 @@ def one_card_per_lesson(corpus: dict, *, spanish: bool = False, english: bool = 
             if reading:
                 kept[number] = dict(point, reading=reading)
         if entry["contributions"] and not kept and all(point["row_uid"] in FRONT_MATTER for point in entry["contributions"]):
-            entries.append(dict(entry, ownTitle=form.lstrip("0")))
+            entries.append(dict(entry, ownTitle=form))
             continue
         if entry["contributions"] and not kept:
             raise ValueError(f"{form} would lose its only explanation")
