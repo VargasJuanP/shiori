@@ -11,7 +11,7 @@ import pytest
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from bugd.source_layout import blocks_html, layouts, one_card_per_lesson, plain_text  # noqa: E402
+from bugd.source_layout import blocks_html, furigana_corrected, layouts, one_card_per_lesson, plain_text  # noqa: E402
 
 BOOKS = {"quartet": ("layout_quartet", "Quartet", 135, 140), "tobira": ("layout_tobira", "Tobira", 247, 247),
          "minna_shokyu": ("layout_minna", "Shokyu", 253, 242), "minna_chukyu": ("layout_minna", "Chukyu", 226, 226)}
@@ -56,15 +56,18 @@ def test_no_text_of_a_book_is_lost(source):
         assert sum(missing.values()) <= allowed, (source, page.number, missing)
 
 
-def test_the_spanish_of_the_books_says_the_same_in_the_same_order():
+def test_the_spanish_of_the_books_says_the_same_in_the_same_order(monkeypatch):
+    with monkeypatch.context() as patched:   # before the Spanish loses the exercises about drawings (`bugd.practice`)
+        patched.setattr("layout_books.drop_undoable", lambda pages: pages)
+        whole = furigana_corrected(book("quartet").build(partial=False)[0])
     examples = lambda version: [item for block in version["blocks"] for item in block.get("examples", [])]  # noqa: E731
     for source in BOOKS:
         for key, layout in ((key, layout) for key, layout in layouts().items() if key.startswith(source + ":")):
-            ours, theirs = examples(layout["source"]), examples(layout["es"])
+            ours, theirs = examples(layout["source"]), examples(whole.get(key, layout)["es"])
             assert [(item.get("n"), item.get("ja")) for item in ours] == [(item.get("n"), item.get("ja")) for item in theirs], key
             # Same blocks; the Spanish only adds headings.
             kinds = lambda version: [kind for block in version["blocks"] for kind in block if kind not in ("h", "sub")]  # noqa: E731
-            assert kinds(layout["source"]) == kinds(layout["es"]), key
+            assert kinds(layout["source"]) == kinds(whole.get(key, layout)["es"]), key
             if layout["language"] == "en":
                 assert all(item.get("tr") for item in theirs), key
             else:   # a book in Spanish keeps its own translations

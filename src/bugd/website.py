@@ -25,9 +25,10 @@ from .illustrations import (
 )
 from .richtext import html_to_content
 from . import ninjal_entries
-from .source_layout import FRONT_MATTER, SAME_BOOK, WEBSITE_ONLY, layout_for, layout_html, layout_key, layouts, one_card_per_lesson
+from .source_layout import FRONT_MATTER, SAME_BOOK, WEBSITE_ONLY, blocks_html, layout_for, layout_html, layout_key, layouts, one_card_per_lesson
 from .site_links import SITE_URL, edition_prefix, grammar_path, grammar_slug
 from .spanish import credit as spanish_credit
+from . import source_layout, synthesis
 
 REPO_URL = "https://github.com/VargasJuanP/shiori"
 #: Whether the site offers the English edition (user's choice, 2026-12-26: only the original and the
@@ -394,8 +395,12 @@ def search_record(entry: dict, *, english: bool = False, spellings: list[str] = 
     title = entry.get("ownTitle") or (entry.get("spanishTitle") if spanish else None)
     if title:
         terms.append(title)
+    written = entry.get("synthesis")
+    if written:   # the search still finds the other forms by `terms`
+        levels, forms = written["levels"], [entry["expression"], *written["forms"]]
+        terms.extend(written["forms"])
     return {"expression": entry["expression"], **({"title": title} if title else {}),
-            "forms": forms, "summary": summary(entry, spanish=spanish),
+            "forms": forms, "summary": written["summary"] if written and spanish else summary(entry, spanish=spanish),
             "levels": levels, "sources": sources, "reading": " · ".join(readings), "terms": " ".join(terms),
             "path": grammar_path(entry["expression"], english=english, spanish=spanish)}
 
@@ -950,14 +955,25 @@ def point_page(entry: dict, labels: dict, original: dict, *, english: bool, figu
     badges = "".join(f'<span class="level {level.lower()}">{level}</span>' for level in record["levels"])
     # Filter this entry's explanations by JLPT level: one, several or all. Only the
     # levels some explanation here has are offered; with none, there is no filter.
-    entry_levels = [level for level in ("N5", "N4", "N3", "N2", "N1") if level in record["levels"]]
+    entry_levels = [level for level in ("N5", "N4", "N3", "N2", "N1") if any(point.get("jlpt") == level for point in entry["contributions"])]
     level_picker = (f'<div class="level-picker" role="group" aria-label="{t("Filter explanations by JLPT level")}">'
                     f'<span class="picker-label">{t("Level")}</span>'
                     f'<button type="button" class="level-pick" data-entry-level="" aria-pressed="true" title="{"Mostrar todos los niveles y todas las fuentes" if spanish else "Show every level and every source"}">{"Ver todo" if spanish else "Show all"}</button>'
                     + "".join(f'<button type="button" class="level-pick level-chip {level.lower()}" data-entry-level="{level}" aria-pressed="false" title="{"Doble clic: solo este nivel" if spanish else "Double-click: only this level"}">{level}</button>'
                               for level in entry_levels)
                     + f'<span class="level-note" hidden></span></div>') if entry_levels else ''
-    variants = ', '.join(entry['variants'])
+    written = entry.get("synthesis")
+    variants = ' · '.join(written["forms"]) if written else ', '.join(entry['variants'])
+    synthesis_section = tabs = panel = panel_end = ''
+    if written and spanish:
+        text = blocks_html(written["blocks"], "es", lambda form: f"{root}{grammar_path(str(form), spanish=True)}")
+        synthesis_section = (f'<section class="synthesis" id="explicacion" aria-label="Explicación"><div class="definition-field"><div class="source-prose" lang="es">'
+                             f'<div class="source-layout">{text}</div></div></div></section>')
+        # Two views of the grammar point, one at a time (site.js); a link to a source's explanation opens the second.
+        tabs = (f'<div class="entry-tabs" role="group" aria-label="Vista"><button type="button" data-view="general" aria-pressed="true">Explicación</button>'
+                f'<button type="button" data-view="sources" aria-pressed="false">Fuentes <span>{len(points_by_source)}</span></button></div>'
+                '<noscript><style>.entry-tabs{display:none}.sources-panel{display:block!important}</style></noscript>')
+        panel, panel_end = '<div class="sources-panel">', '</div>'
     main_path = grammar_path(main, english=english, spanish=spanish) if main else None
     if main and spanish:
         main_note = (f'<p class="main-entry">Una forma de escribir <a href="{root}{main_path}" lang="ja">{escape(main)}</a>, '
@@ -976,10 +992,10 @@ def point_page(entry: dict, labels: dict, original: dict, *, english: bool, figu
     back = (f'<a class="back-link" href="{home}sources/{own_source}/">← {escape(source_label(entry["contributions"][0], labels))}</a>' if own_source else
             f'<a class="back-link" href="{home}#library">{t("← Back to the library")}</a>')
     title_language = 'es' if spanish and re.search('[A-Za-z]{3}', record.get('title') or '') else 'ja'
-    body = f'''<div class="entry-wrap wrap" data-study-key="{grammar_slug(study)}" data-study-expression="{escape(entry.get('ownTitle') or study)}">{back}<div class="entry-intro">
+    body = f'''<div class="entry-wrap wrap"{' data-view="general"' if written and spanish else ''} data-study-key="{grammar_slug(study)}" data-study-expression="{escape(entry.get('ownTitle') or study)}">{back}<div class="entry-intro">
 <h1 lang="{title_language}">{escape(record.get('title') or entry['expression'])}</h1>{main_note}{f'<p class="entry-reading" lang="ja">{escape(record["reading"])}</p>' if record['reading'] else ''}
 <p class="entry-meaning">{escape(record['summary'])}</p><div class="entry-meta">{badges}<span>{len(points_by_source)} {t('source perspective') if len(points_by_source) == 1 else t('source perspectives')}</span>{edition_badge}<button type="button" id="furigana-toggle" aria-pressed="false">{t('Hide furigana')}</button></div>
-{f'<p class="variants">{t("Also found as")} <span lang="ja">{escape(variants)}</span></p>' if variants else ''}</div>
+{f'<p class="variants">{t("Also found as")} <span lang="ja">{escape(variants)}</span></p>' if variants else ''}</div>{tabs}{synthesis_section}{panel}
 <div class="source-picker" role="group" aria-label="{t('Sources in this entry')}"
  data-last="{t('Keep at least one source visible')}"
  data-fallback="{t('Every source here was hidden, so all are shown')}">
@@ -987,7 +1003,7 @@ def point_page(entry: dict, labels: dict, original: dict, *, english: bool, figu
 </div>
 <div class="picker-chips">{''.join(toc)}</div>{level_picker}
 <span class="picker-status sr-only" aria-live="polite"></span></div>
-<div class="entry-layout"><article class="entry-content">{''.join(sections)}</article></div></div>'''
+<div class="entry-layout"><article class="entry-content">{''.join(sections)}</article></div>{panel_end}</div>'''
     expression = entry['expression']
     alternate = root + (grammar_path(expression) if spanish else grammar_path(expression, english=not english))
     return shell(record.get('title') or expression, body, root=root,
@@ -1211,6 +1227,12 @@ def build_site(corpus: dict, output: pathlib.Path, *, translations: dict | None 
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(illustrations_dir / item["website"]["file"], target)
     labels = corpus.get("sourceLabels", {})
+    # What only Maggie Sensei says is shown where that source is: on this computer.
+    written = synthesis.entries(local="maggie_sensei" in WEBSITE_ONLY) if spanish is not None else {}
+    synthesis.refile(layouts(), written)
+    # A word that the sources had under another grammar point gets its own (時に, "by the way", out of ときに).
+    named = {entry["expression"] for entry in corpus["entries"]}
+    source_layout.NEW_GRAMMAR += tuple(name for name in written if name not in named and name not in source_layout.NEW_GRAMMAR)
     original = grouped_entries(one_card_per_lesson(corpus))
     ninjal_entries.file_entries(original, merge_grammar(original, main_entries(original)))
     editions = [(False, False, corpus)]
@@ -1234,6 +1256,8 @@ def build_site(corpus: dict, output: pathlib.Path, *, translations: dict | None 
         keep_own_explanations(groups, merge_grammar(dict(groups), firsts))
         main_of = merge_grammar(groups, firsts)
         ninjal_entries.file_entries(groups, main_of)
+        if not english:
+            missing = synthesis.attach(groups, main_of, written)
         spellings = defaultdict(list)
         for expression, main in main_of.items():
             if main != expression:
@@ -1332,6 +1356,6 @@ def build_site(corpus: dict, output: pathlib.Path, *, translations: dict | None 
     (output / 'sitemap.xml').write_text(sitemap)
     (output / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n')
     (output / '.nojekyll').touch()
-    return {'grammarForms': len(original), 'grammarEntries': entry_count, 'editions': len(editions),
+    return {'synthesis': len(written), 'synthesisWithoutEntry': ' '.join(missing), 'grammarForms': len(original), 'grammarEntries': entry_count, 'editions': len(editions),
             'pages': len(pages), 'sources': len(labels),
             'illustrations': len(figures), 'spanishUntranslated': spanish_missing}

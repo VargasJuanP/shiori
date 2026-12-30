@@ -10,7 +10,7 @@ import zipfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from bugd.source_layout import blocks_html, inline_html, label_lines, layouts, plain_text  # noqa: E402
+from bugd.source_layout import blocks_html, furigana_corrected, inline_html, label_lines, layouts, plain_text  # noqa: E402
 
 JAPANESE = re.compile("[ぁ-ヺー㐀-鿿]")
 PAGES = {key: layout for key, layout in layouts().items() if key.startswith("dojg:")}
@@ -148,7 +148,7 @@ def test_the_file_is_up_to_date():
     import layout_dojg
     built, missing = layout_dojg.build()
     assert not missing
-    assert json.loads(json.dumps(built, ensure_ascii=False)) == PAGES
+    assert furigana_corrected(json.loads(json.dumps(built, ensure_ascii=False))) == PAGES
 
 
 def test_what_the_books_print_in_bold_or_underlined_is_marked():

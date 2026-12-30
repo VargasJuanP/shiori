@@ -10,7 +10,7 @@ import pytest
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from bugd.source_layout import blocks_html, layouts, plain_text  # noqa: E402
+from bugd.source_layout import blocks_html, furigana_corrected, layouts, plain_text  # noqa: E402
 
 KANJI = re.compile("[㐀-鿿々]")
 BOOKS = {source: {key: layout for key, layout in layouts().items() if key.startswith(source + ":")}
@@ -75,4 +75,4 @@ def test_every_block_is_rendered():
 def test_the_files_are_up_to_date():
     import layout_kurabete
     import layout_kurabete_joshi
-    assert layout_kurabete.build() == BOOKS["kurabete"] and layout_kurabete_joshi.build() == BOOKS["kurabete_joshi"]
+    assert furigana_corrected(layout_kurabete.build()) == BOOKS["kurabete"] and furigana_corrected(layout_kurabete_joshi.build()) == BOOKS["kurabete_joshi"]

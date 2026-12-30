@@ -9,7 +9,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from bugd.source_layout import blocks_html, layouts, plain_text, standard_heading  # noqa: E402
+from bugd.source_layout import blocks_html, furigana_corrected, layouts, plain_text, standard_heading  # noqa: E402
 
 KANJI = re.compile("[㐀-鿿々]")
 BOOK = ROOT / "data" / "sources" / "nihongo_no_mori"
@@ -125,7 +125,7 @@ def test_every_block_is_rendered():
 
 def test_the_file_is_up_to_date():
     import layout_nihongo_no_mori
-    assert layout_nihongo_no_mori.build() == PAGES
+    assert furigana_corrected(layout_nihongo_no_mori.build()) == PAGES
 
 
 def test_a_record_filed_elsewhere_does_not_come_back_beside_its_entry():

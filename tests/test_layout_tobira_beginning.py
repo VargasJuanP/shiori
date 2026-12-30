@@ -9,7 +9,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from bugd.source_layout import NEW_GRAMMAR, WEBSITE_ONLY, blocks_html, layouts, one_card_per_lesson, with_website_sources  # noqa: E402
+from bugd.source_layout import NEW_GRAMMAR, WEBSITE_ONLY, blocks_html, furigana_corrected, layouts, one_card_per_lesson, with_website_sources  # noqa: E402
 from bugd.standard_sections import NAMES  # noqa: E402
 
 KANJI = re.compile("[㐀-鿿々]")
@@ -72,7 +72,7 @@ def test_every_block_is_rendered():
 
 def test_the_file_is_up_to_date():
     import layout_tobira_beginning
-    assert layout_tobira_beginning.build() == PAGES
+    assert furigana_corrected(layout_tobira_beginning.build()) == PAGES
 
 
 def test_only_the_website_has_it():

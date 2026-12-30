@@ -715,7 +715,7 @@ def test_every_aiueo_entry_is_laid_out_in_both_editions():
         if number in source['pages'] and number not in slips:
             page = source['pages'][number]
             said = [block['p'] for block in ours if 'p' in block]
-            assert [plain_text(text) for text in said] == [plain_text(page['ja']), plain_text(page['en'])], key
+            assert [plain_text(text) for text in said] == [plain_text(page["ja"]), plain_text(page["en"]).replace("beacuse", "because")], key
             assert [plain_text(item['ja']) for item in examples(ours)] == [plain_text(item['ja']) for item in page['examples']], key
             assert len(next((block['forms'] for block in theirs if 'forms' in block), [])) == len(page['forms'])
         linked = re.findall(r'\(lesson:(\d+)\)', str(ours) + str(theirs))

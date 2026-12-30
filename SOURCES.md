@@ -406,7 +406,8 @@ back in its directory.
   49 are separate senses on existing pages and 16 create new points. Reviewed library merges
   list ことになった, たうえで, のようだ and たとしても with ことになる, 上で, ようだ and としても.
 - On the website every point of the transcription is one card in the book's order, 135 in
-  all (`scripts/layout_quartet.py`); three that explain no grammar are listed without one.
+  all (`scripts/layout_quartet.py`); three that explain no grammar are listed without one. The Spanish edition leaves
+  out the exercises about drawings or readings of the book (`bugd.practice`); the original keeps them.
 
 ### とびら 文法ノート (Tobira)
 - Book: 『とびら：Gateway to Advanced Japanese — Learning through Content and Multimedia』,

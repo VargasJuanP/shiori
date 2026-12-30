@@ -8,7 +8,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from bugd.source_layout import FRONT_MATTER, SAME_BOOK, blocks_html, layouts, one_card_per_lesson, plain_text, with_website_sources  # noqa: E402
+from bugd.source_layout import FRONT_MATTER, SAME_BOOK, blocks_html, furigana_corrected, layouts, one_card_per_lesson, plain_text, with_website_sources  # noqa: E402
 from bugd.standard_sections import NAMES  # noqa: E402
 
 KANJI = re.compile("[㐀-鿿々]")
@@ -85,7 +85,7 @@ def test_every_block_is_rendered():
 
 def test_the_file_is_up_to_date():
     import layout_hjgp
-    assert layout_hjgp.build() == PAGES
+    assert furigana_corrected(layout_hjgp.build()) == PAGES
 
 
 def test_the_users_guide_keeps_its_page_and_is_no_entry():

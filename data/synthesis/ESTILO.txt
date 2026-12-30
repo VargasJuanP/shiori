@@ -1,0 +1,27 @@
+Cómo se escribe una entrada (los .md de esta carpeta)
+
+Orden, siempre el mismo; lo que no haga falta se deja fuera:
+  1. Una o dos frases que dicen qué significa y cuál es la idea central. Sin título.
+  2. ## Cómo se forma              formas con «+ », y debajo las reglas que se suelen fallar
+  3. ## Cómo se usa                o ## Uso 1: …, ## Uso 2: … si son muy distintos; ### para lo que hay dentro
+  4. ## Detalles                   restricciones, registro, variantes
+  5. ## Diferencias con expresiones parecidas      lista «* **[forma](entry:forma)**: …», o tabla si se comparan varias cosas
+  6. ## Otras expresiones          las que se construyen con esta
+  7. ## No confundir               las que solo se parecen
+
+- Nada de lo que dicen las fuentes se pierde, nada se repite y no se nombran.
+- A es lo que va delante y B lo que va detrás. La forma va en negrita en cada ejemplo.
+- De dos a seis ejemplos por uso, los más claros. Traducción natural; lo incorrecto, con × y la traducción entre paréntesis.
+- Párrafo de la tarjeta (hasta 140 caracteres): «traducción»: cuándo se usa. Un ejemplo corto.
+- «También»: solo otras formas o grafías de la misma gramática.
+- Lo que solo dice Maggie Sensei va en líneas que empiezan por «% ».
+
+## Enlaces
+- La primera vez que se nombra otra gramática que tiene tarjeta propia, va con enlace; las siguientes, sin él.
+- Sin enlace: lo que no tiene tarjeta, lo que está dentro de un ejemplo o de una regla de formación, y las terminaciones sueltas (ます, ない, です, から…).
+- El nombre que se ve es el de la tarjeta (～たら～で, no ～たら～たで).
+
+## Secciones: mismos nombres y mismo orden en todas
+- Primero lo propio de la gramática (formas, usos, temas). Al final, siempre en este orden: Detalles, Otras formas, Cuándo no se usa, Diferencias con expresiones parecidas, Otras expresiones, No confundir.
+- Las escalas de cortesía se titulan «Grados de cortesía». Una comparación con nombre propio («X o Y») va como ### dentro de Diferencias.
+- Una expresión que tiene tarjeta propia ocupa una sola línea (o fila) con su enlace; sus usos se explican en su tarjeta, no aquí.

@@ -8,7 +8,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from bugd.source_layout import blocks_html, layouts, plain_text  # noqa: E402
+from bugd.source_layout import blocks_html, furigana_corrected, layouts, plain_text  # noqa: E402
 
 KANJI = re.compile("[㐀-鿿々]")
 PAGES = {key: layout for key, layout in layouts().items() if key.startswith("donna_toki:")}
@@ -82,4 +82,4 @@ def test_every_block_is_rendered():
 
 def test_the_file_is_up_to_date():
     import layout_donna_toki
-    assert layout_donna_toki.build() == PAGES
+    assert furigana_corrected(layout_donna_toki.build()) == PAGES

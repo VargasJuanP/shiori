@@ -1622,3 +1622,18 @@ body.edit-mode .sense-pen{display:none}
 .notes-card-places a[lang=ja]{font-family:var(--japanese)}
 @media(max-width:700px){.reader-bar{padding:8px 0;gap:6px 8px;margin-bottom:16px}.reader-title{flex:1 0 100%;order:-1}.reader-bar .qe-spacer{display:none}.reader-back,.reader-step,.reader-furigana,.reader-mode{padding:5px 10px}.reader-below{padding:0 20px 18px}}
 @media print{.reader-bar,.reader-tools,.sense-pen{display:none!important}}
+/* The entry that brings its sources together (data/synthesis), above them */
+.synthesis{background:var(--white);border:1px solid var(--line);border-radius:5px;padding:30px 34px;margin:0 0 46px;overflow-wrap:anywhere}
+.synthesis .definition-field .source-layout .layout-heading{font:500 24px/1.4 var(--serif);letter-spacing:0;text-transform:none;color:var(--strong);margin:40px 0 14px;padding-top:24px;border-top:1px solid var(--line)}
+.entry-tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin:-14px 0 28px;scroll-margin-top:12px}
+.entry-tabs button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:12px 2px;font-size:16px;color:var(--muted);cursor:pointer}
+.entry-tabs button:hover{color:var(--ink)}
+.entry-tabs button[aria-pressed=true]{color:var(--strong);font-weight:600;border-bottom-color:var(--green)}
+.entry-tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.entry-tabs span{font-size:12px;font-weight:400;color:var(--muted);margin-left:3px}
+.entry-wrap[data-view=general] .sources-panel,.entry-wrap[data-view=sources] .synthesis{display:none}
+.entry-wrap[data-view] .entry-intro{border-bottom:0;padding-bottom:0}
+@media(max-width:760px){.synthesis{padding:22px 20px}}
+.synthesis .source-layout .layout-subheading{font-size:15px;color:var(--strong)}
+.synthesis .source-layout .layout-subheading.is-standard{font-size:15px;color:var(--strong)}
+.synthesis .definition-field .source-layout .layout-heading:first-child{margin-top:0;padding-top:0;border-top:0}

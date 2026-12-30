@@ -958,6 +958,7 @@ const SenseEditor = (() => {
     if (on === inMode()) return;
     if (!on && open && !closeEditor()) return;
     if (on) {
+      document.dispatchEvent(new Event("bees:show-sources"));   // what is edited is there
       for (const sense of [...showingOriginal]) {
         showingOriginal.delete(sense);
         sense.classList.remove("showing-original");

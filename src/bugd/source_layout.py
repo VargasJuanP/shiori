@@ -51,6 +51,12 @@ LAYOUTS = pathlib.Path(__file__).with_name("source_layouts.json")
 #: One file per source, for the ones laid out later.
 MORE_LAYOUTS = LAYOUTS.with_name("source_layouts")
 MERGES = LAYOUTS.with_name("grammar_merges.json")
+#: Wrong furigana of the lessons, put right in both versions when they are read: {lesson: [[text, corrected], …]},
+#: each text with enough around it to be that sentence only, the longest first.
+FURIGANA = LAYOUTS.with_name("furigana_corrections.json")
+#: Slips of format and typing, put right after the furigana: {lesson: {"source": [[text, corrected], …], "es": […]}}.
+#: `source` has only errors; what just reads better is changed in the Spanish alone. A text written `^…$` is a whole one.
+TEXTS = LAYOUTS.with_name("text_corrections.json")
 _layouts: dict | None = None
 
 _JAPANESE = re.compile(r"[぀-ヿ㐀-鿿々〆〜～]+(?:[（）、。！？・]*[぀-ヿ㐀-鿿々〆〜～]+)*[。！？]?")
@@ -61,6 +67,46 @@ _LINK = re.compile(r"\[([^\]]*)\]\((lesson:\d+|entry:[^)\s]+|https?://[^)\s]+)\)
 _GLOSS = re.compile(r"^(.*[぀-ヿ㐀-鿿].*?) — (.+)$", re.S)
 
 
+def _corrected(value, pairs: list[list[str]], found: set[int]):
+    if isinstance(value, str):
+        for index, (old, new) in enumerate(pairs):
+            whole = old[:1] == "^" and old[-1:] == "$"
+            if value == old[1:-1] if whole else old in value:
+                found.add(index)
+                value = new if whole else value.replace(old, new)
+        return value
+    if isinstance(value, dict):
+        return {key: _corrected(item, pairs, found) for key, item in value.items()}
+    return [_corrected(item, pairs, found) for item in value] if isinstance(value, list) else value
+
+
+def _put_right(page: dict, versions: tuple[str, ...], pairs: list[list[str]], key: str) -> None:
+    """The corrections in these versions of a lesson. One whose text is not there any more is an error."""
+    found: set[int] = set()
+    for version in versions:
+        if version in page:
+            page[version] = _corrected(page[version], pairs, found)
+    if len(found) != len(pairs):
+        raise ValueError(f"{key}: no text for {[pair for index, pair in enumerate(pairs) if index not in found]}")
+
+
+def correct_furigana(pages: dict[str, dict], corrections: dict[str, list[list[str]]]) -> None:
+    """Put the right readings in both versions of the lessons."""
+    for key, pairs in corrections.items():
+        _put_right(pages[key], ("source", "es"), pairs, key)
+
+
+def furigana_corrected(pages: dict[str, dict]) -> dict[str, dict]:
+    """The lessons a script builds, or all of them, with their corrections."""
+    corrections = json.loads(FURIGANA.read_text(encoding="utf-8"))
+    correct_furigana(pages, {key: pairs for key, pairs in corrections.items() if key in pages})
+    for key, versions in json.loads(TEXTS.read_text(encoding="utf-8")).items():
+        if key in pages:
+            for version, pairs in versions.items():
+                _put_right(pages[key], (version,), pairs, key)
+    return pages
+
+
 def layouts() -> dict[str, dict]:
     global _layouts
     if _layouts is None:
@@ -68,6 +114,7 @@ def layouts() -> dict[str, dict]:
         for path in [LAYOUTS, *sorted(MORE_LAYOUTS.glob("*.json"))]:
             if path.is_file():
                 _layouts.update(json.loads(path.read_text(encoding="utf-8")))
+        furigana_corrected(_layouts)
     return _layouts
 
 

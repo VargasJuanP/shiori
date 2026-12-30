@@ -2379,6 +2379,35 @@ function otherEdition() {
 // every edition) and how far into it the reader is; pages without explanations
 // keep the same proportion of the page.
 const PLACE_KEY = "edition-place";
+// A grammar point with an entry of its own has two views, one at a time: that entry and its sources.
+const EntryView = {
+  page: document.querySelector(".entry-wrap[data-view]"),
+  show(view, {keep = false} = {}) {
+    if (!this.page || this.page.dataset.view === view) return;
+    this.page.dataset.view = view;
+    for (const button of this.page.querySelectorAll(".entry-tabs button")) button.setAttribute("aria-pressed", String(button.dataset.view === view));
+    if (!keep) history.replaceState(history.state, "", location.pathname + location.search + (view === "sources" ? "#fuentes" : ""));
+    dispatchEvent(new Event("resize"));   // the study panel measures the explanations again
+  },
+  fromAddress() {
+    if (/^#(fuentes$|row=|source-)/.test(location.hash)) {
+      this.show("sources", {keep: true});
+      if (location.hash.startsWith("#source-")) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({block: "start"});
+    }
+  },
+};
+if (EntryView.page) {
+  const tabs = EntryView.page.querySelector(".entry-tabs");
+  tabs.addEventListener("click", event => {
+    const button = event.target.closest("button[data-view]");
+    if (!button) return;
+    EntryView.show(button.dataset.view);
+    if (tabs.getBoundingClientRect().top < 0) tabs.scrollIntoView({block: "start", behavior: "instant"});
+  });
+  EntryView.fromAddress();
+  addEventListener("hashchange", () => EntryView.fromAddress());
+  document.addEventListener("bees:show-sources", () => EntryView.show("sources"));
+}
 function rememberPlace(target) {
   const place = {path: new URL(target, location.href).pathname, ratio: scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)};
   for (const sense of document.querySelectorAll(".sense[data-source-row]")) {
@@ -2394,7 +2423,8 @@ function rememberPlace(target) {
 function restorePlace() {
   let place;
   try { place = JSON.parse(sessionStorage.getItem(PLACE_KEY) || "null"); sessionStorage.removeItem(PLACE_KEY); } catch (error) { return; }
-  if (!place || place.path !== location.pathname || location.hash) return;
+  if (!place || place.path !== location.pathname || (location.hash && location.hash !== "#fuentes")) return;
+  if (place.row) EntryView.show("sources");
   // Once the page (images, fonts) is laid out, and again on the next frame in case it moved.
   const go = () => { scrollToPlace(place); requestAnimationFrame(() => scrollToPlace(place)); };
   if (document.readyState === "complete") go(); else addEventListener("load", go, {once: true});
@@ -3010,6 +3040,7 @@ async function goToGrammar(delta) {
   location.href = root + target.path;
 }
 function goToSource(delta) {
+  EntryView.show("sources");
   const visible = [...document.querySelectorAll(".source-section")].filter(s => !s.hidden && !s.classList.contains("level-off"));
   const tops = visible.map(s => s.getBoundingClientRect().top);
   const target = delta > 0 ? visible.find((s, i) => tops[i] > 40) : visible.filter((s, i) => tops[i] < -10).pop();
@@ -3507,6 +3538,7 @@ if (studyPage) {
   function goTo({s, sense}) {
     const scroll = () => (s.entries.length === 1 ? s.section : sense).scrollIntoView({behavior: "smooth", block: "start"});
     let moved = false;
+    if (EntryView.page && EntryView.page.dataset.view !== "sources") { EntryView.show("sources"); moved = true; }
     if (s.section.hidden) { document.dispatchEvent(new CustomEvent("bees:only-source", {detail: s.name})); moved = true; }
     if (s.section.classList.contains("level-off") || sense.classList.contains("level-off")) { document.dispatchEvent(new Event("bees:clear-levels")); moved = true; }
     if (isFull()) { setFull(false); moved = true; }
